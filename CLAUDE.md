@@ -39,11 +39,11 @@ Un moteur de coût + une API FastAPI partagée.
 - Cinq tables de base : communes, guichets, démarches, distances, coûts.
 
 ## Périmètre géographique (validé le 21/12/2026)
-Régions détaillées : Drâa-Tafilalet et Fès-Meknès (319 communes), plus une carte nationale limitée. Tout est paramétré par région (`config/app.yaml`, `config/regions/`). Les fiches sont nationales.
+Régions détaillées : Drâa-Tafilalet et Fès-Meknès (319 communes, guichets vérifiés), plus une carte nationale limitée. Depuis le 22/12, le bot répond dans 1 502 communes, avec « à confirmer » hors des deux régions. Tout est paramétré par région (`config/app.yaml`, `config/regions/`). Les fiches sont nationales.
 
 ## Stack retenue
 - Python 3.12, FastAPI, pandas, parquet. Trajets OSRM précalculés (`data/processed/distances.parquet`), pas de Docker pour la démo.
-- Compréhension : règles locales d'abord, puis Groq (`openai/gpt-oss-120b`), puis NVIDIA en secours. PAS de Claude. Le modèle ne fait que classer : il n'écrit jamais la réponse.
+- Compréhension : règles locales d'abord, puis Groq (`openai/gpt-oss-120b`), puis Mistral et NVIDIA en secours (le bot demande alors confirmation). PAS de Claude. Le modèle ne fait que classer : il n'écrit jamais la réponse.
 - Pas de base vectorielle : liste fermée de fiches YAML (`data/fiches/`).
 - Canal de démo : Telegram (`lancer_telegram.py`, texte et vocal) ; secours : chat web, puis WhatsApp par 360dialog (texte seul, 25 envois). WhatsApp Meta est codé, mais le compte est bloqué (erreur 131031).
 - Vocal : Voxtral (Mistral) écrit, Whisper large-v3 (Groq) vérifie qu'on parle et sert de secours. Voix : clone Mistral d'une personne qui a donné son accord (`data/voix_reference/`, jamais dans git), secours `edge-tts`. MoulSot écarté car trop lent.

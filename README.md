@@ -64,6 +64,13 @@ Pour confirmer un tribunal : mettre `sûr` dans la colonne `confiance` de `tribu
 ## Guichets OpenStreetMap
 14 guichets absents des données ouvertes (8 caïdats ou annexes, 6 postes de police) viennent d'OpenStreetMap : `data/corrections/guichets_osm.csv`. Gendarmeries et points sans nom sont exclus. Même colonne `confiance` que pour les tribunaux.
 
+## Couverture nationale (version 2, 22/12/2026)
+- 28 démarches, 1 502 communes. Guichets vérifiés dans 319 communes (Drâa-Tafilalet, Fès-Meknès) ; ailleurs, chaque guichet porte « à confirmer ». `couverture_nationale: false` dans `config/app.yaml` revient aux deux régions. Le tableau de bord reste sur les deux régions vérifiées.
+- Tribunal compétent : `data/corrections/ressort_national.csv`, 1 063 communes au nom exactement identique dans le décret 2.23.665 (la même méthode redonne les 319 communes validées sans écart), puis `pipeline/add_national_courts.py` après `build_distances.py`. 32 sièges sont placés au centre de leur commune. Sans correspondance exacte : « je ne sais pas ».
+- Frais variables (NARSA, urbanisme) : pas de total inventé, seulement le coût des déplacements.
+- Compréhension : règles locales, Groq, puis Mistral (`mistral-small-latest`) et NVIDIA en secours. Quand un secours comprend, le bot demande confirmation.
+- Absents, faute de fiche officielle courte : certificat de résidence, permis de construire, mariage, RSU.
+
 ## Limites
 - Départ du centre de la commune, pas du douar. Attente au guichet non comptée.
 - Caïdats, postes de police et mairies manquent dans certaines communes : le bot le dit.

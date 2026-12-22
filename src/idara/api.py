@@ -79,7 +79,7 @@ def fiche(commune: str):
     code = resolve(commune)
     c = store.communes[code]
     return {"commune": c, "sources": {"population": "RGPH 2024 (HCP)", "taux_pauvrete_2024": "HCP 2024"},
-            "demarches": [cost_for(store, code, s) for s in store.sheets] if c["en_zone"] else [], "couverte": c["en_zone"]}
+            "demarches": [cost_for(store, code, s) for s in store.sheets] if c["couverte"] else [], "couverte": c["couverte"], "guichets_verifies": c["en_zone"]}
 
 
 def settings(tarif_km: float | None = Query(None, ge=0, le=50), valeur_heure: float | None = Query(None, ge=0, le=1000)) -> dict:

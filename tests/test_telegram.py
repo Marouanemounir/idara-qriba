@@ -73,7 +73,7 @@ def test_conversation_continues_and_is_not_shared(chat):
 
 def test_start_and_unknown_request(chat):
     assert "Idara Qriba" in said(chat("/start"))["text"]
-    assert said(chat("permis de conduire à Zagora"))["text"].startswith("Je ne sais pas")
+    assert said(chat("permis de construire à Zagora"))["text"].startswith("Je ne sais pas")
 
 
 def test_silence_and_failures_keep_a_clear_answer(chat, monkeypatch):

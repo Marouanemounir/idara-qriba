@@ -44,7 +44,9 @@ def test_ranking_sorted_and_counts():
 
 def test_ranking_procedures():
     r = get("/classement", par="demarche")["classement"]
-    assert len(r) == 7 and r[0]["cout_acces_moyen_dh"] >= r[-1]["cout_acces_moyen_dh"]
+    assert len(r) == 28
+    known = [x["cout_acces_moyen_dh"] for x in r if x["cout_acces_moyen_dh"] is not None]
+    assert known == sorted(known, reverse=True) and len(known) >= 20
 
 
 def test_simulation_online_leaves_only_the_fee():

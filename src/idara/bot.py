@@ -16,7 +16,7 @@ T = {
         "choix_demarche": "Quelle démarche voulez-vous ?",
         "choix_commune": "De quelle commune parlez-vous ?",
         "confirmer": "Vous voulez dire {commune} ({province}) ?",
-        "hors_zone": "Je ne sais pas pour {commune} : je couvre seulement {regions} pour le moment.",
+        "hors_zone": "Je ne sais pas pour {commune} : je n'ai pas de trajet calculé pour cette commune.",
         "non": "D'accord. Quel est le nom de votre commune ?",
     },
     "ar": {
@@ -28,7 +28,7 @@ T = {
         "choix_demarche": "شنو الوثيقة اللي بغيتي؟",
         "choix_commune": "على أينا جماعة كتهضر؟",
         "confirmer": "واش قصدك {commune} ({province})؟",
-        "hors_zone": "ما عرفتش بالنسبة ل {commune}: دابا كنغطي غير {regions}.",
+        "hors_zone": "ما عرفتش بالنسبة ل {commune}: ما عنديش الطريق محسوبة لهاد الجماعة.",
         "non": "واخا. شنو سمية الجماعة ديالك؟",
     },
 }
@@ -64,7 +64,8 @@ def write(r: dict, lang: str) -> str:
     L.append(f"📍 {'Guichet compétent' if fr else 'الإدارة المختصة'} : {r['guichet']['competent'][lang]}")
     if loc:
         name = loc["nom"] if fr else f"{loc['nom_type_ar']}، {loc['commune_ar']}"
-        extra = "" if r["guichet"]["etiquette"] == "officiel" else (" [hypothèse : à confirmer avant de partir]" if fr else " [فرضية: تأكد قبل ما تمشي]")
+        unchecked = (loc["a_confirmer"] or "").startswith("à confirmer")
+        extra = "" if r["guichet"]["etiquette"] == "officiel" or unchecked else (" [hypothèse : à confirmer avant de partir]" if fr else " [فرضية: تأكد قبل ما تمشي]")
         if loc["a_confirmer"] and not extra:
             extra += f" [{loc['a_confirmer']}]" if fr else " [تأكد من العنوان قبل ما تمشي]"
         L.append(f"➡️ {name}{extra}")
@@ -81,7 +82,10 @@ def write(r: dict, lang: str) -> str:
                      else "❓ ما عرفتش فين كاين بالضبط: ما كاينش فالمعطيات ديالي. سول الجماعة ديالك.")
     f = r["frais"]
     fee = "indisponible" if f["valeur"] is None else f"{dh(f['valeur'])} DH"
-    L.append(f"🧾 {'Frais' if fr else 'الواجبات'} : {fee} [{'officiel' if fr else 'رسمي'}]" + (f", {f['detail']}" if fr else ""))
+    if f["valeur"] is None:  # the amount depends on the case: say what is official, never a made-up total
+        L.append(f"🧾 Frais : montant variable [officiel], {f['detail']}" if fr else "🧾 الواجبات : كتبدل على حساب الحالة ولا الجماعة [رسمي]، سول قبل ما تخلص")
+    else:
+        L.append(f"🧾 {'Frais' if fr else 'الواجبات'} : {fee} [{'officiel' if fr else 'رسمي'}]" + (f", {f['detail']}" if fr else ""))
     if total is not None:
         tr, lo = c["transport_aller_retour"]["valeur"], c["temps_perdu_aller_retour"]["valeur"]
         if fr:
@@ -90,6 +94,10 @@ def write(r: dict, lang: str) -> str:
         else:
             L.append(f"💰 التكلفة التقديرية : {dh(total)} DH\n= {dh(f['valeur'])} واجبات + {n:g} ذهاب وإياب x ({dh(tr)} نقل + {dh(lo)} وقت)"
                      f"\n[فرضيات : {n:g} تنقل، {dh(h['tarif_km_dh']['valeur'])} DH/km، {dh(h['valeur_heure_dh']['valeur'])} DH/h]")
+    elif f["valeur"] is None and c["transport_aller_retour"]["valeur"] is not None:
+        access = n * (c["transport_aller_retour"]["valeur"] + c["temps_perdu_aller_retour"]["valeur"])
+        L.append(f"💰 Coût des déplacements, hors frais : {dh(access)} DH [estimation : {n:g} déplacement(s), {dh(h['tarif_km_dh']['valeur'])} DH/km, {dh(h['valeur_heure_dh']['valeur'])} DH/h]" if fr
+                 else f"💰 تكلفة التنقل بلا الواجبات : {dh(access)} DH [تقدير: {n:g} تنقل، {dh(h['tarif_km_dh']['valeur'])} DH/km]")
     else:
         L.append("💰 Coût total : indisponible" if fr else "💰 التكلفة الإجمالية : ما متوفراش")
     L.append(f"⏳ {'Délai' if fr else 'المدة'} : {r['delai'][lang]}")
@@ -121,7 +129,10 @@ def brief(r: dict, lang: str) -> str:
         L.append(f"❓ {r['guichet']['competent'][lang]} : " + ("adresse absente de mes données" if fr else "العنوان ما كاينش فالمعطيات ديالي"))
     fee = "indisponible" if f["valeur"] is None else f"{dh(f['valeur'])} DH"
     cost = ("indisponible" if fr else "ما متوفراش") if total is None else f"{dh(total)} DH " + ("[estimation, avec hypothèses]" if fr else "[تقدير، فيه فرضيات]")
-    L.append(f"💰 {cost}\n🧾 {'dont frais' if fr else 'الواجبات'} : {fee} [{'officiel' if fr else 'رسمي'}]")
+    if f["valeur"] is None:
+        L.append(f"🧾 Frais variables [officiel] : {f['detail']}" if fr else "🧾 الواجبات كتبدل على حساب الحالة ولا الجماعة")
+    else:
+        L.append(f"💰 {cost}\n🧾 {'dont frais' if fr else 'الواجبات'} : {fee} [{'officiel' if fr else 'رسمي'}]")
     if r["en_ligne"]:
         L.append(f"💻 {r['en_ligne'][lang]}\n{r['en_ligne']['url']}")
     docs = r["pieces"][lang]
@@ -140,7 +151,7 @@ class Bot:
         self.store, self.m, self.llm = store, Matcher(store), llm
 
     def _list(self, lang):
-        return ("، " if lang == "ar" else ", ").join(s["nom"][lang] for s in self.store.sheets.values())
+        return ("، " if lang == "ar" else ", ").join(s["nom"][lang] for s in (x if "court" not in x else {"nom": x["court"]} for x in self.store.sheets.values()))
 
     def _say(self, lang, tpl, kind, ctx, options=None, result=None, **kw):
         text = T[lang][tpl].format(liste=self._list(lang), regions=", ".join(self.store.regions.values()), **kw)
@@ -219,11 +230,11 @@ class Bot:
         unexplained = self.m.leftover(left)
 
         # 3. LLM only when no procedure was recognised and something remains to understand
-        waiting_commune = bool(pid) and not code
+        waiting_commune, guess = bool(pid) and not code, False
         if not pids and unexplained and (exact or not waiting_commune):
             d = self.llm(text, self.store.sheets)
             if d and d["demarche"] != "inconnue" and not self.m.excluded(d["demarche"], text):
-                pids = [d["demarche"]]
+                pids, guess = [d["demarche"]], not d.get("sur", True)
                 unexplained = []
             if d and not exact and d["commune"]:
                 # Trust the name only if the user really wrote it
@@ -232,7 +243,7 @@ class Bot:
             if not pids:
                 return self._say(lang, "inconnu", "je_ne_sais_pas", {"demarche": None, "commune": None, "langue": lang})
 
-        if len(pids) > 1:
+        if len(pids) > 1 or guess:
             return self._choose_procedure(pids, codes[0] if exact and len(codes) == 1 else code, lang)
         said_procedure = bool(pids)
         pid = pids[0] if pids else pid
@@ -253,7 +264,7 @@ class Bot:
         ctx = {"demarche": pid, "commune": code, "langue": lang}
         if not code:
             return self._say(lang, "commune", "question", ctx, demarche=self.store.sheets[pid]["nom"][lang])
-        if not self.store.communes[code]["en_zone"]:
+        if not self.store.communes[code]["couverte"]:
             return self._say(lang, "hors_zone", "je_ne_sais_pas", {**ctx, "commune": None}, commune=self._name(code, lang))
         if not pid:
             return self._say(lang, "demarche", "question", ctx, commune=self._name(code, lang))

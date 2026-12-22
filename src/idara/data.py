@@ -11,12 +11,12 @@ ROOT = Path(__file__).resolve().parents[2]
 TYPE_FR = {
     "autorite_locale": "Caïdat ou annexe administrative", "police": "Poste de police (DGSN)",
     "tribunal": "Tribunal de première instance", "cnss": "Agence CNSS",
-    "conservation_fonciere": "Service de la conservation foncière", "commune": "Commune, bureau d'état civil",
+    "conservation_fonciere": "Service de la conservation foncière", "immatriculation_permis": "Service provincial de la sécurité routière (NARSA)", "commune": "Commune, bureau d'état civil",
 }
 TYPE_AR = {
     "autorite_locale": "القيادة ولا الملحقة الإدارية", "police": "مركز الأمن الوطني",
     "tribunal": "المحكمة الابتدائية", "cnss": "وكالة CNSS",
-    "conservation_fonciere": "المحافظة العقارية", "commune": "الجماعة، مكتب الحالة المدنية",
+    "conservation_fonciere": "المحافظة العقارية", "immatriculation_permis": "المصلحة الإقليمية للسلامة الطرقية", "commune": "الجماعة، مكتب الحالة المدنية",
 }
 
 
@@ -48,10 +48,13 @@ class Store:
         df = pd.read_parquet(self.root / "data/processed/communes.parquet", columns=cols)
         df = df[df.niveau.eq("commune")]
         out = {}
+        national = bool(load_yaml(self.root / "config/app.yaml").get("couverture_nationale"))
+        routed = {code for code, _, _ in self.distances} if national else set()
         for r in df.to_dict("records"):
             r = {k: none(v) for k, v in r.items()}
             r["nom_ar"] = re.sub(r"^جماعة\s+", "", r["nom_ar"] or "").strip()
-            r["en_zone"] = str(r["code_region"]) in self.regions
+            r["en_zone"] = str(r["code_region"]) in self.regions  # offices checked: dashboard and bot
+            r["couverte"] = r["en_zone"] or r["code"] in routed  # answered too, offices to confirm
             out[r["code"]] = r
         return out
 

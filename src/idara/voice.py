@@ -136,7 +136,8 @@ TENS = ["", "", "عشرين", "تلاتين", "ربعين", "خمسين", "ست�
 HUNDREDS = ["", "مية", "ميتين", "تلتمية", "ربعمية", "خمسمية", "ستمية", "سبعمية", "تمنمية", "تسعمية"]
 THOUSANDS = {1: "ألف", 2: "ألفين", 3: "تلتالاف", 4: "ربعالاف", 5: "خمسالاف", 6: "ستالاف", 7: "سبعالاف", 8: "تمنالاف", 9: "تسعالاف"}
 # How people say it, instead of the official name kept in the written answer
-SAY = {"cnie": "لاكارط ناسيونال", "casier_judiciaire": "السجل العدلي", "passeport": "الباسبور", "cnss": "التسجيل فالضمان الاجتماعي"}
+SAY = {"cnie": "لاكارط ناسيونال", "casier_judiciaire": "السجل العدلي", "passeport": "الباسبور", "cnss": "التسجيل فالضمان الاجتماعي",
+       "acte_naissance": "نسخة من رسم الولادة", "acte_deces": "نسخة من رسم الوفاة"}  # wording of the prepared recordings
 OFFICES = {"وكالة CNSS": "وكالة الضمان الاجتماعي", "الجماعة، مكتب الحالة المدنية": "الجماعة، عند مكتب الحالة المدنية"}
 
 
@@ -197,14 +198,14 @@ def spoken_fr(r: dict) -> list[str]:
         S.append("C'est dans votre commune." if loc["dans_la_commune"] else f"Comptez {spoken_duration(r['trajet']['minutes_aller']['valeur'], 'fr')} de route à l'aller.")
         if loc["a_confirmer"] or r["guichet"]["etiquette"] != "officiel":
             S.append("Vérifiez l'adresse avant de partir.")
-    S.append("Le coût total n'est pas disponible." if cost is None else f"Le coût estimé est de {round(cost)} dirhams.")
+    S.append("Le coût total n'est pas disponible." if cost is None else "C'est gratuit." if round(cost) == 0 else f"Le coût estimé est de {round(cost)} dirhams.")
     S.append("Les pièces à apporter sont écrites ici." if r["pieces"]["fr"] else "Je n'ai pas trouvé de liste officielle des pièces.")
     return S
 
 
 def spoken_ar(r: dict) -> list[str]:
     loc, cost = r["guichet"]["localise"], r["cout"]["total"]["valeur"]
-    name = SAY.get(r["demarche"]["id"]) or re.sub(r"\s*\([^)]*\)", "", r["demarche"]["ar"])
+    name = SAY.get(r["demarche"]["id"]) or r["demarche"].get("court_ar") or re.sub(r"\s*\([^)]*\)", "", r["demarche"]["ar"])
     S = [f"{name} ف{r['commune']['nom_ar'] or r['commune']['nom_affiche']}."]
     if r["en_ligne"]:
         S.append("تقدر ديرها بلا ما تتنقل.")
@@ -217,7 +218,9 @@ def spoken_ar(r: dict) -> list[str]:
                  f"الطريق فيها {spoken_duration(r['trajet']['minutes_aller']['valeur'], 'ar')} فالذهاب.")
         if loc["a_confirmer"] or r["guichet"]["etiquette"] != "officiel":
             S.append("تأكد من العنوان قبل.")
-    S.append("الثمن ما عرفتوش بالضبط." if cost is None else f"غادي يتقام عليك تقريبا {darija(round(cost))} {'ديال الدراهم' if 3 <= round(cost) <= 10 else 'درهم'}.")
+    if r["frais"]["valeur"] is None:
+        S.append("الواجبات كتبدل على حساب الحالة.")
+    S.append("الثمن الكامل ما عرفتوش بالضبط." if cost is None and r["frais"]["valeur"] is None else "الثمن ما عرفتوش بالضبط." if cost is None else "هادشي فابور." if round(cost) == 0 else f"غادي يتقام عليك تقريبا {darija(round(cost))} {'ديال الدراهم' if 3 <= round(cost) <= 10 else 'درهم'}.")
     S.append("والوثائق كتبتهم ليك هنا." if r["pieces"]["ar"] else "ما لقيتش لائحة رسمية ديال الوثائق.")
     return S
 

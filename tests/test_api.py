@@ -19,13 +19,13 @@ def test_assumptions_are_adjustable():
 
 
 def test_unknown_is_404_and_explicit():
-    for commune, dem, why in (("Zzz", "cnie", "commune_inconnue"), ("Zagora", "mariage", "demarche_inconnue"), ("Casablanca", "cnie", "hors_zone"), ("Tazarine", "cnie", "commune_ambigue")):
+    for commune, dem, why in (("Zzz", "cnie", "commune_inconnue"), ("Zagora", "mariage", "demarche_inconnue"), ("Casablanca", "mariage", "demarche_inconnue"), ("Tazarine", "cnie", "commune_ambigue")):
         r = c.get("/cout", params={"commune": commune, "demarche": dem})
         assert r.status_code == 404 and r.json()["raison"] == why
 
 
 def test_other_routes():
     assert len(c.get("/communes").json()) == 319
-    assert len(c.get("/fiche/Imilchil").json()["demarches"]) == len(c.get("/demarches").json()) == 7
+    assert len(c.get("/fiche/Imilchil").json()["demarches"]) == len(c.get("/demarches").json()) == 28
     assert "hypotheses" in c.get("/sources").json() and c.get("/sante").json()["ok"] and "Idara" in c.get("/").text
     assert c.post("/chat", json={"message": "x" * 501}).status_code == 422

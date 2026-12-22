@@ -5,7 +5,7 @@ from functools import cached_property
 
 from rapidfuzz import fuzz, process
 
-from .data import Store
+from .data import Store, load_yaml
 
 ARABIC = re.compile(r"[\u0600-\u06ff]")
 DARIJA_LATIN = set("bghit bghina khassni khasni fin fine chhal ch7al kifach kifash dyal dial wach wash 3afak chno chnou achno nakhod ndir ana f men mn lwra9 wra9 salam slm".split())
@@ -58,11 +58,13 @@ class Matcher:
                     codes = out.setdefault(key(name), [])
                     if code not in codes:
                         codes.append(code)
+        for name, code in load_yaml(self.store.root / "config/alias_communes.yaml").items():
+            out.setdefault(key(name), [code])
         return out
 
     @cached_property
     def zone_keys(self) -> list[str]:
-        return [k for k, v in self.index.items() if any(self.store.communes[c]["en_zone"] for c in v)]
+        return [k for k, v in self.index.items() if any(self.store.communes[c]["couverte"] for c in v)]
 
     @cached_property
     def keywords(self) -> list[tuple[str, str]]:
@@ -81,10 +83,26 @@ class Matcher:
         for word, pid in self.keywords:
             m = self._find(word, t)
             if m:
-                if pid not in found:
-                    found.append(pid)
+                # The same word may name several procedures ("permis"): the user then chooses
+                found += [p for w, p in self.keywords if w == word and p not in found]
                 t = (t[:m.start()] + " | " + t[m.end():]).strip()
-        return found, t
+        return self._variants(found, norm(text), t)
+
+    def _variants(self, found: list[str], full: str, rest: str) -> tuple[list[str], str]:
+        """A detail changes the procedure: "passeport" + "enfant", "livret de famille" + "perdu"."""
+        out = []
+        for pid in found:
+            target = [pid]
+            for v in self.store.sheets[pid].get("variantes", []):
+                hits = [norm(w) for w in v["mots"] if self._find(norm(w), full)]
+                if hits:
+                    target = v["vers"]
+                    for w in hits:
+                        if m := self._find(w, rest):
+                            rest = (rest[:m.start()] + " | " + rest[m.end():]).strip()
+                    break
+            out += [p for p in target if p not in out]
+        return out, rest
 
     def excluded(self, pid: str, text: str) -> bool:
         t = norm(text)
@@ -93,7 +111,7 @@ class Matcher:
     def _spans(self, text: str):
         for part in norm(text.replace("|", "\n")).split("\n") if "|" not in text else [norm(p) for p in text.split("|")]:
             w = part.split()
-            for n in range(min(5, len(w)), 0, -1):
+            for n in range(min(7, len(w)), 0, -1):
                 for i in range(len(w) - n + 1):
                     span = w[i:i + n]
                     if all(x in STOP or x in FRENCH or x in DARIJA_LATIN for x in span):
@@ -111,7 +129,7 @@ class Matcher:
             for v in variants:
                 codes = self.index.get(key(v))
                 if codes:
-                    zone = [c for c in codes if self.store.communes[c]["en_zone"]]
+                    zone = sorted((c for c in codes if self.store.communes[c]["couverte"]), key=lambda c: not self.store.communes[c]["en_zone"])
                     parts = [norm(x) for x in text.split("|")]
                     rest = " | ".join(re.sub(rf"(?<!\S){re.escape(span)}(?!\S)", " | ", x) for x in parts)
                     return zone or codes, rest
@@ -141,7 +159,7 @@ class Matcher:
             if m and m[1] > score:
                 best, score, used = m[0], m[1], span
         if best:
-            return [c for c in self.index[best] if self.store.communes[c]["en_zone"]], False, norm(text.replace("|", " ")).replace(used, " ")
+            return [c for c in self.index[best] if self.store.communes[c]["couverte"]], False, norm(text.replace("|", " ")).replace(used, " ")
         return [], False, text
 
     @staticmethod
