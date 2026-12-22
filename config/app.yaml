@@ -1,2 +1,4 @@
 # Régions actives : noms des fichiers de config/regions/
 regions: [draa-tafilalet, fes-meknes]
+# Le bot et /cout répondent aussi ailleurs au Maroc, avec « guichet à confirmer » : les listes de guichets n'y sont pas vérifiées
+couverture_nationale: true
