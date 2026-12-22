@@ -1,34 +1,39 @@
-# Maquette du tableau de bord (vue nationale)
+# Maquette interactive du tableau de bord
 
-Écrans de référence pour l'application Streamlit. Ouvrez [maquette.html](maquette.html) dans un navigateur : les onglets passent d'une vue à l'autre, et le bouton « Données et fiabilité » ouvre le panneau des sources.
+Ouvrez [maquette.html](maquette.html) dans un navigateur. C'est un fichier autonome : les 1 503 communes, leurs contours et les guichets sont intégrés, et tous les calculs se font dans la page.
 
-| Capture | Vue |
+## Ce qui fonctionne
+
+- **Filtres partagés** Région → Province ou préfecture → Démarche sur les quatre vues, chargés depuis les données. Ils sont conservés d'une vue à l'autre et dans l'adresse de la page (un lien copié rouvre le même état). Bouton « Réinitialiser ».
+- **Périmètre actif** toujours affiché : « Maroc · 1 503 communes · 36,8 M hab. », ou la région ou la province choisie.
+- **Carte** : 4 chiffres-clés, couverture du calcul, bascule temps / coût / habitants à plus de 1 h, légende à seuils fixes, zoom sur le filtre, calques prioritaires / guichets / population / pauvreté, 10 communes les plus éloignées, résumé de la commune cliquée et lien vers sa fiche.
+- **Classement** : tri sur chaque colonne, recherche, export CSV, frais officiels distincts du coût d'accès, lignes surlignées si coûteuses et pas en ligne. « Simuler » ouvre le simulateur sur la démarche, avec les filtres actifs.
+- **Simulateur** : en ligne, guichet mobile (avec le délai d'attente), relais de proximité. Gain par dossier en tête, avant / après, gains annuels, carte du gain, communes qui gagnent le plus. Taux d'usage et dossiers par an visibles, le reste dans « Hypothèses avancées ». Tout se recalcule à chaque changement.
+- **Fiche commune** : toutes les communes du Maroc via la liste de choix, mini-carte, guichet compétent, temps, coût, population, pauvreté comparée à la province et au pays, 3 démarches les plus coûteuses. Format A4, imprimable en PDF.
+- **Données et fiabilité** : statuts, méthodes et seuils, sources et limites connues.
+
+## Captures
+
+| Capture | Adresse |
 |---|---|
-| [01_carte_nationale.png](01_carte_nationale.png) | Écran d'accueil : tout le Maroc, 4 chiffres-clés, carte à seuils fixes, calque « prioritaires », 10 communes les plus éloignées |
-| [02_carte_region.png](02_carte_region.png) | Même vue avec une région filtrée : écart au Maroc sur chaque chiffre-clé, zoom sur la région, commune sélectionnée |
-| [03_classement.png](03_classement.png) | Classement des démarches : barre frais officiels / coût caché, habitants à plus de 1 h, ligne surlignée si coûteuse et pas en ligne |
-| [04_simulateur_en_ligne.png](04_simulateur_en_ligne.png) | Simulateur « en ligne » : gain par dossier en premier, volume de dossiers visible, carte du gain par commune |
-| [05_simulateur_guichet_mobile.png](05_simulateur_guichet_mobile.png) | Simulateur « guichet mobile », avec le délai d'attente |
-| [06_fiche_commune.png](06_fiche_commune.png) | Fiche commune A4 : mini-carte, comparaison avec la province et le Maroc, tableau des 3 démarches |
-| [07_donnees_fiabilite.png](07_donnees_fiabilite.png) | Panneau « Données et fiabilité » |
+| [01_carte_nationale.png](01_carte_nationale.png) | `#carte` |
+| [02_carte_region.png](02_carte_region.png) | `#carte?r=8&c=83631507` |
+| [03_classement.png](03_classement.png) | `#classement` |
+| [04_simulateur_en_ligne.png](04_simulateur_en_ligne.png) | `#simulateur` |
+| [05_simulateur_guichet_mobile.png](05_simulateur_guichet_mobile.png) | `#simulateur?sc=guichet_mobile` |
+| [06_fiche_commune.png](06_fiche_commune.png) | `#fiche?r=8&c=83631507` |
+| [07_donnees_fiabilite.png](07_donnees_fiabilite.png) | `#carte?src=1` |
 
-## Règles de lecture appliquées
-
-- **Une question en titre** de chaque vue, et un rappel du périmètre dans la barre de filtres (« Maroc · 1 503 communes »).
-- **Une pastille par chiffre** pour son niveau de fiabilité (officiel, calculé, hypothèse, indisponible, exemple), avec l'étiquette au survol. Un seul bandeau signale les données d'exemple.
-- **Durées en heures et minutes** (« 3 h 42 ») et seuils de carte fixes : moins de 30 min, 30 min à 1 h, 1 h à 2 h, plus de 2 h.
-- **Commune prioritaire** = à plus de 1 h du guichet **et** parmi les 25 % de communes les plus pauvres (taux officiel HCP 2024).
+Drâa-Tafilalet et Imilchil servent seulement à illustrer un filtre et une sélection.
 
 ## Ce qui est réel, et ce qui est un exemple
 
-- **Réel :** noms, codes et contours des 1 503 communes, population 2024, pauvreté 2014 et 2024 à l'échelle de la commune, de la province et du pays (HCP), douars, noms des démarches et frais officiels de 2016.
-- **Exemple :** temps de trajet, coût par dossier, statut en ligne, score, volume de dossiers et tous les gains simulés. Ils sont tirés par `scripts/make_maquette.py` de la distance à vol d'oiseau jusqu'à la commune la plus peuplée de la province. **Ce ne sont pas des résultats** : cette méthode surestime fortement les trajets dans les grandes provinces du Sud.
-
-Drâa-Tafilalet et Imilchil servent seulement à illustrer un filtre et une sélection. L'application démarre sur tout le Maroc et n'a aucune région codée en dur.
+- **Réel :** noms, codes et contours des 1 503 communes, population 2024, pauvreté 2014 et 2024 à l'échelle de la commune, de la province et du pays (HCP), douars, guichets du Géoportail 2022, noms des démarches et frais officiels de 2016.
+- **Exemple :** temps de trajet, coût d'accès, statut en ligne, score, volume de dossiers et gains simulés. Le trajet est la distance à vol d'oiseau jusqu'au guichet du bon type le plus proche, × 1,35 pour la route, à 45 km/h, plus 10 min d'accès. **Ce ne sont pas des résultats** ; le moteur de calcul les remplacera.
 
 ## Charte
 
-Fond `#F6F7F4`, texte `#14201C`, couleur principale `#0F5C4D`, échelle de coût `#F3D9A4` → `#E3A33B` → `#C0601A` → `#8E2F12`. Polices Inter et Space Grotesk. Zones cliquables d'au moins 44 px.
+Fond `#F6F7F4`, texte `#14201C`, couleur principale `#0F5C4D`, échelle de coût `#F3D9A4` → `#E3A33B` → `#C0601A` → `#8E2F12`. Polices Inter et Space Grotesk (chargées en ligne, sinon police système). Zones cliquables d'au moins 44 px.
 
 ## Régénérer
 
@@ -36,4 +41,4 @@ Fond `#F6F7F4`, texte `#14201C`, couleur principale `#0F5C4D`, échelle de coût
 .venv\Scripts\python.exe scripts\make_maquette.py
 ```
 
-Captures : Edge en mode headless, fenêtre de 1440 px de large, avec l'ancre de la vue (`#carte`, `#carte-region`, `#classement`, `#simulateur`, `#simulateur-mobile`, `#fiche`, `#sources`).
+Le gabarit est `maquette_template.html` ; le script y intègre les données de `data/processed/`. Captures : Edge en mode headless, fenêtre de 1440 px de large, avec les adresses du tableau ci-dessus.
