@@ -20,7 +20,7 @@ pieces:
   - "En cas de doute sur la nationalité : certificat de nationalité marocaine"
   - "Mineur : copie de la carte nationale du tuteur légal"
   - "Selon le cas (mariage, veuvage) : copie de l'acte de mariage, acte de décès du conjoint, acte de naissance du conjoint, certificat de résidence, carte actuelle"
-mots_cles: [cnie, cin, cine, "carte nationale", "carte d'identite", "carte identite", "la carte nationale", lacarte, "lakart", "bita9a lwatania", "bitaqa", "bita9a", "البطاقة الوطنية", "بطاقة التعريف", "لاكارط", "البطاقة", "الكارط ناسيونال"]
+mots_cles: [cnie, cin, cine, "carte nationale", "carte d'identite", "carte identite", "la carte nationale", lacarte, "lakart", "bita9a lwatania", "bitaqa", "bita9a", "البطاقة الوطنية", "بطاقة التعريف", "لاكارط", "البطاقة", "الكارط ناسيونال", "لاكارط ناسيونال", "لاكارت ناسيونال"]
 source:
   nom: "Portail national Idarati (ministère de la Transition numérique)"
   url: "https://www.idarati.ma/idarati-procedures/procedures/procedure/eb22a3f6-95fb-423f-8964-39c6bcedc13c"

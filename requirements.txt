@@ -8,3 +8,4 @@ pyyaml
 rapidfuzz
 pytest
 geopandas
+edge-tts

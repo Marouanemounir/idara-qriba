@@ -107,6 +107,34 @@ def write(r: dict, lang: str) -> str:
     return text if fr else re.sub(r"\d[\d ,]*(?:DH/km|DH/h|DH|km)", lambda m: f"\u2066{m.group(0)}\u2069", text)
 
 
+def brief(r: dict, lang: str) -> str:
+    """Short text that goes with a spoken answer: labels, documents and source are kept, the detail of the cost is not."""
+    fr, loc, total, f = lang == "fr", r["guichet"]["localise"], r["cout"]["total"]["valeur"], r["frais"]
+    L = [f"*{r['demarche'][lang]}*, {r['commune']['nom_affiche'] if fr else r['commune']['nom_ar']}"]
+    if loc:
+        sure = r["guichet"]["etiquette"] == "officiel" and not loc["a_confirmer"]
+        L.append("📍 " + (loc["nom"] if fr else f"{loc['nom_type_ar']}، {loc['commune_ar']}") + ("" if sure else " [à confirmer]" if fr else " [تأكد من العنوان]"))
+        if not loc["dans_la_commune"]:
+            m, km = r["trajet"]["minutes_aller"]["valeur"], r["trajet"]["km_aller"]["valeur"]
+            L.append(f"🚗 {duration(m, lang)}, {num(km)} km " + ("aller [calculé]" if fr else "ذهاب [محسوب]"))
+    else:
+        L.append(f"❓ {r['guichet']['competent'][lang]} : " + ("adresse absente de mes données" if fr else "العنوان ما كاينش فالمعطيات ديالي"))
+    fee = "indisponible" if f["valeur"] is None else f"{dh(f['valeur'])} DH"
+    cost = ("indisponible" if fr else "ما متوفراش") if total is None else f"{dh(total)} DH " + ("[estimation, avec hypothèses]" if fr else "[تقدير، فيه فرضيات]")
+    L.append(f"💰 {cost}\n🧾 {'dont frais' if fr else 'الواجبات'} : {fee} [{'officiel' if fr else 'رسمي'}]")
+    if r["en_ligne"]:
+        L.append(f"💻 {r['en_ligne'][lang]}\n{r['en_ligne']['url']}")
+    docs = r["pieces"][lang]
+    L.append(("📄 Pièces :" if fr else "📄 الوثائق :") + "".join(f"\n• {d}" for d in docs) if docs
+             else "📄 Pas de liste officielle trouvée." if fr else "📄 ما لقيتش لائحة رسمية ديال الوثائق.")
+    if r["precision"]:
+        L.append(f"ℹ️ {r['precision'][lang]}")
+    d = "/".join(reversed(r["source"]["consulte_le"].split("-")))
+    L.append(f"🔎 {r['source']['nom']}, {d}\n{r['source']['url']}")
+    text = "\n".join(L)
+    return text if fr else re.sub(r"\d[\d ,]*(?:DH|km)", lambda m: f"\u2066{m.group(0)}\u2069", text)
+
+
 class Bot:
     def __init__(self, store: Store, llm=llm_understand):
         self.store, self.m, self.llm = store, Matcher(store), llm

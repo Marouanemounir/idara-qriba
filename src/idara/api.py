@@ -1,15 +1,18 @@
 """Shared API: cost engine for the dashboard, dialogue for the chat channels."""
+import base64
+import binascii
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
 
 from dotenv import load_dotenv
-from fastapi import Depends, FastAPI, Query
+from fastapi import Depends, FastAPI, HTTPException, Query, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 
+from . import voice
 from .analysis import Analysis
 from .bot import Bot
 from .data import ROOT, Store
@@ -137,6 +140,43 @@ def sante():
 def chat(m: Message):
     """Stateless: nothing is stored or logged."""
     return bot.reply(m.message, m.contexte)
+
+
+class Vocal(BaseModel):
+    audio: str = Field(max_length=voice.MAX_AUDIO * 4 // 3 + 4, description="Base64")
+    type: str = Field("audio/webm", max_length=80, pattern=r"^audio/[\w.+-]+")
+    langue: Literal["ar", "fr"] = "ar"
+    contexte: dict | None = None
+
+
+@app.post("/vocal")
+def vocal(v: Vocal):
+    """Voice question. The audio is sent to Groq for transcription, never stored here."""
+    try:
+        text = voice.transcribe(base64.b64decode(v.audio, validate=True), v.type, v.langue)
+    except binascii.Error:
+        raise HTTPException(400, "Audio illisible")
+    except voice.VoiceError:
+        raise HTTPException(503, "Écoute indisponible")
+    if text is None:
+        t = voice.UNHEARD[v.langue]
+        return {"type": "je_ne_sais_pas", "texte": t, "langue": v.langue, "contexte": v.contexte, "options": [], "resultat": None, "entendu": None, "oral": t}
+    r = bot.reply(text, v.contexte)
+    return {**r, "entendu": text, "oral": voice.spoken(r)}
+
+
+class Lecture(BaseModel):
+    texte: str = Field(min_length=1, max_length=voice.MAX_SPOKEN)
+    langue: Literal["ar", "fr"] = "ar"
+
+
+@app.post("/voix")
+def voix(m: Lecture):
+    """Read a short answer aloud (MP3)."""
+    try:
+        return Response(voice.speak(m.texte, m.langue), media_type="audio/mpeg", headers={"Cache-Control": "no-store"})
+    except voice.VoiceError:
+        raise HTTPException(503, "Voix indisponible")
 
 
 @app.get("/", include_in_schema=False)

@@ -7,3 +7,5 @@ data/interim/osrm/
 .pytest_cache/
 .claude/settings.local.json
 *.log
+# Voice of a real person
+data/voix_reference/
