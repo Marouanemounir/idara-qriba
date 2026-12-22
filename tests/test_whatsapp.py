@@ -18,6 +18,7 @@ class Reply:
 @pytest.fixture
 def chat(monkeypatch):
     out = []
+    monkeypatch.setattr(w, "PROVIDER", "360dialog")
     monkeypatch.setenv("D360_API_KEY", "test-key")
     monkeypatch.setattr(w.httpx, "post", lambda url, **k: out.append((url, k)) or Reply())
     monkeypatch.setattr(w.bot, "llm", lambda *_: None)

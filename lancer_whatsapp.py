@@ -1,4 +1,6 @@
-"""Start the WhatsApp demo with one command: local server, public tunnel, then webhook registration at 360dialog.
+"""Start the WhatsApp demo with one command: local server, public tunnel, then webhook registration.
+
+Uses Meta (text and voice) when WHATSAPP_TOKEN is set, or 360dialog (text only) with --360dialog.
 
 Stop with Ctrl+C. The public address and its secret path change at each start.
 """
@@ -30,6 +32,29 @@ def wait_until(check, seconds: int) -> bool:
     return False
 
 
+def register(w, address: str) -> str | None:
+    """Give our public address to the provider. Returns the reason of a refusal."""
+    import httpx
+
+    def refused(r, step):
+        return f"{step} : code {r.status_code}, erreur Meta {w.error_code(r)}" if r.status_code >= 300 else None
+    if w.PROVIDER != "meta":
+        r = httpx.post(f"{w.API}/configs/webhook", headers={"D360-API-KEY": os.environ["D360_API_KEY"]}, json={"url": address}, timeout=20)
+        return f"360dialog : code {r.status_code}. Vérifiez la clé." if r.status_code >= 300 else None
+    r = httpx.get(f"{w.GRAPH}/{w.numero()}", params={"fields": "health_status"}, headers=w.bearer(), timeout=20)
+    if why := refused(r, "jeton ou numéro"):
+        return why
+    ids = {e["entity_type"]: e["id"] for e in r.json()["health_status"]["entities"]}
+    if not {"APP", "WABA"} <= ids.keys():
+        return "Meta ne donne pas l'identifiant de l'application ou du compte."
+    r = httpx.post(f"{w.GRAPH}/{ids['APP']}/subscriptions", timeout=30,
+                   data={"object": "whatsapp_business_account", "callback_url": address, "verify_token": w.VERIFY, "fields": "messages",
+                         "access_token": f"{ids['APP']}|{os.environ['WHATSAPP_APP_SECRET']}"})
+    if why := refused(r, "adresse du webhook"):
+        return why
+    return refused(httpx.post(f"{w.GRAPH}/{ids['WABA']}/subscribed_apps", headers=w.bearer(), timeout=20), "abonnement du compte")
+
+
 def main() -> int:
     import httpx
     import uvicorn
@@ -43,8 +68,12 @@ def main() -> int:
             return False
 
     program = tunnel_program()
-    if not os.getenv("D360_API_KEY") or not program:
-        print("Il manque D360_API_KEY dans .env." if program else "cloudflared est introuvable.")
+    if "--360dialog" in sys.argv:
+        w.PROVIDER = "360dialog"
+    needed = ["WHATSAPP_TOKEN", "WHATSAPP_PHONE_NUMBER_ID", "WHATSAPP_APP_SECRET", "GROQ_API_KEY"] if w.PROVIDER == "meta" else ["D360_API_KEY"]
+    missing = [k for k in needed if not os.getenv(k)]
+    if missing or not program:
+        print(f"Il manque dans .env : {', '.join(missing)}" if missing else "cloudflared est introuvable.")
         return 1
     if alive(f"http://127.0.0.1:{PORT}"):
         print(f"Le port {PORT} est déjà utilisé : fermez l'autre lancement.")
@@ -74,12 +103,10 @@ def main() -> int:
         if not wait_until(lambda: alive(state["url"]), 60):
             print("L'adresse publique ne répond pas. Relancez.")
             return 1
-        r = httpx.post(f"{w.API}/configs/webhook", headers={"D360-API-KEY": os.environ["D360_API_KEY"]},
-                       json={"url": f"{state['url']}/whatsapp/{w.HOOK}"}, timeout=20)
-        if r.status_code >= 300:
-            print(f"360dialog refuse l'adresse (code {r.status_code}). Vérifiez la clé.")
+        if why := register(w, f"{state['url']}/whatsapp/{w.HOOK}"):
+            print(f"Adresse refusée. {why}")
             return 1
-        print("PRÊT. Écrivez au bot depuis le téléphone lié à la clé. Ctrl+C pour arrêter.", flush=True)
+        print(f"PRÊT ({w.PROVIDER}). Écrivez au bot depuis un téléphone autorisé. Ctrl+C pour arrêter.", flush=True)
         while tunnel.poll() is None and not server.should_exit:
             time.sleep(1)
         print("Arrêté : relancez la commande pour continuer.")
@@ -87,7 +114,7 @@ def main() -> int:
     except KeyboardInterrupt:
         return 0
     except httpx.HTTPError as e:
-        print(f"360dialog ne répond pas ({type(e).__name__}). Relancez.")
+        print(f"{w.PROVIDER} ne répond pas ({type(e).__name__}). Relancez.")
         return 1
     finally:
         tunnel.terminate()
