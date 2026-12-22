@@ -60,8 +60,13 @@ def sources_dialog():
     st.markdown("**Méthode**")
     st.markdown(
         "- **Trajet** : temps et distance par la route (OSRM sur OpenStreetMap), du centre de la commune au guichet compétent, aller simple.\n"
-        "- **Coût estimé d'un dossier** = frais officiels + déplacements × (transport aller-retour + temps perdu). "
-        "Tarif au km et valeur de l'heure : hypothèses du moteur, modifiables dans le simulateur. Attente au guichet non comptée.\n"
+        "- **Coût estimé d'un dossier** = frais officiels + déplacements × (transport aller-retour + temps perdu aller-retour).\n"
+        "- **Transport aller-retour** = 2 × max(km aller × 0,5 DH ; 6 DH) : une place en grand taxi partagé ou en car "
+        "(médiane de 16 trajets connus), 6 DH au minimum par trajet ; 0 DH sous 1 km (à pied).\n"
+        "- **Temps perdu aller-retour** = 2 × durée aller × 17,92 DH/h (SMIG horaire 2026).\n"
+        "- **Comparaison** : en voiture personnelle ou en taxi entier, 3 DH/km sans minimum.\n"
+        "- Frais et nombre de déplacements (1 ou 2) : fiche de chaque démarche. Frais variables selon le dossier : pas de total. "
+        "Attente au guichet et attente du taxi non comptées. Toutes ces valeurs sont des hypothèses, modifiables dans le simulateur.\n"
         "- **Moyennes** pondérées par la population 2024, sur les seules communes calculées.\n"
         "- **Commune prioritaire** : à plus de 1 h du guichet et parmi les 25 % de communes les plus pauvres (HCP 2024).")
     st.markdown('<div class="iq-warn"><b>Limites</b> : départ du centre de la commune, pas du douar · les démarches ne couvrent pas toutes '

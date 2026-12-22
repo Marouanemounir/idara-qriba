@@ -38,6 +38,18 @@ La barre de filtres (région, province, démarche) est commune aux vues. Aucune 
 
 Chaque chiffre porte une pastille : **officiel**, **calculé**, **hypothèse**, **indisponible** ou **exemple**. Le bouton « Données et fiabilité » liste les sources, leur date et leurs limites.
 
+## Calcul du coût
+
+Le tableau de bord applique la même formule que le moteur de calcul :
+
+- **coût estimé** = frais + nb_déplacements × (transport aller-retour + temps perdu aller-retour) ;
+- **transport aller-retour** = 2 × max(km aller × 0,5 DH ; 6 DH), et 0 DH sous 1 km (à pied) ;
+- **temps perdu aller-retour** = 2 × (minutes aller ÷ 60) × 17,92 DH.
+
+Hypothèses, affichées comme telles : 0,5 DH/km pour une place en grand taxi partagé ou en car (médiane de 16 trajets connus), 6 DH au minimum par trajet, 17,92 DH/h (SMIG horaire 2026). Pour comparer : voiture personnelle ou taxi entier, 3 DH/km sans minimum. Les frais et le nombre de déplacements (1 ou 2) viennent de la fiche de chaque démarche. Frais variables : pas de total. Guichet inconnu : commune en gris, « indisponible », jamais 0. L'attente au guichet et l'attente du taxi ne sont pas comptées.
+
+Avec les hypothèses par défaut, le tableau de bord reprend le coût exact du moteur (calculé sur des km et des minutes non arrondis). Exemple : Imilchil, CNIE, 559,13 DH (1 941,72 DH en voiture).
+
 ## Moteur de calcul et données d'exemple
 
 Le tableau de bord se branche sur l'API du moteur de calcul (dépôt `idara-qriba`). Copiez `.env.example` en `.env` et renseignez son adresse :
@@ -57,7 +69,7 @@ Quand une commune n'est pas calculée, l'infobulle de la carte, le panneau de la
 ### Ce qu'il faut côté moteur pour la vue nationale
 
 - **Activer les 12 régions** dans `config/app.yaml` (un fichier par région dans `config/regions/`). Les trajets routiers existent déjà pour 1 502 communes.
-- **Étendre le ressort des tribunaux** (décret 2.23.665) au-delà de Drâa-Tafilalet et Fès-Meknès : sans lui, le casier judiciaire n'est calculé que pour 319 communes sur 1 503.
+- **Ressort des tribunaux** : le moteur l'applique désormais à tout le pays ; le casier judiciaire est calculé pour 1 381 communes sur 1 503.
 - Passeport (155 communes) et actes d'état civil (608) : la règle « guichet dans la commune » laisse beaucoup de communes en gris, faute de guichet recensé. C'est voulu (aucun repli sur un guichet non compétent), mais à dire au jury.
 
 Le dossier `mock/` contient une réponse d'exemple par endpoint du contrat initial :

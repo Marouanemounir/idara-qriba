@@ -51,10 +51,12 @@ with k2:
     ui.kpi("Temps de trajet médian", ui.dur(a["med"]), "aller simple, pour l'habitant médian", lab, d(a["med"], b and b["med"], "min"))
 with k3:
     ui.kpi("Coût estimé d'un dossier", f"{ui.num(a['cost'])} DH" if a["cost"] is not None else "—",
-           (f"démarche gratuite{ui.dot('officiel', 'frais officiels')} : tout vient du trajet" if not frais else
+           ("frais variables selon le dossier : pas de total" if frais is None else
+            f"démarche gratuite{ui.dot('officiel', 'frais officiels')} : tout vient du trajet" if not frais else
             f"dont seulement <b>{ui.num(frais)} DH</b> de frais officiels{ui.dot('officiel', 'frais officiels')}"), lab,
            d(a["cost"], b and b["cost"], "dh"), style="accent",
-           tip=f"{ui.LABELS[lab]} : frais officiels + {mock_engine.trips_per_file(demarche)} déplacement(s) × (transport + temps perdu), hypothèses du simulateur")
+           tip=f"Estimation : frais officiels + {mock_engine.trips_per_file(demarche)} déplacement(s) × (place en grand taxi ou car + temps perdu). "
+               "Attente au guichet et attente du taxi non comptées.")
 with k4:
     ui.kpi("Communes prioritaires", f"{int(df.prioritaire.sum())} <small>/ {ui.num(len(ok))}</small>",
            f"à plus de 1 h <b>et</b> parmi les 25 % les plus pauvres (pauvreté ≥ {ui.num(q3, 1)} %)", lab,
@@ -106,7 +108,8 @@ with left, st.container(border=True):
         cost = getattr(r, "cout_dh", None)
         office = getattr(r, "guichet", None)
         if pd.notna(r.valeur):
-            access = (f"Trajet aller : <b>{ui.dur(r.valeur)}</b>" + (f" · coût estimé : <b>{ui.num(cost)} DH</b>" if cost is not None and pd.notna(cost) else "")
+            access = (f"Trajet aller : <b>{ui.dur(r.valeur)}</b>" + (f" · coût estimé : <b>{ui.num(cost)} DH</b>" if cost is not None and pd.notna(cost) else
+                                                                    " · frais variables : pas de total" if frais is None else "")
                       + (f"<br>Guichet : {html.escape(str(office))}" if isinstance(office, str) and office else ""))
         else:
             access = f"<span style='color:#66746F'>Trajet non calculé : {html.escape(str(getattr(r, 'motif', None) or 'guichet non localisé'))}</span>"
@@ -163,7 +166,10 @@ with right, st.container(border=True):
         office = r.get("guichet") if known else None
         facts = [("Guichet compétent", html.escape(str(office)) if isinstance(office, str) and office else "non localisé", lab if known else "indisponible"),
                  ("Trajet aller", ui.dur(r.valeur) if known else "—", lab if known else "indisponible"),
-                 ("Coût estimé d'un dossier", f"{ui.num(r.cout_dh)} DH" if known and pd.notna(r.get("cout_dh")) else "—", lab if known else "indisponible"),
+                 ("Coût estimé d'un dossier", f"{ui.num(r.cout_dh)} DH" if known and pd.notna(r.get("cout_dh")) else
+                  "frais variables" if known and frais is None else "—", lab if known and frais is not None else "indisponible"),
+                 ("En voiture ou taxi entier", f"{ui.num(r.cout_voiture_dh)} DH" if known and pd.notna(r.get("cout_voiture_dh")) else "—",
+                  "hypothese" if known and frais is not None else "indisponible"),
                  ("Population 2024", ui.num(r.population), "officiel"),
                  ("Pauvreté 2024", f"{ui.num(c.pauvrete_taux_2024, 1)} %" if pd.notna(c.pauvrete_taux_2024) else "—", "officiel"),
                  ("Douars dispersés", f"{ui.num(100 * c.part_douars_disperses)} %" if pd.notna(c.part_douars_disperses) else "—", "calcule")]

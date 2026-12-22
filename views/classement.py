@@ -15,7 +15,9 @@ ui.title("Quelles démarches mettre en ligne en premier ?",
 rows = api.classement(region, province)
 lab = ui.engine_label((rows[0].get("etiquettes") or {}).get("cout_moyen") if rows else None)
 df = pd.DataFrame(rows).sort_values("rang").reset_index(drop=True)
-df["frais"] = df.demarche_id.map(mock_engine.frais)
+df["frais"] = pd.to_numeric(df.demarche_id.map(mock_engine.frais), errors="coerce")
+df["cout_moyen"] = pd.to_numeric(df.cout_moyen, errors="coerce")
+df["score"] = pd.to_numeric(df.score, errors="coerce")
 df["cache"] = (df.cout_moyen - df.frais).clip(lower=0)
 EN_LIGNE = {"non": "Non", "partiel": "Partiel", "oui": "Oui"}
 df["alerte"] = (df.en_ligne == "non") & (df.score >= 50)
@@ -34,7 +36,7 @@ with st.container(border=True):
     fig.add_bar(y=names, x=df.frais[::-1], orientation="h", name="Frais officiels", marker_color=ui.MAIN,
                 hovertemplate="%{y}<br>Frais officiels : %{x:.0f} DH<extra></extra>")
     fig.add_bar(y=names, x=df.cache[::-1], orientation="h", name="Coût caché : transport et temps perdu", marker_color=ui.COST[2],
-                text=[f"{ui.num(v)} DH" for v in df.cout_moyen[::-1]], textposition="outside", cliponaxis=False,
+                text=[f"{ui.num(v)} DH" if v == v else "frais variables" for v in df.cout_moyen[::-1]], textposition="outside", cliponaxis=False,
                 hovertemplate="%{y}<br>Coût caché : %{x:.0f} DH<extra></extra>")
     fig.update_layout(barmode="stack", height=60 + 44 * len(df), margin=dict(l=0, r=60, t=10, b=0),
                       paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font=dict(family="Inter, sans-serif", size=13, color=ui.INK),
@@ -61,7 +63,8 @@ if "communes_calculees" in df:
     table.insert(3, "Communes calculées", df.communes_calculees.astype(int))
 alert_rows = set(df.alerte.to_numpy().nonzero()[0])
 styled = table.style.apply(lambda r: ["background-color:#FBE3D9" if r.name in alert_rows else "" for _ in r], axis=1) \
-    .format({"Communes calculées": "{:,.0f}", "Coût estimé (DH)": "{:,.0f}", "dont frais (DH)": "{:,.0f}", "Habitants à plus de 1 h": "{:,.0f}"}, thousands="\u202f")
+    .format({"Communes calculées": "{:,.0f}", "Coût estimé (DH)": "{:,.0f}", "dont frais (DH)": "{:,.0f}", "Habitants à plus de 1 h": "{:,.0f}",
+             "Priorité": "{:,.0f}"}, thousands="\u202f", na_rep="—")
 
 with st.container(border=True):
     t1, t2 = st.columns([4, 1], vertical_alignment="center")
@@ -85,6 +88,7 @@ with st.container(border=True):
                 '<b>coûteuse et pas en ligne</b> : priorité d\'au moins 50 et aucune démarche en ligne</span></div>', unsafe_allow_html=True)
     st.markdown(
         f'<div class="iq-note">Priorité = coût estimé × habitants à plus de 1 h, réduite si la démarche est déjà partiellement en ligne. '
+        f'Frais variables selon le dossier : pas de total ni de priorité (« — »). '
         f'Coûts, trajets, statut en ligne et priorité{ui.dot(lab)} · frais{ui.dot("officiel")} : {"fiches du moteur de calcul (Idarati, portails officiels)" if not api.is_example() else "liste officielle 2016, à vérifier sur Idarati 2025"}. '
         f'Habitants à plus de 1 h du guichet de la démarche : le nombre réel de demandes n\'est pas publié.</div>',
         unsafe_allow_html=True)

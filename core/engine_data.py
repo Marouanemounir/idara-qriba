@@ -28,7 +28,8 @@ TYPES = {
 }
 
 # Display order: the procedures where distance weighs most come first.
-ORDER = ["cnss", "casier_judiciaire", "cnie", "certificat_propriete", "passeport", "acte_naissance", "acte_deces"]
+ORDER = ["cnss", "casier_judiciaire", "cnie", "certificat_propriete", "passeport", "acte_naissance", "acte_deces",
+         "registre_commerce", "duplicata_titre_foncier", "perte_emploi"]
 
 # Why the engine leaves a commune without a trip, from the procedure's competence rule (the engine never
 # falls back to an office that is not competent).
@@ -70,12 +71,21 @@ def load(base: str) -> dict:
                         "competent": detail["guichet"].get("competent", {}).get("fr", ""),
                         "motif": WHY.get(((rules.get(did) or {}).get("competence") or {}).get("regle"), "guichet compétent non localisé").format(type=label)})
         geo = _get(base, "/carte", demarche=did, zone="regions")
+        # The engine's own cost is kept: it is computed on unrounded km and minutes.
         trips[did] = {f["properties"]["code"]: (f["properties"].get("minutes_aller"), f["properties"].get("km_aller"),
-                                                 f["properties"].get("guichet"))
+                                                 f["properties"].get("guichet"), f["properties"].get("cout_dh"))
                       for f in geo["features"]}
-    catalog.sort(key=lambda c: ORDER.index(c["id"]) if c["id"] in ORDER else len(ORDER))
+    catalog.sort(key=lambda c: (ORDER.index(c["id"]) if c["id"] in ORDER else len(ORDER), c["nom"]))
+    # Default transport: a seat in a shared taxi or coach; the private car is only a comparison.
+    modes = hyp.get("transports") or {}
+    shared, car = modes.get("partage") or {}, modes.get("individuel") or {}
     return {"catalog": catalog, "trips": trips, "communes_servies": health.get("communes"),
-            "tarif_km": hyp["tarif_km_dh"]["valeur"], "valeur_heure": hyp["valeur_heure_dh"]["valeur"],
+            "tarif_km": shared.get("tarif_km_dh", hyp["tarif_km_dh"]["valeur"]), "valeur_heure": hyp["valeur_heure_dh"]["valeur"],
+            "tarif_min": shared.get("minimum_dh", 0), "a_pied_km": shared.get("a_pied_km", 0),
+            "transport_nom": (shared.get("nom") or {}).get("fr", "grand taxi partagé ou car"),
+            "voiture": {"tarif_km": car.get("tarif_km_dh", 3.0), "tarif_min": car.get("minimum_dh", 0), "a_pied_km": car.get("a_pied_km", 0),
+                        "nom": (car.get("nom") or {}).get("fr", "voiture personnelle ou taxi entier")},
+            "tarif_note": (hyp.get("tarif_km_dh") or {}).get("note", ""),
             "source_trajets": "Moteur Idara Qriba : OSRM sur OpenStreetMap, guichet compétent (Géoportail 2022, décret 2.23.665)",
             "charge_le": datetime.now().strftime("%d/%m/%Y à %H:%M")}
 

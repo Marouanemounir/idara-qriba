@@ -97,15 +97,18 @@ code{font-size:14px;background:var(--card);border:1px solid var(--line);border-r
   <p class="lead">Tout part d'un trajet : celui qu'un habitant fait du centre de sa commune jusqu'au guichet qui est compétent pour sa démarche. Le moteur ne remplace jamais ce guichet par un autre plus proche qui n'aurait pas le droit de traiter le dossier.</p>
   <div class="box ok">
     <div class="formula">Coût estimé d'un dossier = frais officiels + déplacements × (transport aller-retour + temps perdu aller-retour)</div>
-    <p>Transport : 3 DH par km. Temps perdu : 17,92 DH par heure (SMIG 2026). Ces deux valeurs sont des hypothèses, modifiables dans le simulateur. L'attente au guichet n'est pas comptée.</p>
+    <p><b>Transport aller-retour</b> = 2 × max(km aller × 0,5 DH ; 6 DH) : le prix d'une place en grand taxi partagé ou en car, avec 6 DH au minimum par trajet. Sous 1 km, le trajet se fait à pied : 0 DH.</p>
+    <p><b>Temps perdu aller-retour</b> = 2 × durée aller × 17,92 DH par heure (SMIG horaire 2026).</p>
+    <p>Frais et nombre de déplacements (1 ou 2) viennent de la fiche de chaque démarche. Le tarif de 0,5 DH/km est la médiane de 16 trajets connus : c'est une hypothèse, modifiable dans le simulateur, comme la valeur de l'heure. L'attente au guichet et l'attente du taxi ne sont pas comptées.</p>
     <div class="calc">
-      <span>Exemple : Imilchil (Midelt), extrait du casier judiciaire</span><span></span>
-      <span>Frais officiels</span><span>10 DH</span>
-      <span>Transport : 2 × 139 km × 3 DH</span><span>≈ 832 DH</span>
-      <span>Temps perdu : 2 × 2 h 55 × 17,92 DH</span><span>≈ 104 DH</span>
-      <span class="tot">Coût estimé, pour 1 déplacement</span><span class="tot">≈ 946 DH</span>
+      <span>Exemple : Imilchil (Midelt), carte nationale d'identité (CNIE)</span><span></span>
+      <span>Frais officiels</span><span>75 DH</span>
+      <span>Transport : 2 × max(138,26 km × 0,5 ; 6)</span><span>138,26 DH</span>
+      <span>Temps perdu : 2 × 173,8 min × 17,92 DH/h</span><span>103,81 DH</span>
+      <span class="tot">Coût estimé : 75 + 2 déplacements × (138,26 + 103,81)</span><span class="tot">559,13 DH</span>
+      <span>En voiture personnelle ou taxi entier (3 DH/km), pour comparer</span><span>1 941,72 DH</span>
     </div>
-    <p class="foot">Le tribunal compétent est celui d'Er-Rich, à 139 km par la route. L'extrait coûte 10 DH au guichet, mais près de 95 fois plus pour s'y rendre.</p>
+    <p class="foot">Le guichet compétent est le poste de police d'Er-Rich, à 138 km par la route. La carte coûte 75 DH au guichet, mais un habitant d'Imilchil paie au total plus de 7 fois ce prix. Quand les frais varient selon le dossier (permis de conduire, carte grise, permis d'habiter, permis de réparation), aucun total n'est donné.</p>
   </div>
 </div></section>
 
@@ -124,7 +127,7 @@ code{font-size:14px;background:var(--card);border:1px solid var(--line);border-r
     <li data-n="2"><span><b>Données et fiabilité</b> : la liste des sources avec leur date, leur origine et la méthode de calcul.</span></li>
     <li data-n="3"><span><b>Région</b> : « Toutes les régions » donne la vue nationale.</span></li>
     <li data-n="4"><span><b>Province ou préfecture</b> : la liste ne propose que les provinces de la région choisie.</span></li>
-    <li data-n="5"><span><b>Démarche</b> : sept démarches. La CNSS est choisie par défaut, car le moteur la calcule pour 1 502 communes sur 1 503.</span></li>
+    <li data-n="5"><span><b>Démarche</b> : les 28 démarches du moteur de calcul. La CNSS est choisie par défaut, car le moteur la calcule pour 1 502 communes sur 1 503.</span></li>
     <li data-n="6"><span><b>Périmètre actif</b> : le territoire choisi, son nombre de communes et sa population 2024.</span></li>
     <li data-n="7"><span><b>Réinitialiser</b> : retour à la vue nationale, avec les hypothèses du simulateur remises à zéro.</span></li>
     <li data-n="8"><span><b>Pastilles</b> : leur couleur donne le statut de chaque chiffre (voir la section Fiabilité).</span></li>
@@ -173,13 +176,13 @@ code{font-size:14px;background:var(--card);border:1px solid var(--line);border-r
     <figure style="margin:0">
       <div class="shot narrow"><img src="img/04_panneau_commune.png" alt="Panneau de la commune d'Imilchil">
         <span class="pin" style="left:5.8%;top:8%">1</span><span class="pin" style="left:5.8%;top:21.5%">2</span>
-        <span class="pin" style="left:5.8%;top:64%">3</span><span class="pin" style="left:5.8%;top:78.5%">4</span>
-        <span class="pin" style="left:5.8%;top:89.5%">5</span></div>
+        <span class="pin" style="left:5.8%;top:72%">3</span><span class="pin" style="left:5.8%;top:87.5%">4</span>
+        <span class="pin" style="left:5.8%;top:97%">5</span></div>
       <figcaption>Imilchil, casier judiciaire, Drâa-Tafilalet.</figcaption>
     </figure>
     <ol class="keys" style="grid-template-columns:minmax(0,1fr);margin-top:0">
       <li data-n="1"><span><b>Nom, province, région et code HCP</b> de la commune.</span></li>
-      <li data-n="2"><span><b>Les faits</b> : guichet compétent, trajet aller, coût estimé, population, pauvreté, part de douars dispersés. Chacun porte sa pastille.</span></li>
+      <li data-n="2"><span><b>Les faits</b> : guichet compétent, trajet aller, coût estimé (en grand taxi partagé ou en car), le même coût en voiture ou en taxi entier pour comparer, population, pauvreté, part de douars dispersés. Chacun porte sa pastille.</span></li>
       <li data-n="3"><span><b>Encadré « prioritaire »</b> : il s'affiche quand la commune remplit les deux conditions.</span></li>
       <li data-n="4"><span><b>Ouvrir la fiche</b> mène à la fiche A4 de la commune. <b>Simuler</b> ouvre le simulateur sur la région de la commune, avec le scénario du guichet mobile.</span></li>
       <li data-n="5"><span><b>Désélectionner</b> : retour à la liste des communes les plus éloignées.</span></li>
@@ -189,10 +192,10 @@ code{font-size:14px;background:var(--card);border:1px solid var(--line);border-r
   <h3>Quand le trajet n'est pas calculé</h3>
   <p>Le tableau de bord n'invente pas de valeur. Une commune que le moteur ne calcule pas reste en gris, avec la raison. Si aucune commune du périmètre n'est calculée, les chiffres-clés affichent « — ».</p>
   <figure>
-    <div class="shot"><img src="img/05_perimetre_vide.png" alt="Chiffres-clés vides pour le casier judiciaire à Dakhla-Oued Ed-Dahab">
+    <div class="shot"><img src="img/05_perimetre_vide.png" alt="Chiffres-clés vides pour le casier judiciaire dans la province d'Assa-Zag">
       <span class="pin" style="left:1.2%;top:23%">1</span><span class="pin" style="left:3%;top:63%">2</span>
       <span class="pin" style="left:1.2%;top:90%">3</span></div>
-    <figcaption>Casier judiciaire, Dakhla-Oued Ed-Dahab : le ressort des tribunaux n'est pas encore rattaché à ces communes dans le moteur.</figcaption>
+    <figcaption>Casier judiciaire, province d'Assa-Zag : le tribunal du ressort n'est pas encore rattaché à ces communes dans le moteur.</figcaption>
   </figure>
   <div class="duo">
     <figure style="margin:0">
@@ -202,7 +205,7 @@ code{font-size:14px;background:var(--card);border:1px solid var(--line);border-r
     <ol class="keys" style="grid-template-columns:minmax(0,1fr);margin-top:0">
       <li data-n="1"><span><b>Le motif</b>, déduit de la règle de compétence de la démarche.</span></li>
       <li data-n="2"><span><b>« — » au lieu d'un chiffre</b> : rien n'est estimé à la place du moteur.</span></li>
-      <li data-n="3"><span><b>Couverture</b> : ici, 0 commune sur 13.</span></li>
+      <li data-n="3"><span><b>Couverture</b> : ici, 0 commune sur 7.</span></li>
       <li data-n="4"><span><b>Pastilles grises</b> : le statut « indisponible ». La population et la pauvreté restent affichées, car elles sont officielles.</span></li>
       <li data-n="5"><span><b>Les trois motifs possibles</b> : le tribunal du ressort n'est pas encore rattaché à la commune ; aucun guichet du bon type n'est recensé dans la commune (passeport, état civil) ; aucun n'est recensé dans la province (CNIE, conservation foncière).</span></li>
     </ol>
@@ -211,23 +214,23 @@ code{font-size:14px;background:var(--card);border:1px solid var(--line);border-r
 
 <section class="band" id="classement"><div class="wrap">
   <h2>Classement : quelles démarches mettre en ligne en premier</h2>
-  <p class="lead">Cette page compare les sept démarches sur le territoire choisi. Elle sert à décider où mettre l'effort de numérisation.</p>
+  <p class="lead">Cette page compare les 28 démarches sur le territoire choisi. Elle sert à décider où mettre l'effort de numérisation.</p>
   <figure>
     <div class="shot"><img src="img/07_classement_graphique.png" alt="Graphique des frais officiels et du coût caché par démarche">
       <span class="pin" style="left:1.2%;top:12%">1</span><span class="pin" style="left:2.7%;top:30%">2</span>
-      <span class="pin" style="left:23.5%;top:37.5%">3</span><span class="pin" style="left:22.8%;top:44%">4</span></div>
+      <span class="pin" style="left:23.5%;top:37.5%">3</span><span class="pin" style="left:22.8%;top:60.5%">4</span></div>
   </figure>
   <ol class="keys">
     <li data-n="1"><span><b>Comparer avec prudence</b> : les démarches ne sont pas calculées sur les mêmes communes (de 155 à 1 502). Une démarche calculée surtout en ville paraît moins coûteuse qu'elle ne l'est pour le rural.</span></li>
     <li data-n="2"><span><b>Coût estimé d'un dossier</b> : une barre par démarche, découpée en deux parts.</span></li>
     <li data-n="3"><span><b>Vert : les frais officiels</b>, le prix affiché au guichet. <b>Orange : le coût caché</b>, le transport et le temps perdu.</span></li>
-    <li data-n="4"><span><b>À lire</b> : la CNSS est gratuite au guichet, mais l'accès coûte en moyenne 314 DH. Pour le passeport, ce sont surtout les 500 DH de frais.</span></li>
+    <li data-n="4"><span><b>À lire</b> : la CNSS est gratuite au guichet, mais l'accès coûte en moyenne 84 DH. Pour le passeport, ce sont surtout les 500 DH de frais.</span></li>
   </ol>
   <figure>
     <div class="shot"><img src="img/08_classement_tableau.png" alt="Tableau triable des démarches avec recherche et bouton Simuler">
       <span class="pin" style="left:1.5%;top:3.5%">1</span><span class="pin" style="left:79%;top:15%">2</span>
-      <span class="pin" style="left:5.3%;top:27.5%">3</span><span class="pin" style="left:40.3%;top:27.5%">4</span>
-      <span class="pin" style="left:5.3%;top:33.5%">5</span><span class="pin" style="left:2.7%;top:77%">6</span></div>
+      <span class="pin" style="left:5.3%;top:25%">3</span><span class="pin" style="left:40.3%;top:25%">4</span>
+      <span class="pin" style="left:5.3%;top:31%">5</span></div>
   </figure>
   <ol class="keys">
     <li data-n="1"><span><b>Recherche</b> par nom de démarche ou de guichet.</span></li>
@@ -235,7 +238,7 @@ code{font-size:14px;background:var(--card);border:1px solid var(--line);border-r
     <li data-n="3"><span><b>Tri</b> : un clic sur un en-tête trie la colonne. Une case cochée choisit la démarche à simuler.</span></li>
     <li data-n="4"><span><b>Communes calculées</b> : la base de chaque moyenne, à lire avec l'avertissement ci-dessus.</span></li>
     <li data-n="5"><span><b>Lignes en rose</b> : démarches coûteuses (priorité d'au moins 50) et sans aucune option en ligne.</span></li>
-    <li data-n="6"><span><b>Simuler</b> : ouvre le simulateur sur cette démarche, avec les mêmes filtres.</span></li>
+    <li data-n="6"><span><b>Simuler</b> (sous le tableau, une fois une ligne cochée) : ouvre le simulateur sur cette démarche, avec les mêmes filtres.</span></li>
   </ol>
   <div class="box warn">
     <p><b>Priorité</b> = coût estimé × habitants à plus de 1 h, réduite quand la démarche est déjà partiellement en ligne. Le vrai nombre de demandes par démarche n'est pas publié : les habitants éloignés en tiennent lieu.</p>
@@ -311,7 +314,7 @@ code{font-size:14px;background:var(--card);border:1px solid var(--line);border-r
   <ol class="keys">
     <li data-n="1"><span><b>Point de départ</b> : le centre de la commune, pas le douar. Les douars dispersés sont donc encore plus loin.</span></li>
     <li data-n="2"><span><b>Sources hors data.gov.ma et HCP</b> : les contours des communes et le réseau routier viennent d'OpenStreetMap, faute d'équivalent public. La valeur de l'heure (SMIG) vient d'une source secondaire.</span></li>
-    <li data-n="3"><span><b>Couverture inégale</b> : casier judiciaire 319 communes, passeport 155, actes d'état civil 608. Le moteur ne se rabat jamais sur un guichet non compétent.</span></li>
+    <li data-n="3"><span><b>Couverture inégale</b> : casier judiciaire 1 381 communes, passeport 155, actes d'état civil 608. Le moteur ne se rabat jamais sur un guichet non compétent.</span></li>
     <li data-n="4"><span><b>Volume de dossiers</b> : il n'est pas publié, donc les gains annuels restent des hypothèses.</span></li>
     <li data-n="5"><span><b>Guichets du Géoportail 2022</b> : « Aucun guichet recensé dans la source 2022 » ne veut pas dire qu'il n'en existe aucun.</span></li>
   </ol>

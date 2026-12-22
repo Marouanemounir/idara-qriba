@@ -19,13 +19,13 @@ LABELS = {"officiel": "officiel", "calcule": "calculé", "hypothese": "hypothès
 
 # ---------- formats ----------
 def num(v, d=0):
-    if v is None:
+    if v is None or v != v:  # None or NaN
         return "—"
     return f"{v:,.{d}f}".replace(",", "\u202f").replace(".", ",")
 
 
 def dur(minutes):
-    if minutes is None:
+    if minutes is None or minutes != minutes:
         return "—"
     m = int(round(minutes))
     return f"{m} min" if m < 60 else f"{m // 60} h {m % 60:02d}"
