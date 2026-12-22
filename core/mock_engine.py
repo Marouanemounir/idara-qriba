@@ -15,6 +15,7 @@ import pandas as pd
 from core import reference as ref
 
 DETOUR = 1.35          # road distance / straight-line distance
+UNCONFIRMED_KM = 100  # straight-line distance beyond which an office outside the province is not assumed
 SPEED_KMH = 45         # average door-to-door speed
 ACCESS_MIN = 10        # walking, waiting for transport
 ONLINE_MIN = 20        # time to complete the procedure online
@@ -49,22 +50,49 @@ def _haversine(lat1, lon1, lat2, lon2):
 def travel(demarche_id: str) -> pd.DataFrame:
     """Per commune: nearest office of the procedure's type, distance (km) and one-way time (min)."""
     com = ref.communes()
+    types = BY_ID[demarche_id]["types"]
     g = ref.guichets()
-    g = g[g.type_guichet.isin(BY_ID[demarche_id]["types"])].reset_index(drop=True)
+    g = g[g.type_guichet.isin(types)][["nom", "commune_nom", "province_code", "lat", "lon"]].assign(approx=False)
+    if "tribunal" in types:
+        g = pd.concat([g, _mj_courts(g)], ignore_index=True)
+    g = g.reset_index(drop=True)
     out = com[["code", "nom_fr", "province_code", "province", "region_code", "region", "lat", "lon", "population",
                "pauvrete_taux_2024"]].copy()
     ok = out.lat.notna().to_numpy()
     d = _haversine(out.lat.to_numpy()[ok, None], out.lon.to_numpy()[ok, None], g.lat.to_numpy()[None, :], g.lon.to_numpy()[None, :])
     j = d.argmin(axis=1)
+    # Conservative rule: when the province has no office of this type and the nearest one is far away,
+    # the attachment cannot be confirmed, so the trip is unavailable instead of routed hundreds of km.
+    no_local = ~out.province_code.astype(str).isin(set(g.province_code.dropna().astype(str))).to_numpy()
+    far = np.zeros(len(out), dtype=bool)
+    far[ok] = d[np.arange(len(j)), j] > UNCONFIRMED_KM
+    out["indisponible"] = no_local & far
     km = np.full(len(out), np.nan)
     km[ok] = d[np.arange(len(j)), j] * DETOUR
+    km[out.indisponible.to_numpy()] = np.nan
     out["km"] = km
     out["minutes"] = ACCESS_MIN + out.km / SPEED_KMH * 60
-    for col in ("nom", "commune_nom"):
+    for col in ("nom", "commune_nom", "approx"):
         vals = np.full(len(out), None, dtype=object)
         vals[ok] = g[col].to_numpy()[j]
+        vals[out.indisponible.to_numpy()] = None
         out[f"guichet_{col}"] = vals
     return out
+
+
+def _mj_courts(geo: pd.DataFrame) -> pd.DataFrame:
+    """Courts of first instance from the Ministry of Justice list that are missing from the 2022 geoportal.
+
+    They are placed at their commune centre (approximation); a court within 5 km of a geoportal court
+    is taken to be the same one.
+    """
+    t = ref.tribunaux_mj()
+    t = t[(t.type_juridiction == "tribunal_premiere_instance") & t.lat.notna()]
+    if len(geo):
+        d = _haversine(t.lat.to_numpy()[:, None], t.lon.to_numpy()[:, None], geo.lat.to_numpy()[None, :], geo.lon.to_numpy()[None, :])
+        t = t[d.min(axis=1) > 5]
+    return pd.DataFrame({"nom": "Tribunal de première instance · " + t.commune_nom.astype(str), "commune_nom": t.commune_nom,
+                         "province_code": t.province_code, "lat": t.lat, "lon": t.lon, "approx": True})
 
 
 def dossier_cost(frais, km, minutes, p):
@@ -281,6 +309,7 @@ def sources():
         {"nom": "Démarches Idarati (data.gov.ma)", "date": "2025-10-28", "niveau": "Démarche", "etiquette": "officiel"},
         {"nom": "Démarches administratives (data.gov.ma)", "date": "2016-12", "niveau": "Démarche", "etiquette": "officiel"},
         {"nom": "Géoportail des administrations (data.gov.ma)", "date": "2022-05", "niveau": "Point", "etiquette": "officiel"},
+        {"nom": "Tribunaux de première instance et centres judiciaires, 2025 (Ministère de la Justice, data.gov.ma)", "date": "2025", "niveau": "Juridiction", "etiquette": "officiel"},
         {"nom": "Demandes traitées sur Watiqa (data.gov.ma)", "date": "2024", "niveau": "Commune", "etiquette": "officiel"},
         {"nom": "Contours des communes (OpenStreetMap)", "date": "2026-12-20", "niveau": "Commune", "etiquette": "calcule"},
         {"nom": "Temps de trajet et coût par dossier", "date": "—", "niveau": "Commune", "etiquette": "hypothese"},

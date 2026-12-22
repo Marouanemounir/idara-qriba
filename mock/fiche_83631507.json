@@ -30,8 +30,8 @@
   "etiquette": "hypothese"
  },
  "ecart_mediane": {
-  "valeur_min": 25.8,
-  "mediane_region_min": 97.4,
+  "valeur_min": 39.1,
+  "mediane_region_min": 84.1,
   "etiquette": "hypothese"
  },
  "top3_demarches": [
@@ -79,6 +79,7 @@
   "Pauvreté multidimensionnelle (HCP)",
   "Population et ménages par douars (HCP)",
   "Géoportail des administrations (data.gov.ma)",
+  "Tribunaux de première instance et centres judiciaires, 2025 (Ministère de la Justice, data.gov.ma)",
   "Demandes traitées sur Watiqa (data.gov.ma)",
   "Contours des communes (OpenStreetMap)",
   "Temps de trajet et coût par dossier"

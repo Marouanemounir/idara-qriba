@@ -67,11 +67,11 @@
    "lat": 32.321733,
    "lon": -6.537894,
    "population": 13366,
-   "valeur": 39.8,
+   "valeur": 39.1,
    "classe": 1,
    "etiquette": "hypothese",
-   "temps_min": 39.8,
-   "cout_dh": 151.3
+   "temps_min": 39.1,
+   "cout_dh": 149.0
   },
   {
    "code": "50910305",
@@ -445,11 +445,11 @@
    "lat": 32.101625,
    "lon": -6.80605,
    "population": 5734,
-   "valeur": 59.2,
+   "valeur": 51.7,
    "classe": 1,
    "etiquette": "hypothese",
-   "temps_min": 59.2,
-   "cout_dh": 217.3
+   "temps_min": 51.7,
+   "cout_dh": 191.8
   },
   {
    "code": "50810519",
@@ -501,11 +501,11 @@
    "lat": 32.132048,
    "lon": -6.907543,
    "population": 9352,
-   "valeur": 77.0,
-   "classe": 2,
+   "valeur": 56.8,
+   "classe": 1,
    "etiquette": "hypothese",
-   "temps_min": 77.0,
-   "cout_dh": 277.9
+   "temps_min": 56.8,
+   "cout_dh": 209.0
   },
   {
    "code": "50810501",
@@ -879,11 +879,11 @@
    "lat": 32.192673,
    "lon": -6.51928,
    "population": 20215,
-   "valeur": 48.3,
+   "valeur": 47.4,
    "classe": 1,
    "etiquette": "hypothese",
-   "temps_min": 48.3,
-   "cout_dh": 180.3
+   "temps_min": 47.4,
+   "cout_dh": 177.1
   },
   {
    "code": "50811125",
@@ -921,11 +921,11 @@
    "lat": 32.202706,
    "lon": -6.66142,
    "population": 23675,
-   "valeur": 60.5,
-   "classe": 2,
+   "valeur": 29.4,
+   "classe": 0,
    "etiquette": "hypothese",
-   "temps_min": 60.5,
-   "cout_dh": 221.7
+   "temps_min": 29.4,
+   "cout_dh": 116.1
   },
   {
    "code": "52550105",
@@ -949,11 +949,11 @@
    "lat": 32.292069,
    "lon": -6.706317,
    "population": 60293,
-   "valeur": 52.2,
-   "classe": 1,
+   "valeur": 10.0,
+   "classe": 0,
    "etiquette": "hypothese",
-   "temps_min": 52.2,
-   "cout_dh": 193.5
+   "temps_min": 10.0,
+   "cout_dh": 50.0
   },
   {
    "code": "52550109",
@@ -963,11 +963,11 @@
    "lat": 32.203213,
    "lon": -6.798869,
    "population": 24564,
-   "valeur": 72.1,
-   "classe": 2,
+   "valeur": 33.7,
+   "classe": 1,
    "etiquette": "hypothese",
-   "temps_min": 72.1,
-   "cout_dh": 261.2
+   "temps_min": 33.7,
+   "cout_dh": 130.6
   },
   {
    "code": "52550513",
@@ -977,11 +977,11 @@
    "lat": 32.266436,
    "lon": -6.572684,
    "population": 12981,
-   "valeur": 47.9,
+   "valeur": 33.2,
    "classe": 1,
    "etiquette": "hypothese",
-   "temps_min": 47.9,
-   "cout_dh": 178.8
+   "temps_min": 33.2,
+   "cout_dh": 128.8
   },
   {
    "code": "52550505",
@@ -991,11 +991,11 @@
    "lat": 32.291222,
    "lon": -6.649915,
    "population": 14583,
-   "valeur": 52.8,
-   "classe": 1,
+   "valeur": 19.5,
+   "classe": 0,
    "etiquette": "hypothese",
-   "temps_min": 52.8,
-   "cout_dh": 195.6
+   "temps_min": 19.5,
+   "cout_dh": 82.5
   },
   {
    "code": "52550511",
@@ -1005,11 +1005,11 @@
    "lat": 32.342183,
    "lon": -6.633209,
    "population": 24503,
-   "valeur": 43.5,
-   "classe": 1,
+   "valeur": 25.9,
+   "classe": 0,
    "etiquette": "hypothese",
-   "temps_min": 43.5,
-   "cout_dh": 163.8
+   "temps_min": 25.9,
+   "cout_dh": 104.1
   },
   {
    "code": "52550509",
@@ -1019,11 +1019,11 @@
    "lat": 32.383477,
    "lon": -6.733772,
    "population": 30039,
-   "valeur": 34.9,
-   "classe": 1,
+   "valeur": 28.9,
+   "classe": 0,
    "etiquette": "hypothese",
-   "temps_min": 34.9,
-   "cout_dh": 134.8
+   "temps_min": 28.9,
+   "cout_dh": 114.2
   },
   {
    "code": "52550911",
@@ -1117,11 +1117,11 @@
    "lat": 32.340053,
    "lon": -6.898893,
    "population": 30114,
-   "valeur": 58.0,
+   "valeur": 44.0,
    "classe": 1,
    "etiquette": "hypothese",
-   "temps_min": 58.0,
-   "cout_dh": 213.1
+   "temps_min": 44.0,
+   "cout_dh": 165.5
   },
   {
    "code": "52551103",
@@ -1131,11 +1131,11 @@
    "lat": 32.275199,
    "lon": -7.021048,
    "population": 41154,
-   "valeur": 82.1,
+   "valeur": 63.4,
    "classe": 2,
    "etiquette": "hypothese",
-   "temps_min": 82.1,
-   "cout_dh": 295.2
+   "temps_min": 63.4,
+   "cout_dh": 231.4
   },
   {
    "code": "52551107",
@@ -1145,11 +1145,11 @@
    "lat": 32.254226,
    "lon": -6.774362,
    "population": 26733,
-   "valeur": 61.7,
-   "classe": 2,
+   "valeur": 23.8,
+   "classe": 0,
    "etiquette": "hypothese",
-   "temps_min": 61.7,
-   "cout_dh": 225.7
+   "temps_min": 23.8,
+   "cout_dh": 96.9
   },
   {
    "code": "53010101",
@@ -1411,11 +1411,11 @@
    "lat": 33.253283,
    "lon": -6.151777,
    "population": 7621,
-   "valeur": 112.6,
+   "valeur": 103.0,
    "classe": 2,
    "etiquette": "hypothese",
-   "temps_min": 112.6,
-   "cout_dh": 398.9
+   "temps_min": 103.0,
+   "cout_dh": 366.2
   },
   {
    "code": "53010719",
@@ -1425,11 +1425,11 @@
    "lat": 33.293711,
    "lon": -6.316787,
    "population": 8018,
-   "valeur": 106.9,
+   "valeur": 76.6,
    "classe": 2,
    "etiquette": "hypothese",
-   "temps_min": 106.9,
-   "cout_dh": 379.4
+   "temps_min": 76.6,
+   "cout_dh": 276.5
   },
   {
    "code": "53010707",
@@ -1495,11 +1495,11 @@
    "lat": 32.770909,
    "lon": -6.391243,
    "population": 47209,
-   "valeur": 44.0,
-   "classe": 1,
+   "valeur": 10.0,
+   "classe": 0,
    "etiquette": "hypothese",
-   "temps_min": 44.0,
-   "cout_dh": 165.7
+   "temps_min": 10.0,
+   "cout_dh": 50.0
   },
   {
    "code": "53110103",
@@ -1537,11 +1537,11 @@
    "lat": 32.925156,
    "lon": -6.285594,
    "population": 3353,
-   "valeur": 59.0,
+   "valeur": 45.6,
    "classe": 1,
    "etiquette": "hypothese",
-   "temps_min": 59.0,
-   "cout_dh": 216.7
+   "temps_min": 45.6,
+   "cout_dh": 171.1
   },
   {
    "code": "53110309",
@@ -1551,11 +1551,11 @@
    "lat": 32.961739,
    "lon": -6.327602,
    "population": 5591,
-   "valeur": 55.2,
+   "valeur": 49.7,
    "classe": 1,
    "etiquette": "hypothese",
-   "temps_min": 55.2,
-   "cout_dh": 203.6
+   "temps_min": 49.7,
+   "cout_dh": 184.9
   },
   {
    "code": "53110315",
@@ -1565,11 +1565,11 @@
    "lat": 32.77014,
    "lon": -6.447085,
    "population": 3082,
-   "valeur": 36.5,
-   "classe": 1,
+   "valeur": 19.4,
+   "classe": 0,
    "etiquette": "hypothese",
-   "temps_min": 36.5,
-   "cout_dh": 140.0
+   "temps_min": 19.4,
+   "cout_dh": 82.0
   },
   {
    "code": "53110301",
@@ -1593,11 +1593,11 @@
    "lat": 32.886914,
    "lon": -6.260101,
    "population": 4191,
-   "valeur": 61.7,
-   "classe": 2,
+   "valeur": 42.0,
+   "classe": 1,
    "etiquette": "hypothese",
-   "temps_min": 61.7,
-   "cout_dh": 225.9
+   "temps_min": 42.0,
+   "cout_dh": 158.9
   },
   {
    "code": "53110307",
@@ -1607,11 +1607,11 @@
    "lat": 32.84824,
    "lon": -6.153225,
    "population": 4323,
-   "valeur": 64.2,
-   "classe": 2,
+   "valeur": 52.9,
+   "classe": 1,
    "etiquette": "hypothese",
-   "temps_min": 64.2,
-   "cout_dh": 234.4
+   "temps_min": 52.9,
+   "cout_dh": 196.0
   },
   {
    "code": "53110305",
@@ -1635,11 +1635,11 @@
    "lat": 32.726015,
    "lon": -6.341144,
    "population": 2474,
-   "valeur": 39.1,
-   "classe": 1,
+   "valeur": 22.3,
+   "classe": 0,
    "etiquette": "hypothese",
-   "temps_min": 39.1,
-   "cout_dh": 148.9
+   "temps_min": 22.3,
+   "cout_dh": 91.9
   },
   {
    "code": "53110503",
@@ -1895,15 +1895,15 @@
   }
  ],
  "kpis": {
-  "habitants_plus_60min": 594435,
-  "cout_moyen": 159.4,
+  "habitants_plus_60min": 501597,
+  "cout_moyen": 145.7,
   "commune_plus_eloignee": {
    "nom": "Ait Oumdis",
    "valeur": 125.3
   },
-  "communes_sans_guichet_60": 48,
-  "temps_median_min": 39.8,
+  "communes_sans_guichet_60": 42,
+  "temps_median_min": 29.4,
   "population_totale": 2525801,
-  "communes_prioritaires": 24
+  "communes_prioritaires": 22
  }
 }

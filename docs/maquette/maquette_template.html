@@ -433,6 +433,8 @@ addEventListener("popstate", () => { S = fromHash(); render(); });
 /* ---------- selection and the cost model (same formulas as core/mock_engine.py) ---------- */
 function scope(s = S) { const out = []; for (let i = 0; i < N; i++) if ((!s.r || C.reg[i] === s.r) && (!s.p || C.prov[i] === s.p)) out.push(i); return out; }
 const ALL = scope({r: "", p: ""});
+const IND = d => `<div class="none">Trajet indisponible : aucun guichet « ${esc(d.type)} » recensé dans la province, et le plus proche est à plus de ${K.unconfirmed_km} km. Le rattachement n'est pas confirmé par les sources.</div>`;
+const APPROX = `<div class="none">Tribunal absent du Géoportail 2022, présent dans la liste du ministère de la Justice (2025) : position approchée au centre de sa commune.</div>`;
 const cost = (d, i, P = S.P) => d.min[i] == null ? null : d.frais + P.nb_deplacements * (2 * d.km[i] * P.tarif_km + (2 * d.min[i] + P.attente_min) / 60 * P.valeur_heure);
 const ftime = (m, P = S.P) => P.nb_deplacements * (2 * m + P.attente_min);
 const isPrio = (d, i) => d.min[i] != null && d.min[i] > 60 && C.pv24[i] != null && C.pv24[i] >= D.pv_q3;
@@ -595,7 +597,7 @@ function renderCarte(idx) {
     <div class="card kpi accent"><div class="lab">Communes prioritaires${dot("hyp", "Hypothèse : le trajet est une valeur d'exemple ; le taux de pauvreté est officiel")}</div><div class="val">${fmt(k.prio)}</div>
       <div class="sub">à plus de 1 h et pauvreté ≥ ${fmt(D.pv_q3, 1)} %</div>${(S.r || S.p) ? `<span class="delta eq">${fmt(kn.prio)} au Maroc</span>` : ""}</div>`;
   const cov = k.popAll ? 100 * k.popOk / k.popAll : 0;
-  document.getElementById("coverage").innerHTML = `Couverture du calcul : <b>${fmt(k.nOk)} communes sur ${fmt(k.n)}</b> (${fmt(cov, cov < 100 && cov > 99 ? 1 : 0)} % de la population) · trajet jusqu'au guichet « ${esc(d.type)} » le plus proche recensé dans le Géoportail 2022 · seuil de 1 h sur l'aller simple`;
+  document.getElementById("coverage").innerHTML = `Couverture du calcul : <b>${fmt(k.nOk)} communes sur ${fmt(k.n)}</b> (${fmt(cov, cov < 100 && cov > 99 ? 1 : 0)} % de la population) · trajet jusqu'au guichet « ${esc(d.type)} » le plus proche recensé dans le Géoportail 2022${d.types.includes("tribunal") ? " et la liste du ministère de la Justice 2025" : ""} · seuil de 1 h sur l'aller simple${k.n - k.nOk ? ` · <span style="color:#6B7570">${fmt(k.n - k.nOk)} trajets indisponibles, exclus des chiffres et des classements</span>` : ""}`;
   document.querySelectorAll("#metric button").forEach(b => b.classList.toggle("on", b.dataset.m === S.m));
   document.querySelectorAll("[data-l]").forEach(c => c.checked = !!S.L[c.dataset.l]);
   if (!mapCarte) mapCarte = makeMap(document.getElementById("map-carte"), i => { S.c = C.code[i] === S.c ? "" : C.code[i]; commit(); });
@@ -622,13 +624,13 @@ function renderCarte(idx) {
     const i = sel, o = d.office[i] != null ? D.offices[d.office[i]] : null, none = nbType(d, i) === 0;
     h += `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div><h2>${esc(C.nom[i])}</h2><div class="meta">${esc(PROV[C.prov[i]].nom)} · ${esc(REG[C.reg[i]])} · code HCP ${C.code[i]}</div></div><button class="btn ghost" data-unsel aria-label="Désélectionner">✕</button></div>
       <dl class="facts">
-        <dt>Guichet le plus proche</dt><dd style="max-width:210px;text-align:right">${o ? esc(o[0]) : "—"}${dot("hyp")}</dd>
+        <dt>Guichet le plus proche</dt><dd style="max-width:210px;text-align:right">${o ? esc(o[0]) : d.ind[i] ? "non déterminé" : "—"}${dot(o ? "hyp" : "ind")}</dd>
         <dt>Trajet aller</dt><dd>${dur(d.min[i])}${d.min[i] != null ? " · " + fmt(d.km[i]) + " km" : ""}${dot("hyp")}</dd>
         <dt>Coût d'accès par dossier</dt><dd>${dh(cost(d, i))}${dot("hyp")}</dd>
         <dt>Population 2024</dt><dd>${fmt(C.pop[i])}${dot("off")}</dd>
         <dt>Pauvreté 2024</dt><dd>${pct(C.pv24[i], 1)}${dot(labKind(C.pvlab[i]))}</dd>
       </dl>
-      ${none ? `<div class="none">Aucun guichet « ${esc(d.type)} » recensé dans la commune dans la source 2022.</div>` : ""}
+      ${d.ind[i] ? IND(d) : none ? `<div class="none">Aucun guichet « ${esc(d.type)} » recensé dans la commune dans la source 2022.</div>` : ""}${o && o[2] ? APPROX : ""}
       <button class="btn primary wide" data-fiche>Ouvrir la fiche de la commune</button><div class="rule"></div>`;
   }
   h += `<h2 style="font-size:16px">Les ${far.length} communes les plus éloignées</h2><div class="meta">${esc(scopeName())} · cliquez pour voir le résumé</div>
@@ -836,9 +838,9 @@ function renderFiche(idx) {
     ${bar(esc(C.nom[i]) + " 2014", C.pv14[i], COST[2])}${bar(esc(C.nom[i]) + " 2024", pv, COST[1])}${bar("Province " + esc(PROV[C.prov[i]].nom), pvP, "#7E8B85")}${bar("Maroc", pvN, "#B9C2BC")}
     ${ratio != null && ratio >= 1.5 ? `<div class="callout2">La pauvreté y est <b>${fmt(ratio, ratio < 10 ? 1 : 0)} fois</b> plus élevée que la moyenne nationale (${pct(pvN, 1)})${C.pv14[i] != null && C.pv14[i] > pv ? ", malgré une baisse depuis 2014" : ""}.</div>` : ""}
     <h2>Accès au guichet : ${esc(d.nom)}${dot("hyp")}</h2>
-    ${noneType ? `<div class="none">${noneAll ? "Aucun guichet recensé dans la source 2022 pour cette commune." : `Aucun guichet « ${esc(d.type)} » recensé dans la commune dans la source 2022.`} Le guichet indiqué est le plus proche hors de la commune.</div>` : ""}
+    ${d.ind[i] ? IND(d) : ""}${o && o[2] ? APPROX : ""}${noneType && !d.ind[i] ? `<div class="none">${noneAll ? "Aucun guichet recensé dans la source 2022 pour cette commune." : `Aucun guichet « ${esc(d.type)} » recensé dans la commune dans la source 2022.`} Le guichet indiqué est le plus proche hors de la commune.</div>` : ""}
     <div class="facts3">
-      <div class="fact"><div class="lab">Guichet compétent le plus proche</div><div class="val s">${o ? esc(o[0]) : "Indisponible"}</div><div class="lab">${esc(d.type)}${o && o[1] ? " · " + esc(o[1]) : ""}${d.km[i] != null ? " · " + fmt(d.km[i]) + " km" : ""}</div></div>
+      <div class="fact"><div class="lab">Guichet compétent le plus proche</div><div class="val s">${o ? esc(o[0]) : "Non déterminé"}</div><div class="lab">${esc(d.type)}${o && o[1] ? " · " + esc(o[1]) : ""}${d.km[i] != null ? " · " + fmt(d.km[i]) + " km" : ""}</div></div>
       <div class="fact"><div class="lab">Trajet aller</div><div class="val">${dur(d.min[i])}</div><div class="lab">${ecart == null ? "médiane régionale indisponible" : `${ecart >= 0 ? "+ " : "− "}${dur(ecart)} par rapport à la médiane régionale (${dur(med)})`}</div></div>
       <div class="fact"><div class="lab">Coût d'accès par dossier</div><div class="val">${dh(c0)}</div><div class="lab">dont ${dh(d.frais)} de frais${dot("off")} · ${fmt(S.P.nb_deplacements)} déplacements</div></div>
     </div>
@@ -864,7 +866,7 @@ function renderDrawer() {
   if (noGeo) limits.push(`${noGeo} communes sans coordonnées`);
   if (val) limits.push(`${val} appariements de noms à valider`);
   limits.push(`types de guichets provisoires (mots-clés)`, `${fmt(noPub.length)} communes sans aucun guichet recensé dans la source 2022 (${big(noPub.reduce((s, i) => s + C.pop[i], 0))} habitants) : cela ne prouve pas qu'elles n'en ont pas`,
-    `aucun tribunal recensé au sud d'Es-Semara dans le Géoportail 2022 : trajets du Sud surestimés`, `nombre de demandes par démarche non publié`);
+    `tribunaux ajoutés depuis la liste du ministère de la Justice placés au centre de leur commune (position approchée) ; 6 juridictions non rattachées à une commune`, `trajets encore longs dans le grand Sud : distances réelles, mais modèle à vol d'oiseau`, `nombre de demandes par démarche non publié`);
   const P = P0;
   document.getElementById("drawer").innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center"><h2>Données et fiabilité</h2><button class="btn" id="close-src" aria-label="Fermer">✕</button></div>
@@ -878,7 +880,8 @@ function renderDrawer() {
     <div class="warn"><b>i</b><span>Le bandeau « Données d'exemple » rappelle que les temps, coûts et gains ne sont pas des résultats : ils viennent d'un modèle provisoire, en attendant le moteur de calcul.</span></div>
     <h3>Méthodes et seuils</h3>
     <ul>
-      <li><b>Trajet aller</b> : distance à vol d'oiseau jusqu'au guichet du bon type le plus proche (Géoportail 2022), × ${fmt(K.detour, 2)} pour la route, à ${fmt(K.speed)} km/h, plus ${fmt(K.access)} min d'accès.</li>
+      <li><b>Trajet aller</b> : distance à vol d'oiseau jusqu'au guichet du bon type le plus proche (Géoportail 2022, complété pour les tribunaux par la liste du ministère de la Justice 2025), × ${fmt(K.detour, 2)} pour la route, à ${fmt(K.speed)} km/h, plus ${fmt(K.access)} min d'accès.</li>
+      <li><b>Trajet indisponible</b> (en gris) : aucun guichet du bon type dans la province et le plus proche à plus de ${K.unconfirmed_km} km à vol d'oiseau. Le rattachement n'étant pas confirmé, la commune est exclue des chiffres-clés et des classements.</li>
       <li><b>Coût d'accès par dossier</b> = frais officiels + ${fmt(P.nb_deplacements)} déplacements × (transport aller-retour à ${fmt(P.tarif_km, 1)} DH/km + temps perdu à ${fmt(P.valeur_heure)} DH/h, attente de ${dur(P.attente_min)} comprise).</li>
       <li><b>Seuils de la carte</b> : trajet de moins de 30 min, 30 min à 1 h, 1 h à 2 h, plus de 2 h ; coût de moins de 100, 100 à 200, 200 à 400, plus de 400 DH. Le seuil de 1 h porte sur l'aller simple.</li>
       <li><b>Temps médian</b> : la moitié de la population est à moins de ce temps du guichet.</li>

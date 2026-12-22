@@ -58,11 +58,11 @@ def build():
 
     office_names, office_idx = [], {}
 
-    def office(name, commune):
+    def office(name, commune, approx):
         key = f"{name or ''}|{commune or ''}"
         if key not in office_idx:
             office_idx[key] = len(office_names)
-            office_names.append([name or "", commune or ""])
+            office_names.append([name or "", commune or "", 1 if approx is True else 0])
         return office_idx[key]
 
     dems = []
@@ -71,7 +71,8 @@ def build():
         dems.append({"id": d["id"], "nom": d["nom"], "type": d["type_guichet"], "types": d["types"], "en_ligne": d["en_ligne"],
                      "administration": ref.demarches_officielles().loc[d["id"], "administration"], "frais": ref.frais(d["id"]),
                      "min": [num(v, 1) for v in t.minutes], "km": [num(v, 1) for v in t.km],
-                     "office": [None if pd.isna(n) else office(n, c) for n, c in zip(t.guichet_nom, t.guichet_commune_nom)]})
+                     "office": [None if pd.isna(n) else office(n, c, a) for n, c, a in zip(t.guichet_nom, t.guichet_commune_nom, t.guichet_approx)],
+                     "ind": [1 if v else 0 for v in t.indisponible]})
 
     # Public offices of the procedure types: map layer and per-commune counts ("aucun guichet recensé").
     g = ref.guichets()
@@ -107,7 +108,7 @@ def build():
         "pv_nat": num(pv24[pv24.niveau == "national"].taux_pauvrete.iloc[0], 1),
         "pv_q3": num(com.pauvrete_taux_2024.quantile(0.75), 1),
         "params": m.DEFAULT_PARAMS,
-        "consts": {"detour": m.DETOUR, "speed": m.SPEED_KMH, "access": m.ACCESS_MIN, "online": m.ONLINE_MIN,
+        "consts": {"unconfirmed_km": m.UNCONFIRMED_KM, "detour": m.DETOUR, "speed": m.SPEED_KMH, "access": m.ACCESS_MIN, "online": m.ONLINE_MIN,
                    "mobile": m.MOBILE_MIN, "relay": m.RELAY_MIN, "time_bins": m.TIME_BINS, "cost_bins": m.COST_BINS},
         "sources": m.sources(),
     }

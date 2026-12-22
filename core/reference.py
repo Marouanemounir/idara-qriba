@@ -27,6 +27,12 @@ def guichets() -> pd.DataFrame:
 
 
 @lru_cache(maxsize=None)
+def tribunaux_mj() -> pd.DataFrame:
+    """Ministry of Justice courts, placed at their commune centre (scripts/build_tribunaux_mj.py)."""
+    return pd.read_parquet(PROCESSED / "tribunaux_mj.parquet")
+
+
+@lru_cache(maxsize=None)
 def demarches_officielles() -> pd.DataFrame:
     return pd.read_parquet(PROCESSED / "demarches.parquet").set_index("id")
 
