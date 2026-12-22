@@ -1,0 +1,76 @@
+pname,match_code,match_method,match_score
+Boulemane,3131,exact,100.0
+Fès,3231,exact,100.0
+Sefrou,3451,exact,100.0
+Meknès,3061,exact,100.0
+Ifrane,3271,exact,100.0
+Marrakech,7351,exact,100.0
+Tinghir,8577,exact,100.0
+Ouarzazate,8401,exact,100.0
+Al Haouz,7041,exact,100.0
+Khouribga,5311,exact,100.0
+El Hajeb,3171,exact,100.0
+Moulay Yacoub,3591,exact,100.0
+Rhamna,7427,approche,92.3076923076923
+Settat,6461,exact,100.0
+Nouaceur,6385,exact,100.0
+Chichaoua,7161,exact,100.0
+Médiouna,6355,exact,100.0
+Agadir Ida-Outanane,9001,normalise,100.0
+Rabat,4421,exact,100.0
+Fquih Ben Saleh,5255,approche,92.3076923076923
+El Kelâa Des-Sraghna,7191,exact,100.0
+Laâyoune,11321,exact,100.0
+Safi,7431,exact,100.0
+Sidi Bennour,6467,exact,100.0
+Es-Semara,11221,exact,100.0
+Boujdour,11121,exact,100.0
+Tarfaya,11537,exact,100.0
+Mohammédia,6371,approche,90.0
+Sidi Slimane,4491,exact,100.0
+Assa-Zag,10071,exact,100.0
+Taroudant,9541,approche,94.11764705882352
+Inezgane-Aït Melloul,9273,exact,100.0
+Chtouka-Aït Baha,9163,exact,100.0
+Tiznit,9581,exact,100.0
+Sidi Ifni,10473,exact,100.0
+Berrechid,6117,exact,100.0
+Tan-Tan,10521,exact,100.0
+Guelmim,10261,exact,100.0
+M'diq-Fnideq,1573,exact,100.0
+Taza,3561,exact,100.0
+Taounate,3531,exact,100.0
+Ouezzane,1405,exact,100.0
+Fahs-Anjra,1227,exact,100.0
+Chefchaouen,1151,exact,100.0
+Nador,2381,exact,100.0
+Guercif,2265,exact,100.0
+Driouch,2167,exact,100.0
+Oujda-Angad,2411,exact,100.0
+Jerada,2275,exact,100.0
+Khémisset,4291,exact,100.0
+Youssoufia,7585,exact,100.0
+Essaouira,7211,exact,100.0
+Figuig,2251,exact,100.0
+Khénifra,5301,exact,100.0
+Beni Mellal,5091,normalise,100.0
+Azilal,5081,exact,100.0
+Midelt,8363,exact,100.0
+Sidi Kacem,4481,exact,100.0
+Tétouan,1571,exact,100.0
+Casablanca,6141,exact,100.0
+Errachidia,8201,exact,100.0
+Zagora,8587,exact,100.0
+El Jadida,6181,exact,100.0
+Oued Ed-Dahab,12391,exact,100.0
+Al Hoceïma,1051,normalise,100.0
+Salé,4441,exact,100.0
+Skhirate-Témara,4501,exact,100.0
+Benslimane,6111,exact,100.0
+Taourirt,2533,exact,100.0
+Berkane,2113,exact,100.0
+Aousserd,12066,exact,100.0
+Tata,9551,exact,100.0
+Kenitra,4281,normalise,100.0
+Tanger-Assilah,1511,exact,100.0
+Larache,1331,exact,100.0
