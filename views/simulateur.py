@@ -50,7 +50,8 @@ with left, st.container(border=True):
         p["attente_min"] = st.slider("Attente au guichet (min)", 0, 180, DEFAULT_PARAMS["attente_min"], 10, key="sim_att")
     st.button("Réinitialiser les hypothèses", on_click=reset, width="stretch")
     st.markdown(f'<div class="iq-note">Toutes ces valeurs sont des hypothèses{ui.dot("hypothese")}. '
-                f'Trajets : ceux du moteur de calcul, quand il est branché.</div>', unsafe_allow_html=True)
+                + ("Trajets : valeurs d'exemple, moteur non configuré.</div>" if api.is_example() else
+                   f'Trajets : moteur de calcul{ui.dot("calcule")}, par la route jusqu\'au guichet compétent.</div>'), unsafe_allow_html=True)
 
 payload = {"demarche_id": demarche, "scenario": scenario, "region": region, "province": province, "params": p}
 res = api.simuler(payload)
@@ -59,6 +60,8 @@ av, ap, gain = res["avant"], res["apres"], res["gain"]
 g_min = av["temps_min"] - ap["temps_min"]
 g_dh = av["cout_dh"] - ap["cout_dh"]
 pct = 100 * g_min / av["temps_min"] if av["temps_min"] else 0
+pct_dh = 100 * g_dh / av["cout_dh"] if av["cout_dh"] else 0
+lab_av = ui.engine_label((res.get("etiquettes") or {}).get("avant"))
 
 with right:
     question = {"en_ligne": "Que gagne-t-on si cette démarche passe en ligne ?",
@@ -66,29 +69,33 @@ with right:
                 "relais": "Que gagneraient des relais de proximité ?"}[scenario]
     whom = "par dossier" if scenario == "en_ligne" else "par dossier, dans les communes desservies"
     ui.title(question, f"{dem['nom']} · {where}")
+    st.markdown(f'<div class="iq-section">Par dossier<small>avant → après la mesure · trajets{ui.dot(lab_av)} et scénario{ui.dot("hypothese")}</small></div>',
+                unsafe_allow_html=True)
     h1, h2, h3 = st.columns([1.25, 1, 1])
     with h1:
-        ui.kpi(f"Gain {whom}", f"− {ui.dur(g_min)}", f"soit − {ui.num(pct)} % de temps · − {ui.num(g_dh)} DH", lab, style="main")
+        ui.kpi(f"Économie {whom}", f"− {ui.num(g_dh)} DH",
+               f"soit <b>− {ui.num(pct_dh)} %</b> du coût · <b>− {ui.dur(g_min)}</b> de temps (− {ui.num(pct)} %)", lab, style="main")
     with h2:
         ui.kpi("Temps par dossier", f'<span class="iq-ab"><span class="o">{ui.dur(av["temps_min"])}</span><span class="n">{ui.dur(ap["temps_min"])}</span></span>',
-               "trajets aller-retour et attente", lab)
+               "avant → après · trajets aller-retour" + (" et attente" if p.get("attente_min", DEFAULT_PARAMS["attente_min"]) else ""), lab)
     with h3:
         if scenario == "guichet_mobile":
             freq = p["frequence_jours"]
             ui.kpi("Délai avant de pouvoir déposer", f"jusqu'à {freq} j", f"{ui.num(res['delai_attente_jours'])} jours en moyenne : "
                    "le gain de trajet se paie en délai", "hypothese", style="accent")
         else:
-            ui.kpi("Coût par dossier", f'<span class="iq-ab"><span class="o">{ui.num(av["cout_dh"])} DH</span><span class="n">{ui.num(ap["cout_dh"])} DH</span></span>',
-                   "frais, transport et temps perdu", lab)
-    st.write("")
+            ui.kpi("Coût estimé par dossier", f'<span class="iq-ab"><span class="o">{ui.num(av["cout_dh"])} DH</span><span class="n">{ui.num(ap["cout_dh"])} DH</span></span>',
+                   "avant → après · frais, transport et temps perdu", lab)
+    st.markdown(f'<div class="iq-section">Par an<small>hypothèse de {ui.num(res.get("dossiers_an", p["dossiers_an"]))} dossiers par an{ui.dot("hypothese")} : '
+                'le volume réel n\'est pas publié</small></div>', unsafe_allow_html=True)
     y1, y2, y3 = st.columns(3)
     with y1:
-        ui.kpi("Heures gagnées par an", ui.big(gain["heures"]), f"pour {ui.num(res.get('dossiers_an', p['dossiers_an']))} dossiers par an", lab)
+        ui.kpi("Heures gagnées par an", ui.big(gain["heures"]), "si le volume supposé est atteint", "hypothese")
     with y2:
-        ui.kpi("Dirhams économisés par an", f"{ui.big(gain['dh'])} DH", "transport et temps perdu évités", lab)
+        ui.kpi("Dirhams économisés par an", f"{ui.big(gain['dh'])} DH", "transport et temps perdu évités", "hypothese")
     with y3:
         ui.kpi("Habitants concernés", ui.big(gain["population_concernee"]),
-               "toute la sélection" if scenario == "en_ligne" else "dans les communes desservies", lab)
+               "communes calculées de la sélection" if scenario == "en_ligne" else "dans les communes desservies", "officiel")
     st.write("")
 
     before = {d["code"]: d["valeur"] for d in res["carte_avant"]}

@@ -7,9 +7,14 @@ does not compute stays null and is shown in grey.
 """
 from __future__ import annotations
 
+import json
+from datetime import datetime
+from pathlib import Path
+
 import requests
 
 TIMEOUT = 30
+SNAPSHOT = Path(__file__).resolve().parents[1] / "data" / "engine_snapshot" / "moteur.json"
 
 # Engine office types -> label shown, and office types of data/processed/guichets.parquet for the map layer.
 TYPES = {
@@ -23,7 +28,16 @@ TYPES = {
 }
 
 # Display order: the procedures where distance weighs most come first.
-ORDER = ["casier_judiciaire", "cnie", "passeport", "certificat_propriete", "cnss", "acte_naissance", "acte_deces"]
+ORDER = ["cnss", "casier_judiciaire", "cnie", "certificat_propriete", "passeport", "acte_naissance", "acte_deces"]
+
+# Why the engine leaves a commune without a trip, from the procedure's competence rule (the engine never
+# falls back to an office that is not competent).
+WHY = {
+    "ressort": "tribunal du ressort pas encore rattaché à cette commune dans le moteur (décret 2.23.665)",
+    "meme_commune": "la démarche se fait dans la commune de résidence, et aucun guichet « {type} » n'y est recensé (Géoportail 2022)",
+    "province": "aucun guichet « {type} » recensé dans la province (Géoportail 2022)",
+    "pays": "aucun guichet « {type} » localisé",
+}
 
 
 def _get(base: str, path: str, **params):
@@ -40,7 +54,8 @@ def load(base: str) -> dict:
         raise ValueError("engine serves no commune")
     sample = communes[0]["code"]
     online = {r["id"]: r.get("deja_en_ligne", False) for r in _get(base, "/classement", par="demarche")["classement"]}
-    hyp = _get(base, "/sources")["hypotheses"]
+    src = _get(base, "/sources")
+    hyp, rules = src["hypotheses"], src.get("fiches", {})
     catalog, trips = [], {}
     for d in _get(base, "/demarches"):
         did = d["id"]
@@ -51,7 +66,9 @@ def load(base: str) -> dict:
                         "en_ligne": "partiel" if online.get(did) else "non",
                         "administration": (d.get("source") or {}).get("nom", ""),
                         "frais": detail["frais"]["valeur"],
-                        "nb_deplacements": detail["hypotheses"]["nb_deplacements"]["valeur"]})
+                        "nb_deplacements": detail["hypotheses"]["nb_deplacements"]["valeur"],
+                        "competent": detail["guichet"].get("competent", {}).get("fr", ""),
+                        "motif": WHY.get(((rules.get(did) or {}).get("competence") or {}).get("regle"), "guichet compétent non localisé").format(type=label)})
         geo = _get(base, "/carte", demarche=did, zone="regions")
         trips[did] = {f["properties"]["code"]: (f["properties"].get("minutes_aller"), f["properties"].get("km_aller"),
                                                  f["properties"].get("guichet"))
@@ -59,4 +76,21 @@ def load(base: str) -> dict:
     catalog.sort(key=lambda c: ORDER.index(c["id"]) if c["id"] in ORDER else len(ORDER))
     return {"catalog": catalog, "trips": trips, "communes_servies": health.get("communes"),
             "tarif_km": hyp["tarif_km_dh"]["valeur"], "valeur_heure": hyp["valeur_heure_dh"]["valeur"],
-            "source_trajets": "Moteur Idara Qriba : OSRM sur OpenStreetMap, guichet compétent (Géoportail 2022, décret 2.23.665)"}
+            "source_trajets": "Moteur Idara Qriba : OSRM sur OpenStreetMap, guichet compétent (Géoportail 2022, décret 2.23.665)",
+            "charge_le": datetime.now().strftime("%d/%m/%Y à %H:%M")}
+
+
+def save_snapshot(data: dict) -> None:
+    """Keep the last valid engine results, so that a failure of the engine never shows invented figures."""
+    SNAPSHOT.parent.mkdir(parents=True, exist_ok=True)
+    tmp = SNAPSHOT.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(SNAPSHOT)
+
+
+def load_snapshot() -> dict | None:
+    if not SNAPSHOT.exists():
+        return None
+    data = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+    data["trips"] = {d: {c: tuple(v) for c, v in t.items()} for d, t in data["trips"].items()}
+    return data

@@ -10,46 +10,73 @@ st.set_page_config(page_title="Idara Qriba — coût d'accès aux démarches", l
 ui.inject_css()
 
 ALL = "__all__"
+DEFAULT_DEMARCHE = "cnss"  # the procedure the engine computes for almost every commune
 state = st.session_state
-state.setdefault("region", ALL)
-state.setdefault("province", ALL)
-state.setdefault("commune", None)
+qp = st.query_params
 
 demarches = api.demarches()
 dem_by_id = {d["id"]: d for d in demarches}
-if state.get("demarche") not in dem_by_id:
-    state["demarche"] = demarches[0]["id"]
 regions = {r["code"]: r["nom"] for r in api.regions()}
+default_dem = DEFAULT_DEMARCHE if DEFAULT_DEMARCHE in dem_by_id else demarches[0]["id"]
+
+# Filters come from the address on the first visit, so that a copied link opens the same screen.
+if "_from_url" not in state:
+    state["_from_url"] = True
+    state["region"] = qp.get("region", ALL)
+    state["province"] = qp.get("province", ALL)
+    state["demarche"] = qp.get("demarche", default_dem)
+    state["commune"] = qp.get("commune")
+state.setdefault("region", ALL)
+state.setdefault("province", ALL)
+state.setdefault("commune", None)
+if state.get("demarche") not in dem_by_id:
+    state["demarche"] = default_dem
+if state.region != ALL and state.region not in regions:
+    state.region = ALL
+
+
+def reset_all():
+    """Back to the national view: filters, selected commune, map colour and simulator assumptions."""
+    for k in [k for k in state.keys() if k.startswith(("w_", "sim_", "carte_", "rank_"))]:
+        del state[k]
+    state.region, state.province, state.demarche, state.commune = ALL, ALL, default_dem, None
 
 
 @st.dialog("Données et fiabilité", width="large")
 def sources_dialog():
-    st.markdown("Chaque chiffre porte une pastille. Survolez-la pour lire son étiquette.")
-    rows = "".join(f"<tr><td>{ui.dot(k)} <b>{ui.LABELS[k]}</b></td><td>{t}</td></tr>" for k, t in [
-        ("officiel", "Publié tel quel par une administration (HCP, data.gov.ma)."),
-        ("calcule", "Dérivé par l'équipe d'une source officielle (ex. part de douars dispersés)."),
-        ("hypothese", "Valeur supposée, modifiable dans le simulateur, ou correspondance à valider."),
-        ("indisponible", "Aucune donnée : la valeur n'est pas affichée."),
-        ("exemple", "Valeur de démonstration, tant que le moteur de calcul n'est pas branché.")])
+    st.markdown("Chaque chiffre porte une pastille de couleur. Survolez-la pour lire son statut.")
+    rows = "".join(f"<tr><td style='white-space:nowrap'>{ui.dot(k)} <b>{ui.LABELS[k]}</b></td><td>{t}</td></tr>" for k, t in [
+        ("officiel", "Publié tel quel par une administration : HCP, data.gov.ma, Idarati, Bulletin officiel."),
+        ("calcule", "Calculé à partir de sources officielles : trajet routier jusqu'au guichet compétent, coût d'accès, part de douars dispersés."),
+        ("hypothese", "Valeur supposée, modifiable dans le simulateur : tarif au km, valeur de l'heure, volume de dossiers."),
+        ("indisponible", "Aucune donnée : la commune est en gris et n'entre dans aucun chiffre.")])
     st.markdown(f'<table style="width:100%">{rows}</table>', unsafe_allow_html=True)
-    src = api.sources()
-    st.dataframe([{"Source": s["nom"], "Date": s["date"], "Niveau": s["niveau"], "Étiquette": ui.LABELS[ui.engine_label(s["etiquette"]) if s["etiquette"] == "hypothese" else s["etiquette"]]} for s in src],
-                 hide_index=True, width="stretch")
-    com = ref.communes()
-    missing, pending = int(com.lat.isna().sum()), int(com.geo_a_valider.sum())
-    pending_txt = (f"{missing} communes sans coordonnées, " if missing else "") + (f"{pending} correspondances de noms à valider, " if pending else "")
-    st.markdown(f'<div class="iq-warn">Limites connues : {pending_txt}'
-                'types de guichets provisoires, aucun tribunal recensé au sud d\'Es-Semara dans le Géoportail 2022 (trajets du Sud surestimés), '
-                'nombre de demandes par démarche non publié.</div>', unsafe_allow_html=True)
+    st.markdown("**Sources**")
+    st.dataframe([{"Source": s["nom"], "Date": s["date"], "Niveau": s["niveau"], "Statut": ui.LABELS[ui.engine_label(s["etiquette"])],
+                   "Origine": ui.origin(s["nom"])} for s in api.sources()], hide_index=True, width="stretch")
+    st.markdown("**Méthode**")
+    st.markdown(
+        "- **Trajet** : temps et distance par la route (OSRM sur OpenStreetMap), du centre de la commune au guichet compétent, aller simple.\n"
+        "- **Coût estimé d'un dossier** = frais officiels + déplacements × (transport aller-retour + temps perdu). "
+        "Tarif au km et valeur de l'heure : hypothèses du moteur, modifiables dans le simulateur. Attente au guichet non comptée.\n"
+        "- **Moyennes** pondérées par la population 2024, sur les seules communes calculées.\n"
+        "- **Commune prioritaire** : à plus de 1 h du guichet et parmi les 25 % de communes les plus pauvres (HCP 2024).")
+    st.markdown('<div class="iq-warn"><b>Limites</b> : départ du centre de la commune, pas du douar · les démarches ne couvrent pas toutes '
+                'les mêmes communes : comparer avec prudence · contours des communes et routes viennent d\'OpenStreetMap, faute de source '
+                'équivalente sur data.gov.ma et au HCP · le nombre de demandes par démarche n\'est pas publié : les gains annuels restent des hypothèses.</div>',
+                unsafe_allow_html=True)
 
 
 # ---------- header ----------
-h1, h2, h3 = st.columns([5, 3, 1.4], vertical_alignment="center")
-h1.markdown('<span style="font-family:Space Grotesk;font-weight:700;font-size:1.35rem;color:#0F5C4D">Idara Qriba</span>'
-            '<span style="color:#46554F;margin-left:10px">Coût d\'accès aux démarches administratives</span>', unsafe_allow_html=True)
-if api.is_example():
-    msg = "API indisponible : données d'exemple" if api.BASE_URL else "Temps et coûts : données d'exemple"
-    h2.markdown(f'<div class="iq-banner">{msg}</div>', unsafe_allow_html=True)
+h1, h2, h3 = st.columns([4.2, 3.4, 1.4], vertical_alignment="center")
+h1.markdown('<span class="iq-brand">Idara Qriba</span>'
+            '<span class="iq-tag">Coût d\'accès aux démarches administratives</span>', unsafe_allow_html=True)
+m = api.mode()
+if m == "exemple":
+    h2.markdown('<div class="iq-banner">Moteur non configuré : temps et coûts d\'exemple</div>', unsafe_allow_html=True)
+elif m == "sauvegarde":
+    h2.markdown(f'<div class="iq-banner">Moteur injoignable : résultats sauvegardés le {html.escape(api.saved_on() or "?")}</div>',
+                unsafe_allow_html=True)
 if h3.button("Données et fiabilité", width="stretch"):
     sources_dialog()
 
@@ -80,7 +107,7 @@ def _reset_below_region():
 
 
 if page.title != "Fiche commune":
-    f1, f2, f3, f4 = st.columns([1.2, 1.2, 1.6, 2.2], vertical_alignment="bottom")
+    f1, f2, f3, f4, f5 = st.columns([1.15, 1.15, 1.7, 1.9, 0.75], vertical_alignment="bottom")
     _pick("Région", "region", [ALL, *sorted(regions, key=regions.get)], lambda c: "Toutes les régions" if c == ALL else regions[c], f1,
           after=_reset_below_region)
     prov_names = dict(ref.provinces(None if state.region == ALL else state.region))
@@ -92,9 +119,17 @@ if page.title != "Fiche commune":
     if state.province != ALL:
         com = com[com.province_code == state.province]
     where = prov_names[state.province] if state.province != ALL else regions[state.region] if state.region != ALL else "Maroc"
-    f4.markdown(f'<div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">'
-                f'<span class="iq-scope"><b>{html.escape(where)}</b> · {ui.num(len(com))} communes · {ui.big(int(com.population.sum()))} habitants</span>'
-                f'<span class="iq-keys">{"".join(f"<span>{ui.dot(k)}{ui.LABELS[k]}</span>" for k in ("officiel", "calcule", "hypothese", "exemple"))}</span></div>',
+    f4.markdown(f'<span class="iq-scope"><b>{html.escape(where)}</b> · {ui.num(len(com))} communes · {ui.big(int(com.population.sum()))} hab.</span>',
                 unsafe_allow_html=True)
+    f5.button("Réinitialiser", on_click=reset_all, width="stretch", help="Revenir à la vue nationale et aux hypothèses par défaut")
+    st.markdown(f'<div class="iq-keys">{"".join(f"<span>{ui.dot(k)}{ui.LABELS[k]}</span>" for k in ui.key_labels())}</div>',
+                unsafe_allow_html=True)
+
+# Keep the address in step with the filters (shareable link, back to the same screen after a reload).
+want = {"region": state.region, "province": state.province, "demarche": state.demarche, "commune": state.commune}
+want = {k: v for k, v in want.items() if v and v != ALL}
+if dict(qp) != want:
+    qp.clear()
+    qp.update(want)
 
 page.run()

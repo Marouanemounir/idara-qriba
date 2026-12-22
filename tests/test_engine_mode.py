@@ -25,3 +25,13 @@ def test_engine_trips_costs_and_grey():
     finally:
         m.use_engine(None)
     assert m.CATALOG[0]["id"].startswith("D16FR") and m.DEFAULT_PARAMS["attente_min"] == 60
+
+
+def test_snapshot_round_trip(tmp_path, monkeypatch):
+    """Saved engine results reload as they were, trips included, with their date."""
+    from core import engine_data
+    monkeypatch.setattr(engine_data, "SNAPSHOT", tmp_path / "moteur.json")
+    data = {"catalog": [{"id": "cnss"}], "trips": {"cnss": {"1": (12.0, 9.5, "Agence CNSS")}}, "charge_le": "22/12/2026 à 11:04"}
+    engine_data.save_snapshot(data)
+    back = engine_data.load_snapshot()
+    assert back["trips"]["cnss"]["1"] == (12.0, 9.5, "Agence CNSS") and back["charge_le"] == data["charge_le"]

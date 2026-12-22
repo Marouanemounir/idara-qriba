@@ -2,7 +2,16 @@
 
 Tableau de bord pour les ministères, l'ADD et les communes : il mesure ce que coûte vraiment une démarche administrative (trajet, temps, argent) aux habitants éloignés des guichets, commune par commune, pour tout le Maroc.
 
-## Lancer l'application
+## Lancer pour la démonstration
+
+Double-cliquez sur **`Lancer_Idara_Qriba.bat`**. Il démarre le moteur de calcul (dossier `idara-qriba` placé à côté de ce dépôt, ou celui indiqué par la variable `IDARA_ENGINE_DIR`), puis le tableau de bord, et ouvre http://localhost:8501. `Arreter_Idara_Qriba.bat` arrête les deux.
+
+**Hors connexion** :
+- Le moteur et le tableau de bord tournent en local : aucune connexion n'est nécessaire. Sans réseau, les polices Inter et Space Grotesk sont remplacées par Segoe UI.
+- Si le moteur ne démarre pas, le tableau de bord affiche les derniers résultats valides du moteur, sauvegardés dans `data/engine_snapshot/moteur.json`, avec un bandeau « résultats sauvegardés le … ». Il n'affiche jamais de valeurs d'exemple à leur place.
+- Dernier secours si Streamlit ne démarre pas : `docs/maquette/maquette.html`, qui s'ouvre dans n'importe quel navigateur.
+
+## Lancer l'application (développement)
 
 ```powershell
 .venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -39,7 +48,11 @@ API_BASE_URL=http://127.0.0.1:8000
 
 Au démarrage, `core/engine_data.py` lit pour chaque démarche le trajet que le moteur calcule par commune (temps et distance par la route, jusqu'au guichet compétent), ses frais et ses hypothèses (tarif au km, valeur de l'heure, nombre de déplacements). Les chiffres-clés, le classement, le simulateur et la fiche sont ensuite calculés sur ces trajets, avec la même formule de coût que le moteur : leurs valeurs par défaut sont celles du moteur. Une commune que le moteur ne calcule pas reste en gris, est exclue des chiffres, et la ligne « Couverture du calcul » dit combien de communes portent les moyennes.
 
-Sans `API_BASE_URL`, ou si l'API ne répond pas, l'application revient à `core/mock_engine.py` : trajets estimés à vol d'oiseau, tous affichés comme « exemple », avec un bandeau.
+Chaque chargement réussi est sauvegardé, daté, dans `data/engine_snapshot/moteur.json`. Si l'API ne répond plus, l'application reprend cette sauvegarde et l'annonce dans un bandeau. Sans sauvegarde, elle s'arrête sur un message plutôt que d'afficher des chiffres inventés.
+
+Seulement sans `API_BASE_URL` (développement), l'application utilise `core/mock_engine.py` : trajets estimés à vol d'oiseau, tous affichés comme « exemple », avec un bandeau.
+
+Quand une commune n'est pas calculée, l'infobulle de la carte, le panneau de la commune et la fiche donnent le motif, déduit de la règle de compétence de la démarche (ressort non rattaché, aucun guichet du bon type dans la commune ou la province).
 
 ### Ce qu'il faut côté moteur pour la vue nationale
 

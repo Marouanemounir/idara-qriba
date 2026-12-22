@@ -66,16 +66,21 @@ if ratio and ratio >= 1.5:
 access = ""
 if g:
     access = (f'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">'
-              + fact("Guichet le plus proche", html.escape(g["nom"] or g["type"]), " · ".join(x for x in (html.escape(g["type"]), html.escape(g["commune"] or ""), f'{ui.num(g["distance_km"])} km') if x), lab, size="1.05rem")
+              + fact("Guichet compétent le plus proche", html.escape(g["nom"] or g["type"]), " · ".join(x for x in (html.escape(g["type"]), html.escape(g["commune"] or ""), f'{ui.num(g["distance_km"])} km') if x), lab, size="1.05rem")
               + fact("Trajet aller", ui.dur(g["temps_min"]), f'médiane de la région : {ui.dur(ec["mediane_region_min"])}' if ec else "", lab)
               + (fact("Écart à la médiane", f'{"+" if ec["valeur_min"] >= 0 else "−"} {ui.dur(abs(ec["valeur_min"]))}', "par trajet aller, par rapport à la région", lab) if ec else "")
               + "</div>")
+else:
+    did = state.get("demarche")
+    why = mock_engine.BY_ID.get(did, {}).get("motif") if mock_engine.ENGINE else None
+    access = (f'<div class="iq-miss"><b>Trajet non calculé pour cette démarche</b>{ui.dot("indisponible")} : '
+              f'{html.escape(why or "guichet compétent non localisé dans les données")}. Aucune valeur n\'est estimée à sa place.</div>')
 EN = {"non": "Non", "partiel": "Partiel", "oui": "Oui"}
 dem_rows = "".join(f"<tr><td><b>{html.escape(d['nom'])}</b></td><td>{html.escape(d['type_guichet'])}</td><td style='text-align:right'>{ui.dur(d['temps_min'])}</td>"
                    f"<td style='text-align:right'>{ui.num(d['cout_dh'])} DH</td><td style='text-align:right'>{ui.num(mock_engine.frais(d['demarche_id']))} DH</td>"
                    f"<td>{EN[d['en_ligne']]}</td></tr>" for d in f["top3_demarches"])
 table = (f'<table style="width:100%;border-collapse:collapse;font-size:.9rem"><thead><tr style="text-align:left;color:#46554F">'
-         f'<th>Démarche</th><th>Guichet</th><th style="text-align:right">Trajet</th><th style="text-align:right">Coût réel</th>'
+         f'<th>Démarche</th><th>Guichet</th><th style="text-align:right">Trajet</th><th style="text-align:right">Coût estimé</th>'
          f'<th style="text-align:right">Frais</th><th>En ligne</th></tr></thead><tbody>{dem_rows}</tbody></table>')
 pistes = "".join(f"<li>{html.escape(x)}</li>" for x in f["pistes"])
 sources = " ; ".join(html.escape(s) for s in f["sources"])

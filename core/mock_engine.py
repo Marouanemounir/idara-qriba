@@ -61,6 +61,16 @@ def use_engine(data: dict | None):
     travel.cache_clear()
 
 
+def why_missing(demarche_id: str, row) -> str:
+    """Reason shown for a commune with no trip."""
+    if ENGINE:
+        return BY_ID[demarche_id].get("motif") or "guichet compétent non localisé"
+    if pd.isna(row.lat):
+        return "commune sans coordonnées"
+    return (f"aucun guichet « {BY_ID[demarche_id]['type_guichet']} » dans la province, et le plus proche est à plus de "
+            f"{UNCONFIRMED_KM} km : rattachement non confirmé")
+
+
 def frais(demarche_id: str) -> float:
     return BY_ID[demarche_id]["frais"] if ENGINE else ref.frais(demarche_id)
 
@@ -221,7 +231,9 @@ def carte(region=None, province=None, demarche=None, metric="temps", params=None
                          "classe": _classe(v, bins) if metric != "hab60" else (None if pd.isna(v) else (3 if v > 0 else 0)),
                          "etiquette": LABEL if pd.notna(v) else "indisponible",
                          "temps_min": None if pd.isna(r.minutes) else round(float(r.minutes), 1),
-                         "cout_dh": None if pd.isna(r.cout) else round(float(r.cout), 1)})
+                         "cout_dh": None if pd.isna(r.cout) else round(float(r.cout), 1),
+                         "guichet": None if pd.isna(r.minutes) else r.guichet_nom,
+                         "motif": None if pd.notna(r.minutes) else why_missing(did, r)})
     geo = t.dropna(subset=["minutes"])
     far = geo.sort_values("minutes", ascending=False).head(1)
     order = np.argsort(geo.minutes.to_numpy())
@@ -229,7 +241,7 @@ def carte(region=None, province=None, demarche=None, metric="temps", params=None
     median = float(geo.minutes.to_numpy()[order][np.searchsorted(cw, cw[-1] / 2)]) if len(geo) else None
     return {"metric": metric, "unite": unite, "communes": communes,
             "kpis": {"habitants_plus_60min": int(geo.loc[geo.minutes > 60, "population"].sum()),
-                     "cout_moyen": round(_wmean(geo.cout, geo.population) or 0, 1),
+                     "cout_moyen": None if geo.empty else round(_wmean(geo.cout, geo.population), 1),
                      "commune_plus_eloignee": {"nom": far.nom_fr.iloc[0], "valeur": round(float(far.minutes.iloc[0]), 1)} if len(far) else None,
                      "communes_sans_guichet_60": int((geo.minutes > 60).sum()),
                      # Proposed additions to the contract:
@@ -368,6 +380,9 @@ def sources():
         {"nom": "Tribunaux de première instance et centres judiciaires, 2025 (Ministère de la Justice, data.gov.ma)", "date": "2025", "niveau": "Juridiction", "etiquette": "officiel"},
         {"nom": "Demandes traitées sur Watiqa (data.gov.ma)", "date": "2024", "niveau": "Commune", "etiquette": "officiel"},
         {"nom": "Contours des communes (OpenStreetMap)", "date": "2026-12-20", "niveau": "Commune", "etiquette": "calcule"},
+        *([{"nom": "Ressort des tribunaux, décret 2.23.665 (Bulletin officiel)", "date": "2026-03", "niveau": "Commune", "etiquette": "officiel"},
+           {"nom": f"Hypothèses du moteur : {ENGINE['tarif_km']:g} DH/km (barème kilométrique), {ENGINE['valeur_heure']:g} DH/h (SMIG 2026) — source secondaire",
+            "date": "2026-12", "niveau": "National", "etiquette": "hypothese"}] if ENGINE else []),
         {"nom": ENGINE["source_trajets"] if ENGINE else "Temps de trajet et coût par dossier", "date": "2026-12" if ENGINE else "—",
          "niveau": "Commune", "etiquette": LABEL},
     ]
