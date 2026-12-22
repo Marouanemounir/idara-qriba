@@ -1,0 +1,20 @@
+[theme]
+base = "light"
+primaryColor = "#0F5C4D"
+backgroundColor = "#F6F7F4"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#14201C"
+borderColor = "#DCE1DA"
+font = "Inter, 'Segoe UI', sans-serif"
+headingFont = "'Space Grotesk', Inter, sans-serif"
+baseRadius = "8px"
+
+[client]
+toolbarMode = "minimal"
+showSidebarNavigation = false
+
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = true

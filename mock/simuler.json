@@ -1,0 +1,81 @@
+{
+ "_requete": {
+  "demarche_id": "D16FR-0020",
+  "scenario": "en_ligne",
+  "region": "5",
+  "params": {
+   "taux_usage": 0.4,
+   "frequence_jours": 30,
+   "nb_relais": 20,
+   "nb_deplacements": 2,
+   "tarif_km": 0.8,
+   "valeur_heure": 15
+  }
+ },
+ "avant": {
+  "temps_min": 288.7,
+  "cout_dh": 159.4
+ },
+ "apres": {
+  "temps_min": 181.2,
+  "cout_dh": 99.6
+ },
+ "gain": {
+  "heures": 89573,
+  "dh": 2988212,
+  "population_concernee": 2525801
+ },
+ "delai_attente_jours": 0,
+ "carte_avant": [
+  {
+   "code": "50910101",
+   "valeur": 162.6
+  },
+  {
+   "code": "50910107",
+   "valeur": 166.0
+  },
+  {
+   "code": "50910113",
+   "valeur": 398.6
+  },
+  {
+   "code": "50910103",
+   "valeur": 319.1
+  },
+  {
+   "code": "50910303",
+   "valeur": 279.2
+  }
+ ],
+ "carte_apres": [
+  {
+   "code": "50910101",
+   "valeur": 105.5
+  },
+  {
+   "code": "50910107",
+   "valeur": 107.6
+  },
+  {
+   "code": "50910113",
+   "valeur": 247.1
+  },
+  {
+   "code": "50910103",
+   "valeur": 199.5
+  },
+  {
+   "code": "50910303",
+   "valeur": 175.5
+  }
+ ],
+ "etiquettes": {
+  "avant": "hypothese",
+  "apres": "hypothese",
+  "gain": "hypothese",
+  "delai_attente_jours": "hypothese"
+ },
+ "communes_desservies": [],
+ "dossiers_an": 50000
+}

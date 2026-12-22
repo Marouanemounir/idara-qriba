@@ -1,0 +1,44 @@
+[
+ {
+  "id": "D16FR-0020",
+  "nom": "Extrait du casier judiciaire",
+  "administration": "Ministère de l’interieur",
+  "type_guichet": "Tribunal",
+  "en_ligne": "non"
+ },
+ {
+  "id": "D16FR-0042",
+  "nom": "Renouvellement de la CNIE",
+  "administration": "La direction générale de la sûreté nationale",
+  "type_guichet": "Police — CNIE",
+  "en_ligne": "non"
+ },
+ {
+  "id": "D16FR-0013",
+  "nom": "Passeport biométrique (majeur)",
+  "administration": "Ministère de l’interieur",
+  "type_guichet": "Annexe administrative / caïdat",
+  "en_ligne": "non"
+ },
+ {
+  "id": "D16FR-0030",
+  "nom": "Certificat de résidence",
+  "administration": "Ministère de l’interieur",
+  "type_guichet": "Police",
+  "en_ligne": "non"
+ },
+ {
+  "id": "D16FR-0025",
+  "nom": "Légalisation de signature",
+  "administration": "Ministère de l’interieur",
+  "type_guichet": "Commune",
+  "en_ligne": "non"
+ },
+ {
+  "id": "D16FR-0073",
+  "nom": "Extrait d'acte de naissance",
+  "administration": "Ministère de l’interieur",
+  "type_guichet": "Commune — état civil",
+  "en_ligne": "partiel"
+ }
+]

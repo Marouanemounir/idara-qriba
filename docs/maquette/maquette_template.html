@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idara Qriba — maquette du tableau de bord</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F7F4; --ink:#14201C; --main:#0F5C4D; --main-10:#E3EEEA; --muted:#46554F; --soft:#66746F; --line:#DCE1DA; --card:#FFFFFF;
+  --c0:#F3D9A4; --c1:#E3A33B; --c2:#C0601A; --c3:#8E2F12; --gap:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,"Segoe UI",sans-serif}
+h1,h2,h3,.disp{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.01em;margin:0}
+a{color:inherit;text-decoration:none}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+b{font-weight:650}
+.sp{flex:1}
+
+/* reliability dots: one discreet marker per figure, full label on hover */
+.lb{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:5px;vertical-align:1px;flex:none}
+.lb.off{background:var(--main)}
+.lb.calc{background:#3D5A99}
+.lb.hyp{background:var(--c1)}
+.lb.ind{background:#A3ABA7}
+.lb.ex{background:transparent;border:2px dashed var(--c3);width:10px;height:10px}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:20px;height:64px;padding:0 24px;background:var(--card);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk";font-weight:700;font-size:19px;color:var(--main)}
+.brand i{width:32px;height:32px;border-radius:8px;background:var(--main);display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+nav{display:flex;gap:2px;height:100%}
+nav a{display:flex;align-items:center;padding:0 16px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent}
+nav a.on{color:var(--main);border-bottom-color:var(--main)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter;cursor:pointer;white-space:nowrap}
+.btn.primary{background:var(--main);border-color:var(--main);color:#fff}
+.btn.small{padding:0 14px}
+.banner{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:999px;border:2px dashed var(--c3);color:var(--c3);font-weight:700;font-size:13px;background:#FFF7EE}
+
+/* filters */
+.filters{display:flex;align-items:center;gap:12px;padding:12px 24px;border-bottom:1px solid var(--line)}
+.select{display:flex;flex-direction:column;justify-content:center;min-height:48px;min-width:200px;padding:4px 36px 4px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);position:relative}
+.select small{font-size:12px;font-weight:600;color:var(--soft)}
+.select span{font-weight:600}
+.select::after{content:"▾";position:absolute;right:12px;top:14px;color:var(--soft)}
+.scope{white-space:nowrap;font-size:14px;display:flex;align-items:center;gap:8px;padding:0 14px;min-height:48px;border-radius:8px;background:var(--main-10);color:var(--main);font-weight:600}
+.scope b{font-family:"Space Grotesk";font-size:17px}
+.keys{margin-left:auto;display:flex;gap:14px;font-size:13px;color:var(--muted)}
+.keys span{display:flex;align-items:center;gap:5px}
+.keys .lb{margin:0}
+
+/* layout */
+.screen{display:none}
+.screen.on{display:block}
+.page{padding:16px 24px 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.q{font-size:22px;margin:0 0 12px}
+.q small{display:block;font:500 14px Inter;color:var(--muted);margin-top:2px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-bottom:var(--gap)}
+.kpi{padding:14px 16px;min-height:118px}
+.kpi .lab{font-size:14px;font-weight:600;color:var(--muted);display:flex;align-items:center}
+.kpi .val{font-family:"Space Grotesk";font-size:34px;font-weight:700;line-height:1.15;margin-top:4px}
+.kpi .val small{font:500 16px Inter;color:var(--soft)}
+.kpi .sub{font-size:13.5px;color:var(--muted)}
+.kpi.accent{background:#FFF8EC;border-color:#F0D39E}
+.kpi.accent .val{color:var(--c3)}
+.delta{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:6px;font-size:13px;font-weight:700}
+.delta.up{background:#F8E3DA;color:var(--c3)}
+.delta.down{background:var(--main-10);color:var(--main)}
+.grid-map{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:var(--gap)}
+.maphead{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;font-weight:600;font-size:14px;color:var(--muted);border-right:1px solid var(--line);white-space:nowrap}
+.seg>:last-child,.seg>:last-child span{border-right:0}
+.seg span.on{background:var(--main);color:#fff}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;font-size:14px;font-weight:500;white-space:nowrap}
+.chk b{width:20px;height:20px;border-radius:4px;border:1.5px solid var(--main);display:grid;place-items:center;font-size:13px;color:#fff}
+.chk b.on{background:var(--main)}
+.mapbox{position:relative;height:452px}
+.mapbox svg{display:block;width:100%;height:100%}
+svg .c{stroke:#fff;stroke-width:.35}
+svg .h{fill:url(#hatch);stroke:var(--ink);stroke-width:.6;pointer-events:none}
+.nat svg .c{stroke-width:.15}
+.nat svg .h{fill:url(#hatchfine);stroke:var(--ink);stroke-width:.3}
+svg .sel{fill:none;stroke:var(--ink);stroke-width:3}
+svg .o{fill:#EEF0EC;stroke:#B6BEB9;stroke-width:.8}
+svg .o.sel{fill:var(--c2);stroke:var(--ink);stroke-width:2}
+svg .mk{fill:#fff;stroke:var(--main);stroke-width:2.5}
+.mlegend{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;width:236px}
+.mlegend h4{margin:0 0 6px;font-size:13px;display:flex;align-items:center}
+.mlegend .r{display:flex;align-items:center;gap:8px;margin:3px 0}
+.mlegend .r i{width:22px;height:14px;border-radius:3px;flex:none}
+.mlegend .hatch{background:repeating-linear-gradient(45deg,#fff 0 3px,#14201C 3px 4.5px);border:1px solid var(--ink)}
+.mnote{position:absolute;right:12px;bottom:12px;font-size:12.5px;color:var(--muted);background:rgba(255,255,255,.9);padding:4px 8px;border-radius:6px}
+.side{padding:14px 16px;display:flex;flex-direction:column}
+.side h2{font-size:18px}
+.side .meta{color:var(--muted);font-size:13.5px;margin:2px 0 10px}
+.li{display:grid;grid-template-columns:26px 1fr auto 70px;align-items:center;gap:8px;min-height:44px;padding:4px 6px;border-radius:8px}
+.li:hover{background:#F1F4F0}
+.li .rk{font-weight:700;color:var(--soft);text-align:center}
+.li .nm b{display:block;font-size:14.5px;line-height:1.2}
+.li .nm small{color:var(--soft);font-size:12.5px}
+.li .tm{font-weight:700;font-variant-numeric:tabular-nums;padding:3px 8px;border-radius:6px;background:var(--c);color:#fff;font-size:13.5px;white-space:nowrap}
+.li .tm.g{background:var(--main)}
+.li .pv{text-align:right;font-size:13px;color:var(--muted)}
+.lihead{display:grid;grid-template-columns:26px 1fr auto 70px;gap:8px;font-size:12px;color:var(--soft);font-weight:600;padding:0 6px 4px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.lihead span{display:flex;align-items:center}
+dl.facts{display:grid;grid-template-columns:1fr auto;gap:9px 10px;margin:0 0 12px}
+dl.facts dt{color:var(--muted);font-size:14px}
+dl.facts dd{margin:0;text-align:right;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:flex-end}
+.rule{height:1px;background:var(--line);margin:12px 0}
+.warn{display:flex;gap:10px;padding:10px 12px;border-radius:8px;background:#FFF4E5;border:1px solid #F0CF9A;font-size:13.5px;color:#5C3A05}
+
+/* ranking */
+table{border-collapse:collapse;width:100%}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap;background:#FAFBF9}
+th.sort::after{content:" ↕";color:#9AA6A1}
+th.sorted::after{content:" ↓";color:var(--main)}
+tr.alert td{background:#FDF3EE}
+tr.alert td:first-child{box-shadow:inset 4px 0 0 var(--c3)}
+td.rk{font-family:"Space Grotesk";font-size:18px;font-weight:700;color:var(--soft)}
+.al{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:13px;font-weight:600;color:var(--c3)}
+.al::before{content:"!";display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--c3);color:#fff;font-size:11px;font-weight:800}
+.stack{display:flex;height:12px;width:220px;border-radius:3px;overflow:hidden;background:#EEF0EC}
+.stack .f{background:var(--main)}
+.stack .h{background:var(--c2)}
+.stk{display:flex;gap:8px;align-items:baseline;margin-top:4px;font-size:13px;color:var(--muted)}
+.stk b{color:var(--ink);font-size:15px}
+.pill{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;font-weight:700;font-size:13px}
+.pill.non{background:#F8E3DA;color:var(--c3)}
+.pill.partiel{background:#FDF1DC;color:#7A4A06}
+.pill.oui{background:var(--main-10);color:var(--main)}
+.score{display:inline-block;width:64px;height:9px;border-radius:5px;background:#EDEFEA;margin-right:8px;vertical-align:middle;overflow:hidden}
+.score i{display:block;height:100%;background:var(--c3)}
+.tablehead{display:flex;align-items:center;gap:16px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.leg2{display:flex;gap:16px;align-items:center;font-size:13.5px;color:var(--muted)}
+.leg2 span{display:flex;align-items:center}
+.leg2 i{display:inline-block;width:14px;height:12px;border-radius:2px;margin-right:6px}
+
+/* simulator */
+.grid-sim{display:grid;grid-template-columns:390px minmax(0,1fr);gap:var(--gap)}
+.ctl{padding:16px 18px}
+.ctl h3{font-size:16px;margin:16px 0 4px}
+.ctl .seg{width:100%}
+.ctl .seg>*{flex:1;display:flex}
+.ctl .seg span{flex:1;padding:0 8px}
+.slider{margin:12px 0 4px}
+.slider .lab{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600}
+.slider .lab span{display:flex;align-items:center}
+.slider .lab b{font-family:"Space Grotesk";font-size:18px}
+.track{position:relative;height:40px;display:flex;align-items:center}
+.track::before{content:"";position:absolute;left:0;right:0;height:6px;border-radius:3px;background:#E4E8E2}
+.track i{position:absolute;left:0;height:6px;border-radius:3px;background:var(--main)}
+.track b{position:absolute;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#fff;border:3px solid var(--main);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.slider.key{padding:10px 12px;border-radius:8px;background:#FFF8EC;border:1px solid #F0D39E}
+.adv{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;font-weight:600;margin-top:12px}
+.adv small{font-weight:500;color:var(--soft)}
+.hero{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:var(--gap)}
+.hero .card{padding:14px 18px}
+.hero .main{background:var(--main);border-color:var(--main);color:#fff}
+.hero .main .big{font-family:"Space Grotesk";font-size:44px;font-weight:700;line-height:1.1}
+.hero .main .sub{font-size:15px;opacity:.95;display:flex;align-items:center}
+.hero .main .lb.ex{border-color:#fff}
+.hero .ab{font-size:13.5px;color:var(--muted);font-weight:600;display:flex;align-items:center}
+.hero .abv{display:flex;align-items:baseline;gap:10px;margin-top:4px}
+.hero .abv .o{font-family:"Space Grotesk";font-size:20px;color:var(--soft);text-decoration:line-through}
+.hero .abv .n{font-family:"Space Grotesk";font-size:28px;font-weight:700;color:var(--main)}
+.year{display:flex;gap:var(--gap);margin-top:var(--gap)}
+.year .card{flex:1;padding:12px 16px;display:flex;align-items:center;gap:14px}
+.year .val{font-family:"Space Grotesk";font-size:24px;font-weight:700}
+.year .lab{font-size:13.5px;color:var(--muted);display:flex;align-items:center}
+.simmap{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:var(--gap);margin-top:var(--gap)}
+.simmap .card{padding:10px 12px}
+.simmap h3{font-size:15px;margin:2px 2px 6px;display:flex;align-items:center}
+.simmap svg{display:block;width:100%;height:330px}
+.glegend{display:flex;gap:12px;font-size:12.5px;color:var(--muted);flex-wrap:wrap;margin-top:4px}
+.glegend i{display:inline-block;width:16px;height:11px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+
+/* fiche A4 */
+.a4wrap{display:flex;justify-content:center;gap:24px;padding:20px}
+.a4{width:794px;min-height:1123px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 24px rgba(20,32,28,.10);padding:40px 48px 28px;position:relative}
+.a4 .head{display:grid;grid-template-columns:1fr 300px;gap:20px;border-bottom:3px solid var(--main);padding-bottom:14px;margin-bottom:16px}
+.a4 h1{font-size:36px;color:var(--main);line-height:1.1}
+.a4 .ar{font-size:24px;font-family:"Segoe UI",Tahoma,sans-serif;color:var(--muted);margin-top:2px}
+.a4 .kick{font-size:12px;font-weight:700;color:var(--main);letter-spacing:.04em}
+.a4 .loc{font-size:14px;color:var(--muted);margin-top:6px}
+.a4 .minimap svg{width:300px;height:190px;display:block}
+.a4 .minimap small{display:block;text-align:center;font-size:12px;color:var(--soft)}
+.a4 .facts3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
+.a4 .fact{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.a4 .fact .val{font-family:"Space Grotesk";font-size:26px;font-weight:700}
+.a4 .fact .lab{font-size:13px;color:var(--muted);display:flex;align-items:center}
+.a4 h2{font-size:17px;margin:16px 0 8px;display:flex;align-items:center}
+.pb{display:grid;grid-template-columns:170px auto 1fr;align-items:center;gap:10px;margin:5px 0;font-size:14px}
+.pb i{display:block;height:16px;border-radius:3px}
+.callout2{padding:10px 14px;border-radius:8px;background:#FDF3EE;border-left:4px solid var(--c3);font-size:14.5px;margin:8px 0}
+.a4 table th,.a4 table td{padding:8px 8px;font-size:14px}
+.a4 ol{margin:0;padding-left:20px;font-size:14.5px}
+.a4 ol li{margin:5px 0}
+.a4 .src{margin-top:20px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.actions{display:flex;flex-direction:column;gap:12px;width:260px}
+
+/* data & reliability drawer */
+.dim{position:fixed;inset:0;background:rgba(20,32,28,.40);display:none}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:580px;background:#fff;box-shadow:-8px 0 24px rgba(20,32,28,.15);padding:20px 24px;overflow:auto;display:none}
+body.sources .dim,body.sources .drawer{display:block}
+.drawer h2{font-size:21px}
+.drawer table td,.drawer table th{padding:8px 6px;font-size:13.5px}
+.legendtags{display:grid;grid-template-columns:120px 1fr;gap:9px 12px;align-items:center;font-size:14px;margin:12px 0 16px}
+.legendtags span:nth-child(odd){display:flex;align-items:center;gap:6px;font-weight:700}
+.drawer td .lb{margin:0 4px 0 0}
+.drawer td:last-child{white-space:nowrap}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><pattern id="hatchfine" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3.2" stroke="#14201C" stroke-width=".7"/></pattern><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#14201C" stroke-width="1.6"/></pattern></defs></svg>
+
+<header class="top">
+  <div class="brand"><i>IQ</i>Idara Qriba</div>
+  <nav>
+    <a href="#carte" data-s="carte">Carte</a>
+    <a href="#classement" data-s="classement">Classement</a>
+    <a href="#simulateur" data-s="simulateur">Simulateur</a>
+    <a href="#fiche" data-s="fiche">Fiche commune</a>
+  </nav>
+  <div class="sp"></div>
+  <span class="banner">Temps et coûts : données d'exemple</span>
+  <a class="btn" href="#sources">Données et fiabilité</a>
+</header>
+
+<div class="filters" id="filters">
+  <div class="select"><small>Région</small><span id="f-reg">Toutes les régions</span></div>
+  <div class="select"><small>Province ou préfecture</small><span>Toutes</span></div>
+  <div class="select" style="min-width:280px"><small>Démarche</small><span>__DEM__</span></div>
+  <div class="scope" id="scope"></div>
+  <div class="keys"><span>__DOT_OFF__ officiel</span><span>__DOT_CALC__ calculé</span><span>__DOT_HYP__ hypothèse</span><span>__DOT_EX__ exemple</span></div>
+</div>
+
+<!-- ============ 1a. CARTE — vue nationale ============ -->
+<section class="screen" id="s-carte"><div class="page">
+  <h1 class="q">Où l'éloignement des guichets pèse-t-il le plus ?<small>Démarche : __DEM__ · tout le Maroc</small></h1>
+  <div class="kpis">__KPI_NAT__</div>
+  <div class="grid-map">
+    <div class="card">
+      <div class="maphead">
+        <div class="seg"><span class="on">Temps de trajet</span><span>Coût par dossier</span><span>Habitants à plus de 1 h</span></div>
+        <div class="sp"></div>
+        <span class="chk"><b class="on">✓</b>Prioritaires</span><span class="chk"><b>&nbsp;</b>Guichets</span><span class="chk"><b>&nbsp;</b>Population</span>
+      </div>
+      <div class="mapbox nat">
+        <svg viewBox="0 0 640 600" preserveAspectRatio="xMidYMid meet">__NAT_SVG__</svg>
+        <div class="mlegend"><h4>Trajet jusqu'au guichet (aller) __DOT_EX__</h4>
+          <div class="r"><i style="background:var(--c0)"></i>moins de 30 min</div>
+          <div class="r"><i style="background:var(--c1)"></i>30 min à 1 h</div>
+          <div class="r"><i style="background:var(--c2)"></i>1 h à 2 h</div>
+          <div class="r"><i style="background:var(--c3)"></i>plus de 2 h</div>
+          <div class="r"><i class="hatch"></i>commune prioritaire</div>
+        </div>
+        <div class="mnote">__N_MISSING__ communes non cartographiées (sans coordonnées)</div>
+      </div>
+    </div>
+    <aside class="card side">
+      <h2>Les 10 communes les plus éloignées</h2>
+      <div class="meta">Cliquez sur une commune pour ouvrir sa fiche</div>
+      <div class="lihead"><span>#</span><span>Commune</span><span>Trajet __DOT_EX__</span><span style="justify-content:flex-end">Pauvreté __DOT_OFF__</span></div>
+      __TOP_FAR_NAT__
+    </aside>
+  </div>
+</div></section>
+
+<!-- ============ 1b. CARTE — région filtrée, commune sélectionnée ============ -->
+<section class="screen" id="s-carte-region"><div class="page">
+  <h1 class="q">Où l'éloignement des guichets pèse-t-il le plus ?<small>Démarche : __DEM__ · région __REG__, comparée au Maroc</small></h1>
+  <div class="kpis">__KPI_REG__</div>
+  <div class="grid-map">
+    <div class="card">
+      <div class="maphead">
+        <div class="seg"><span class="on">Temps de trajet</span><span>Coût par dossier</span><span>Habitants à plus de 1 h</span></div>
+        <div class="sp"></div>
+        <span class="chk"><b class="on">✓</b>Prioritaires</span><span class="chk"><b>&nbsp;</b>Guichets</span><span class="chk"><b>&nbsp;</b>Population</span>
+      </div>
+      <div class="mapbox">
+        <svg viewBox="0 0 760 600" preserveAspectRatio="xMidYMid meet">__REG_SVG__</svg>
+        <div class="mlegend"><h4>Trajet jusqu'au guichet (aller) __DOT_EX__</h4>
+          <div class="r"><i style="background:var(--c0)"></i>moins de 30 min</div>
+          <div class="r"><i style="background:var(--c1)"></i>30 min à 1 h</div>
+          <div class="r"><i style="background:var(--c2)"></i>1 h à 2 h</div>
+          <div class="r"><i style="background:var(--c3)"></i>plus de 2 h</div>
+          <div class="r"><i class="hatch"></i>commune prioritaire</div>
+        </div>
+        <div class="mnote">Zoom automatique sur la région filtrée</div>
+      </div>
+    </div>
+    <aside class="card side">
+      <h2>__F_NOM__</h2>
+      <div class="meta">Province de __F_PROV__ · code HCP __F_CODE__</div>
+      <dl class="facts">
+        <dt>Trajet jusqu'au tribunal</dt><dd>__F_MIN__ __DOT_EX__</dd>
+        <dt>Coût réel d'un dossier</dt><dd>__F_COUT__ DH __DOT_EX__</dd>
+        <dt>Population 2024</dt><dd>__F_POP__ __DOT_OFF__</dd>
+        <dt>Pauvreté 2024</dt><dd>__F_PV24__ % __DOT_OFF__</dd>
+        <dt>Douars dispersés</dt><dd>__F_DISP__ % __DOT_CALC__</dd>
+      </dl>
+      <a class="btn primary" href="#fiche">Ouvrir la fiche de la commune</a>
+      <div class="rule"></div>
+      <div class="lihead"><span>#</span><span>Plus éloignées de la région</span><span>Trajet</span><span style="justify-content:flex-end">Pauvreté</span></div>
+      __TOP_FAR_REG__
+    </aside>
+  </div>
+</div></section>
+
+<!-- ============ 2. CLASSEMENT ============ -->
+<section class="screen" id="s-classement"><div class="page">
+  <h1 class="q">Quelles démarches mettre en ligne en premier ?<small>Tout le Maroc · moyennes pondérées par la population · triées par priorité</small></h1>
+  <div class="card">
+    <div class="tablehead">
+      <div class="leg2"><span><i style="background:var(--main)"></i>frais officiels __DOT_OFF__</span><span><i style="background:var(--c2)"></i>coût caché : transport et temps perdu __DOT_EX__</span></div>
+      <div class="sp"></div>
+      <a class="btn" href="#">Exporter CSV</a>
+    </div>
+    <table>
+      <thead><tr><th class="num">#</th><th>Démarche</th><th class="sort">Guichet</th><th class="sort">Coût réel d'un dossier</th><th class="num sort">Trajet médian</th><th class="sort">En ligne</th><th class="num sort">Habitants à plus de 1 h</th><th class="num sorted">Priorité</th><th></th></tr></thead>
+      <tbody>__RANKING__</tbody>
+    </table>
+    <div class="tablehead" style="border:0;font-size:13.5px;color:var(--muted)">Priorité = coût réel × habitants à plus de 1 h, réduite si la démarche est déjà partiellement en ligne. Statut en ligne, coûts et temps : exemples. Frais : liste officielle 2016, à vérifier sur Idarati 2025.</div>
+  </div>
+</div></section>
+
+<!-- ============ 3a. SIMULATEUR — en ligne ============ -->
+<section class="screen" id="s-simulateur"><div class="page">
+  <h1 class="q">Que gagne-t-on si cette démarche passe en ligne ?<small>__DEM__ · tout le Maroc</small></h1>
+  <div class="grid-sim">
+    <div class="card ctl">
+      <div class="seg"><span class="on">En ligne</span><a href="#simulateur-mobile"><span>Guichet mobile</span></a><span>Relais*</span></div>
+      <div style="font-size:12.5px;color:var(--soft);margin-top:6px">* Relais de proximité : simulation d'un service qui n'existe pas aujourd'hui.</div>
+      <div class="slider"><div class="lab"><span>Usagers qui passent en ligne __DOT_HYP__</span><b>__TAUX__ %</b></div><div class="track"><i style="width:40%"></i><b style="left:40%"></b></div></div>
+      <div class="slider key"><div class="lab"><span>Dossiers par an __DOT_HYP__</span><b>__DOSSIERS__</b></div><div class="track"><i style="width:35%"></i><b style="left:35%"></b></div>
+        <div style="font-size:13px;color:#5C3A05">Chiffre non publié : c'est lui qui fixe les gains annuels. À demander à l'ADD.</div></div>
+      <div class="adv">Hypothèses avancées <small>__ND__ trajets · __TKM__ DH/km · __VH__ DH/h · __VKMH__ km/h · attente __ATT__ min ▸</small></div>
+      <a class="btn" style="width:100%;margin-top:12px" href="#">Réinitialiser</a>
+    </div>
+    <div>
+      <div class="hero">
+        <div class="card main"><div class="sub">Gain par dossier __DOT_EX__</div><div class="big">− __SG_MIN__</div><div class="sub">soit − __SG_PCT__ % de temps · − __SG_DH__ DH</div></div>
+        <div class="card"><div class="ab">Temps par dossier __DOT_EX__</div><div class="abv"><span class="o">__SB_MIN__</span><span class="n">__SA_MIN__</span></div><div class="ab" style="font-weight:500">trajets aller-retour et attente</div></div>
+        <div class="card"><div class="ab">Coût par dossier __DOT_EX__</div><div class="abv"><span class="o">__SB_DH__ DH</span><span class="n">__SA_DH__ DH</span></div><div class="ab" style="font-weight:500">frais, transport et temps perdu</div></div>
+      </div>
+      <div class="year">
+        <div class="card"><div><div class="val">__GAIN_H__ h</div><div class="lab">gagnées par an __DOT_EX__</div></div></div>
+        <div class="card"><div><div class="val">__GAIN_DH__ DH</div><div class="lab">économisés par an __DOT_EX__</div></div></div>
+        <div class="card"><div style="font-size:13.5px;color:var(--muted)">Calculé pour <b>__DOSSIERS__ dossiers par an</b> (hypothèse) : changez ce volume pour voir son effet.</div></div>
+      </div>
+      <div class="simmap">
+        <div class="card"><h3>Gain de temps par dossier, par commune __DOT_EX__</h3><svg viewBox="0 0 520 440" preserveAspectRatio="xMidYMid meet">__GAIN_SVG__</svg>
+          <div class="glegend"><span><i style="background:#E3EEEA"></i>moins de 15 min</span><span><i style="background:#9CC7BA"></i>15 à 30 min</span><span><i style="background:#4E9483"></i>30 min à 1 h</span><span><i style="background:#0F5C4D"></i>plus de 1 h</span></div></div>
+        <div class="card"><h3>Les communes qui gagnent le plus</h3>__TOP_GAIN__</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ 3b. SIMULATEUR — guichet mobile ============ -->
+<section class="screen" id="s-simulateur-mobile"><div class="page">
+  <h1 class="q">Que gagne-t-on avec un guichet mobile ?<small>__DEM__ · un passage par mois dans les __MB_N__ communes prioritaires les plus éloignées</small></h1>
+  <div class="grid-sim">
+    <div class="card ctl">
+      <div class="seg"><a href="#simulateur"><span>En ligne</span></a><span class="on">Guichet mobile</span><span>Relais*</span></div>
+      <div style="font-size:12.5px;color:var(--soft);margin-top:6px">* Relais de proximité : simulation d'un service qui n'existe pas aujourd'hui.</div>
+      <div class="slider"><div class="lab"><span>Nombre de guichets mobiles __DOT_HYP__</span><b>__MB_N__</b></div><div class="track"><i style="width:30%"></i><b style="left:30%"></b></div></div>
+      <div class="slider key"><div class="lab"><span>Un passage tous les __DOT_HYP__</span><b>__FREQ__ jours</b></div><div class="track"><i style="width:50%"></i><b style="left:50%"></b></div>
+        <div style="font-size:13px;color:#5C3A05">Moins de passages = plus d'attente avant de pouvoir déposer.</div></div>
+      <div class="adv">Hypothèses avancées <small>__ND__ trajets · __TKM__ DH/km · __VH__ DH/h · attente __ATT__ min ▸</small></div>
+      <h3>Communes desservies</h3>
+      __MB_LIST__
+    </div>
+    <div>
+      <div class="hero">
+        <div class="card main"><div class="sub">Gain par dossier __DOT_EX__</div><div class="big">− __MB_G__</div><div class="sub">pour __MB_POP__ habitants concernés</div></div>
+        <div class="card"><div class="ab">Temps par dossier __DOT_EX__</div><div class="abv"><span class="o">__MB_B__</span><span class="n">__MB_A__</span></div><div class="ab" style="font-weight:500">trajets aller-retour et attente</div></div>
+        <div class="card" style="background:#FFF8EC;border-color:#F0D39E"><div class="ab" style="color:#7A4A06">Délai avant de pouvoir déposer __DOT_HYP__</div><div class="abv"><span class="n" style="color:var(--c3)">jusqu'à __FREQ__ jours</span></div><div class="ab" style="font-weight:500">__FREQ2__ jours en moyenne : le gain de trajet se paie en délai</div></div>
+      </div>
+      <div class="year">
+        <div class="card"><div><div class="val">__MB_B_DH__ → __MB_A_DH__ DH</div><div class="lab">coût par dossier __DOT_EX__</div></div></div>
+        <div class="card"><div class="lab">La mise en ligne supprime le délai ; le guichet mobile sert aussi ceux qui n'ont pas d'accès numérique.</div></div>
+      </div>
+      <div class="simmap">
+        <div class="card"><h3>Communes desservies par un guichet mobile __DOT_EX__</h3><svg viewBox="0 0 520 440" preserveAspectRatio="xMidYMid meet">__MOB_SVG__</svg></div>
+        <div class="card"><h3>Comment lire ce scénario</h3><div style="font-size:14px;color:var(--muted)"><p>Les communes sont choisies parmi les prioritaires : à plus de 1 h du guichet <b>et</b> parmi les 25 % les plus pauvres (seuil : __PVQ3__ % de pauvreté, chiffre officiel).</p><p>Les jours de passage, le trajet tombe à environ 15 min (hypothèse).</p></div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ 4. FICHE COMMUNE (A4) ============ -->
+<section class="screen" id="s-fiche">
+  <div class="a4wrap">
+    <div class="a4">
+      <div class="head">
+        <div>
+          <div class="kick">FICHE COMMUNE · IDARA QRIBA</div>
+          <h1>__F_NOM__</h1><div class="ar" dir="rtl" style="text-align:left">__F_AR__</div>
+          <div class="loc">Province de __F_PROV__ · Région __F_REG__ · code HCP __F_CODE__</div>
+        </div>
+        <div class="minimap"><svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMid meet">__FICHE_SVG__</svg><small>__F_NOM__ dans la province de __F_PROV__</small></div>
+      </div>
+      <div class="facts3">
+        <div class="fact"><div class="lab">Population 2024 __DOT_OFF__</div><div class="val">__F_POP__</div><div class="lab">__F_MEN__ ménages</div></div>
+        <div class="fact"><div class="lab">Pauvreté 2024 __DOT_OFF__</div><div class="val">__F_PV24__ %</div><div class="lab"><span>__F_RANK_TXT__</span>__DOT_CALC__</div></div>
+        <div class="fact"><div class="lab">Douars __DOT_OFF__</div><div class="val">__F_DOU__</div><div class="lab">dont __F_DISP__ % dispersés __DOT_CALC__</div></div>
+      </div>
+      <h2>Pauvreté : la commune comparée __DOT_OFF__</h2>
+      __F_BARS__
+      <div class="callout2">La pauvreté y est <b>__F_RATIO__ fois</b> plus élevée que la moyenne nationale (__PV_NAT__ %), malgré une forte baisse depuis 2014.</div>
+      <h2>Accès au guichet __DOT_EX__</h2>
+      <div class="facts3">
+        <div class="fact"><div class="lab">Guichet compétent le plus proche</div><div class="val" style="font-size:19px">Tribunal — __F_SEAT__</div><div class="lab">__F_KM__ km par la route</div></div>
+        <div class="fact"><div class="lab">Trajet aller</div><div class="val">__F_MIN__</div><div class="lab">médiane de la région : __F_MEDREG__</div></div>
+        <div class="fact"><div class="lab">Écart à la médiane</div><div class="val" style="color:var(--c3)">+ __F_ECART__</div><div class="lab">par trajet aller</div></div>
+      </div>
+      <h2>Les 3 démarches qui coûtent le plus aux habitants __DOT_EX__</h2>
+      <table><thead><tr><th>Démarche</th><th>Guichet</th><th class="num">Trajet</th><th class="num">Coût réel</th><th class="num">Frais</th><th>En ligne</th></tr></thead><tbody>__F_DEM__</tbody></table>
+      <h2>Pistes</h2>
+      <ol><li>Inscrire la commune dans la tournée d'un <b>guichet mobile</b> mensuel (simulation à lancer).</li><li>Orienter les habitants vers <b>Watiqa</b> pour les extraits d'état civil.</li><li>Vérifier sur place les guichets absents du fichier de 2022.</li></ol>
+      <div class="src">Sources : HCP, RGPH 2024 (population légale) ; HCP, cartographie de la pauvreté multidimensionnelle, mai 2025 ; HCP, population et ménages par douars, oct. 2025 ; data.gov.ma, démarches administratives 2016 et Géoportail 2022 ; contours © contributeurs OpenStreetMap (ODbL). Trajets et coûts : valeurs d'exemple, API non branchée.</div>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="#">Exporter en PDF</a>
+      <a class="btn" href="#carte-region">Retour à la carte</a>
+      <a class="btn" href="#simulateur-mobile">Simuler un guichet mobile</a>
+      <div style="font-size:13px;color:var(--muted)">Format A4, prêt à imprimer pour une réunion avec la commune.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DONNÉES ET FIABILITÉ ============ -->
+<div class="dim"></div>
+<aside class="drawer">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2>Données et fiabilité</h2><a class="btn" href="#carte" aria-label="Fermer">✕</a></div>
+  <p style="color:var(--muted);font-size:14px">Chaque chiffre porte une pastille. Survolez-la pour lire son étiquette.</p>
+  <div class="legendtags">
+    <span>__DOT_OFF__ officiel</span><span>Publié tel quel par une administration (HCP, data.gov.ma).</span>
+    <span>__DOT_CALC__ calculé</span><span>Dérivé par nous d'une source officielle (ex. part de douars dispersés).</span>
+    <span>__DOT_HYP__ hypothèse</span><span>Valeur supposée, modifiable dans le simulateur, ou correspondance à valider.</span>
+    <span>__DOT_IND__ indisponible</span><span>Aucune donnée : la valeur n'est pas affichée.</span>
+    <span>__DOT_EX__ exemple</span><span>Valeur de démonstration tant que l'API n'est pas branchée.</span>
+  </div>
+  <table>
+    <thead><tr><th>Source</th><th>Date</th><th>Niveau</th><th>Étiquette</th></tr></thead>
+    <tbody>
+      <tr><td>Population légale, RGPH 2024 (HCP)</td><td>nov. 2024</td><td>Commune</td><td>__DOT_OFF__officiel</td></tr>
+      <tr><td>Pauvreté multidimensionnelle (HCP)</td><td>mai 2025</td><td>Commune*</td><td>__DOT_OFF__officiel</td></tr>
+      <tr><td>Population et ménages par douars (HCP)</td><td>oct. 2025</td><td>Douar</td><td>__DOT_OFF__officiel</td></tr>
+      <tr><td>Démarches Idarati (data.gov.ma)</td><td>28 oct. 2025</td><td>Démarche</td><td>__DOT_OFF__officiel</td></tr>
+      <tr><td>Démarches administratives (data.gov.ma)</td><td>déc. 2016</td><td>Démarche</td><td>__DOT_OFF__officiel</td></tr>
+      <tr><td>Géoportail des administrations (data.gov.ma)</td><td>mai 2022</td><td>Point</td><td>__DOT_OFF__officiel</td></tr>
+      <tr><td>Demandes traitées sur Watiqa (data.gov.ma)</td><td>2024</td><td>Commune</td><td>__DOT_OFF__officiel</td></tr>
+      <tr><td>Contours des communes (OpenStreetMap)</td><td>20 déc. 2026</td><td>Commune</td><td>__DOT_CALC__calculé</td></tr>
+      <tr><td>Temps de trajet et coût par dossier</td><td>—</td><td>Commune</td><td>__DOT_EX__exemple</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:13px;color:var(--muted)">* Pour les grandes villes découpées en arrondissements, le taux de la commune est une moyenne des arrondissements pondérée par la population (calculé).</p>
+  <div class="warn"><b>i</b><span>Limites connues : __N_MISSING__ communes sans coordonnées, 11 correspondances de noms à valider, types de guichets provisoires, volumes par démarche non publiés.</span></div>
+</aside>
+
+<script>
+const SCOPES = {
+  national: '<b>Maroc</b> · __N_COM__ communes · __POP_NAT__ habitants',
+  region: '<b>__REG__</b> · __N_REG__ communes · __POP_REG__ hab.'
+};
+function show(){
+  const h = (location.hash || "#carte").slice(1);
+  const s = h === "sources" ? "carte" : h;
+  document.querySelectorAll(".screen").forEach(e => e.classList.toggle("on", e.id === "s-" + s));
+  const tab = s.split("-")[0];
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.dataset.s === tab));
+  document.body.classList.toggle("sources", h === "sources");
+  const regional = s === "carte-region";
+  document.getElementById("f-reg").textContent = regional ? "__REG__" : "Toutes les régions";
+  document.getElementById("scope").innerHTML = regional ? SCOPES.region : SCOPES.national;
+  document.getElementById("filters").style.display = s === "fiche" ? "none" : "";
+}
+addEventListener("hashchange", show); show();
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+﻿code,nom_fr_hcp,nom_ar_hcp,province,statut,candidat_osm,candidat_osm_ar,osm_id,score_nom,lat,lon
+15110505,Sebt Azzinate,سبت الزينات,Tanger-Assilah,non_apparie,Ez Zinat,الزينات,relation/2752821,58.8,35.632221,-5.793115
+15710301,Ain Lahsan,عين لحصن,Tétouan,non_apparie,Aïn Lahcen,عين لحسن,relation/2563431,77.8,35.562745,-5.569321
+15710301,Ain Lahsan,عين لحصن,Tétouan,non_apparie,Ez Zinate,زينة,relation/2480070,40.0,35.427886,-5.380513
+15710517,Dar Bni Karrich,دار بني قريش,Tétouan,non_apparie,Bni Karrich,بن قريش,relation/2533870,85.7,35.514696,-5.424241
+15710517,Dar Bni Karrich,دار بني قريش,Tétouan,non_apparie,Aïn Lahcen,عين لحسن,relation/2563431,28.6,35.562745,-5.569321
+10510707,Bni Bchir,بني ابشير,Al Hoceima,nom_fr_approche,Beni Bechir,بني بشير,relation/2507406,93.3,34.779177,-4.339424
+14051309,Ouannana,ونانة,Ouezzane,nom_fr_approche,Ounnana,أونانة,relation/2810046,92.3,34.665931,-5.358743
+24110307,Bsara,لبصارة,Oujda-Angad,non_apparie,Labsara,بسارأ,relation/2502035,83.3,34.679657,-2.219252
+23810515,Ihaddadene,إيحدادن,Nador,nom_fr_approche,Ihaddaden,حدادن,relation/2457862,94.7,35.198229,-2.986604
+25330911,Melg El Ouidane,ملك الويدان,Taourirt,nom_fr_approche,Melga el Ouidane,ملقى الويدان,relation/3551315,95.2,34.529022,-2.948054
+25330911,Melg El Ouidane,ملك الويدان,Taourirt,nom_fr_approche,Al Aïoun,العيون,relation/2527996,28.6,34.578225,-2.507416
+34510309,Irhzrane,إغزران,Sefrou,ambigu,Ighzrane,إغزران,relation/2816261,80.0,33.766671,-4.286804
+34510309,Irhzrane,إغزران,Sefrou,ambigu,Ahermoumou,هرمومو,relation/2816242,25.0,33.818216,-4.412189
+35610105,Ouad Amlil,واد امليل,Taza,nom_ar_approche,Oued Amlil,وادي أمليل,relation/2758247,87.5,34.185974,-4.261493
+42810111,Souk El Arbaa,سوق الأربعاء,Kénitra,non_apparie,Souk el Arbaa du Gharb,سوق الأربعاء الغرب,relation/2753078,70.0,34.676523,-5.992617
+42910309,El Ganzra,الكنزرة,Khémisset,non_apparie,El Kansera,القنصرة,relation/2808148,61.5,34.022213,-5.95122
+52551101,Dar Ould Zidouh,دار ولد زيدوح,Fquih Ben Salah,nom_fr_approche,Dar Oulad Zidouh,دار اولاد زيدوح,relation/2882508,95.7,32.340053,-6.898893
+61810105,Lbir Jdid,لبير الجديد,El Jadida,nom_fr_approche,Bir Jdid,البير الجديد,relation/2806138,93.3,33.374637,-7.997446
+64611325,Ras El Ain Chaouia,رأس العين الشاوية,Settat,non_apparie,Ras Al Aïn,رأس العين,relation/2879954,70.6,32.993296,-7.404942
+71610305,Lamzoudia,لمزوضية,Chichaoua,nom_ar_approche,Mzoudia,المزوضية,relation/2821122,85.7,31.627185,-8.595382
+91630723,Oued Essafa,واد الصفاء,Chtouka-Aït Baha,nom_ar_approche,Ouad Essafa,وادي الصفاء,relation/2832934,87.5,30.213592,-9.323653
+102610307,Ifrane Atlas Saghir,إفران أطلس الصغير,Guelmim,nom_ar_approche,Ifrane Atlas-Saghir ⵉⴼⵔⴰⵏ ⵏ ⴰⵟⵍⴰⵙ ⵎⵥⵥⵉⵏ أيفران الأطلس الصغير,أيفران الأطلس الصغير,relation/2885853,48.5,29.219723,-9.506537
