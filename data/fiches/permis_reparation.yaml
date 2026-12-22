@@ -1,0 +1,22 @@
+id: permis_reparation
+nom: {fr: "Permis de réparation (petits travaux)", ar: "رخصة الإصلاح"}
+court: {fr: "permis de réparation", ar: "رخصة الإصلاح"}
+brut: permis_reparation
+type_guichet: commune
+guichet: {fr: "Commune, guichet unique des autorisations d'urbanisme", ar: "الجماعة، الشباك الوحيد لرخص التعمير"}
+competence:
+  regle: meme_commune
+  etiquette: officiel
+  source: "Idarati : commune concernée, bureau d'ordre ou guichet unique"
+frais: {valeur: null, etiquette: officiel, detail: "200 à 500 DH, fixé par l'arrêté fiscal de la commune"}
+delai: {fr: "10 jours ouvrables", ar: "10 أيام مفتوحة"}
+nb_deplacements: 2
+pieces:
+  - "Si besoin, attestation des services de la culture : bâtiment non classé"
+  - "Titre de propriété, ou document donnant le droit de faire les travaux"
+  - "Demande signée (modèle n° 5 du décret 2.18.577)"
+mots_cles: ["permis de reparation", "permis de reparer", "autorisation de reparation", "rokhsat l islah", "rokhsat islah", "رخصة الإصلاح", "رخصة إصلاح", "رخصة الاصلاحات"]
+source:
+  nom: "Portail national Idarati (ministère de la Transition numérique)"
+  url: "https://www.idarati.ma/idarati-procedures/procedures/procedure/fe28dcab-0520-4fe7-9bcb-a477fcc479d0"
+  consulte_le: "2026-12-22"

@@ -1,0 +1,25 @@
+id: declaration_deces
+nom: {fr: "Déclaration de décès", ar: "تسجيل الوفاة"}
+court: {fr: "déclarer un décès", ar: "التصريح بالوفاة"}
+brut: declaration_deces
+type_guichet: commune
+guichet: {fr: "Commune du lieu du décès", ar: "الجماعة فين وقعت الوفاة"}
+competence:
+  regle: meme_commune
+  etiquette: officiel
+  source: "Idarati : commune dont dépend le lieu du décès"
+precision: {fr: "Je suppose que le décès a eu lieu dans la commune indiquée.", ar: "كنفترض أن الوفاة وقعات فهاد الجماعة."}
+frais: {valeur: 0, etiquette: officiel, detail: "gratuit"}
+delai: {fr: "immédiat", ar: "فالحين"}
+nb_deplacements: 1
+pieces:
+  - "Livret de famille ou livret d'état civil du père ou du défunt ; à défaut, références ou ancienne copie de l'acte de naissance"
+  - "Constat de décès d'un médecin ou infirmier de la santé publique ; à défaut, de l'autorité compétente"
+  - "Copie de la CNIE du défunt s'il en avait une, ou pièce d'identité pour un étranger"
+  - "Copie de l'acte de naissance de l'épouse ou des épouses, s'il y en a"
+  - "Acte de mariage, ou preuve ou jugement de mariage"
+mots_cles: ["declaration de deces", "declarer un deces", "declarer le deces", "declarer deces", "تسجيل الوفاة", "تسجيل وفاة", "التصريح بالوفاة", "تصريح بالوفاة"]
+source:
+  nom: "Portail national Idarati (ministère de la Transition numérique)"
+  url: "https://www.idarati.ma/idarati-procedures/procedures/procedure/9cc510a6-a243-46c1-b540-064c031a5266"
+  consulte_le: "2026-12-22"

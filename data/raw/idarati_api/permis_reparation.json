@@ -1,0 +1,94 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/fe28dcab-0520-4fe7-9bcb-a477fcc479d0",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/fe28dcab-0520-4fe7-9bcb-a477fcc479d0",
+ "telecharge_le": "2026-12-22T12:24:34+00:00",
+ "procedure": {
+  "id": "fe28dcab-0520-4fe7-9bcb-a477fcc479d0",
+  "locale": "ar",
+  "title": "رخصة الإصلاح",
+  "description": "قرار إداري صادر عن رئيس مجلس الجماعة ، تتجلى الغاية منه أساسا في :\n*القيام يأشغال الطفيفة على المباني، التي لا تستوجب الحصول على رخصة البناء؛\n* إصلاح البنايات القائمة والتي لا يترتب عنها تحويل الغرض المعد له المبنى أو إدخال تغييرات تنصب على العناصر المنصوص عليها في الأنظمة الجاري بها العمل؛\n* تنظيم عملية الإصلاح بشكل سليم وفقا للضوابط القانونية والتقنية المعمول بها في هذا المجال؛\n* الحفاظ على سلامة المباني والمواطنين.",
+  "price": "الرسم على عمليات البناء: من 200 درهم إلى 500 درهم، يحدد في القرار الجبائي للجماعة المعنية .",
+  "delay": "يسلم رئيس مجلس الجماعة الرخصة داخل أجل 10يوما مفتوحة يبتدئ من تاريخ إيداع ملف الطلب.",
+  "averageDelay": 10,
+  "receivingAdministrations": [
+   {
+    "id": "61ec1214-3bb6-4bc4-b548-afe2a2e9d061",
+    "locale": "ar",
+    "title": "* الجماعة المعنية / مكتب الضبط/ الشباك الوحيد لرخص التعمير؛"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "379b604b-573d-45bc-ba6d-418827e078c0",
+    "locale": "ar",
+    "title": "الجماعة"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": "e9bbe518-424b-4b62-85c0-afbc6860d836",
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": "www.rokhas.ma",
+  "thematicId": "91a152e6-14a1-4870-b422-91bf0b1a0f6c",
+  "hasComplementStep": false,
+  "delayFix": 14,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "9259f7fc-74fc-4aa4-bcd8-74ab001ac22d",
+   "locale": "ar",
+   "title": "الجماعات الترابية - الربط بشبكات الماء و التطهير و الكهرباء",
+   "proceduresCount": null
+  },
+  "isSvaActive": true,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "27eb43e9-91ab-451a-81fb-d7ca6a0de6ff",
+   "title": "شهادة إدارية مسلمة من طرف المصالح اللاممركزة للسلطة الحكومية المكلفة بالثقافة ، عند الاقتضاء، تثبت فيها أن البناية موضوع أشغال الإصلاح ليست موضوع تقييد أو ترتيب طبقا للقانون رقم            80- 22 المتعلق بالمحافظة على المباني التاريخية والمناظر والكتابات ",
+   "procedureId": "fe28dcab-0520-4fe7-9bcb-a477fcc479d0",
+   "subThematicId": "a92d0e90-e24b-4384-aca6-dfe10f8bb1ad",
+   "correlationId": "aced686b-9cfc-4cce-92ff-c494afbf4bf8",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "2aedc948-8364-42a8-8dd9-a0e924174d14",
+   "title": "كل وثيقة تثبت الملكية أو تخول لصاحب الشأن حق القيام بالإصلاح المزمع إنجازه",
+   "procedureId": "fe28dcab-0520-4fe7-9bcb-a477fcc479d0",
+   "subThematicId": "a92d0e90-e24b-4384-aca6-dfe10f8bb1ad",
+   "correlationId": "5ee5b028-1103-4dfd-ba1b-c86353964906",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "689716de-3de9-42e1-a42a-e7ff4c2b80bd",
+   "title": "طلب يحمل توقيع صاحب الشأن أو كل شخص تم انتدابه لهذا الغرض، وفق النموذج رقم 5 الملحق بالمرسوم رقم 2.18.577.",
+   "procedureId": "fe28dcab-0520-4fe7-9bcb-a477fcc479d0",
+   "subThematicId": "a92d0e90-e24b-4384-aca6-dfe10f8bb1ad",
+   "correlationId": "7287d988-0801-4509-b31d-0790c35c9f8e",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": null,
+   "durationInDays": 14
+  }
+ ]
+}

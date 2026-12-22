@@ -1,0 +1,21 @@
+id: amo_tadamon
+nom: {fr: "Inscription à l'AMO Tadamon", ar: "التسجيل فأمو تضامن"}
+court: {fr: "AMO Tadamon", ar: "أمو تضامن"}
+brut: amo_tadamon
+type_guichet: autorite_locale
+guichet: {fr: "Annexe administrative, caïdat ou pachalik de votre lieu de résidence", ar: "الملحقة الإدارية ولا القيادة ولا الباشوية ديال فين ساكن"}
+competence:
+  regle: meme_commune
+  etiquette: officiel
+  source: "Idarati : autorité locale compétente"
+precision: {fr: "Il faut remplir les conditions officielles, dont un indice socio-économique sous le seuil fixé.", ar: "خاصك تكون فيك الشروط الرسمية، منها المؤشر الاجتماعي والاقتصادي تحت العتبة."}
+frais: {valeur: 0, etiquette: officiel, detail: "gratuit"}
+delai: {fr: "non indiqué", ar: "ما مذكورش"}
+nb_deplacements: 2
+pieces:
+  - "Formulaire de demande d'inscription à l'AMO Tadamon"
+mots_cles: ["amo tadamon", "amotadamon", "amo", "tadamon", "ramed", "تضامن", "أمو تضامن", "امو تضامن", "راميد"]
+source:
+  nom: "Portail national Idarati (ministère de la Transition numérique)"
+  url: "https://www.idarati.ma/idarati-procedures/procedures/procedure/4421e78a-38ee-4383-b2be-49bfd3cac76e"
+  consulte_le: "2026-12-22"

@@ -1,0 +1,221 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/c2d6e436-d428-4958-beb9-a6f80d8f0ada",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/c2d6e436-d428-4958-beb9-a6f80d8f0ada",
+ "telecharge_le": "2026-12-22T12:24:36+00:00",
+ "procedure": {
+  "id": "c2d6e436-d428-4958-beb9-a6f80d8f0ada",
+  "locale": "ar",
+  "title": "تسجيل شخص ذاتي بالسجل التجاري",
+  "description": "التسجيل بالسجل التجاري وفق المقتضيات المنصوص عليها قانونا، لكون المشرع ووفق المادة 37 من مدونة التجارة جعل التسجيل بالسجل التجاري أمرا إلزاميا على جميع التجار الذاتيين أو اعتباريين مغاربة كانوا أو أجانب الذين يمارسون نشاطا تجاريا في تراب المملكة.\nفي إطار المراقبة التي يجريها كاتب الضبط للوثائق والمستندات المقدمة إليه-في غير الحالات التي يجب فيها قانونا الاحتفاظ بأصول الوثائق- يتعين على المرتفق الإدلاء بأصل الوثيقة ويتولى كاتب الضبط أمر نسخها وإرجاعها فورا إلى المعني بالأمر.\nوبالنسبة للتوقيع على التصاريح والعقود والوثائق الخاضعة لهذا الإجراء يجب أن يتم أمام كاتب الضبط الذي يشير بنفس الوثيقة  إلى اسم الموقع ورقم بطاقته الوطنية وصفته مع وضع طابع المحكمة وتوقيع كاتب الضبط.",
+  "price": "رسوم التسجيل بالسجل التجاري\n150 درهما",
+  "delay": "يومان",
+  "averageDelay": 2,
+  "receivingAdministrations": [
+   {
+    "id": "3becba61-4c8f-41ef-89ab-051a5117167c",
+    "locale": "ar",
+    "title": "المحكمة الابتداية"
+   },
+   {
+    "id": "e833cf39-5362-4cea-92c7-94b2e83affdb",
+    "locale": "ar",
+    "title": "المحكمة التجارية"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "3becba61-4c8f-41ef-89ab-051a5117167c",
+    "locale": "ar",
+    "title": "المحكمة الابتداية"
+   },
+   {
+    "id": "e833cf39-5362-4cea-92c7-94b2e83affdb",
+    "locale": "ar",
+    "title": "المحكمة التجارية"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "f098d7d4-2268-4f82-b23f-d742deb398c2",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "4c4f24a1-390f-4b48-a55a-1641152e4d57",
+   "locale": "ar",
+   "title": "وزارة العدل",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "a5758ef9-ec48-42da-bfd7-20c216b8fd61",
+   "title": "شهادة أصلية للتسجيل بالرسم المهني",
+   "procedureId": "c2d6e436-d428-4958-beb9-a6f80d8f0ada",
+   "subThematicId": "a1ae09b2-ec5c-41dc-b0b1-b0e619a2faf4",
+   "correlationId": "75dfdff6-2b3b-4238-b5ba-a44250a518e0",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "bc8d0ead-53e6-447a-b53d-356fa7ee031f",
+   "title": "صورة من بطاقة التعريف الوطنية بالنسبة للتاجر أو صورة لبطاقة التسجيل بالنسبة للأجانب المقيمين أو صورة لجواز السفر أو ما يقوم مقامه لإثبات الهوية بالنسبة للأجانب غير المقيمين.",
+   "procedureId": "c2d6e436-d428-4958-beb9-a6f80d8f0ada",
+   "subThematicId": "a1ae09b2-ec5c-41dc-b0b1-b0e619a2faf4",
+   "correlationId": "40cedc9c-bcd1-4338-bc3d-f629f7918583",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "f712eb74-7c7a-477d-913c-b2e65c8c1dbb",
+   "title": "الإذن المنصوص عليه في المادة 42 (4) من مدونة التجارة إذا تعلق الأمر بقاصر أو بوصي أو بمقدم يستغل أموال القاصر في التجارة",
+   "procedureId": "c2d6e436-d428-4958-beb9-a6f80d8f0ada",
+   "subThematicId": "a1ae09b2-ec5c-41dc-b0b1-b0e619a2faf4",
+   "correlationId": "81d245d7-e82f-449a-a2e6-3c7ce1ba44ba",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "f7216c31-1edc-4a1e-b255-34e26fc9d72f",
+   "title": "أصل الشهادة السلبية لا يتجاوز تاريخها 90 يوما في حالة اختيار شعار أو اسم تجاري",
+   "procedureId": "c2d6e436-d428-4958-beb9-a6f80d8f0ada",
+   "subThematicId": "a1ae09b2-ec5c-41dc-b0b1-b0e619a2faf4",
+   "correlationId": "384101ea-4cf8-49f2-9029-cb89c00f61e6",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  },
+  {
+   "id": "75801582-4b98-40de-b78c-62a529f0770a",
+   "title": "صورة من الإذن و /أو الدبلوم أو الشهادة اللازمة لمزاولة النشاط المشروع فيه عند الاقتضاء.",
+   "procedureId": "c2d6e436-d428-4958-beb9-a6f80d8f0ada",
+   "subThematicId": "a1ae09b2-ec5c-41dc-b0b1-b0e619a2faf4",
+   "correlationId": "ecfc3778-ab9d-4cdb-aa52-900e66ea087a",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 4
+  },
+  {
+   "id": "48ecf863-dc27-48eb-8c6d-b95d1eec84e3",
+   "title": "مستخرج للعقد المتضمن بيان نظام الزوجية بالنسبة للتجار الأجانب عند الاقتضاء.",
+   "procedureId": "c2d6e436-d428-4958-beb9-a6f80d8f0ada",
+   "subThematicId": "a1ae09b2-ec5c-41dc-b0b1-b0e619a2faf4",
+   "correlationId": "3054a079-e460-4974-9453-a9101df4db14",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 5
+  },
+  {
+   "id": "262c0a7c-3519-4f8d-a6d0-04f821624113",
+   "title": "إذن رئيس المحكمة المنصوص عليه في المادة 16 من مدونة التجارة إذا كان التاجر الأجنبي قاصرا بالنظر إلى القانون المغربي",
+   "procedureId": "c2d6e436-d428-4958-beb9-a6f80d8f0ada",
+   "subThematicId": "a1ae09b2-ec5c-41dc-b0b1-b0e619a2faf4",
+   "correlationId": "787afd20-ea47-4ded-97c7-2a8fe9ceef34",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 6
+  },
+  {
+   "id": "c37be8da-52d1-4bcd-92eb-89dd854f5cd4",
+   "title": "في حالة إنشاء أصل تجاري، نسخة من شهادة الملكية أو عقد الكراء أو عقد التوطين أو أي وثيقة أخرى تثبت تواجد المحل. في حالة التصريح بعنوان محل السكنى لمزاولة النشاط، يجب على الملزم الإدلاء بما يفيد إشعار مالك المحل عن نيته اتخاذ محل سكناه مقرا لمقاولته عند الا",
+   "procedureId": "c2d6e436-d428-4958-beb9-a6f80d8f0ada",
+   "subThematicId": "a1ae09b2-ec5c-41dc-b0b1-b0e619a2faf4",
+   "correlationId": "646e0fda-6789-4e48-9c47-58dc968aaa93",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 7
+  },
+  {
+   "id": "d14627b8-89b5-439c-9045-c6e205f6d2ed",
+   "title": "شهادة  تثبت التشطيب على المالك السابق أو التشطيب على الأصل التجاري في حالة تملك الأصل التجاري عن طريق الشراء أو القسمة أو المزاد أو الهبة أو الشياع",
+   "procedureId": "c2d6e436-d428-4958-beb9-a6f80d8f0ada",
+   "subThematicId": "a1ae09b2-ec5c-41dc-b0b1-b0e619a2faf4",
+   "correlationId": "1c97d439-8114-4875-a8f7-73b994a423fe",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 8
+  },
+  {
+   "id": "0ed45822-4121-45fa-9889-8467f35bdd5c",
+   "title": "التصريح نموذج 1 محرر   وموقع  من طرف الملزم أو وكيله المزود بوكالة كتابية",
+   "procedureId": "c2d6e436-d428-4958-beb9-a6f80d8f0ada",
+   "subThematicId": "a1ae09b2-ec5c-41dc-b0b1-b0e619a2faf4",
+   "correlationId": "a66dfd52-6a5c-4677-867d-d4deae0009c5",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 9
+  },
+  {
+   "id": "054020e0-3262-4a10-b855-ae176f2f9469",
+   "title": "وكالة كتابية في حالة التسجيل بواسطة وكيل(ملاحظة: يجب أن تكون الوكالة مسجلة بإدارة التسجيل)",
+   "procedureId": "c2d6e436-d428-4958-beb9-a6f80d8f0ada",
+   "subThematicId": "a1ae09b2-ec5c-41dc-b0b1-b0e619a2faf4",
+   "correlationId": "7652bcd2-0be3-42a8-b1f8-b0507e612cbd",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 10
+  },
+  {
+   "id": "9ec0e168-4481-40c7-83a3-8d14f5b5b462",
+   "title": "صورة من وثيقة إثبات الهوية للوكيل في حالة التسجيل بواسطة وكيل.",
+   "procedureId": "c2d6e436-d428-4958-beb9-a6f80d8f0ada",
+   "subThematicId": "a1ae09b2-ec5c-41dc-b0b1-b0e619a2faf4",
+   "correlationId": "d1426324-61e1-4f53-af6a-ee7531571a8b",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 11
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "يومان",
+   "durationInDays": 2
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+id: registre_commerce
+nom: {fr: "Inscription au registre du commerce (personne physique)", ar: "التسجيل فالسجل التجاري (شخص ذاتي)"}
+court: {fr: "registre du commerce", ar: "السجل التجاري"}
+brut: registre_commerce
+type_guichet: tribunal
+guichet: {fr: "Tribunal de première instance (ou tribunal de commerce s'il existe) dont dépend le commerce", ar: "المحكمة الابتدائية (ولا المحكمة التجارية إلا كانت) اللي تابع ليها المحل"}
+competence:
+  regle: ressort
+  etiquette: hypothèse
+  source: "Idarati : tribunal de première instance ou tribunal de commerce ; décret 2.23.665, tableau 1 (ressort de chaque commune)"
+precision: {fr: "Certaines villes ont un tribunal de commerce : demandez au tribunal lequel traite votre dossier.", ar: "شي مدن فيها محكمة تجارية: سول المحكمة شكون اللي مكلف بالملف ديالك."}
+frais: {valeur: 150, etiquette: officiel, detail: "droits d'inscription"}
+delai: {fr: "2 jours", ar: "يومين"}
+nb_deplacements: 2
+pieces:
+  - "Original de l'attestation d'inscription à la taxe professionnelle"
+  - "Copie de la CNIE (ou titre de séjour, ou passeport)"
+  - "Mineur ou tuteur : autorisation prévue par le code de commerce"
+  - "Original du certificat négatif de moins de 90 jours, si vous choisissez une enseigne"
+  - "Si besoin : autorisation ou diplôme exigé pour l'activité"
+  - "Commerçant étranger : extrait du contrat de mariage, si besoin"
+  - "Commerçant étranger mineur : autorisation du président du tribunal"
+  - "Preuve du local : titre de propriété, bail ou domiciliation ; à domicile, preuve que le propriétaire est informé"
+  - "En cas de rachat du fonds : preuve de radiation de l'ancien propriétaire"
+  - "Déclaration modèle 1 signée"
+  - "Si vous passez par un mandataire : procuration écrite enregistrée"
+  - "Pièce d'identité du mandataire"
+mots_cles: ["registre de commerce", "registre du commerce", "registre commerce", "sijil tijari", "السجل التجاري", "سجل تجاري", "ريجيستر كوميرس"]
+source:
+  nom: "Portail national Idarati (ministère de la Transition numérique)"
+  url: "https://www.idarati.ma/idarati-procedures/procedures/procedure/c2d6e436-d428-4958-beb9-a6f80d8f0ada"
+  consulte_le: "2026-12-22"

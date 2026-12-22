@@ -1,0 +1,107 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/1a09de22-86ae-4e94-8948-768365f3de09",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/1a09de22-86ae-4e94-8948-768365f3de09",
+ "telecharge_le": "2026-12-22T12:24:35+00:00",
+ "procedure": {
+  "id": "1a09de22-86ae-4e94-8948-768365f3de09",
+  "locale": "ar",
+  "title": " شهادة إدارية للولادة",
+  "description": " تسلم وزارة الداخلية هذه الشهادة لفائدة المغاربة المقيمين بالمغرب أو بالخارج والأجانب المقيمين بالمغرب بغاية تعزيز التصريح بالولادة في غياب شهادة طبية مسلمة من الطبيب المولد أو المولدة الشرعية خارج الأجل القانوني للتصريح",
+  "price": "بالمجان",
+  "delay": "5 أيام",
+  "averageDelay": 5,
+  "receivingAdministrations": [
+   {
+    "id": "a7d27488-5342-4bc6-a89a-f26ec4d4e914",
+    "locale": "ar",
+    "title": "السلطة المحلية المختصة (مصلحة الشواهد الإدارية بالملحقة الإدارية أو القيادة أو الباشوية)"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "a7d27488-5342-4bc6-a89a-f26ec4d4e914",
+    "locale": "ar",
+    "title": "السلطة المحلية المختصة (مصلحة الشواهد الإدارية بالملحقة الإدارية أو القيادة أو الباشوية)"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "27f734c1-797d-400c-98bf-853bf6205b5c",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "bf1d714a-d73a-4b9d-ac9c-04b5bee7ed2b",
+   "locale": "ar",
+   "title": "وزارة الداخلية - مديرية الإدارة الترابية",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "b01303e4-5256-4e10-86ed-b4bf77bf3095",
+   "title": "نسخة من عقد الزواح",
+   "procedureId": "1a09de22-86ae-4e94-8948-768365f3de09",
+   "subThematicId": "b95afb21-ff83-40ec-add0-da2fed49369f",
+   "correlationId": "37ba6376-cf38-4437-8944-939312c868a6",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "bdd21048-defc-4679-bd08-0a3312ec9da1",
+   "title": "نسخة من البطاقة الوطنية للتعريف الإلكترونية للأب والأم",
+   "procedureId": "1a09de22-86ae-4e94-8948-768365f3de09",
+   "subThematicId": "b95afb21-ff83-40ec-add0-da2fed49369f",
+   "correlationId": "99eb599b-74fa-4224-897a-610ade5c2eb2",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "b2c9904a-cf31-4bc9-b4b5-2104f8ac6f96",
+   "title": "تصريح بالشرف من طرف أب المولود أو نائبه",
+   "procedureId": "1a09de22-86ae-4e94-8948-768365f3de09",
+   "subThematicId": "b95afb21-ff83-40ec-add0-da2fed49369f",
+   "correlationId": "0b133b6c-8d54-4697-be96-9bcbead94f0f",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "1a99fdd3-2258-49b7-8405-647c83f151d4",
+   "title": "التزام القابلة التي أشرفت على عملية الولادة (التقليدية)",
+   "procedureId": "1a09de22-86ae-4e94-8948-768365f3de09",
+   "subThematicId": "b95afb21-ff83-40ec-add0-da2fed49369f",
+   "correlationId": "ccfc4661-e8bb-47df-8ee7-485a52792355",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "5 أيام",
+   "durationInDays": 5
+  }
+ ]
+}

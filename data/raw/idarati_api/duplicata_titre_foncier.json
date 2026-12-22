@@ -1,0 +1,81 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/72bbc0dc-bb6c-4be4-8e0d-41eccadcceaa",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/72bbc0dc-bb6c-4be4-8e0d-41eccadcceaa",
+ "telecharge_le": "2026-12-22T12:25:13+00:00",
+ "procedure": {
+  "id": "72bbc0dc-bb6c-4be4-8e0d-41eccadcceaa",
+  "locale": "ar",
+  "title": "طلب نظير الرسم العقاري",
+  "description": "تسلم النظير",
+  "price": "بالمجان",
+  "delay": "ثلاثة أيام",
+  "averageDelay": 3,
+  "receivingAdministrations": [
+   {
+    "id": "f529201c-2c7c-4283-8524-77b6f7ed1949",
+    "locale": "ar",
+    "title": "المصالح الخارجية للوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "f529201c-2c7c-4283-8524-77b6f7ed1949",
+    "locale": "ar",
+    "title": "المصالح الخارجية للوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "48636eaa-a9ac-4e35-9bd3-ea6b78702626",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "8f838af5-66fb-401d-8556-ce70e24096fb",
+   "locale": "ar",
+   "title": "الوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "b9c4642b-e579-49de-bfca-268d144b6e0f",
+   "title": "طلب نظير الرسم العقاري يتضمن لزوما المرجع العقاري",
+   "procedureId": "72bbc0dc-bb6c-4be4-8e0d-41eccadcceaa",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "641d4577-e7eb-478c-aacb-d145bbe4ec96",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "387534f5-b263-490b-9a88-db006c764428",
+   "title": "صورة شمسية لبطاقة التعريف بالهوية",
+   "procedureId": "72bbc0dc-bb6c-4be4-8e0d-41eccadcceaa",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "c94d9c83-4161-4039-b5e9-6c38b5217d39",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "ثلاثة أيام",
+   "durationInDays": 3
+  }
+ ]
+}

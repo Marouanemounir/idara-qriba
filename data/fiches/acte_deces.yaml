@@ -1,5 +1,6 @@
 id: acte_deces
 nom: {fr: "Extrait ou copie d'acte de décès", ar: "نسخة من رسم الوفاة"}
+court: {fr: "acte de décès", ar: "رسم الوفاة"}
 brut: acte_deces
 type_guichet: commune
 guichet: {fr: "Bureau d'état civil de la commune qui détient l'acte", ar: "مكتب الحالة المدنية ديال الجماعة اللي فيها الرسم"}
@@ -14,8 +15,8 @@ nb_deplacements: 1
 pieces:
   - "Ancienne copie de l'acte de décès, ou références de l'acte"
 mots_cles: ["acte de deces", "extrait de deces", "extrait d'acte de deces", "certificat de deces", "acte deces", "3a9d lwafat", "chahadat lwafat", "رسم الوفاة", "شهادة الوفاة", "عقد الوفاة"]
-exclure: [declarer, declaration, "تصريح"]
-exclure_message: {fr: "Je connais la copie d'un acte de décès, pas la déclaration d'un décès.", ar: "كنعرف غير النسخة ديال رسم الوفاة، ماشي التصريح بالوفاة."}
+variantes:
+  - {mots: [declarer, declaration, "تصريح", "التصريح"], vers: [declaration_deces]}
 source:
   nom: "Portail national Idarati (ministère de la Transition numérique)"
   url: "https://www.idarati.ma/idarati-procedures/procedures/procedure/62b8342e-570e-4d74-b180-7c830793d97f"

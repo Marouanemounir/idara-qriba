@@ -1,0 +1,117 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/3d7d203a-733e-439f-9d21-b9c9995e07b0",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/3d7d203a-733e-439f-9d21-b9c9995e07b0",
+ "telecharge_le": "2026-12-22T12:24:35+00:00",
+ "procedure": {
+  "id": "3d7d203a-733e-439f-9d21-b9c9995e07b0",
+  "locale": "ar",
+  "title": "رخصة دفن جثـة إذا وقعت الوفاة داخـل المنـزل أو بإحدى المؤسسات الصحية التابعة للقطاع العام أو الخاص",
+  "description": " دفن الميت",
+  "price": "بالمجان",
+  "delay": "في يومه",
+  "averageDelay": 1,
+  "receivingAdministrations": [
+   {
+    "id": "6886f1aa-59ea-408d-a40a-8965a861d3d4",
+    "locale": "ar",
+    "title": "الجماعة (مكتب حفظ الصحة أو مكتب الحالة المدنية في حالة عدم وجوده )."
+   },
+   {
+    "id": "cadcf1ad-ccf0-4ae5-8ffe-a0c1633b6b9b",
+    "locale": "ar",
+    "title": "السلطة المحلية في حالة عدم وجود المكتب الجماعي لحفظ الصحة"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "b2715f36-8c38-4336-a4c0-da704ae42391",
+    "locale": "ar",
+    "title": "السلطة المحلية"
+   },
+   {
+    "id": "379b604b-573d-45bc-ba6d-418827e078c0",
+    "locale": "ar",
+    "title": "الجماعة"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "27f734c1-797d-400c-98bf-853bf6205b5c",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "925069a9-37d9-428c-9024-29c9b29e13c2",
+   "locale": "ar",
+   "title": "الجماعة",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "16290800-f5ee-4982-8d89-25251439cf92",
+   "title": "اذن بالدفن مسلم من النيابة العامة في حالة وجود مانع طبي-شرعي للدفن ( الوفيات غير العادية )",
+   "procedureId": "3d7d203a-733e-439f-9d21-b9c9995e07b0",
+   "subThematicId": "6a9952be-49e4-402f-847b-c64a0b71a82f",
+   "correlationId": "93a5218e-f132-4a3c-82df-4c4970c15ad7",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "0ffccea0-5ebe-4478-ab98-b106fa4c9229",
+   "title": "وثيقة تثبت هوية المصرح (ة) وقرابته بالهالك (ة) وعنوان الاتصال و رقم هاتفي  وإذا تعلق الأمر بأجنبي، الإدلاء بوثيقة تثبت هوية الممثل القانوني. وترخيص من طرف المصالح القنصلية لبلد الانتماء للهالك (ة)  أو وكيل الملك",
+   "procedureId": "3d7d203a-733e-439f-9d21-b9c9995e07b0",
+   "subThematicId": "6a9952be-49e4-402f-847b-c64a0b71a82f",
+   "correlationId": "f3207568-6552-4aaf-a1ee-0b95c08b0e1d",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "20dabbeb-958e-4f22-86ca-b2ea29729505",
+   "title": "وثيقة للتعريف خاصة بالهالك (ة)  وفي حال انعدامها إشهاد بهوية الهالك (ة)",
+   "procedureId": "3d7d203a-733e-439f-9d21-b9c9995e07b0",
+   "subThematicId": "6a9952be-49e4-402f-847b-c64a0b71a82f",
+   "correlationId": "6a9a0972-230a-4635-b18d-4ee180aa7bc3",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "e2cea2ca-4ffd-45e2-8977-c1bbde0a5af4",
+   "title": "شهادة معاينة الوفاة",
+   "procedureId": "3d7d203a-733e-439f-9d21-b9c9995e07b0",
+   "subThematicId": "6a9952be-49e4-402f-847b-c64a0b71a82f",
+   "correlationId": "2f78f3ec-19d0-403c-a9fd-48701fdea6ec",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "في يومه",
+   "durationInDays": 1
+  }
+ ]
+}

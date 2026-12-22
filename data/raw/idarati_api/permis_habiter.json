@@ -1,0 +1,94 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/a9b06ee6-1231-4a97-87a8-2099fd5fe352",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/a9b06ee6-1231-4a97-87a8-2099fd5fe352",
+ "telecharge_le": "2026-12-22T12:24:35+00:00",
+ "procedure": {
+  "id": "a9b06ee6-1231-4a97-87a8-2099fd5fe352",
+  "locale": "ar",
+  "title": "رخــصـــــة الســكــن و شــهـــــادة المطـــابـــقــــــة",
+  "description": "* رخصة السكن: وثيقة تمكن الإدارة من التأكد من أن أشغال بناء مخصص للسكن قد تمت في احترام تام للقواعد والشروط المنصوص عليها في رخصة البناء.\n* شهادة المطابقة:  وثيقة تمكن الإدارة من التأكد من أن أشغال بناء مخصص لغرض آخر غير السكن (حرفي أو تجاري أو صناعي خاص بالصناعة التقليدية ……..) قد تمت في احترام للقواعد والشروط المنصوص عليها في رخصة البناء.\n تهدف رخصة السكن و شهادة المطابقة إلى التأكد من أن تموضع البنايات و الأغراض المخصصة لها وطبيعتها ومنظرها الخارجي و أحجامها وتهيئة جوانبها قد تم كما هو منصوص عليه في رخصة البناء المسلمة، كما  تمكن صاحب الطلب من استغلال محله.",
+  "price": "أجرة عن خدمات تحدد في القرار الجبائي للجماعة المعنية ",
+  "delay": "يسلم رئيس مجلس الجماعة الرخصة داخل أجل 12 يوما مفتوحة نبتدئ من تاريخ إيداع ملف الطلب .",
+  "averageDelay": 12,
+  "receivingAdministrations": [
+   {
+    "id": "61ec1214-3bb6-4bc4-b548-afe2a2e9d061",
+    "locale": "ar",
+    "title": "* الجماعة المعنية / مكتب الضبط/ الشباك الوحيد لرخص التعمير؛"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "379b604b-573d-45bc-ba6d-418827e078c0",
+    "locale": "ar",
+    "title": "الجماعة"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": "e9bbe518-424b-4b62-85c0-afbc6860d836",
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": "www.rokhas.ma",
+  "thematicId": "91a152e6-14a1-4870-b422-91bf0b1a0f6c",
+  "hasComplementStep": false,
+  "delayFix": 16,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "9259f7fc-74fc-4aa4-bcd8-74ab001ac22d",
+   "locale": "ar",
+   "title": "الجماعات الترابية - الربط بشبكات الماء و التطهير و الكهرباء",
+   "proceduresCount": null
+  },
+  "isSvaActive": true,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "b0331519-8ac0-4eb7-ad79-52084c656488",
+   "title": "طلب بمثابة تصريح بانتهاء الأشغال موجه إلى رئيس مجلس الجماعة",
+   "procedureId": "a9b06ee6-1231-4a97-87a8-2099fd5fe352",
+   "subThematicId": "a92d0e90-e24b-4384-aca6-dfe10f8bb1ad",
+   "correlationId": "0be783cb-0264-4540-a7e3-6aa6cb28be28",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "27b3be92-1d83-4de0-919a-88ed850088e3",
+   "title": "شهادة المهندس المعماري عند توليه إدارة أشغال البناء.",
+   "procedureId": "a9b06ee6-1231-4a97-87a8-2099fd5fe352",
+   "subThematicId": "a92d0e90-e24b-4384-aca6-dfe10f8bb1ad",
+   "correlationId": "791f0563-e357-4253-8319-6788be329715",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "e56fcb1a-f3c1-4ecf-81b5-cf51b38f3373",
+   "title": "شهادة مطابقة الأشغال",
+   "procedureId": "a9b06ee6-1231-4a97-87a8-2099fd5fe352",
+   "subThematicId": "a92d0e90-e24b-4384-aca6-dfe10f8bb1ad",
+   "correlationId": "b992ba3e-a606-4119-aaff-9378a47d410c",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": null,
+   "durationInDays": 16
+  }
+ ]
+}

@@ -1,0 +1,703 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/aa17c88b-f2f5-4527-80bd-3435ecef383b",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/aa17c88b-f2f5-4527-80bd-3435ecef383b",
+ "telecharge_le": "2026-12-22T12:25:13+00:00",
+ "procedure": {
+  "id": "aa17c88b-f2f5-4527-80bd-3435ecef383b",
+  "locale": "ar",
+  "title": "نظير شهادة التسجيل",
+  "description": "الحصول على نظير شهادة تسجيل المركبة في حالة ضياعها أو سرقتها",
+  "price": "يتم احتساب المبلغ حسب الحالات بحيث تؤدى الواجبات المفروضة لفائدة ‏إدارة الضرائب + الرسوم المفروضة لفائدة ‏الوكالة الوطنية للسلامة ‏الطرقية (300 درهم) وذلك وفقا للحالات المنصوص ‏عليها بالمادة 252 من المدونة العامة للضرائب وبالمادة 2 من المرسوم ‏رقم 2.19.971",
+  "delay": "‏60 يوما ",
+  "averageDelay": 60,
+  "receivingAdministrations": [
+   {
+    "id": "35855d5a-7aa4-4b9e-acc7-9811acf87665",
+    "locale": "ar",
+    "title": "المصالح الإقليمية للسلامة الطرقية"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "35855d5a-7aa4-4b9e-acc7-9811acf87665",
+    "locale": "ar",
+    "title": "المصالح الإقليمية للسلامة الطرقية"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "f3df9503-d376-4eee-be44-0d2efc9e9007",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "b577f06f-504c-4e5d-9274-ed2bc2cf1a7c",
+   "locale": "ar",
+   "title": "الوكالة الوطنية للسلامة الطرقية",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "f0f31a7a-4108-4abe-9e40-98e8dff8bf72",
+   "title": "تصريح بالضياع أو بالسرقة ‏",
+   "procedureId": "aa17c88b-f2f5-4527-80bd-3435ecef383b",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "c73640dd-59e8-4e4a-8245-aee23f9a2861",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "ce059076-418b-4036-84b4-aa9a519b6455",
+   "title": "طلب محرر على النموذجين ‏BI‏ أو ‏BII",
+   "procedureId": "aa17c88b-f2f5-4527-80bd-3435ecef383b",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "d84d1a2e-7f46-4465-8203-d3d622ac04a8",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "755bfd41-43fd-4ed5-9130-414b17e71215",
+   "title": "الوثائق التي تثبت مكان إقامة ‏صاحب الطلب بالنسبة للأشخاص الذاتيين",
+   "procedureId": "aa17c88b-f2f5-4527-80bd-3435ecef383b",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "eee4c70c-fbf5-47b1-a48e-2caa8c28ba76",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "9b3e38cc-4fa4-4c1a-aa1a-21499309ba03",
+   "title": "نسخة من البطاقة الوطنية للتعريف سارية الصلاحية شريطة تقديم أصل البطاقة ‏الوطنية عند إيداع الطلب. ويجب أن يكون العنوان يدخل ضمن الاختصاص  الترابي  للمصلحة الإقليمية/العمالاتية ‏للسلامة الطرقية؛",
+   "procedureId": "aa17c88b-f2f5-4527-80bd-3435ecef383b",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "5f6dbc0c-0541-453f-a97c-77696c53c685",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  },
+  {
+   "id": "12bc03c7-b19b-4aae-b8ac-32a41cda18b0",
+   "title": "• اذا كان الأمر يتعلق بشريكين أو أكثر يجب الإدلاء بنسخ من البطاقة الوطنية للتعريف سارية الصلاحية لكل واحد ‏منهم، شريطة تقديم أصل البطاقة الوطنية للشريك المكلف بإيداع الطلب.ويجب أن يكون عنوان أحد الشركاء يدخل ‏ضمن الاختصاصالترابي  للمصلحة الإقليمية/العمالا",
+   "procedureId": "aa17c88b-f2f5-4527-80bd-3435ecef383b",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "81208013-2b73-4fdf-8d54-138f06438959",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 4
+  },
+  {
+   "id": "f8ac0371-3a39-4472-a57c-e770e34d6888",
+   "title": "الوثائق التي تثبت مكان إقامة ‏صاحب الطلب بالنسبة للأشخاص المعنويين",
+   "procedureId": "aa17c88b-f2f5-4527-80bd-3435ecef383b",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "f96adf9b-f62c-47c1-8c01-c756e53e0073",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 5
+  },
+  {
+   "id": "ffb52b0e-06f7-4b0c-8c3d-a4b86c7230e8",
+   "title": "أصل شهادة القيد في السجل التجاري، ويجب أن يكون عنوان مقر الشركة ضمن ‏الاختصاص الترابي للمصلحة الإقليمية/العمالاتية للسلامة الطرقية التي تم إيداع الطلب بها",
+   "procedureId": "aa17c88b-f2f5-4527-80bd-3435ecef383b",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "c70651f4-7d28-46cc-a9b2-7588448c23ba",
+   "linkedProcedures": [
+    {
+     "id": "3d890672-654d-44e6-b5c0-480f8a02f41c",
+     "locale": "ar",
+     "title": "تسجيل شركة التوصية بالأسهم بالسجل التجاري",
+     "description": "التسجيل بالسجل التجاري وفق المقتضيات المنصوص عليها قانونا، لكون المشرع ووفق المادة 37 من مدونة التجارة جعل التسجيل بالسجل التجاري أمرا إلزاميا على جميع التجار الذاتيين والاعتباريين مغاربة كانوا أو أجانب الذين يمارسون نشاطا تجاريا في تراب المملكة.\nهذا بالإضافة إلى أن  الشخصية المعنوية للشركات لا تكتسب إلا منذ تاريخ التسجيل في السجل التجاري ـــ مع الأخذ بعين الاعتبار أن شركات المحاصة لا تسجل بالسجل التجاري ولا تتمتع بالشخصية المعنويةـــ\nفي إطار المراقبة التي يجريها كاتب الضبط للوثائق والمستندات المقدمة إليه-في غير الحالات التي يجب فيها قانونا الاحتفاظ بأصول الوثائق- يتعين على المرتفق الإدلاء بأصل الوثيقة ويتولى كاتب الضبط أمر نسخها وإرجاعها فورا إلى المعني بالأمر.\nوبالنسبة للتوقيع على التصاريح والعقود والوثائق الخاضعة لهذا الإجراء يجب أن يتم أمام كاتب الضبط الذي يشير بنفس الوثيقة  إلى اسم الموقع ورقم بطاقته الوطنية وصفته مع وضع طابع المحكمة وتوقيع كاتب الضبط",
+     "price": "رسوم التسجيل بالسجل التجاري\n200درهما عن الإيداع, \n150 درهما عن التقييد",
+     "delay": "(2) يومان",
+     "averageDelay": 2,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "904339a7-0824-4dd9-9f83-ecb2d420752a",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "f098d7d4-2268-4f82-b23f-d742deb398c2",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "4c4f24a1-390f-4b48-a55a-1641152e4d57",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    },
+    {
+     "id": "c2d6e436-d428-4958-beb9-a6f80d8f0ada",
+     "locale": "ar",
+     "title": "تسجيل شخص ذاتي بالسجل التجاري",
+     "description": "التسجيل بالسجل التجاري وفق المقتضيات المنصوص عليها قانونا، لكون المشرع ووفق المادة 37 من مدونة التجارة جعل التسجيل بالسجل التجاري أمرا إلزاميا على جميع التجار الذاتيين أو اعتباريين مغاربة كانوا أو أجانب الذين يمارسون نشاطا تجاريا في تراب المملكة.\nفي إطار المراقبة التي يجريها كاتب الضبط للوثائق والمستندات المقدمة إليه-في غير الحالات التي يجب فيها قانونا الاحتفاظ بأصول الوثائق- يتعين على المرتفق الإدلاء بأصل الوثيقة ويتولى كاتب الضبط أمر نسخها وإرجاعها فورا إلى المعني بالأمر.\nوبالنسبة للتوقيع على التصاريح والعقود والوثائق الخاضعة لهذا الإجراء يجب أن يتم أمام كاتب الضبط الذي يشير بنفس الوثيقة  إلى اسم الموقع ورقم بطاقته الوطنية وصفته مع وضع طابع المحكمة وتوقيع كاتب الضبط.",
+     "price": "رسوم التسجيل بالسجل التجاري\n150 درهما",
+     "delay": "يومان",
+     "averageDelay": 2,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "a1ae09b2-ec5c-41dc-b0b1-b0e619a2faf4",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "f098d7d4-2268-4f82-b23f-d742deb398c2",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "4c4f24a1-390f-4b48-a55a-1641152e4d57",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    },
+    {
+     "id": "56b1fa37-5282-4e60-b554-5ebffba2d383",
+     "locale": "ar",
+     "title": "تسجيل المسير الحر بالسجل التجاري\" حالة المسير الحر غير المسجل بالسجل التجاري\"",
+     "description": "التسجيل بالسجل التجاري وفق المقتضيات المنصوص عليها قانونا، لكون المسير يكتسب صفة تاجر ويخضع لجميع الالتزامات التي تخولها هذه الصفة وخاصة مقتضيات  المادة 37 من مدونة التجارة التي جعلت التسجيل بالسجل التجاري أمرا إلزاميا على جميع التجار الذاتيين أو اعتباريين مغاربة كانوا أو أجانب الذين يمارسون نشاطا تجاريا في تراب المملكة.\nويجب على المكري إما أن يطلب شطب اسمه من السجل التجاري وإما أن يغير تقييده الشخصي بالتنصيص صراحة على وضع الأصل التجاري في التسيير الحر طبقا لما هو منصوص عليه في المادة 153 من مدونة التجارة.\nوفي إطار المراقبة التي يجريها كاتب الضبط للوثائق والمستندات المقدمة إليه-في غير الحالات التي يجب فيها قانونا الاحتفاظ بأصول الوثائق- يتعين على المرتفق الإدلاء بأصل الوثيقة ويتولى كاتب الضبط أمر نسخها وإرجاعها فورا إلى المعني بالأمر.\nوبالنسبة للتوقيع على التصاريح والعقود والوثائق الخاضعة لهذا الإجراء يجب أن يتم أمام كاتب الضبط الذي يشير بنفس الوثيقة  إلى اسم الموقع ورقم بطاقته الوطنية وصفته مع وضع طابع المحكمة وتوقيع كاتب الضبط.",
+     "price": "رسوم التسجيل بالسجل التجاري : 150 درهما",
+     "delay": "(2) يومان",
+     "averageDelay": 2,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "904339a7-0824-4dd9-9f83-ecb2d420752a",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "f098d7d4-2268-4f82-b23f-d742deb398c2",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "4c4f24a1-390f-4b48-a55a-1641152e4d57",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    },
+    {
+     "id": "5728c07c-721a-4a27-8d1c-51ad86c2c58a",
+     "locale": "ar",
+     "title": "تسجيل شركة التوصية البسيطة بالسجل التجاري",
+     "description": "التسجيل بالسجل التجاري وفق المقتضيات المنصوص عليها قانونا، لكون المشرع ووفق المادة 37 من مدونة التجارة جعل التسجيل بالسجل التجاري أمرا إلزاميا على جميع التجار الذاتيين والاعتباريين مغاربة كانوا أو أجانب الذين يمارسون نشاطا تجاريا في تراب المملكة.\nهذا بالإضافة إلى أن  الشخصية الاعتبارية للشركات لا تكتسب إلا منذ تاريخ التسجيل في السجل التجاري ـــ مع الأخذ بعين الاعتبار أن شركات المحاصة لا تسجل بالسجل التجاري ولا تتمتع بالشخصية الاعتبارية ـــ\nفي إطار المراقبة التي يجريها كاتب الضبط للوثائق والمستندات المقدمة إليه-في غير الحالات التي يجب فيها قانونا الاحتفاظ بأصول الوثائق- يتعين على المرتفق الإدلاء بأصل الوثيقة ويتولى كاتب الضبط أمر نسخها وإرجاعها فورا إلى المعني بالأمر.\nوبالنسبة للتوقيع على التصاريح والعقود والوثائق الخاضعة لهذا الإجراء يجب أن يتم أمام كاتب الضبط الذي يشير بنفس الوثيقة  إلى اسم الموقع ورقم بطاقته الوطنية وصفته مع وضع طابع المحكمة وتوقيع كاتب الضبط",
+     "price": "رسوم التسجيل بالسجل التجاري\n150 درهما عن التقييد\n200 درهما عن الإيداع",
+     "delay": "(2) يومان",
+     "averageDelay": 2,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "a1ae09b2-ec5c-41dc-b0b1-b0e619a2faf4",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "f098d7d4-2268-4f82-b23f-d742deb398c2",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "4c4f24a1-390f-4b48-a55a-1641152e4d57",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    },
+    {
+     "id": "03791f31-38d2-4d4f-859a-c11759301a05",
+     "locale": "ar",
+     "title": "تسجيل المجموعات ذات النفع الاقتصادي بالسجل التجاري",
+     "description": "التسجيل بالسجل التجاري وفق المقتضيات المنصوص عليها قانونا، لكون المشرع ووفق المادة 37 من مدونة التجارة ألزم المجموعات ذات النفع الاقتصادي بالتسجيل بالسجل التجاري.\nهذا بالإضافة إلى أن الشخصية الاعتبارية للمجموعات ذات النفع الاقتصادي لا تكتسب إلا منذ تاريخ التسجيل في السجل التجاري وفق ما نصت عليه المادة 4 من القانون رقم 09.31..\nوفي إطار المراقبة التي يجريها كاتب الضبط للوثائق والمستندات المقدمة إليه-في غير الحالات التي يجب فيها قانونا الاحتفاظ بأصول الوثائق- يتعين على المرتفق الإدلاء بأصل الوثيقة ويتولى كاتب الضبط أمر نسخها وإرجاعها فورا إلى المعني بالأمر.\nوبالنسبة للتوقيع على التصاريح والعقود والوثائق الخاضعة لهذا الإجراء يجب أن يتم أمام كاتب الضبط الذي يشير بنفس الوثيقة  إلى اسم الموقع ورقم بطاقته الوطنية وصفته مع وضع طابع المحكمة وتوقيع كاتب الضبط",
+     "price": " 200 درهما عن الإيداع\n 150 درهما عن التقييد\n",
+     "delay": "يومان",
+     "averageDelay": 2,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "a1ae09b2-ec5c-41dc-b0b1-b0e619a2faf4",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "f098d7d4-2268-4f82-b23f-d742deb398c2",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "4c4f24a1-390f-4b48-a55a-1641152e4d57",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    },
+    {
+     "id": "6272522d-fe59-42de-8956-5fcb3089456a",
+     "locale": "ar",
+     "title": "تسجيل شركة ذات المسؤولية المحدودة بالسجل التجاري",
+     "description": "التسجيل بالسجل التجاري وفق المقتضيات المنصوص عليها قانونا، لكون المشرع ووفق المادة 37 من مدونة التجارة جعل التسجيل بالسجل التجاري أمرا إلزاميا على جميع التجار الذاتيين والاعتباريين مغاربة كانوا أو أجانب الذين يمارسون نشاطا تجاريا في تراب المملكة.\nهذا بالإضافة إلى أن  الشخصية الاعتبارية للشركات لا تكتسب إلا منذ تاريخ التسجيل في السجل التجاري ـــ مع الأخذ بعين الاعتبار أن شركات المحاصة لا تسجل بالسجل التجاري ولا تتمتع بالشخصية الاعتبارية-\nوفي إطار المراقبة التي يجريها كاتب الضبط للوثائق والمستندات المقدمة إليه-في غير الحالات التي يجب فيها قانونا الاحتفاظ بأصول الوثائق- يتعين على المرتفق الإدلاء بأصل الوثيقة ويتولى كاتب الضبط أمر نسخها وإرجاعها فورا إلى المعني بالأمر.\nوبالنسبة للتوقيع على التصاريح والعقود والوثائق الخاضعة لهذا الإجراء يجب أن يتم أمام كاتب الضبط الذي يشير بنفس الوثيقة  إلى اسم الموقع ورقم بطاقته الوطنية وصفته مع وضع طابع المحكمة وتوقيع كاتب الضبط",
+     "price": "رسوم التسجيل بالسجل التجاري :\n200درهما عن الإيداع\n150 درهما عن التقييد",
+     "delay": "(2) يومان",
+     "averageDelay": 2,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "a1ae09b2-ec5c-41dc-b0b1-b0e619a2faf4",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "f098d7d4-2268-4f82-b23f-d742deb398c2",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "4c4f24a1-390f-4b48-a55a-1641152e4d57",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    },
+    {
+     "id": "e8f919ca-dc44-4297-9b15-8556e4ab2325",
+     "locale": "ar",
+     "title": "تسجيل شركة مساهمة بالسجل التجاري",
+     "description": "تطبيقا لمقتضيات المادة 50 من مدونة التجارة \" يجب أن يكون كل تغيير أو تعديل يتعلق بالبيانات الواجب تقييدها بالسجل التجاري طبقا للمواد من 42 إلى 48 محل طلب تقييد من أجل التعديل.\nعند تقديم حصص عينية، يجب إيداع تقرير مراقب أو  مراقبي  الحصص بكتابة الضبط، رهن إشارة المساهمين المحتملين خمسة أيام على الأقل قبل توقيع النظام الأساسي من طرفهم، وذلك تطبيقا لمقتضيات المادة 26 من قانون شركات المساهمة.\nوفي إطار المراقبة التي يجريها كاتب الضبط للوثائق والمستندات المقدمة إليه-في غير الحالات التي يجب فيها قانونا الاحتفاظ بأصول الوثائق- يتعين على المرتفق الإدلاء بأصل الوثيقة ويتولى كاتب الضبط أمر نسخها وإرجاعها فورا إلى المعني بالأمر.\nوبالنسبة للتوقيع على التصاريح والعقود والوثائق الخاضعة لهذا الإجراء يجب أن يتم أمام كاتب الضبط الذي يشير بنفس الوثيقة  إلى اسم الموقع ورقم بطاقته الوطنية وصفته مع وضع طابع المحكمة وتوقيع كاتب الضبط",
+     "price": "رسوم التسجيل بالسجل التجاري\n200درهما عن الإيداع\n 150 درهما عن التقييد",
+     "delay": "يومان",
+     "averageDelay": 2,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "a1ae09b2-ec5c-41dc-b0b1-b0e619a2faf4",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "f098d7d4-2268-4f82-b23f-d742deb398c2",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "4c4f24a1-390f-4b48-a55a-1641152e4d57",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    },
+    {
+     "id": "2ba8df99-2363-4537-8ee9-2251dbb6992d",
+     "locale": "ar",
+     "title": "تسجيل شركة التضامن بالسجل التجاري",
+     "description": "التسجيل بالسجل التجاري وفق المقتضيات المنصوص عليها قانونا، لكون المشرع ووفق المادة 37 من مدونة التجارة جعل التسجيل بالسجل التجاري أمرا إلزاميا على جميع التجار الذاتيين والاعتباريين مغاربة كانوا أو أجانب الذين يمارسون نشاطا تجاريا في تراب المملكة.\nهذا بالإضافة إلى أن  الشخصية الاعتبارية للشركات لا تكتسب إلا منذ تاريخ التسجيل في السجل التجاري ـــ مع الأخذ بعين الاعتبار أن شركات المحاصة لا تسجل بالسجل التجاري ولا تتمتع بالشخصية الاعتبارية ـــ\nوفي إطار المراقبة التي يجريها كاتب الضبط للوثائق والمستندات المقدمة إليه-في غير الحالات التي يجب فيها قانونا الاحتفاظ بأصول الوثائق- يتعين على المرتفق الإدلاء بأصل الوثيقة ويتولى كاتب الضبط أمر نسخها وإرجاعها فورا إلى المعني بالأمر.\nوبالنسبة للتوقيع على التصاريح والعقود والوثائق الخاضعة لهذا الإجراء يجب أن يتم أمام كاتب الضبط الذي يشير بنفس الوثيقة  إلى اسم الموقع ورقم بطاقته الوطنية وصفته مع وضع طابع المحكمة وتوقيع كاتب الضبط",
+     "price": "رسوم التسجيل بالسجل التجاري:350 درهما\n200 درهما عن الإيداع  \n150 درهما عن التقييد",
+     "delay": "يومان  ",
+     "averageDelay": 2,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "a1ae09b2-ec5c-41dc-b0b1-b0e619a2faf4",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "f098d7d4-2268-4f82-b23f-d742deb398c2",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "4c4f24a1-390f-4b48-a55a-1641152e4d57",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    }
+   ],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 6
+  },
+  {
+   "id": "052d2072-21ae-4177-90c7-7f57cfb2e6ad",
+   "title": "بالنسبة للأشخاص المعنويين غير المتوفرين على سجل تجاري (جمعيات تعاونيات، مجتمع مدني) ‏‎:‎‏ شهادة إدارية ‏تثبت عنوان مقر الشخص المعنوي وبنسخة القانون الأساسي أو محضر لآخر جمع للمجلس ‏الاداري",
+   "procedureId": "aa17c88b-f2f5-4527-80bd-3435ecef383b",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "ecb2b39e-f143-4edf-b899-afbe9ba70795",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 7
+  },
+  {
+   "id": "bc7fe86c-91bc-441e-be72-96404c9d6c0b",
+   "title": "بالنسبة للمغاربة المقيمين بالخارج والحاملين للبطاقة الوطنية للتعريف تحمل عنوانا بالخارج",
+   "procedureId": "aa17c88b-f2f5-4527-80bd-3435ecef383b",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "9131570e-b490-4dba-9624-bde8c3c12c9c",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 8
+  },
+  {
+   "id": "29bb169d-a269-4e0a-a85d-9afe91a78ae6",
+   "title": "شهادة السكنى ‏مسلمة من طرف السلطات المختصة‏",
+   "procedureId": "aa17c88b-f2f5-4527-80bd-3435ecef383b",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "be105544-e28d-4748-ba6d-362ef56b5cd4",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 9
+  },
+  {
+   "id": "db647e8c-8c46-462a-b093-c56ec56903d4",
+   "title": "نسخة من بطاقة الاقامة بالخارج أو من جواز السفر البيومتري المغربي ساريالصلاحية، ‏شريطة تقديم أصل بطاقة الإقامة أو جواز السفر المغربي عند إيداع الطلب",
+   "procedureId": "aa17c88b-f2f5-4527-80bd-3435ecef383b",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "0c81f5ad-bbc6-4baa-beec-30afcb2f1d1f",
+   "linkedProcedures": [
+    {
+     "id": "6d3690a5-b211-46b0-8af1-7edb75ccc21d",
+     "locale": "ar",
+     "title": "الحصول على جواز السفر البيومتري بالنسبة للأشخاص الراشدين (المغاربة المقيمون بالخارج)",
+     "description": "الحصول على جواز السفر البيومتري بالنسبة للأشخاص الراشدين (المغاربة المقيمون بالخارج)",
+     "price": "الرسوم القنصلية800 درهما\nتعرفة على الخدمات (SEGMA)60 درهما",
+     "delay": "15 يوما",
+     "averageDelay": 15,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "da07d580-7fb7-4fd8-b953-a5ba7e7a219b",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "35aeb784-b5e0-41c7-bd72-b042802dffcd",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "af21c1e1-efe2-47fe-9833-106bb0c364b8",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    }
+   ],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 10
+  },
+  {
+   "id": "0cefc9c6-a150-401f-856d-9c5f03064699",
+   "title": "بالنسبة للعسكريين الحاملين للبطاقة الوطنية للتعريف تحمل عنوان مقر العمل والمصرحين بعنوان إقامتهم ‏الشخصية ‏‎:‎",
+   "procedureId": "aa17c88b-f2f5-4527-80bd-3435ecef383b",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "6bb7f0fd-64b1-46fa-9065-56f583f8c930",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 11
+  },
+  {
+   "id": "fea72742-b2e1-4c60-9959-7955fb29c5d2",
+   "title": "نسخة من البطاقة الوطنية للتعريف الإلكترونية سارية الصلاحية، شريطة تقديم أصل البطاقة الوطنية عند إيداع ‏الطلب",
+   "procedureId": "aa17c88b-f2f5-4527-80bd-3435ecef383b",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "5657e207-6c54-49eb-9510-f776c84bac83",
+   "linkedProcedures": [
+    {
+     "id": "eb22a3f6-95fb-423f-8964-39c6bcedc13c",
+     "locale": "ar",
+     "title": "البطاقة الوطنية للتعريف الإلكترونية",
+     "description": "إثبات الهوية؛ قضاء المصالح الإدارية؛ إنجاز جواز السفر؛ الإدلاء بها لدى المؤسسات العمومية أو الخاصة عند الاقتضاء؛  ولوج بعض الخدمات عن بعد...",
+     "price": "واجبات التنبر: 75 درهم 50 درهما (بالنسبة للأطفال أقل من 12 سنة)",
+     "delay": "10 أيام بالنسبة للمواطنين المقيمين بالمغرب 30 يوما بالنسبة للمغاربة المقيمين بالخارج ",
+     "averageDelay": 30,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "d07c9231-446e-421e-9032-66539fcb6458",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "35aeb784-b5e0-41c7-bd72-b042802dffcd",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "c96fa715-c213-40ca-a7b8-1e2459c58a74",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    }
+   ],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 12
+  },
+  {
+   "id": "377d6281-b379-400e-935f-8cfc3012d31d",
+   "title": "شهادة السكنى مسلمة من طرف السلطة  المختصة",
+   "procedureId": "aa17c88b-f2f5-4527-80bd-3435ecef383b",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "f2bd2969-49db-498d-a6ff-13555f2a45be",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 13
+  },
+  {
+   "id": "528ab953-23de-4752-b6b9-915536c9883a",
+   "title": "شهادة الحضور بالهيئة مسلمة من طرف السلطة العسكرية",
+   "procedureId": "aa17c88b-f2f5-4527-80bd-3435ecef383b",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "38e3009d-d16f-477b-9985-051ce7728dcf",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 14
+  },
+  {
+   "id": "a9818a0a-6cc5-4e62-b36a-4e5798cedeac",
+   "title": "بالنسبة للأجانب المقيمين بالمغرب ‏‎:‎‏",
+   "procedureId": "aa17c88b-f2f5-4527-80bd-3435ecef383b",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "f88c0c5f-d18d-4284-bfaf-7589c0fdba4d",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 15
+  },
+  {
+   "id": "01f6af0f-2b65-4db3-bc62-3b1b38ccbbe1",
+   "title": "نسخة من شهادة التسجيل(بطاقة الإقامة بالمغرب) سارية الصلاحية شريطة ‏تقديم أصل بطاقة الإقامة عند إيداع الطلب، أولوصل إيداع  طلب هذه الشهادة مرفقا بشهادة الإقامة مسلمة من ‏طرف مصالح الأمن الوطني أو الدرك الملكي",
+   "procedureId": "aa17c88b-f2f5-4527-80bd-3435ecef383b",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "1c7a7d75-34ae-4203-8dcf-41426233e136",
+   "linkedProcedures": [
+    {
+     "id": "cb2a5a6a-4e41-49f2-868b-cd79e56afe17",
+     "locale": "ar",
+     "title": "بطاقة الإقامة للأجانب أو تجديدها",
+     "description": "تكوين ملف الحصول على بطاقة الإقامة أو تجديدها",
+     "price": "واجب التسجيل والتنبر100 درهم",
+     "delay": "30 يوما",
+     "averageDelay": 30,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "e324b293-c66a-4e3c-b62e-85d41d257f98",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "35aeb784-b5e0-41c7-bd72-b042802dffcd",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "f6f84cf0-9577-4584-9d94-219caec325ba",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    }
+   ],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 16
+  },
+  {
+   "id": "7816293a-ac94-425b-8c59-27fb315dcbd1",
+   "title": "وصل أداء الواجبات المنصوص عليها ‏في القوانين والأنظمة الجاري بها ‏العمل ‏",
+   "procedureId": "aa17c88b-f2f5-4527-80bd-3435ecef383b",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "7eb5daf6-61d8-444e-9b11-c114712bf8bc",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 17
+  },
+  {
+   "id": "c8d88272-9799-47b2-afb5-0099106be51e",
+   "title": "‏ الوثائق التي تثبت الاستعمال المهني ‏بالنسبة للمركبات التي يفوق وزنها ‏الجمالي المأذون به 3500 كلغ",
+   "procedureId": "aa17c88b-f2f5-4527-80bd-3435ecef383b",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "1b33d870-491b-4a57-b3b9-3b11eecd0916",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 18
+  },
+  {
+   "id": "d02061af-61ec-4722-9ae6-f240fd6251ea",
+   "title": "‌أ)‏ بالنسبة للمركبات التي يفوق وزنها الاجمالي المأذون به محملة 3500 كلغ والمخصصة لنقل البضائع لحساب الغير أو ‏للحساب الخاص(بما فيها  المقطورات ومركبات الاغاثة) أو المخصصة لكراء السيارات بدون سائق‎:‎‏ ‏",
+   "procedureId": "aa17c88b-f2f5-4527-80bd-3435ecef383b",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "75b63f61-1654-49c9-8ffc-ed016c0fb8a5",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 19
+  },
+  {
+   "id": "63cc4faa-f364-47fa-8f91-bd50c38447af",
+   "title": "ترخيص ‏لتسجيل المركبة مسلم من طرف المصالح المختصة لوزارة التجهيز والنقل واللوجيستيك والماء التابع لها مقر إقامة ‏مالك المركبة.",
+   "procedureId": "aa17c88b-f2f5-4527-80bd-3435ecef383b",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "8ffdebde-8dc1-4332-94b9-982bfbca8e3e",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 20
+  },
+  {
+   "id": "6292f6bf-ed9a-427d-a9b7-6b1f959e0980",
+   "title": "ب‌)‏ بالنسبة للمركبات المخصصة للنقل الجماعي للأشخاص  ‏‎:‎",
+   "procedureId": "aa17c88b-f2f5-4527-80bd-3435ecef383b",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "e6d58b11-05d4-4b1b-8b52-2f06684bf238",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 21
+  },
+  {
+   "id": "0d765f05-05eb-40fb-b76e-546a16947194",
+   "title": "‏-‏ بيان لجنة النقل بالنسبة للحافلات المخصصة للنقل العمومي (المسافرين، السياحي، المزدوج) مسلم ‏من طرف المصالح المختصة بوزارة التجهيز والنقل واللوجيستيك والماء؛",
+   "procedureId": "aa17c88b-f2f5-4527-80bd-3435ecef383b",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "5ee10757-cc13-4d8f-b318-7e2db019f7ee",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 22
+  },
+  {
+   "id": "0c840be3-2103-44cc-952e-fb8e9eab9032",
+   "title": "‏-‏ ترخيص لتسجيل المركبات المخصصة للنقل الحضريمسلم من طرف السلطات المحلية؛",
+   "procedureId": "aa17c88b-f2f5-4527-80bd-3435ecef383b",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "26d7a6cc-d39b-43f4-943b-a88f6600a58f",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 23
+  },
+  {
+   "id": "9bd2f935-2c68-4c41-afda-89cc81180f27",
+   "title": "‏-‏ ترخيص للتسجيل بالنسبة للمركبات المخصصة للنقل الخصوصي للأشخاص لحساب الغير أو للحساب ‏الخاص بما فيها النقل المدرسي مسلم من طرف المصالح المختصة بوزارة التجهيز والنقل واللوجيستيك ‏والماء.‏",
+   "procedureId": "aa17c88b-f2f5-4527-80bd-3435ecef383b",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "0bfc279d-429c-4fad-ba62-64ec9b135132",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 24
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "‏60 يوما ",
+   "durationInDays": 60
+  }
+ ]
+}

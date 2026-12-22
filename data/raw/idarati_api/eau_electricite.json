@@ -1,0 +1,803 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+ "telecharge_le": "2026-12-22T12:24:36+00:00",
+ "procedure": {
+  "id": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+  "locale": "ar",
+  "title": "التزود بالماء الصالح للشرب والكهرباء من التوتر المنخفض بناء على عقد إشتراك يبرم لدى مصلحة التوزيع",
+  "description": "التزود بالماء الصالح للشرب والكهرباء من التوتر المنخفض بناء على عقد إشتراك يبرم لدى مصلحة التوزيع",
+  "price": "التزود بالماء الصالح للشرب والكهرباء من التوتر المنخفض بناء على عقد إشتراك يبرم لدى مصلحة التوزيع:\n المبالغ تختلف حسب الموزع؛\n للإطلاع على التكاليف و عناصر الإحتساب  المرجو الرجوع إلى البوابة الألكترونية لموزعكم  : \n RADEEMA : www.radeema.ma \nRADEEF : www.radeef.ma \nRADEM :www.radem.ma \nRAK : www.rak.ma \nRADEEJ : www.radeej.ma \nRADEES : www.radees.ma \nRADEEL : www.radeel.ma \nRAMSA : www.ramsa.ma \nRADEEO : www.radeeo.ma \nRADEEC : www.radeec.ma \nRADEET : www.radeet.ma \nRADEETA : https://www.radee-ta.ma \nLYDEC : www.lydec.ma \nREDAL : www.redal.ma \nAMENDIS : www.amendis.ma\n الواجبات تختلف حسب الموزع وتشمل: \n• الذخيرة (إيداع الضمانة)؛\n•  تكاليف تفعيل الخدمة؛ \n•  تكاليف عقد الاشتراك؛\n• الضريبة على القيمة المضافة.",
+  "delay": "يومان (أيام العمل) (يضاف إلى هذه المدة أجل إنجاز الربط في حالة ربط جديد) ",
+  "averageDelay": 2,
+  "receivingAdministrations": [
+   {
+    "id": "fe51c313-e7b0-45e5-86d9-0afc23e04e8b",
+    "locale": "ar",
+    "title": "الوكالة المستقلة المتعددة الخدمات باكادير"
+   },
+   {
+    "id": "43b9fd60-9757-45e2-b669-e5467e3456d7",
+    "locale": "ar",
+    "title": "الوكالة المستقلة لتوزيع الماء و الكهرباء بمراكش"
+   },
+   {
+    "id": "7c02524e-9135-4a69-95d5-f94f03234447",
+    "locale": "ar",
+    "title": "الوكالة المستقلة الجماعية لتوزيع الماء والكهرباء والتطهير السائل بإقليمي الجديدة وسيدي بنور"
+   },
+   {
+    "id": "776dc9b2-d466-475d-8ae9-2b3131b849fd",
+    "locale": "ar",
+    "title": "الوكالة المستقلة الجماعية لتوزيع الماء والكهرباء بتادلة"
+   },
+   {
+    "id": "96f24f74-9b8a-4959-a163-c5e0fbf7c461",
+    "locale": "ar",
+    "title": "الوكالة المستقلة لتوزيع الماء والكهرباء والتطهير السائل للشاوية"
+   },
+   {
+    "id": "3e1d7b65-f274-4414-abac-ab1524afd5bb",
+    "locale": "ar",
+    "title": "الوكالة المستقلة الجماعية لتوزيع الماء والكهرباء بفاس"
+   },
+   {
+    "id": "9b51cfbe-dfc6-4a9c-8d67-90fd4e3724be",
+    "locale": "ar",
+    "title": "شركة ريضال: التدبير المفوض لمرافق التطهير السائل و توزيع الماء الصالح للشرب و الكهرباء بالرباط سلا"
+   },
+   {
+    "id": "ac39bc52-55ff-4bb8-b01f-73a5bee2b84d",
+    "locale": "ar",
+    "title": "شركة أمانديس تطوان: التدبير المفوض لمصالح التطهير السائل و توزيع الماء الصالح للشرب و الكهرباء بتطوان"
+   },
+   {
+    "id": "32e8a8ad-1ec2-461f-8839-e31b7e4ae751",
+    "locale": "ar",
+    "title": "الوكالة المستقلة لتوزيع الماء والكهرباء بتازة"
+   },
+   {
+    "id": "1cfc031c-bcca-477b-abef-c45e14fc4ed7",
+    "locale": "ar",
+    "title": "الوكالة المستقلة لتوزيع الماء و الكهرباء بمكناس"
+   },
+   {
+    "id": "7e1b9512-fe2e-4407-9567-38eb45d62a63",
+    "locale": "ar",
+    "title": "الوكالة المستقلة الجماعية لتوزيع الماء والكهرباء بإقليم آسفي"
+   },
+   {
+    "id": "cb5693a6-598d-4593-9c06-6a1a95b54775",
+    "locale": "ar",
+    "title": "شركة ليدك: التدبير المفوض لتوزيع الكهرباء و الماء و مرافق التطهير السائل للدار البيضاء الكبرى"
+   },
+   {
+    "id": "aeaa5750-04a8-475b-90b0-38384a684fba",
+    "locale": "ar",
+    "title": "شركة أمانديس طنجة: التدبير المفوض لمصالح التطهير السائل و توزيع الماء الصالح للشرب و الكهرباء بولاية طنجة"
+   },
+   {
+    "id": "b2b958a2-43d5-4b76-b79f-47c1703b8bb4",
+    "locale": "ar",
+    "title": "الوكالة المستقلة الجماعية لتوزيع الماء والكهرباء بوجدة"
+   },
+   {
+    "id": "50f88d44-e9a0-4bc3-9641-055001f6ea2f",
+    "locale": "ar",
+    "title": "الوكالة المستقلة لتوزيع الماء والكهرباء و التطهير السائل العرائش"
+   },
+   {
+    "id": "d1c843a4-b3e5-41c6-94b8-0bf27c83eca2",
+    "locale": "ar",
+    "title": "الوكالة المستقلة الجماعية لتوزيع الماء والكهرباء والتطهير السائل بإقليم القنيطرة"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "fe51c313-e7b0-45e5-86d9-0afc23e04e8b",
+    "locale": "ar",
+    "title": "الوكالة المستقلة المتعددة الخدمات باكادير"
+   },
+   {
+    "id": "43b9fd60-9757-45e2-b669-e5467e3456d7",
+    "locale": "ar",
+    "title": "الوكالة المستقلة لتوزيع الماء و الكهرباء بمراكش"
+   },
+   {
+    "id": "7c02524e-9135-4a69-95d5-f94f03234447",
+    "locale": "ar",
+    "title": "الوكالة المستقلة الجماعية لتوزيع الماء والكهرباء والتطهير السائل بإقليمي الجديدة وسيدي بنور"
+   },
+   {
+    "id": "776dc9b2-d466-475d-8ae9-2b3131b849fd",
+    "locale": "ar",
+    "title": "الوكالة المستقلة الجماعية لتوزيع الماء والكهرباء بتادلة"
+   },
+   {
+    "id": "96f24f74-9b8a-4959-a163-c5e0fbf7c461",
+    "locale": "ar",
+    "title": "الوكالة المستقلة لتوزيع الماء والكهرباء والتطهير السائل للشاوية"
+   },
+   {
+    "id": "3e1d7b65-f274-4414-abac-ab1524afd5bb",
+    "locale": "ar",
+    "title": "الوكالة المستقلة الجماعية لتوزيع الماء والكهرباء بفاس"
+   },
+   {
+    "id": "9b51cfbe-dfc6-4a9c-8d67-90fd4e3724be",
+    "locale": "ar",
+    "title": "شركة ريضال: التدبير المفوض لمرافق التطهير السائل و توزيع الماء الصالح للشرب و الكهرباء بالرباط سلا"
+   },
+   {
+    "id": "ac39bc52-55ff-4bb8-b01f-73a5bee2b84d",
+    "locale": "ar",
+    "title": "شركة أمانديس تطوان: التدبير المفوض لمصالح التطهير السائل و توزيع الماء الصالح للشرب و الكهرباء بتطوان"
+   },
+   {
+    "id": "32e8a8ad-1ec2-461f-8839-e31b7e4ae751",
+    "locale": "ar",
+    "title": "الوكالة المستقلة لتوزيع الماء والكهرباء بتازة"
+   },
+   {
+    "id": "1cfc031c-bcca-477b-abef-c45e14fc4ed7",
+    "locale": "ar",
+    "title": "الوكالة المستقلة لتوزيع الماء و الكهرباء بمكناس"
+   },
+   {
+    "id": "7e1b9512-fe2e-4407-9567-38eb45d62a63",
+    "locale": "ar",
+    "title": "الوكالة المستقلة الجماعية لتوزيع الماء والكهرباء بإقليم آسفي"
+   },
+   {
+    "id": "cb5693a6-598d-4593-9c06-6a1a95b54775",
+    "locale": "ar",
+    "title": "شركة ليدك: التدبير المفوض لتوزيع الكهرباء و الماء و مرافق التطهير السائل للدار البيضاء الكبرى"
+   },
+   {
+    "id": "aeaa5750-04a8-475b-90b0-38384a684fba",
+    "locale": "ar",
+    "title": "شركة أمانديس طنجة: التدبير المفوض لمصالح التطهير السائل و توزيع الماء الصالح للشرب و الكهرباء بولاية طنجة"
+   },
+   {
+    "id": "b2b958a2-43d5-4b76-b79f-47c1703b8bb4",
+    "locale": "ar",
+    "title": "الوكالة المستقلة الجماعية لتوزيع الماء والكهرباء بوجدة"
+   },
+   {
+    "id": "50f88d44-e9a0-4bc3-9641-055001f6ea2f",
+    "locale": "ar",
+    "title": "الوكالة المستقلة لتوزيع الماء والكهرباء و التطهير السائل العرائش"
+   },
+   {
+    "id": "d1c843a4-b3e5-41c6-94b8-0bf27c83eca2",
+    "locale": "ar",
+    "title": "الوكالة المستقلة الجماعية لتوزيع الماء والكهرباء والتطهير السائل بإقليم القنيطرة"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": "e9bbe518-424b-4b62-85c0-afbc6860d836",
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "91a152e6-14a1-4870-b422-91bf0b1a0f6c",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "9259f7fc-74fc-4aa4-bcd8-74ab001ac22d",
+   "locale": "ar",
+   "title": "الجماعات الترابية - الربط بشبكات الماء و التطهير و الكهرباء",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "30c6af88-2efb-48ee-b314-f4f62346ff14",
+   "title": "1-الوثائق المطلوبة بالنسبة للأشخاص الذاتيين:",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "ba7faacc-7999-4c74-a0d5-b99d63d7da81",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "1-الوثائق المطلوبة بالنسبة للأشخاص الذاتيين:"
+   },
+   "sort": 0
+  },
+  {
+   "id": "1005aa4d-2b84-4f98-addd-246f91dbf8fe",
+   "title": "طلب الاشتراك معبأ على النحو الواجب وموقع من طرف الزبون (مطبوع يسحب من عند الموزع أو يحمل الكترونيا عن طريق الوكالة الرقمية)؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "eb96ab49-3d3b-42d6-b4ee-3a392b654a15",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "1-الوثائق المطلوبة بالنسبة للأشخاص الذاتيين:"
+   },
+   "sort": 1
+  },
+  {
+   "id": "2ef83929-ead7-45b2-8379-6bffe8cf736d",
+   "title": "نسخة من البطاقة الوطنية للتعريف او بطاقة الإقامة او جواز السفر؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "028665f9-d575-4e65-9e66-82bb213ab55d",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "1-الوثائق المطلوبة بالنسبة للأشخاص الذاتيين:"
+   },
+   "sort": 2
+  },
+  {
+   "id": "4785ae79-f8ad-47a2-9a1d-50dd42f6a9c9",
+   "title": "بالنسبة للمالك: - نسخة من رسم الملكية (نسخة من الرسم العقاري أو شهادة مسلمة من طرف الموثق أو نسخة من الملكية أو نسخة من شهادة الملكية أو حق التصرف مسلمة من طرف السلطات المختصة)؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "12b46ccf-44de-4f89-9f74-98ceea7d7a31",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "1-الوثائق المطلوبة بالنسبة للأشخاص الذاتيين:"
+   },
+   "sort": 3
+  },
+  {
+   "id": "39c483a0-29bb-4970-9ae5-3308ad2139d3",
+   "title": "بالنسبة للمكتري:  - نسخة من عقد الإيجار أو وثيقة إدارية تثبت حق استغلال المحل (شهادة السكنى) أو ترخيص المالك موقع ؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "35e522cd-aca8-461a-a2e9-cf33f660f4f3",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "1-الوثائق المطلوبة بالنسبة للأشخاص الذاتيين:"
+   },
+   "sort": 4
+  },
+  {
+   "id": "ce01b485-d3ce-447b-8a20-5503442102c1",
+   "title": "وكالة: في حالة (ورثة مشتركين؛ غياب المالك؛ ملكية مشتركة؛ غياب المكتري؛ أو كراء مشترك)؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "2500a33b-9e49-40e4-9f2f-e7e11a444489",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "1-الوثائق المطلوبة بالنسبة للأشخاص الذاتيين:"
+   },
+   "sort": 5
+  },
+  {
+   "id": "3740958f-dea4-4306-adf0-08f271e9fd3f",
+   "title": "بالنسبة للاشتراك في حالة ربط جديد بالكهرباء: - نسخة من رخصة السكن أو نسخة من شهادة المطابقة أو رخصة خاصة مسلمة من طرف السلطات المختصة بالنسبة للأحياء في طور اعادة الهيكلة؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "a3d47212-30bf-4dff-b8e7-9d39ebdfe545",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "1-الوثائق المطلوبة بالنسبة للأشخاص الذاتيين:"
+   },
+   "sort": 6
+  },
+  {
+   "id": "3df94a80-f238-4d46-b0a5-f743fc6bc63d",
+   "title": "بالنسبة للاشتراك في حالة ربط جديد بالكهرباء:  - شهادة ضمان الخلايا القاطعة التفاضلية، يجب أن تتوافق هده الأخيرة مع المعايير المعمول بها ؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "fd1f6c21-bfc8-41d6-9490-9c4f64b00e3c",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "1-الوثائق المطلوبة بالنسبة للأشخاص الذاتيين:"
+   },
+   "sort": 7
+  },
+  {
+   "id": "7198a89b-9216-4043-97ac-12bedb6f16d1",
+   "title": "2-الوثائق المطلوبة بالنسبة للمقاولات:",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "24e37bf9-b900-4eb7-8fb4-4769e36894eb",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 1,
+    "title": "2-الوثائق المطلوبة بالنسبة للمقاولات :"
+   },
+   "sort": 0
+  },
+  {
+   "id": "edc61699-6921-4cf0-9791-b47b499fdd51",
+   "title": "طلب الإشتراك يحدد بيانات الاتصال (الاسم، العنوان، الهاتف ... الخ): (مطبوع يسحب من عند الموزع أو يحمل الكترونيا عن طريق الوكالة الرقمية) معبأ على النحو الواجب و موقع من طرف مسير المقاولة أومن يمثله للقيام بهدا الغرض ؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "ff5b1a9f-151e-465c-9f33-907c1d443eaa",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 1,
+    "title": "2-الوثائق المطلوبة بالنسبة للمقاولات :"
+   },
+   "sort": 1
+  },
+  {
+   "id": "ad870fd9-0346-49f0-a100-affb55e9a43a",
+   "title": "نسخة من وثيقة تفويض السلط عند الاقتضاء؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "b642e069-9f6a-45f6-94d8-203eb2f347e5",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 1,
+    "title": "2-الوثائق المطلوبة بالنسبة للمقاولات :"
+   },
+   "sort": 2
+  },
+  {
+   "id": "5ed52985-24e4-4597-aa82-3f15c26e296f",
+   "title": "نسخة من وثيقة التعريف للمسير: نسخة من البطاقة الوطنية للتعريف أو نسخة من بطاقة الإقامة بالنسبة (للمقيمين) أو نسخة من جواز السفر (للأجانب)؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "cc60ef17-f317-4a6c-95b7-cb30e1d9dcf4",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 1,
+    "title": "2-الوثائق المطلوبة بالنسبة للمقاولات :"
+   },
+   "sort": 3
+  },
+  {
+   "id": "ab40e756-9da0-4de5-9ef9-ec83394384f9",
+   "title": "بالنسبة للمالك: - نسخة من رسم الملكية (نسخة من الرسم العقاري أو شهادة مسلمة من طرف الموثق أو نسخة من الملكية أو نسخة من شهادة الملكية أو حق التصرف مسلمة من طرف السلطات المختصة)؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "5cd92165-9d7b-4ff3-8066-8ff5164f4a65",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 1,
+    "title": "2-الوثائق المطلوبة بالنسبة للمقاولات :"
+   },
+   "sort": 4
+  },
+  {
+   "id": "2125ecc3-bbfa-4861-a89d-d409927fcea8",
+   "title": "بالنسبة للمكتري: - نسخة من عقد الإيجار أو أي وثيقة إدارية تثبت حق استغلال المحل (شهادة السكنى) أو ترخيص المالك موقع و مصحوب بنسخة من عقد ملكية المحل؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "9a858cff-1398-4404-bdeb-4c1737d084c1",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 1,
+    "title": "2-الوثائق المطلوبة بالنسبة للمقاولات :"
+   },
+   "sort": 5
+  },
+  {
+   "id": "69f61f86-5cc5-4893-a99d-cd0bc763818e",
+   "title": "سلط وصلاحيات الممثلين؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "c56d1bc7-202f-4470-b527-57502f95b3fd",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 1,
+    "title": "2-الوثائق المطلوبة بالنسبة للمقاولات :"
+   },
+   "sort": 6
+  },
+  {
+   "id": "f6c39ee6-e952-4642-8939-af9c97ed61db",
+   "title": "رخصة المزاولة مسلمة من طرف السلطات المختصة؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "455c4dd7-a22f-42d3-9432-475e60b0d642",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 1,
+    "title": "2-الوثائق المطلوبة بالنسبة للمقاولات :"
+   },
+   "sort": 7
+  },
+  {
+   "id": "719122fd-16d2-419f-895c-0be6047a3a97",
+   "title": "نسخة من السجل التجاري (RC)؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "129d2521-66b7-4d91-ac46-80543b265442",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 1,
+    "title": "2-الوثائق المطلوبة بالنسبة للمقاولات :"
+   },
+   "sort": 8
+  },
+  {
+   "id": "2f3f8407-ec77-4952-87f4-8b314d054b3c",
+   "title": "نسخة من شهادة التعريف الموحد للمقاولة (ICE)؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "ae42d9c6-fcf7-49d5-aa14-bfd22a9ac011",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 1,
+    "title": "2-الوثائق المطلوبة بالنسبة للمقاولات :"
+   },
+   "sort": 9
+  },
+  {
+   "id": "d7147818-de9c-4831-b5b9-225ea0224f2e",
+   "title": "نسخة من القانون الأساسي للمقاولة؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "e11c7a9d-5224-47de-b959-516edba46176",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 1,
+    "title": "2-الوثائق المطلوبة بالنسبة للمقاولات :"
+   },
+   "sort": 10
+  },
+  {
+   "id": "e0c33f83-4470-43b2-8264-7457f500e02c",
+   "title": "بالنسبة للاشتراك في حالة ربط جديد بالكهرباء: - نسخة من رخصة السكن أو نسخة من شهادة المطابقة أو رخصة خاصة مسلمة من طرف السلطات المختصة بالنسبة للأحياء في طور اعادة الهيكلة؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "1dbe7655-a553-4ec6-b1a0-7881cd70ef3b",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 1,
+    "title": "2-الوثائق المطلوبة بالنسبة للمقاولات :"
+   },
+   "sort": 11
+  },
+  {
+   "id": "a7ac7bc5-731d-42fc-a028-26c0765685eb",
+   "title": "بالنسبة للاشتراك في حالة ربط جديد بالكهرباء: - شهادة ضمان الخلايا القاطعة التفاضلية؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "f7f5b6b5-76c7-41e8-943e-17e6f32ef026",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 1,
+    "title": "2-الوثائق المطلوبة بالنسبة للمقاولات :"
+   },
+   "sort": 12
+  },
+  {
+   "id": "ead1a37c-be32-42c9-86d5-fe69f98570cd",
+   "title": "3 -الوثائق المطلوبة بالنسبة للجمعيات وجمعيات اتحاد الملاك:",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "bc807526-25c6-4f14-9f9c-7cbc850ef270",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 2,
+    "title": "3 -الوثائق المطلوبة بالنسبة للجمعيات وجمعيات اتحاد الملاك :"
+   },
+   "sort": 0
+  },
+  {
+   "id": "456e3b9d-3551-46a6-90eb-6ebaf0ef4894",
+   "title": "طلب الإشتراك يحدد بيانات الاتصال (الاسم، العنوان، الهاتف ... الخ): (مطبوع يسحب من عند الموزع أو يحمل الكترونيا عن طريق الوكالة الرقمية) معبأ على النحو الواجب و موقع من طرف رئيس الجمعية أومن يمثله للقيام بهدا الغرض أو رئيس جمعية اتحاد الملاك أومن يمثله للق",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "6964df21-298e-472a-80c4-95d0cb0b83b7",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 2,
+    "title": "3 -الوثائق المطلوبة بالنسبة للجمعيات وجمعيات اتحاد الملاك :"
+   },
+   "sort": 1
+  },
+  {
+   "id": "12a8dcfc-cfef-43f0-b4ee-c7243c59fbeb",
+   "title": "نسخة من وثيقة تفويض السلط عند الاقتضاء؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "dcde503c-818d-4e16-adec-60da4d87025e",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 2,
+    "title": "3 -الوثائق المطلوبة بالنسبة للجمعيات وجمعيات اتحاد الملاك :"
+   },
+   "sort": 2
+  },
+  {
+   "id": "a69bf6c1-079c-47e9-b512-caaa35fac2ad",
+   "title": "نسخة من البطاقة الوطنية للتعريف للرئيس بالنسبة للجمعيات وجمعيات اتحاد الملاك؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "aaa33a3c-da72-4c62-9bae-ea5539a7d2f1",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 2,
+    "title": "3 -الوثائق المطلوبة بالنسبة للجمعيات وجمعيات اتحاد الملاك :"
+   },
+   "sort": 3
+  },
+  {
+   "id": "05d88ba8-53d8-4d58-9cca-b70ba291abdd",
+   "title": "نسخة من محضر الجمع العام للجمعية أو جمعية اتحاد الملاك؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "09a7e2fe-bb32-4d6f-b1eb-07695f443a65",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 2,
+    "title": "3 -الوثائق المطلوبة بالنسبة للجمعيات وجمعيات اتحاد الملاك :"
+   },
+   "sort": 4
+  },
+  {
+   "id": "ed8d4f5e-9033-4cda-97bf-6bd4f9e8cf46",
+   "title": "نسخة من القانون الأساسي بالنسبة للجمعيات أو قانون الملكية المشتركة بالنسبة لجمعيات اتحاد الملاك؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "eddc22ea-8994-48ad-8e60-7e078c22eb4a",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 2,
+    "title": "3 -الوثائق المطلوبة بالنسبة للجمعيات وجمعيات اتحاد الملاك :"
+   },
+   "sort": 5
+  },
+  {
+   "id": "122d4e25-8a5d-4e83-a671-7eb8bf4f75e3",
+   "title": "نسخة من وصل إيداع الملف لدى السلطات المختصة؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "050250a6-f8ec-4537-8b5a-99dbba723b77",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 2,
+    "title": "3 -الوثائق المطلوبة بالنسبة للجمعيات وجمعيات اتحاد الملاك :"
+   },
+   "sort": 6
+  },
+  {
+   "id": "04d05cab-e765-4d2a-8a5f-2eb14694d1c4",
+   "title": "بالنسبة للمالك: - نسخة من رسم الملكية (نسخة من الرسم العقاري أو شهادة مسلمة من طرف الموثق أو نسخة من الملكية أو نسخة من شهادة الملكية مسلمة من طرف السلطات المختصة)؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "1ec3832f-f1f7-4d18-a802-f24fd61580f0",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 2,
+    "title": "3 -الوثائق المطلوبة بالنسبة للجمعيات وجمعيات اتحاد الملاك :"
+   },
+   "sort": 7
+  },
+  {
+   "id": "41d34cc9-3b2f-4d38-affb-6c6bdcf8338e",
+   "title": "بالنسبة للمكتري:  - نسخة من عقد الإيجار أو أي وثيقة إدارية تثبت حق استغلال المحل أو حق التصرف (شهادة السكنى)  أو ترخيص المالك موقع و مصحوب بنسخة من عقد ملكية المحل؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "b2705851-d5a5-4442-8ead-074f81eee6f5",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 2,
+    "title": "3 -الوثائق المطلوبة بالنسبة للجمعيات وجمعيات اتحاد الملاك :"
+   },
+   "sort": 8
+  },
+  {
+   "id": "bdbf5f0b-e421-436e-a889-f9a168d05c14",
+   "title": "بالنسبة للاشتراك في حالة ربط جديد بالكهرباء: - نسخة من رخصة السكن أو نسخة من شهادة المطابقة أو رخصة خاصة مسلمة من طرف السلطات المختصة بالنسبة للأحياء في طور اعادة الهيكلة؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "04c94e67-5785-4a98-ab71-29c11f8aa62c",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 2,
+    "title": "3 -الوثائق المطلوبة بالنسبة للجمعيات وجمعيات اتحاد الملاك :"
+   },
+   "sort": 9
+  },
+  {
+   "id": "78c95cff-7545-4d37-b8df-647fe5800502",
+   "title": "بالنسبة للاشتراك في حالة ربط جديد بالكهرباء: - شهادة ضمان الخلايا القاطعة التفاضلية؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "cd829409-3644-4937-aaa3-65f5deb578b3",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 2,
+    "title": "3 -الوثائق المطلوبة بالنسبة للجمعيات وجمعيات اتحاد الملاك :"
+   },
+   "sort": 10
+  },
+  {
+   "id": "30777dbc-bf55-4878-a448-809b15b9673c",
+   "title": "4-الوثائق المطلوبة بالنسبة للتعاونيات:",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "36d3b5b0-f8e2-4422-8011-f961184f5322",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 3,
+    "title": "4-الوثائق المطلوبة بالنسبة للتعاونيات :"
+   },
+   "sort": 0
+  },
+  {
+   "id": "149e20d5-8762-4638-ad7a-54922b844fed",
+   "title": "طلب الإشتراك يحدد بيانات الاتصال (الاسم، العنوان، الهاتف ... الخ): (مطبوع يسحب من عند الموزع أو يحمل الكترونيا عن طريق الوكالة الرقمية) معبأ على النحو الواجب و موقع من طرف رئيس التعاونية أو من يمثله للقيام بهدا الغرض؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "4988bb79-7a58-462c-828f-603768040ffb",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 3,
+    "title": "4-الوثائق المطلوبة بالنسبة للتعاونيات :"
+   },
+   "sort": 1
+  },
+  {
+   "id": "218d4343-a0ab-4976-b028-055d05e7ea38",
+   "title": "نسخة من وثيقة تفويض السلط عند الاقتضاء؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "4b7f85a9-546d-4e5c-bce3-de1fc035f491",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 3,
+    "title": "4-الوثائق المطلوبة بالنسبة للتعاونيات :"
+   },
+   "sort": 2
+  },
+  {
+   "id": "42ef7ff3-7780-4d6b-a748-8b11708fd2f1",
+   "title": "نسخة من القانون الأساسي للتعاونية؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "42997509-f16e-4f62-8cc8-978d1dc227b0",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 3,
+    "title": "4-الوثائق المطلوبة بالنسبة للتعاونيات :"
+   },
+   "sort": 3
+  },
+  {
+   "id": "21ced322-4887-40c4-a256-b1527f1316a6",
+   "title": "نسخة من البطاقة الوطنية للتعريف لرئيس التعاونية؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "ffa462b4-ae73-456a-a544-a9777720d49a",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 3,
+    "title": "4-الوثائق المطلوبة بالنسبة للتعاونيات :"
+   },
+   "sort": 4
+  },
+  {
+   "id": "f5e048d3-a224-44b7-9197-1d31a8429250",
+   "title": "بالنسبة للمالك: - نسخة من رسم الملكية (نسخة من الرسم العقاري أو شهادة مسلمة من طرف الموثق أو نسخة من الملكية أو نسخة من شهادة الملكية مسلمة من طرف السلطات المختصة)؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "aedeca61-b5ad-4ca1-80f8-f710e73b3627",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 3,
+    "title": "4-الوثائق المطلوبة بالنسبة للتعاونيات :"
+   },
+   "sort": 5
+  },
+  {
+   "id": "cd094d92-1f9c-4703-953f-2e6cbde97d7e",
+   "title": "بالنسبة للمكتري: - نسخة من عقد الإيجار أو وثيقة إدارية تثبت حق استغلال المحل أو حق التصرف (شهادة السكنى) أو ترخيص المالك موقع و مصحوب بنسخة من عقد ملكية المحل؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "5dbe33f8-843a-443f-ae69-fb1bfbcf6044",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 3,
+    "title": "4-الوثائق المطلوبة بالنسبة للتعاونيات :"
+   },
+   "sort": 6
+  },
+  {
+   "id": "41069cfc-38c4-4c15-92aa-f93af62a1935",
+   "title": "بالنسبة للاشتراك في حالة ربط جديد بالكهرباء: - نسخة من رخصة السكن أو نسخة من شهادة المطابقة أو رخصة خاصة مسلمة من طرف السلطات المختصة بالنسبة للأحياء في طور اعادة الهيكلة؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "7a45fa6f-0261-4958-8680-89f043f87f62",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 3,
+    "title": "4-الوثائق المطلوبة بالنسبة للتعاونيات :"
+   },
+   "sort": 7
+  },
+  {
+   "id": "74723afd-4200-4a11-ba67-d821371969dc",
+   "title": "بالنسبة للاشتراك في حالة ربط جديد بالكهرباء: - شهادة ضمان الخلايا القاطعة التفاضلية؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "d3b86401-df7a-40b9-914c-6b054057545c",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 3,
+    "title": "4-الوثائق المطلوبة بالنسبة للتعاونيات :"
+   },
+   "sort": 8
+  },
+  {
+   "id": "7d29c881-c07d-42f9-a4fb-29a069c6e17f",
+   "title": "5-أحكام خاصة :",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "8c540855-0545-46a3-aac2-614dc5671c5a",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 4,
+    "title": "5-أحكام خاصة :"
+   },
+   "sort": 0
+  },
+  {
+   "id": "7def20a8-fdbf-4f5e-8d9b-1bba47bc11f8",
+   "title": "بالنسبة للمهن الحرة: تُمنح تصاريح الممارسة من قبل السلطات المختصة وفقًا للمهنة الحرة المعنية.",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "161768f3-fcd8-4c94-a066-00e6f051c170",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 4,
+    "title": "5-أحكام خاصة :"
+   },
+   "sort": 1
+  },
+  {
+   "id": "add81c8c-75b5-4e62-bf2e-535cefc92770",
+   "title": "بالنسبة للأشخاص الذاتيين الدين يشغلون السكن الوظيفي: تحل الشهادة الإدارية أو قرار تخصيص السكن محل رسم الملكية وترخيص السكن؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "8b8f3b8b-393d-4e32-85b4-37f42bc72486",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 4,
+    "title": "5-أحكام خاصة :"
+   },
+   "sort": 2
+  },
+  {
+   "id": "476e9fc4-efbb-4847-8512-d519f89a3303",
+   "title": "بالنسبة للزبناء الراغبين في الحصول على التسعيرة الصناعية للماء الصالح للشرب: - شهادة مسلمة من طرف وزارة التجارة والصناعة تعلل استخدام الماء في عملية التصنيع؛",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "7d85dc80-6502-4152-958f-a366335afd3c",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 4,
+    "title": "5-أحكام خاصة :"
+   },
+   "sort": 3
+  },
+  {
+   "id": "bf2b6717-63da-4b02-8077-95029b5b7a58",
+   "title": "بالنسبة للزبناء الصناعيين، سيُطلب منهم إبرام اتفاقية الانسكاب الخاص بالصرف الصحي.",
+   "procedureId": "6d9563a2-f9b0-4be2-9878-9e25aa8a0bab",
+   "subThematicId": "d8310a2c-d026-4b86-ae1f-3efefba95e02",
+   "correlationId": "c1561182-4dbb-4ec9-aed6-b20b8bc325e9",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 4,
+    "title": "5-أحكام خاصة :"
+   },
+   "sort": 4
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "التزود بالماء الصالح للشرب والكهرباء من التوتر المنخفض بناء على عقد إشتراك يبرم لدى مصلحة التوزيع",
+   "durationInDays": 4
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+id: fiche_individuelle
+nom: {fr: "Fiche individuelle d'état civil", ar: "البطاقة الشخصية للحالة المدنية"}
+court: {fr: "fiche individuelle", ar: "البطاقة الشخصية للحالة المدنية"}
+brut: fiche_individuelle
+type_guichet: commune
+guichet: {fr: "Bureau d'état civil de votre commune de résidence", ar: "مكتب الحالة المدنية ديال الجماعة فين ساكن"}
+competence:
+  regle: meme_commune
+  etiquette: officiel
+  source: "Idarati : commune du lieu de résidence"
+frais: {valeur: 2, etiquette: officiel, detail: "par copie"}
+delai: {fr: "immédiat", ar: "على الفور"}
+nb_deplacements: 1
+pieces:
+  - "Livret de famille ou livret d'état civil"
+  - "Extrait d'acte de naissance, quelle que soit sa date"
+mots_cles: ["fiche individuelle", "fiche individuelle d'etat civil", "fiche d'etat civil", "البطاقة الشخصية للحالة المدنية", "البطاقة الشخصية", "بطاقة شخصية"]
+source:
+  nom: "Portail national Idarati (ministère de la Transition numérique)"
+  url: "https://www.idarati.ma/idarati-procedures/procedures/procedure/76065c25-7fdd-423f-a86e-c1862027a9bb"
+  consulte_le: "2026-12-22"

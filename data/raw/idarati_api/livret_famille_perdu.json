@@ -1,0 +1,130 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/beb225c5-99b5-453b-a7ab-737748fd6d81",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/beb225c5-99b5-453b-a7ab-737748fd6d81",
+ "telecharge_le": "2026-12-22T12:24:33+00:00",
+ "procedure": {
+  "id": "beb225c5-99b5-453b-a7ab-737748fd6d81",
+  "locale": "ar",
+  "title": "الحصول على نظير من الدفتر العائلي في حالة ضياعه",
+  "description": "الحصول على الدفتر العائلي ",
+  "price": "واجبات التمبرخمسون درهما ",
+  "delay": "3 أيام",
+  "averageDelay": 3,
+  "receivingAdministrations": [
+   {
+    "id": "d4b5199d-e3bd-4046-ae9c-f0da474224ad",
+    "locale": "ar",
+    "title": "مكتب الحالة المدنية لمقر السكنى بالنسبة للمغربي المولود بالخارج والذى استقر نهائيا بالمغرب"
+   },
+   {
+    "id": "ee6997cf-38b2-4729-b1f9-cd1fb105e07d",
+    "locale": "ar",
+    "title": "مكتب الحالة المدنية الماسك لرسم ولادة الزوج"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "d4b5199d-e3bd-4046-ae9c-f0da474224ad",
+    "locale": "ar",
+    "title": "مكتب الحالة المدنية لمقر السكنى بالنسبة للمغربي المولود بالخارج والذى استقر نهائيا بالمغرب"
+   },
+   {
+    "id": "ee6997cf-38b2-4729-b1f9-cd1fb105e07d",
+    "locale": "ar",
+    "title": "مكتب الحالة المدنية الماسك لرسم ولادة الزوج"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "27f734c1-797d-400c-98bf-853bf6205b5c",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "925069a9-37d9-428c-9024-29c9b29e13c2",
+   "locale": "ar",
+   "title": "الجماعة",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "c3fb6d0d-eeab-4164-9e17-09b4efcb385c",
+   "title": ".     صورة للبطاقة الوطنية للتعريف الإلكترونية للزوج والزوجة ؛",
+   "procedureId": "beb225c5-99b5-453b-a7ab-737748fd6d81",
+   "subThematicId": "1299e7cd-eb2b-4a4a-961a-f2697510029e",
+   "correlationId": "55de1970-bb2e-4383-acbc-b77a53a25663",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "7a63b574-79c3-4ce8-863d-2cec1ecc0632",
+   "title": "عقد زواج مدني بالنسبة للمغاربة المقيمين بالخارج",
+   "procedureId": "beb225c5-99b5-453b-a7ab-737748fd6d81",
+   "subThematicId": "1299e7cd-eb2b-4a4a-961a-f2697510029e",
+   "correlationId": "7eb0aa53-77b6-41b5-9b4e-14611d46d09f",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "cb961a06-23ed-465e-9c92-2ded8e8ed72d",
+   "title": "نسخة من عقد الزواج  أو وثيقة ثبوت الزواج أو الحكم بتبوث الزوجية أو التقارر",
+   "procedureId": "beb225c5-99b5-453b-a7ab-737748fd6d81",
+   "subThematicId": "1299e7cd-eb2b-4a4a-961a-f2697510029e",
+   "correlationId": "fdebde9d-eaf2-46ab-a0fa-ecb7d60cc8c0",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "8c0ca7e3-976a-4cbc-9cb3-8b9aedefa6c4",
+   "title": "نسخة كاملة من رسم ولادة الزوج والزوجة",
+   "procedureId": "beb225c5-99b5-453b-a7ab-737748fd6d81",
+   "subThematicId": "1299e7cd-eb2b-4a4a-961a-f2697510029e",
+   "correlationId": "6bc51fd9-a660-4f89-8a0f-84bb56045970",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  },
+  {
+   "id": "9ae26b2b-d480-4a99-82da-9d7e9183c300",
+   "title": "الإدلاء بشهادة الضياع",
+   "procedureId": "beb225c5-99b5-453b-a7ab-737748fd6d81",
+   "subThematicId": "1299e7cd-eb2b-4a4a-961a-f2697510029e",
+   "correlationId": "3fe44350-3caa-4f32-9884-2280722b591a",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 4
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "3 أيام",
+   "durationInDays": 3
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/5c49b355-96e7-4aae-947f-14d33ae7abfa",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/5c49b355-96e7-4aae-947f-14d33ae7abfa",
+ "telecharge_le": "2026-12-22T12:24:35+00:00",
+ "procedure": {
+  "id": "5c49b355-96e7-4aae-947f-14d33ae7abfa",
+  "locale": "ar",
+  "title": "شهادة إثبات العسر لأجل الحصول على المساعدة القضائية",
+  "description": " تسلم وزارة الداخلية هذه الشهادة لفائدة المغاربة المقيمين بالمغرب أو بالخارج وكذا الجمعيات قصد الحصول على المساعدة القضائية، وذلك شرط وجود صاحب الطلب في حالة عسر",
+  "price": "بالمجان",
+  "delay": "5 أيام",
+  "averageDelay": 5,
+  "receivingAdministrations": [
+   {
+    "id": "56d88f5c-3e47-4240-a706-8af6d84d9b12",
+    "locale": "ar",
+    "title": "العمالات و الأقاليمالسلطة الإدارية المحلية المختصة (الباشا أو القائد)"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "8740860f-673e-42c4-bd3c-995e5820d5c1",
+    "locale": "ar",
+    "title": "السلطة الإدارية المحلية المختصة (الباشوية أو القيادة أو الملحقة الإدارية )"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "3939a059-1e71-41e8-91d6-0daec1d6c481",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "bf1d714a-d73a-4b9d-ac9c-04b5bee7ed2b",
+   "locale": "ar",
+   "title": "وزارة الداخلية - مديرية الإدارة الترابية",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "073853b7-d06a-44c6-98c1-f1523e2b7a10",
+   "title": "طلب المعني بالأمر",
+   "procedureId": "5c49b355-96e7-4aae-947f-14d33ae7abfa",
+   "subThematicId": "f9c94c22-e4c0-41d5-8436-40d3210b3967",
+   "correlationId": "66e72f07-efdd-4b58-82a8-2eb8802e0308",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "2d20aa24-f553-4e87-b4d6-cb9cb5f48e3c",
+   "title": "نسخة من البطاقة الوطنية للتعريف الإلكترونية",
+   "procedureId": "5c49b355-96e7-4aae-947f-14d33ae7abfa",
+   "subThematicId": "f9c94c22-e4c0-41d5-8436-40d3210b3967",
+   "correlationId": "d33d3d93-50c0-4ecd-ac6b-feb746e47ebe",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "8da93d20-8f43-4daf-8ff7-3db513847693",
+   "title": "شهادة مسلمة من طرف مصلحة الضرائب تثبت عدم خضوع المعني بالأمر للضريبة",
+   "procedureId": "5c49b355-96e7-4aae-947f-14d33ae7abfa",
+   "subThematicId": "f9c94c22-e4c0-41d5-8436-40d3210b3967",
+   "correlationId": "9a7d5113-6f53-40f2-a703-2b6089cfe1c4",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "11b38eef-8ddf-4b90-9d9c-2a857281396c",
+   "title": "شهادة مسلمة من طرف إدارة المحافظة على الأملاك العقارية تثبت عدم توفر صاحب الطلب على أية أملاك عقارية",
+   "procedureId": "5c49b355-96e7-4aae-947f-14d33ae7abfa",
+   "subThematicId": "f9c94c22-e4c0-41d5-8436-40d3210b3967",
+   "correlationId": "6fd20174-41e9-4211-9ae2-b1827a1fd613",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "5 أيام",
+   "durationInDays": 5
+  }
+ ]
+}

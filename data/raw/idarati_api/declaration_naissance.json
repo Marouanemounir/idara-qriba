@@ -1,0 +1,107 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/c194b385-ef80-4b12-9bd4-4f577d9003c2",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/c194b385-ef80-4b12-9bd4-4f577d9003c2",
+ "telecharge_le": "2026-12-22T12:24:33+00:00",
+ "procedure": {
+  "id": "c194b385-ef80-4b12-9bd4-4f577d9003c2",
+  "locale": "ar",
+  "title": "تسجيل ولادة مولود غير الإبن مجهول الأب والمولود المتخلى عنه بعد الوضع، أو مجهول الأبوين",
+  "description": "التسجيل في الحالة المدنية",
+  "price": "بالمجان",
+  "delay": "على الفور",
+  "averageDelay": 1,
+  "receivingAdministrations": [
+   {
+    "id": "337693cd-dee5-434c-be33-62aacdd5611f",
+    "locale": "ar",
+    "title": "مكتب الحالة المدنية التابع له مكان الولادة"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "337693cd-dee5-434c-be33-62aacdd5611f",
+    "locale": "ar",
+    "title": "مكتب الحالة المدنية التابع له مكان الولادة"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "27f734c1-797d-400c-98bf-853bf6205b5c",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "925069a9-37d9-428c-9024-29c9b29e13c2",
+   "locale": "ar",
+   "title": "الجماعة",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "29003825-bbd2-42a6-a54f-0bd00bc0e7a3",
+   "title": "شهادة يسلمها الطبيب المولد أو المولدة الشرعية أو السلطة المحلية",
+   "procedureId": "c194b385-ef80-4b12-9bd4-4f577d9003c2",
+   "subThematicId": "f72c76d9-41b2-4e18-955a-c62ccfcb8c93",
+   "correlationId": "bf740790-be6d-41fe-bad4-d794a4f8f343",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "38af4f0b-bb01-4ae1-98ae-863209f8110c",
+   "title": "كناش التعريف والحالة المدنية أو الدفتر العائلي؛",
+   "procedureId": "c194b385-ef80-4b12-9bd4-4f577d9003c2",
+   "subThematicId": "f72c76d9-41b2-4e18-955a-c62ccfcb8c93",
+   "correlationId": "5f56da08-f731-4268-98db-e63472cb54ba",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "6bb70129-e806-473f-a0fb-a5029c56bc37",
+   "title": "البطاقة الوطنية للتعريف الإلكترونية للأبوين؛",
+   "procedureId": "c194b385-ef80-4b12-9bd4-4f577d9003c2",
+   "subThematicId": "f72c76d9-41b2-4e18-955a-c62ccfcb8c93",
+   "correlationId": "56d350b8-a9c1-4764-8e52-12bbb56bcec3",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "a3df5bc0-1618-4463-b881-baabc301adce",
+   "title": "صورة شمسية من عقد الزواج مع الإطلاع على النسخة الأصلية فيما يخص المغاربة المسلمين أو الإدلاء بوثيقة الإقرار بالبنوة عند الاقتضاء؛",
+   "procedureId": "c194b385-ef80-4b12-9bd4-4f577d9003c2",
+   "subThematicId": "f72c76d9-41b2-4e18-955a-c62ccfcb8c93",
+   "correlationId": "3b0c0bc1-0d76-4b93-81d2-491bd5902178",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "على الفور",
+   "durationInDays": 1
+  }
+ ]
+}

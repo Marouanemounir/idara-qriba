@@ -1,0 +1,130 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/00b893bd-4858-4996-b485-2fc6248132c5",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/00b893bd-4858-4996-b485-2fc6248132c5",
+ "telecharge_le": "2026-12-22T12:24:33+00:00",
+ "procedure": {
+  "id": "00b893bd-4858-4996-b485-2fc6248132c5",
+  "locale": "ar",
+  "title": "الحصول على الدفتر العائلي ",
+  "description": "الحصول على الدفتر العائلي ",
+  "price": "واجبات التمبرخمسون درهما ",
+  "delay": "من 1 يوم إلى 3 أيام",
+  "averageDelay": 3,
+  "receivingAdministrations": [
+   {
+    "id": "d4b5199d-e3bd-4046-ae9c-f0da474224ad",
+    "locale": "ar",
+    "title": "مكتب الحالة المدنية لمقر السكنى بالنسبة للمغربي المولود بالخارج والذى استقر نهائيا بالمغرب"
+   },
+   {
+    "id": "ee6997cf-38b2-4729-b1f9-cd1fb105e07d",
+    "locale": "ar",
+    "title": "مكتب الحالة المدنية الماسك لرسم ولادة الزوج"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "d4b5199d-e3bd-4046-ae9c-f0da474224ad",
+    "locale": "ar",
+    "title": "مكتب الحالة المدنية لمقر السكنى بالنسبة للمغربي المولود بالخارج والذى استقر نهائيا بالمغرب"
+   },
+   {
+    "id": "ee6997cf-38b2-4729-b1f9-cd1fb105e07d",
+    "locale": "ar",
+    "title": "مكتب الحالة المدنية الماسك لرسم ولادة الزوج"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "27f734c1-797d-400c-98bf-853bf6205b5c",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "925069a9-37d9-428c-9024-29c9b29e13c2",
+   "locale": "ar",
+   "title": "الجماعة",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "0ca3eaca-dbac-471f-9cf9-186798074c75",
+   "title": "نسخة كاملة من رسم ولادة الزوج والزوجة",
+   "procedureId": "00b893bd-4858-4996-b485-2fc6248132c5",
+   "subThematicId": "1299e7cd-eb2b-4a4a-961a-f2697510029e",
+   "correlationId": "c342e756-8a81-4b6f-a5dd-e6aac2e2eb29",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "eaea7d76-7a9f-4d33-8c10-26dbfe37133f",
+   "title": "عقد زواج مدني بالنسبة للمغاربة المقيمين بالخارج",
+   "procedureId": "00b893bd-4858-4996-b485-2fc6248132c5",
+   "subThematicId": "1299e7cd-eb2b-4a4a-961a-f2697510029e",
+   "correlationId": "e58c20fa-47b0-47e2-bb77-f59868eee5e8",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "b19c4fae-eb87-454c-b587-28bce7a70582",
+   "title": ".     صورة للبطاقة الوطنية للتعريف الإلكترونية للزوج والزوجة ؛",
+   "procedureId": "00b893bd-4858-4996-b485-2fc6248132c5",
+   "subThematicId": "1299e7cd-eb2b-4a4a-961a-f2697510029e",
+   "correlationId": "6b092e4b-ef5b-48c7-baea-f7d7694b760a",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "f8e5525a-1454-4ae4-9abd-6aec21dd5964",
+   "title": "طلب كتابي موقع من طرف المعني بالأمر",
+   "procedureId": "00b893bd-4858-4996-b485-2fc6248132c5",
+   "subThematicId": "1299e7cd-eb2b-4a4a-961a-f2697510029e",
+   "correlationId": "afae5ffd-89f5-423b-b8cc-2c47221d02d2",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  },
+  {
+   "id": "ea4ffdbf-08a3-4ffd-83b7-8091a79b88da",
+   "title": "نسخة من عقد الزواج  أو وثيقة ثبوت الزواج أو الحكم بتبوث الزوجية أو التقارر",
+   "procedureId": "00b893bd-4858-4996-b485-2fc6248132c5",
+   "subThematicId": "1299e7cd-eb2b-4a4a-961a-f2697510029e",
+   "correlationId": "9e05b959-6a21-409e-83ba-cc0daf889288",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 4
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "من 1 يوم إلى 3 أيام",
+   "durationInDays": 3
+  }
+ ]
+}

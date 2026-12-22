@@ -1,0 +1,29 @@
+id: vente_vehicule
+nom: {fr: "Changement de propriétaire d'un véhicule (carte grise)", ar: "نقل ملكية سيارة (لاكارط كريز)"}
+court: {fr: "carte grise : changement de propriétaire", ar: "نقل ملكية السيارة"}
+brut: vente_vehicule
+type_guichet: immatriculation_permis
+guichet: {fr: "Service provincial de la sécurité routière (NARSA)", ar: "المصلحة الإقليمية للسلامة الطرقية (نارسا)"}
+competence:
+  regle: province
+  etiquette: hypothèse
+  source: "Idarati : services provinciaux de la sécurité routière. Je prends celui de votre province dans les données ; vérifiez qu'il traite votre dossier."
+frais: {valeur: null, etiquette: officiel, detail: "300 DH pour la NARSA, plus les droits des impôts, selon le cas"}
+delai: {fr: "60 jours", ar: "60 يوم"}
+nb_deplacements: 2
+pieces:
+  - "Demande sur l'imprimé BI ou BII, remplie et signée"
+  - "Preuve de résidence du demandeur"
+  - "Carte grise originale au nom du vendeur"
+  - "Contrôle technique d'un centre agréé, validé par le CNEH"
+  - "Achat à crédit : contrat signé par le vendeur, l'acheteur et l'organisme de crédit"
+  - "Véhicule de plus de 3,5 t : preuve d'usage professionnel"
+  - "Reçu de paiement des droits"
+  - "Dossier en retard : reçu de l'amende (article 118 de la loi 52-05)"
+mots_cles: ["changement de proprietaire", "transfert de propriete vehicule", "mutation vehicule", "mutation voiture", "vente voiture", "vente vehicule", "achat voiture", "نقل ملكية السيارة", "نقل ملكية مركبة", "نقل الملكية ديال الطوموبيل", "بيع السيارة", "بيع الطوموبيل", "carte grise", "lacarte grise", "لاكارط كريز", "لاكارت كريز", "البطاقة الرمادية", "الورقة الرمادية"]
+exclure: ["perdu", "perdue", "perte", "vole", "duplicata", "ضاع", "ضياع", "ضاعت", neuve, neuf, "جديدة"]
+exclure_message: {fr: "Je connais le changement de propriétaire, pas le duplicata ni la première immatriculation.", ar: "كنعرف غير نقل الملكية، ماشي النظير ولا التسجيل ديال سيارة جديدة."}
+source:
+  nom: "Portail national Idarati (ministère de la Transition numérique)"
+  url: "https://www.idarati.ma/idarati-procedures/procedures/procedure/dad0e046-d2c4-4721-8329-2e9a292ee584"
+  consulte_le: "2026-12-22"

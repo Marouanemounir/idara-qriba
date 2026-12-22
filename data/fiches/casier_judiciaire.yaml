@@ -1,5 +1,6 @@
 id: casier_judiciaire
 nom: {fr: "Extrait du casier judiciaire (bulletin n° 3)", ar: "السجل العدلي (البطاقة رقم 3)"}
+court: {fr: "casier judiciaire", ar: "السجل العدلي"}
 type_guichet: tribunal
 guichet: {fr: "Tribunal de première instance du lieu de naissance", ar: "المحكمة الابتدائية ديال بلاصة الازدياد"}
 competence:

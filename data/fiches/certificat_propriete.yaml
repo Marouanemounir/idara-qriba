@@ -1,5 +1,6 @@
 id: certificat_propriete
 nom: {fr: "Certificat de propriété", ar: "شهادة الملكية"}
+court: {fr: "certificat de propriété", ar: "شهادة الملكية"}
 type_guichet: conservation_fonciere
 guichet: {fr: "Conservation foncière dont dépend le bien", ar: "المحافظة العقارية اللي تابع ليها العقار"}
 competence:

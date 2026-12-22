@@ -1,0 +1,133 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/7848e781-2aa4-40b4-862d-67470349804f",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/7848e781-2aa4-40b4-862d-67470349804f",
+ "telecharge_le": "2026-12-22T12:24:33+00:00",
+ "procedure": {
+  "id": "7848e781-2aa4-40b4-862d-67470349804f",
+  "locale": "ar",
+  "title": "الحصول على نظير من الدفتر العائلي في حالة تلاشيه",
+  "description": "الحصول على نظير من الدفتر العائلي في حالة تلاشيه",
+  "price": "واجبات التمبر 50 درهما",
+  "delay": "3 أيام",
+  "averageDelay": 3,
+  "receivingAdministrations": [
+   {
+    "id": "24e42262-0e40-40f2-9b6d-f5c446ff4dfc",
+    "locale": "ar",
+    "title": "الجماعة أو القنصلية التابع لها محل ولادة الطفل"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "24e42262-0e40-40f2-9b6d-f5c446ff4dfc",
+    "locale": "ar",
+    "title": "الجماعة أو القنصلية التابع لها محل ولادة الطفل"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "27f734c1-797d-400c-98bf-853bf6205b5c",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "925069a9-37d9-428c-9024-29c9b29e13c2",
+   "locale": "ar",
+   "title": "الجماعة",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "87c2b027-9ca3-4f0f-81f7-013f6310b32f",
+   "title": "طلب نظيرمن الدفتر العائلي",
+   "procedureId": "7848e781-2aa4-40b4-862d-67470349804f",
+   "subThematicId": "f72c76d9-41b2-4e18-955a-c62ccfcb8c93",
+   "correlationId": "94f2a818-c4d9-46d2-81a7-1b33bba372c1",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "3ea22645-2a4d-4631-91fb-45902fba3fe5",
+   "title": "تقديم الدفتر العائلي المتلاشي",
+   "procedureId": "7848e781-2aa4-40b4-862d-67470349804f",
+   "subThematicId": "f72c76d9-41b2-4e18-955a-c62ccfcb8c93",
+   "correlationId": "ba7b04b4-76fd-4aba-9ea6-c2a8f6d4f510",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "cab2fdf3-d4e1-4b06-a57a-61de22ce6236",
+   "title": "صورة للبطاقة الوطنية الإلكترونية للزوج والزوجة",
+   "procedureId": "7848e781-2aa4-40b4-862d-67470349804f",
+   "subThematicId": "f72c76d9-41b2-4e18-955a-c62ccfcb8c93",
+   "correlationId": "c8ef0099-2bc6-477e-89e3-44261cb262b9",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "914ed801-9ba3-4060-abc9-ea2a037bb2e8",
+   "title": "عقد زواج مدني بالنسبة للمغاربة المقيمين بالخارج",
+   "procedureId": "7848e781-2aa4-40b4-862d-67470349804f",
+   "subThematicId": "f72c76d9-41b2-4e18-955a-c62ccfcb8c93",
+   "correlationId": "4babf167-7d1f-45f3-8dd4-23f987bf7176",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  },
+  {
+   "id": "7428dcdd-7ac7-4b72-b717-a301c6eefd78",
+   "title": "نسخة من عقد زواج أو وثيقة ثبوت الزواج أو الحكم بثبوت الزوجية أو التقارر",
+   "procedureId": "7848e781-2aa4-40b4-862d-67470349804f",
+   "subThematicId": "f72c76d9-41b2-4e18-955a-c62ccfcb8c93",
+   "correlationId": "2d01f1f3-01ff-4f62-8345-d0be6717df4a",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 4
+  },
+  {
+   "id": "f3dba3f6-6d82-4016-89c0-7c57fcea05fd",
+   "title": "نسخة كاملة من رسم ولادة الزوج والزوجة",
+   "procedureId": "7848e781-2aa4-40b4-862d-67470349804f",
+   "subThematicId": "f72c76d9-41b2-4e18-955a-c62ccfcb8c93",
+   "correlationId": "ae55bb30-e41d-473c-befa-0c426ddf34da",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 5
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "3 أيام",
+   "durationInDays": 3
+  }
+ ]
+}

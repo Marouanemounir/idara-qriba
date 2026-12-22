@@ -1,0 +1,120 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/9cc510a6-a243-46c1-b540-064c031a5266",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/9cc510a6-a243-46c1-b540-064c031a5266",
+ "telecharge_le": "2026-12-22T12:24:34+00:00",
+ "procedure": {
+  "id": "9cc510a6-a243-46c1-b540-064c031a5266",
+  "locale": "ar",
+  "title": "تسجيل الوفاة",
+  "description": "ترسيم واقعة الوفاة بالحالة المدنية",
+  "price": "بالمجان",
+  "delay": "في الحين",
+  "averageDelay": 1,
+  "receivingAdministrations": [
+   {
+    "id": "1393d1df-d900-4b7c-803b-6b555fb17d3c",
+    "locale": "ar",
+    "title": "الجماعة التابع لها محل الوفاة"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "1393d1df-d900-4b7c-803b-6b555fb17d3c",
+    "locale": "ar",
+    "title": "الجماعة التابع لها محل الوفاة"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "27f734c1-797d-400c-98bf-853bf6205b5c",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "925069a9-37d9-428c-9024-29c9b29e13c2",
+   "locale": "ar",
+   "title": "الجماعة",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "977b2fee-5522-493c-959c-2197352f778d",
+   "title": ".   الدفتر العائلي أو كناش التعريف والحالة المدنية للأب أو الهالك، وفي حالة عدم توفرهما يكتفى فقط بمراجع رسم الولادة أو نسخة قديمة من رسم الولادة إن وجدت مهما كان تاريخ إصدارها.",
+   "procedureId": "9cc510a6-a243-46c1-b540-064c031a5266",
+   "subThematicId": "f72c76d9-41b2-4e18-955a-c62ccfcb8c93",
+   "correlationId": "125b4cb2-71c6-48d1-9dd7-58abf47ca1e5",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "e143eb2d-1635-4ab1-9c3a-d0b40b903c6a",
+   "title": ".   شهادة معاينة مسلمة من طرف الطبيب أو الممرض التابع للصحة العمومية, وإذا تعذر ذلك , شهادة معاينة مسلمة من طرف السلطة المختصة",
+   "procedureId": "9cc510a6-a243-46c1-b540-064c031a5266",
+   "subThematicId": "f72c76d9-41b2-4e18-955a-c62ccfcb8c93",
+   "correlationId": "41a14097-3eec-42db-8fc1-a24c39165b95",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "31450708-ba2f-493b-a6c8-fb98f1063804",
+   "title": "نسخة من البطاقة الوطنية للتعريف الإلكترونية بالنسبة للحاصلين عليها قيد حياتهم أو كل وثيقة تثبت هوية الأجانب عند الاقتضاء",
+   "procedureId": "9cc510a6-a243-46c1-b540-064c031a5266",
+   "subThematicId": "f72c76d9-41b2-4e18-955a-c62ccfcb8c93",
+   "correlationId": "e4c65564-f994-4dde-8aa2-34a9877dc32f",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "cb70481f-fe5c-4443-950d-f12b54ead18e",
+   "title": "نسخة من رسم ولادة الزوجة أو الزوجات إن وجدن",
+   "procedureId": "9cc510a6-a243-46c1-b540-064c031a5266",
+   "subThematicId": "f72c76d9-41b2-4e18-955a-c62ccfcb8c93",
+   "correlationId": "36faf4d2-ca72-478e-a9b9-7f1f5cbbdff4",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  },
+  {
+   "id": "d7b5c53b-b9ed-4e55-a845-6c3721b1baff",
+   "title": "عقد الزواج المبرم وفق الإجراءات المغربية أو عقد الزواج المدني أو تبوث الزوجية أو الحكم بتبوث الزوجية أو التقارر",
+   "procedureId": "9cc510a6-a243-46c1-b540-064c031a5266",
+   "subThematicId": "f72c76d9-41b2-4e18-955a-c62ccfcb8c93",
+   "correlationId": "326d628f-f5c0-493c-bc34-5e3cf7c01c67",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 4
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "في الحين",
+   "durationInDays": 1
+  }
+ ]
+}

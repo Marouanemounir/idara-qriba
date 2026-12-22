@@ -1,0 +1,23 @@
+id: indigence
+nom: {fr: "Certificat d'indigence (aide judiciaire)", ar: "شهادة العسر (المساعدة القضائية)"}
+court: {fr: "certificat d'indigence", ar: "شهادة العسر"}
+brut: indigence
+type_guichet: autorite_locale
+guichet: {fr: "Annexe administrative, caïdat ou pachalik de votre lieu de résidence", ar: "الملحقة الإدارية ولا القيادة ولا الباشوية ديال فين ساكن"}
+competence:
+  regle: meme_commune
+  etiquette: officiel
+  source: "Idarati : autorité locale compétente"
+frais: {valeur: 0, etiquette: officiel, detail: "gratuit"}
+delai: {fr: "5 jours", ar: "5 أيام"}
+nb_deplacements: 2
+pieces:
+  - "Demande de l'intéressé"
+  - "Copie de la CNIE"
+  - "Attestation du service des impôts : non soumis à l'impôt"
+  - "Attestation de la conservation foncière : aucun bien immobilier"
+mots_cles: ["certificat d'indigence", "indigence", "aide judiciaire", "assistance judiciaire", "شهادة العسر", "العسر", "المساعدة القضائية"]
+source:
+  nom: "Portail national Idarati (ministère de la Transition numérique)"
+  url: "https://www.idarati.ma/idarati-procedures/procedures/procedure/5c49b355-96e7-4aae-947f-14d33ae7abfa"
+  consulte_le: "2026-12-22"

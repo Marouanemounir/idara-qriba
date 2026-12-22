@@ -1,5 +1,6 @@
 id: passeport
 nom: {fr: "Passeport biométrique (adulte)", ar: "جواز السفر البيومتري (الراشدين)"}
+court: {fr: "passeport", ar: "الباسبور"}
 brut: passeport_majeur
 type_guichet: autorite_locale
 guichet: {fr: "Annexe administrative ou caïdat de votre lieu de résidence", ar: "الملحقة الإدارية ولا القيادة ديال فين ساكن"}
@@ -18,8 +19,10 @@ pieces:
   - "En cas de renouvellement : l'ancien passeport, ou un justificatif de ce qu'il est devenu"
   - "En cas de perte ou de vol : la déclaration, avec le numéro du passeport"
 mots_cles: [passeport, passport, paspor, passpor, pasport, basbor, "جواز السفر", "جواز سفر", "باسبور", "الباسبور", "پاسپور", "جواز"]
-exclure: [enfant, enfants, fils, fille, mineur, mineure, bebe, wldi, weldi, benti, bnti, "ولدي", "بنتي", "طفل", "قاصر", "ولادي"]
-exclure_message: {fr: "Ma fiche passeport ne couvre que les adultes : pour un mineur, les pièces sont différentes.", ar: "الفيشة ديال الباسبور عندي غير للراشدين. القاصرين عندهم وثائق خرين."}
+variantes:
+  - {mots: ["moins de 12 ans", "moins 12 ans", "أقل من 12"], vers: [passeport_enfant_moins_12]}
+  - {mots: ["12 a 18 ans", "من 12 حتى ل 18"], vers: [passeport_enfant_12_18]}
+  - {mots: [enfant, enfants, fils, fille, mineur, mineure, bebe, wldi, weldi, benti, bnti, "ولدي", "بنتي", "طفل", "قاصر", "ولادي"], vers: [passeport_enfant_moins_12, passeport_enfant_12_18]}
 source:
   nom: "Portail national Idarati (ministère de la Transition numérique)"
   url: "https://www.idarati.ma/idarati-procedures/procedures/procedure/580ffdaa-2206-4650-8cde-ec5d47888789"

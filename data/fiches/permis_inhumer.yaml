@@ -1,0 +1,24 @@
+id: permis_inhumer
+nom: {fr: "Permis d'inhumer", ar: "رخصة الدفن"}
+court: {fr: "permis d'inhumer", ar: "رخصة الدفن"}
+brut: permis_inhumer
+type_guichet: commune
+guichet: {fr: "Commune : bureau d'hygiène, sinon bureau d'état civil", ar: "الجماعة: مكتب حفظ الصحة، ولا مكتب الحالة المدنية"}
+competence:
+  regle: meme_commune
+  etiquette: officiel
+  source: "Idarati : commune (bureau d'hygiène, sinon état civil) ; autorité locale si la commune n'a pas de bureau d'hygiène"
+precision: {fr: "Pour un décès à domicile ou dans un établissement de santé. Sans bureau d'hygiène communal, adressez-vous à l'autorité locale.", ar: "للوفاة فالدار ولا فمؤسسة صحية. إلا ما كانش مكتب حفظ الصحة فالجماعة، سير للسلطة المحلية."}
+frais: {valeur: 0, etiquette: officiel, detail: "gratuit"}
+delai: {fr: "le jour même", ar: "فنفس النهار"}
+nb_deplacements: 1
+pieces:
+  - "Autorisation d'inhumer du parquet en cas d'obstacle médico-légal (mort non naturelle)"
+  - "Pièce d'identité du déclarant, lien avec le défunt, adresse et téléphone ; pour un étranger, identité du représentant légal et autorisation du consulat ou du procureur"
+  - "Pièce d'identité du défunt, ou attestation d'identité"
+  - "Constat de décès"
+mots_cles: ["permis d'inhumer", "permis inhumer", "permis d'inhumation", "permis d'enterrer", "rokhsat dafn", "رخصة الدفن", "رخصة دفن", "تصريح بالدفن"]
+source:
+  nom: "Portail national Idarati (ministère de la Transition numérique)"
+  url: "https://www.idarati.ma/idarati-procedures/procedures/procedure/3d7d203a-733e-439f-9d21-b9c9995e07b0"
+  consulte_le: "2026-12-22"

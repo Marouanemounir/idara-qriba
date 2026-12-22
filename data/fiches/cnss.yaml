@@ -1,5 +1,6 @@
 id: cnss
 nom: {fr: "Immatriculation d'un salarié à la CNSS", ar: "تسجيل الأجير فالضمان الاجتماعي (CNSS)"}
+court: {fr: "immatriculation CNSS", ar: "التسجيل ف CNSS"}
 brut: cnss_salarie
 type_guichet: cnss
 guichet: {fr: "Agence ou direction régionale de la CNSS", ar: "وكالة ولا مديرية جهوية ديال CNSS"}

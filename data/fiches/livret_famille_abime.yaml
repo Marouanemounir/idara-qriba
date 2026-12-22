@@ -1,0 +1,26 @@
+id: livret_famille_abime
+nom: {fr: "Duplicata du livret de famille (abîmé)", ar: "نظير الدفتر العائلي (متلاشي)"}
+court: {fr: "livret de famille abîmé", ar: "الدفتر العائلي إلا تقطع"}
+brut: livret_famille_abime
+type_guichet: commune
+guichet: {fr: "Commune de naissance de l'enfant", ar: "الجماعة فين تزاد الولد"}
+competence:
+  regle: meme_commune
+  etiquette: officiel
+  source: "Idarati : commune ou consulat dont dépend le lieu de naissance de l'enfant"
+precision: {fr: "Je suppose que l'enfant est né dans la commune indiquée.", ar: "كنفترض أن الولد تزاد فهاد الجماعة."}
+frais: {valeur: 50, etiquette: officiel, detail: "droits de timbre"}
+delai: {fr: "3 jours", ar: "3 أيام"}
+nb_deplacements: 2
+pieces:
+  - "Demande de duplicata du livret de famille"
+  - "L'ancien livret abîmé"
+  - "Copie de la CNIE des deux époux"
+  - "Marocains résidant à l'étranger : acte de mariage civil"
+  - "Copie de l'acte de mariage, ou preuve ou jugement de mariage"
+  - "Copie intégrale de l'acte de naissance des deux époux"
+mots_cles: ["livret de famille abime", "الدفتر العائلي المتلاشي"]
+source:
+  nom: "Portail national Idarati (ministère de la Transition numérique)"
+  url: "https://www.idarati.ma/idarati-procedures/procedures/procedure/7848e781-2aa4-40b4-862d-67470349804f"
+  consulte_le: "2026-12-22"

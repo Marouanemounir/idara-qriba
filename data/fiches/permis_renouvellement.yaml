@@ -1,0 +1,30 @@
+id: permis_renouvellement
+nom: {fr: "Renouvellement du permis de conduire (abîmé ou expiré)", ar: "تجديد رخصة السياقة (تالفة ولا سالات)"}
+court: {fr: "renouvellement du permis de conduire", ar: "تجديد رخصة السياقة"}
+brut: permis_renouvellement
+type_guichet: immatriculation_permis
+guichet: {fr: "Service provincial de la sécurité routière (NARSA)", ar: "المصلحة الإقليمية للسلامة الطرقية (نارسا)"}
+competence:
+  regle: province
+  etiquette: hypothèse
+  source: "Idarati : services provinciaux de la sécurité routière. Je prends celui de votre province dans les données ; vérifiez qu'il traite votre dossier."
+frais: {valeur: null, etiquette: officiel, detail: "100 DH pour la NARSA, plus les droits des impôts, selon le cas"}
+delai: {fr: "60 jours", ar: "60 يوم"}
+nb_deplacements: 2
+pieces:
+  - "Imprimé « demande de renouvellement ou de duplicata » rempli et signé"
+  - "Preuve d'identité et de résidence :"
+  - "Copie de la CNIE ou du passeport valide ; étranger : titre de séjour"
+  - "Marocain résidant à l'étranger ou militaire : certificat de résidence dans le ressort du service"
+  - "Reçu de paiement des droits"
+  - "Certificat médical de moins de 3 mois, d'un médecin agréé"
+  - "Le permis original"
+mots_cles: ["permis de conduire", "permis", "lpermi", "permi", "رخصة السياقة", "البيرمي", "بيرمي", "لبيرمي", "renouvellement du permis de conduire", "renouvellement permis de conduire", "renouveler le permis", "renouveler mon permis", "renouvellement permis", "تجديد رخصة السياقة", "تجديد البيرمي", "نجدد البيرمي", "نجدد رخصة السياقة"]
+variantes:
+  - {mots: ["perdu", "perdue", "perte", "vole", "duplicata", "ضاع", "ضياع", "ضاعت", "تسرق"], vers: ["permis_perdu"]}
+exclure: [construire, construction, "البناء", "بناء", "نبني"]
+exclure_message: {fr: "Je n'ai pas encore de fiche pour le permis de construire.", ar: "ما عنديش فيشة ديال رخصة البناء."}
+source:
+  nom: "Portail national Idarati (ministère de la Transition numérique)"
+  url: "https://www.idarati.ma/idarati-procedures/procedures/procedure/e043c7c8-9793-401e-bbcb-20d5c25ba96a"
+  consulte_le: "2026-12-21"

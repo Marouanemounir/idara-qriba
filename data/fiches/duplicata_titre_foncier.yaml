@@ -1,0 +1,22 @@
+id: duplicata_titre_foncier
+nom: {fr: "Duplicata du titre foncier", ar: "نظير الرسم العقاري"}
+court: {fr: "duplicata du titre foncier", ar: "نظير الرسم العقاري"}
+brut: duplicata_titre_foncier
+type_guichet: conservation_fonciere
+guichet: {fr: "Service de la conservation foncière (ANCFCC) dont dépend le bien", ar: "المحافظة العقارية اللي تابع ليها الملك"}
+competence:
+  regle: province
+  etiquette: hypothèse
+  source: "Idarati : services extérieurs de l'ANCFCC. Je prends celui de votre province le plus proche ; le découpage exact n'est pas dans mes données."
+precision: {fr: "Je suppose que le bien se trouve dans la province de la commune indiquée.", ar: "كنفترض أن الملك كاين فالإقليم ديال هاد الجماعة."}
+frais: {valeur: 0, etiquette: officiel, detail: "gratuit"}
+delai: {fr: "3 jours", ar: "3 أيام"}
+nb_deplacements: 2
+pieces:
+  - "Demande de duplicata avec la référence foncière"
+  - "Copie de la CNIE"
+mots_cles: ["duplicata du titre foncier", "duplicata titre foncier", "titre foncier perdu", "نظير الرسم العقاري"]
+source:
+  nom: "Portail national Idarati (ministère de la Transition numérique)"
+  url: "https://www.idarati.ma/idarati-procedures/procedures/procedure/72bbc0dc-bb6c-4be4-8e0d-41eccadcceaa"
+  consulte_le: "2026-12-22"

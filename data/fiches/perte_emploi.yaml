@@ -1,0 +1,25 @@
+id: perte_emploi
+nom: {fr: "Indemnité pour perte d'emploi (CNSS)", ar: "التعويض عن فقدان الشغل (CNSS)"}
+court: {fr: "indemnité pour perte d'emploi", ar: "التعويض على فقدان الشغل"}
+brut: perte_emploi
+type_guichet: cnss
+guichet: {fr: "Agence ou direction régionale de la CNSS", ar: "وكالة ولا مديرية جهوية ديال CNSS"}
+competence:
+  regle: pays
+  etiquette: officiel
+  source: "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+frais: {valeur: 0, etiquette: officiel, detail: "gratuit"}
+delai: {fr: "3 mois et demi", ar: "3 شهور ونص"}
+nb_deplacements: 2
+pieces:
+  - "Demande d'indemnité (imprimé 310-1-26 ; ayants droit : 310-1-30)"
+  - "Si l'employeur n'a pas rempli son cadre : procès-verbal de conciliation de l'inspecteur du travail"
+  - "Sans conciliation : copie du jugement définitif"
+  - "Si la fin du contrat en est la cause : copie du contrat de travail"
+  - "Copie de la CNIE (étranger : titre de séjour)"
+  - "Attestation bancaire d'un compte personnel au Maroc"
+mots_cles: ["indemnite pour perte d'emploi", "indemnite perte emploi", "perte d'emploi", "perte emploi", "chomage", "ipe", "التعويض عن فقدان الشغل", "فقدان الشغل", "فقدان العمل", "التعويض على الخدمة", "الشوماج"]
+source:
+  nom: "Portail national Idarati (ministère de la Transition numérique)"
+  url: "https://www.idarati.ma/idarati-procedures/procedures/procedure/ccae907c-8c8e-4db1-8b58-3627bb132b7b"
+  consulte_le: "2026-12-22"

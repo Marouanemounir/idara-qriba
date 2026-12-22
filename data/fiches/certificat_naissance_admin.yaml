@@ -1,0 +1,24 @@
+id: certificat_naissance_admin
+nom: {fr: "Certificat administratif de naissance (accouchement à la maison)", ar: "شهادة إدارية للولادة"}
+court: {fr: "certificat de naissance à domicile", ar: "الشهادة الإدارية للولادة"}
+brut: certificat_naissance_admin
+type_guichet: autorite_locale
+guichet: {fr: "Annexe administrative, caïdat ou pachalik de votre lieu de résidence", ar: "الملحقة الإدارية ولا القيادة ولا الباشوية ديال فين ساكن"}
+competence:
+  regle: meme_commune
+  etiquette: officiel
+  source: "Idarati : autorité locale compétente"
+precision: {fr: "Pour une naissance hors hôpital, sans attestation d'un médecin ou d'une sage-femme. Ce document sert ensuite à déclarer la naissance à la commune.", ar: "للولادة برا السبيطار، بلا شهادة ديال الطبيب ولا المولدة. من بعد كتستعملها باش تسجل المولود فالجماعة."}
+frais: {valeur: 0, etiquette: officiel, detail: "gratuit"}
+delai: {fr: "5 jours", ar: "5 أيام"}
+nb_deplacements: 2
+pieces:
+  - "Copie de l'acte de mariage"
+  - "Copie de la CNIE du père et de la mère"
+  - "Déclaration sur l'honneur du père ou de son représentant"
+  - "Engagement de l'accoucheuse traditionnelle qui a aidé à l'accouchement"
+mots_cles: ["certificat administratif de naissance", "naissance a domicile", "naissance a la maison", "accouchement a domicile", "accouchement a la maison", "الشهادة الإدارية للولادة", "شهادة إدارية للولادة", "الولادة فالدار", "ولادة فالدار", "ولدات فالدار"]
+source:
+  nom: "Portail national Idarati (ministère de la Transition numérique)"
+  url: "https://www.idarati.ma/idarati-procedures/procedures/procedure/1a09de22-86ae-4e94-8948-768365f3de09"
+  consulte_le: "2026-12-22"

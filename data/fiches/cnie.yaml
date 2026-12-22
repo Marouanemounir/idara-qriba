@@ -1,5 +1,6 @@
 id: cnie
 nom: {fr: "Carte nationale d'identité électronique (CNIE)", ar: "البطاقة الوطنية للتعريف الإلكترونية"}
+court: {fr: "carte nationale", ar: "لاكارط ناسيونال"}
 brut: cnie
 type_guichet: police
 guichet: {fr: "Service de la CNIE (police, DGSN) dont dépend votre résidence", ar: "مصلحة البطاقة الوطنية (الأمن الوطني) اللي تابع ليها السكن ديالك"}

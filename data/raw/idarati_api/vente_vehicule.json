@@ -1,0 +1,159 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/dad0e046-d2c4-4721-8329-2e9a292ee584",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/dad0e046-d2c4-4721-8329-2e9a292ee584",
+ "telecharge_le": "2026-12-22T12:25:13+00:00",
+ "procedure": {
+  "id": "dad0e046-d2c4-4721-8329-2e9a292ee584",
+  "locale": "ar",
+  "title": "نقل ملكية مركبة",
+  "description": "الحصول على شهادة تسجيل مركبة مسجلة في السلسلة العادية",
+  "price": "وصل أداء الواجبات ‏المنصوص عليها في القوانين ‏والأنظمة الجاري بها العمل\nيتم احتساب المبلغ حسب الحالات\nالواجبات المفروضة لفائدة ‏إدارة الضرائب + 300 درهم لفائدة الوكالة ‏الوطنية للسلامة الطرقية ",
+  "delay": "‏60 يوم",
+  "averageDelay": 60,
+  "receivingAdministrations": [
+   {
+    "id": "35855d5a-7aa4-4b9e-acc7-9811acf87665",
+    "locale": "ar",
+    "title": "المصالح الإقليمية للسلامة الطرقية"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "35855d5a-7aa4-4b9e-acc7-9811acf87665",
+    "locale": "ar",
+    "title": "المصالح الإقليمية للسلامة الطرقية"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "f3df9503-d376-4eee-be44-0d2efc9e9007",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "b577f06f-504c-4e5d-9274-ed2bc2cf1a7c",
+   "locale": "ar",
+   "title": "الوكالة الوطنية للسلامة الطرقية",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "7ee0069c-49f4-4f10-b3ba-12c30ab99d69",
+   "title": "طلب محرر على النموذجينBI ‎أو‎ BII ‎حسب طريقة الشراء معبأ وموقع من ‏طرف صاحب الطلب وعند الاقتضاء ‏من طرف مؤسسة التمويل",
+   "procedureId": "dad0e046-d2c4-4721-8329-2e9a292ee584",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "055e36ce-e3bf-4a0d-96e5-7af31f325d73",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "a16fcf51-38db-44fe-b4b7-7ba3b4fd2edf",
+   "title": "الوثائق التي تثبت مكان إقامة ‏صاحب الطلب (انظر الملحق 1)‏",
+   "procedureId": "dad0e046-d2c4-4721-8329-2e9a292ee584",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "289d1472-0eab-4ed6-bc54-541c7016a3b3",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "1b455ac4-77ab-493e-899f-2448c42d5394",
+   "title": "أصل البطاقة الرمادية في اسم البائع",
+   "procedureId": "dad0e046-d2c4-4721-8329-2e9a292ee584",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "c08cbe39-f5ef-4f8a-9096-ff0b8818c563",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "1cea21f5-0204-4e39-b71d-edb8011c56ae",
+   "title": "محضر المراقبة التقنية مسلم من ‏طرف مركز معتمد للمراقبة التقنية ‏ومصادق عليه من طرف المركز الوطني ‏للتجارب والتصديق",
+   "procedureId": "dad0e046-d2c4-4721-8329-2e9a292ee584",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "b0dc9b99-02d3-43b1-aa11-8ab74ba3d1a5",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  },
+  {
+   "id": "a378562d-984f-40cf-a756-75011b86dff9",
+   "title": "عقد بيع بالمصارفة منجز من طرف ‏مؤسسة التمويل يحمل توقيعات ‏البائع والمشتري ومؤسسة التمويل إذا ‏تم شراء المركبة بقرض أو عقد بيع ‏بالمرابحة لاقتناء المركبة مشفوعا بعقد ‏اقتناء هذه المركبة مبرم بين البائع ‏وأحد البنوك التشاركية أو غيرها من ‏مؤسسات الائتمان أ",
+   "procedureId": "dad0e046-d2c4-4721-8329-2e9a292ee584",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "fd8fc060-0c5f-43b8-968d-0b40d3391d21",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 4
+  },
+  {
+   "id": "c166e8cc-76b6-4307-8009-66cf929bc44f",
+   "title": "الوثائق التي تثبت استعمال المركبة ‏لأغراض مهنية بالنسبة للمركبات التي ‏يفوق وزنها الاجمالي المأذون به محملة ‏‏3500 كلغ (الملحق 2)‏",
+   "procedureId": "dad0e046-d2c4-4721-8329-2e9a292ee584",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "671c1a8f-1d1e-4fc3-b73c-fb7041fe4f22",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 5
+  },
+  {
+   "id": "72e09fe0-75e8-42f7-b456-e43d402033e3",
+   "title": "وصل أداء الواجبات المنصوص عليها ‏في القوانين والأنظمة الجاري بها العمل",
+   "procedureId": "dad0e046-d2c4-4721-8329-2e9a292ee584",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "b71c7cee-6231-4cac-9827-24efe29d4bca",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 6
+  },
+  {
+   "id": "c4389fe0-61b9-4bb1-a080-d4a18b34d954",
+   "title": "وصل أداء الغرامة الإدارية المنصوص ‏عليها في المادة 118 من القانون رقم ‏‏52.05 في حالة عدم احترام أجل ‏إيداع الملف",
+   "procedureId": "dad0e046-d2c4-4721-8329-2e9a292ee584",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "38656544-0d02-47d5-97a7-87ebed3889b2",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 7
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "‏60 يوم",
+   "durationInDays": 60
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/4421e78a-38ee-4383-b2be-49bfd3cac76e",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/4421e78a-38ee-4383-b2be-49bfd3cac76e",
+ "telecharge_le": "2026-12-22T12:24:35+00:00",
+ "procedure": {
+  "id": "4421e78a-38ee-4383-b2be-49bfd3cac76e",
+  "locale": "ar",
+  "title": "التسجيل في نظام التأمين الإجباري الأساسي عن المرض الخاص بالأشخاص غير القادرين على تحمل واجبات الاشتراك \n (تضامن AMO)",
+  "description": "يمكن  لكل مغربي مقيم بالتراب الوطني التسجيل في نظام التأمين الإجباري الأساسي عن المرض الخاص بالأشخاص غير القادرين على تحمل واجبات الاشتراك(AMO تضامن) شرط :\n- ألا يتجاوز المؤشر الاجتماعي و الاقتصادي للأسرة التي تسجلوا كأحد أفرادها بالسجل الاجتماعي الموحد العتبة المحددة لهذا اليرنامج الاجتماعي.\n- ألا يخضع أفراد الأسرة المدرجين في الاستمارة من نظام تأمين إجباري آخر عن المرض سواء كمؤمّن أو كذي حق.",
+  "price": "مجاني",
+  "delay": "",
+  "averageDelay": null,
+  "receivingAdministrations": [
+   {
+    "id": "3faca6a7-df20-450e-97ff-7c496d43d39e",
+    "locale": "ar",
+    "title": "السلطة الإدارية المحلية المختصة"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "3faca6a7-df20-450e-97ff-7c496d43d39e",
+    "locale": "ar",
+    "title": "السلطة الإدارية المحلية المختصة"
+   },
+   {
+    "id": "111b463e-f792-4052-bdf6-43c59aabfc41",
+    "locale": "ar",
+    "title": "المديريات الجهوية ووكالات الصندوق الوطني للضمان الاجتماعي"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": "46ba4086-9709-44c9-a52b-d4a3abbb9d39",
+  "downloadableForms": [
+   {
+    "hash": "e1da39adbeb2a3a0941066cfb6b84a5f",
+    "title": "طلب التسجيل في نظام التأمين الإجباري الأساسي عن المرض الخاص بالأشخاص غير القادرين على تحمل واجبات الاشتراك"
+   }
+  ],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": "www.amotadamon.ma",
+  "thematicId": "015a099a-25d2-451b-bf06-e255145bb20f",
+  "hasComplementStep": false,
+  "delayFix": 30,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "dacdb4ac-a1ef-4d04-b8bd-dc0ade9bf557",
+   "locale": "ar",
+   "title": "وزارة الداخلية- وحدة تدبير مشروع منظومة استهداف المستفيدين من برامج الدعم الاجتماعي (السجل الوطني للسكان والسجل الاجتماعي الموحد)",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "15cf6046-2c70-4c5b-ba96-886bc3844ecc",
+   "title": "استمارة طلب التسجيل  في نظام التأمين الإجباري الأساسي عن المرض الخاص بالأشخاص غير القادرين على تحمل واجبات الاشتراك",
+   "procedureId": "4421e78a-38ee-4383-b2be-49bfd3cac76e",
+   "subThematicId": "8cbb56b6-e439-45f0-9507-1f26f5e8deee",
+   "correlationId": "9b3a3d26-50b4-4c05-9b1a-1b14cd54c4b7",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق و المستندات"
+   },
+   "sort": 0
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": null,
+   "durationInDays": 30
+  }
+ ]
+}

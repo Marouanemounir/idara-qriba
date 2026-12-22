@@ -1,0 +1,81 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/76065c25-7fdd-423f-a86e-c1862027a9bb",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/76065c25-7fdd-423f-a86e-c1862027a9bb",
+ "telecharge_le": "2026-12-22T12:24:33+00:00",
+ "procedure": {
+  "id": "76065c25-7fdd-423f-a86e-c1862027a9bb",
+  "locale": "ar",
+  "title": "الحصول على البطاقة الشخصية للحالة المدنية",
+  "description": "الحصول على البطاقة الشخصية للحالة المدنية",
+  "price": "واجبات الشيات : درهمان  ",
+  "delay": "على الفور",
+  "averageDelay": 1,
+  "receivingAdministrations": [
+   {
+    "id": "bedf8435-62d7-4caf-82de-53f492769e3c",
+    "locale": "ar",
+    "title": "الجماعة التابع لها مكتب الحالة المدنية لمكان السكنى"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "bedf8435-62d7-4caf-82de-53f492769e3c",
+    "locale": "ar",
+    "title": "الجماعة التابع لها مكتب الحالة المدنية لمكان السكنى"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "27f734c1-797d-400c-98bf-853bf6205b5c",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "925069a9-37d9-428c-9024-29c9b29e13c2",
+   "locale": "ar",
+   "title": "الجماعة",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "d0f60a5b-b806-4765-9acd-40edf74aff1d",
+   "title": "الدفتر العائلي أو كناش التعريف والحالة المدنية",
+   "procedureId": "76065c25-7fdd-423f-a86e-c1862027a9bb",
+   "subThematicId": "1299e7cd-eb2b-4a4a-961a-f2697510029e",
+   "correlationId": "cae5e1cd-4711-412b-b651-979db4a99e38",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "f15a4167-1927-47f4-9727-cd4e11099241",
+   "title": ".   نسخة موجزة من رسم الولادة أيا كان تاريخ إصدارها.",
+   "procedureId": "76065c25-7fdd-423f-a86e-c1862027a9bb",
+   "subThematicId": "1299e7cd-eb2b-4a4a-961a-f2697510029e",
+   "correlationId": "cae5e1cd-4711-412b-b651-979db4a99e38",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "على الفور",
+   "durationInDays": 1
+  }
+ ]
+}
