@@ -1,0 +1,4 @@
+file,url,downloaded,size,sha256,license,source_date,status
+data/raw/hcp/population_legale_rgph2024.xlsx,https://www.hcp.ma/file/242341/,2026-12-21,166693,7e9d3d402cc2fd0d9c4fc941c4f23c6a5e5ddcbefbba80b7540267f8e2728dca,non précisée sur la page HCP,2024-11,ok
+data/raw/hcp/pauvrete_multidimensionnelle_2025.xls,https://www.hcp.ma/file/245096/,2026-12-21,6529536,b9a1a1d474ad93ef982f6e14e21ea22859f47eac1acd5d035771e23e6658c2c6,non précisée sur la page HCP,2025-05,ok
+data/raw/hcp/douars_rgph2024.xlsx,https://www.hcp.ma/file/245768/,2026-12-21,12303333,b04fa4f479aa77a4fbd741c50b734fc80e42be3786ea8a94e2adb085fc5ae1b6,non précisée sur la page HCP,2025-10,ok

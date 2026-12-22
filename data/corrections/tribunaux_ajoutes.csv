@@ -1,0 +1,10 @@
+﻿type,siege,siege_ar,code_commune,communes_du_ressort,lon,lat,source_existence,source_position,confiance,note,valider
+tribunal,Ouarzazate,ورزازات,84010107,17,-6.912811,30.930082,"Décret 2.23.665, tableau 1 (version du 16/03/2026)",OpenStreetMap w399058297,sûr,,
+tribunal,Sefrou,صفرو,34510109,23,-4.841538,33.829536,"Décret 2.23.665, tableau 1 (version du 16/03/2026)",OpenStreetMap w538375592,sûr,Existait dans nos données (« Tribunal Sefrou ») : écarté à tort par le filtre,
+tribunal,Taounate,تاونات,35310105,49,-4.63677,34.524642,"Décret 2.23.665, tableau 1 (version du 16/03/2026)",OpenStreetMap w167448270,sûr,,
+tribunal,Azrou,آزرو,32710101,10,-5.212873,33.438155,"Décret 2.23.665, tableau 1 (version du 16/03/2026)",OpenStreetMap n12118898315,sûr,,
+tribunal,Arfoud,أرفود,82010101,15,-4.22994,31.433008,"Décret 2.23.665, tableau 1 (version du 16/03/2026)","Géoportail 2022, ligne 13065",position à confirmer,"Position du « Centre Juge Erfoud », devenu tribunal de première instance",
+tribunal,Tinghir,تنغير,85770111,25,-5.531164,31.52133,"Décret 2.23.665, tableau 1 (version du 16/03/2026)",centre de la commune (hypothèse),position à confirmer,Position provisoire : centre de la commune,
+tribunal,Er-Rich,الريش,83630107,13,-4.498189,32.25677,"Décret 2.23.665, tableau 1 (version du 16/03/2026)",centre de la commune (hypothèse),position à confirmer,Position provisoire : centre de la commune. Compétent pour Imilchil,
+tribunal,El Hajeb,الحاجب,31710105,16,-5.371938,33.690156,"Décret 2.23.665, tableau 1 (version du 16/03/2026)",centre de la commune (hypothèse),position à confirmer,Position provisoire : centre de la commune,
+tribunal,Boulemane,بولمان,31310101,21,-4.730091,33.365969,"Décret 2.23.665, tableau 1 (version du 16/03/2026)",centre de la commune (hypothèse),ouverture à confirmer,Position provisoire : centre de la commune. Je n'ai pas pu confirmer que le tribunal est ouvert,

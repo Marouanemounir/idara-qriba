@@ -1,0 +1,15 @@
+﻿id_osm,type_guichet,nom_fr,nom_ar,code_commune,commune,lon,lat,nom_osm,source,confiance
+n10730850267,autorite_locale,Caïdat Agoudim,,83631703,Agoudim,-5.17702,32.383827,Caïdat Agoudim,"OpenStreetMap, extrait du 20/12/2026 (ODbL)",position à confirmer
+n4463453845,autorite_locale,Caïdat Amellagou,,82011302,Amellagou,-5.002432,31.996359,Caidat Amellago,"OpenStreetMap, extrait du 20/12/2026 (ODbL)",position à confirmer
+n10706655800,autorite_locale,Caïdat Imilchil,,83631507,Imilchil,-5.631653,32.151675,Caidat Imilchil,"OpenStreetMap, extrait du 20/12/2026 (ODbL)",position à confirmer
+n11523315096,autorite_locale,Caïdat Imouzzer Marmoucha,قيادة إيموزار مرموشة,31310102,Imouzzer Marmoucha,-4.294282,33.472123,Caïdat Imouzze Marmouhca - قيادة إيموزار مرموشة,"OpenStreetMap, extrait du 20/12/2026 (ODbL)",position à confirmer
+w1230519622,autorite_locale,1re annexe administrative,الملحقة الإدارية الأولى,84010107,Ouarzazate,-6.93062,30.925709,1er annexe administrative | الملحقة الإدارية الأولى,"OpenStreetMap, extrait du 20/12/2026 (ODbL)",une des 4 annexes : la vôtre dépend de votre quartier
+w1220124413,autorite_locale,2e annexe administrative,الملحقة الإدارية الثانية,84010107,Ouarzazate,-6.915943,30.92927,2e annexe administrative | الملحقة الإدارية الثانية,"OpenStreetMap, extrait du 20/12/2026 (ODbL)",une des 4 annexes : la vôtre dépend de votre quartier
+w1230519623,autorite_locale,3e annexe administrative,الملحقة الإدارية الثالثة,84010107,Ouarzazate,-6.895199,30.923156,3e annexe administrative | الملحقة الإدارية الثالثة,"OpenStreetMap, extrait du 20/12/2026 (ODbL)",une des 4 annexes : la vôtre dépend de votre quartier
+w1230519624,autorite_locale,4e annexe administrative,الملحقة الإدارية الرابعة,84010107,Ouarzazate,-6.940731,30.941145,4e annexe administrative | الملحقة الإدارية الرابعة,"OpenStreetMap, extrait du 20/12/2026 (ODbL)",une des 4 annexes : la vôtre dépend de votre quartier
+n2649086494,police,Commissariat de police Errachidia,مركز الشرطة,82010105,Errachidia,-4.424587,31.932815,Commissariat de Police | مركز الشرطة,"OpenStreetMap, extrait du 20/12/2026 (ODbL)",position à confirmer
+n4639676492,police,Poste de police Er-Rich,مخفر الشرطة,83630107,Er-Rich,-4.497132,32.260224,مخفر الشرطة | مخفر الشرطة,"OpenStreetMap, extrait du 20/12/2026 (ODbL)",position à confirmer
+w441678153,police,Sûreté nationale Immouzzer-Kandar,,34510105,Immouzzer-Kandar,-5.011676,33.727412,sûreté nationale,"OpenStreetMap, extrait du 20/12/2026 (ODbL)",position à confirmer
+w450225529,police,Hôtel de police Midelt,,83630103,Midelt,-4.741019,32.680244,Hotel de police,"OpenStreetMap, extrait du 20/12/2026 (ODbL)",position à confirmer
+n11244573334,police,Police Ouislane,,30610111,Ouislane,-5.486597,33.901474,Police,"OpenStreetMap, extrait du 20/12/2026 (ODbL)",position à confirmer
+n12736385254,police,Poste de police Zagora,,85870113,Zagora,-5.836723,30.330533,Police Station,"OpenStreetMap, extrait du 20/12/2026 (ODbL)",position à confirmer

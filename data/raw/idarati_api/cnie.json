@@ -1,0 +1,172 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/eb22a3f6-95fb-423f-8964-39c6bcedc13c",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/eb22a3f6-95fb-423f-8964-39c6bcedc13c",
+ "telecharge_le": "2026-12-21T22:44:45+00:00",
+ "procedure": {
+  "id": "eb22a3f6-95fb-423f-8964-39c6bcedc13c",
+  "locale": "ar",
+  "title": "البطاقة الوطنية للتعريف الإلكترونية",
+  "description": "إثبات الهوية؛ قضاء المصالح الإدارية؛ إنجاز جواز السفر؛ الإدلاء بها لدى المؤسسات العمومية أو الخاصة عند الاقتضاء؛  ولوج بعض الخدمات عن بعد...",
+  "price": "واجبات التنبر: 75 درهم 50 درهما (بالنسبة للأطفال أقل من 12 سنة)",
+  "delay": "10 أيام بالنسبة للمواطنين المقيمين بالمغرب 30 يوما بالنسبة للمغاربة المقيمين بالخارج ",
+  "averageDelay": 30,
+  "receivingAdministrations": [
+   {
+    "id": "c461e096-823c-46c9-a618-b66efc194d2e",
+    "locale": "ar",
+    "title": "المديرية العامة للأمن الوطني"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "c461e096-823c-46c9-a618-b66efc194d2e",
+    "locale": "ar",
+    "title": "المديرية العامة للأمن الوطني"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "35aeb784-b5e0-41c7-bd72-b042802dffcd",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "c96fa715-c213-40ca-a7b8-1e2459c58a74",
+   "locale": "ar",
+   "title": "وزارة الداخلية-المديرية العامة للأمن الوطني",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "ab856aa9-ca07-4fc2-bc1a-5530fd7e6763",
+   "title": "نسخة موجزة من رسم الولادة",
+   "procedureId": "eb22a3f6-95fb-423f-8964-39c6bcedc13c",
+   "subThematicId": "d07c9231-446e-421e-9032-66539fcb6458",
+   "correlationId": "238f699d-cb32-4e20-8af7-b4279f619c40",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "bb7a7a85-fa5f-48da-bbbd-a4538bdc3b25",
+   "title": "شهادة الإقامة",
+   "procedureId": "eb22a3f6-95fb-423f-8964-39c6bcedc13c",
+   "subThematicId": "d07c9231-446e-421e-9032-66539fcb6458",
+   "correlationId": "6c5bd180-3bda-4cbc-9e91-7e53ea39c5a4",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "8ecd6f9e-abc4-48dd-8464-54f1516f649c",
+   "title": "صورة فوتوغرافية للتعريف",
+   "procedureId": "eb22a3f6-95fb-423f-8964-39c6bcedc13c",
+   "subThematicId": "d07c9231-446e-421e-9032-66539fcb6458",
+   "correlationId": "8bc58ae2-4a04-40ff-8c2b-e880ab67cb31",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "b7abcf37-7349-40af-b9f8-b5cb5e080cb4",
+   "title": "واجبات التمبر",
+   "procedureId": "eb22a3f6-95fb-423f-8964-39c6bcedc13c",
+   "subThematicId": "d07c9231-446e-421e-9032-66539fcb6458",
+   "correlationId": "39ee702c-3760-491c-b331-3e5393447dce",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  },
+  {
+   "id": "f39f9f6d-0c9d-419d-b86e-01a84744e1f6",
+   "title": "شهادة التسجيل القنصلي بالنسبة للمغاربة المقيمين بالخارج",
+   "procedureId": "eb22a3f6-95fb-423f-8964-39c6bcedc13c",
+   "subThematicId": "d07c9231-446e-421e-9032-66539fcb6458",
+   "correlationId": "a896f733-1939-4219-8a90-8515752ffec5",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 4
+  },
+  {
+   "id": "c6692e56-8321-4bf7-a9c2-66ea65a5295e",
+   "title": "نظير أو نسخة من الوثيقة الممنوحة بموجبها الجنسية المغربية (بالنسبة للأجانب الذين اكتسبوا الجنسية المغربية)",
+   "procedureId": "eb22a3f6-95fb-423f-8964-39c6bcedc13c",
+   "subThematicId": "d07c9231-446e-421e-9032-66539fcb6458",
+   "correlationId": "9619dcdd-923c-4231-bca7-905e6494bb21",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 5
+  },
+  {
+   "id": "02a30eaa-cb85-4a15-8399-6922e0c6c57d",
+   "title": "شهادة الجنسية المغربية (إذا وقع شك في جنسية طالب البطاقة)",
+   "procedureId": "eb22a3f6-95fb-423f-8964-39c6bcedc13c",
+   "subThematicId": "d07c9231-446e-421e-9032-66539fcb6458",
+   "correlationId": "464d9761-2523-46a5-9d2a-2d0742c2cedb",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 6
+  },
+  {
+   "id": "e68e592e-a92f-492d-bdf4-1f17ca3e0c42",
+   "title": "نظير من البطاقة الوطنية للتعريف للنائب الشرعي (بالنسبة للقاصرين)",
+   "procedureId": "eb22a3f6-95fb-423f-8964-39c6bcedc13c",
+   "subThematicId": "d07c9231-446e-421e-9032-66539fcb6458",
+   "correlationId": "f5907a4d-a785-4fdc-a6c4-11942be5540a",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 7
+  },
+  {
+   "id": "2872d750-718a-4256-a778-3498b7d4a998",
+   "title": "نسخة  من عقد الزواج، نسخة من رسم وفاة الزوج أو الزوجة، نسخة من رسم ولادة الزوج، شهادة الإقامة، البطاقة الوطنية التي بحوزة المعني بالأمر",
+   "procedureId": "eb22a3f6-95fb-423f-8964-39c6bcedc13c",
+   "subThematicId": "d07c9231-446e-421e-9032-66539fcb6458",
+   "correlationId": "20473d35-53d8-4d88-b858-8304dd7f4341",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 8
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "10 أيام بالنسبة للمواطنين المقيمين بالمغرب 30 يوما بالنسبة للمغاربة المقيمين بالخارج ",
+   "durationInDays": 30
+  }
+ ]
+}

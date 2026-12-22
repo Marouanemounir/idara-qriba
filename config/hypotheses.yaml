@@ -1,0 +1,13 @@
+# HYPOTHÈSES réglables du calcul de coût. Aucune n'est une donnée mesurée. null = « indisponible ».
+tarif_km_dh:
+  valeur: 3.0  # validé par Marouane le 21/12/2026
+  note: "Barème de l'indemnité kilométrique, voiture personnelle (3 DH/km). Surestime sans doute un trajet en taxi partagé ou en car."
+  source: "https://www.dreamjob.ma/droit-du-travail/indemnites-deplacement-maroc/"
+  source_nature: "source secondaire, texte officiel non lu"
+valeur_heure_dh:
+  valeur: 17.92
+  note: "SMIG horaire brut non agricole 2026 (décret n° 2.25.983)."
+  source: "https://www.dreamjob.ma/droit-du-travail/smig-maroc/"
+  source_nature: "source secondaire, décret non lu"
+nb_deplacements:
+  note: "1 si la remise est immédiate ou si la demande se fait en ligne, sinon 2 (dépôt puis retrait). Valeur fixée dans chaque fiche."

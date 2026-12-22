@@ -1,0 +1,107 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/dfea8b5a-719c-4dc2-b269-0996748b808b",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/dfea8b5a-719c-4dc2-b269-0996748b808b",
+ "telecharge_le": "2026-12-21T22:44:46+00:00",
+ "procedure": {
+  "id": "dfea8b5a-719c-4dc2-b269-0996748b808b",
+  "locale": "ar",
+  "title": "الحصول على نسخة موجزة أو كاملة من رسم الولادة",
+  "description": "الحصول على نسخة موجزة أو كاملة من رسم الولادة",
+  "price": "واجبات الشيات : درهمان  ",
+  "delay": "على الفور",
+  "averageDelay": 1,
+  "receivingAdministrations": [
+   {
+    "id": "3e22341f-5dd4-4299-ba8b-50c2190f43bc",
+    "locale": "ar",
+    "title": "الجماعة التابع لهل مكتب الحالة المدنية الماسك لرسم الولادة"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "3e22341f-5dd4-4299-ba8b-50c2190f43bc",
+    "locale": "ar",
+    "title": "الجماعة التابع لهل مكتب الحالة المدنية الماسك لرسم الولادة"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "27f734c1-797d-400c-98bf-853bf6205b5c",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "925069a9-37d9-428c-9024-29c9b29e13c2",
+   "locale": "ar",
+   "title": "الجماعة",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "831c6911-ce87-4da3-8f7b-604778bc97ae",
+   "title": "نسخة من رسم الولادة مهما كان تاريخ إصدارها؛",
+   "procedureId": "dfea8b5a-719c-4dc2-b269-0996748b808b",
+   "subThematicId": "1299e7cd-eb2b-4a4a-961a-f2697510029e",
+   "correlationId": "89896d8b-3445-4a8e-a690-45e9a1b0177c",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "01bca2f3-ab52-43e0-9031-80a5b6355abc",
+   "title": ".     الدفتر العائلي أو كناش التعريف والحالة المدنية؛",
+   "procedureId": "dfea8b5a-719c-4dc2-b269-0996748b808b",
+   "subThematicId": "1299e7cd-eb2b-4a4a-961a-f2697510029e",
+   "correlationId": "89896d8b-3445-4a8e-a690-45e9a1b0177c",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "c71a162f-e0a5-42ba-9526-a9c85699d50a",
+   "title": ".     البطاقة الوطنية للتعريف الإلكترونية لمن يتوفر عليها؛",
+   "procedureId": "dfea8b5a-719c-4dc2-b269-0996748b808b",
+   "subThematicId": "1299e7cd-eb2b-4a4a-961a-f2697510029e",
+   "correlationId": "89896d8b-3445-4a8e-a690-45e9a1b0177c",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "6bc2b7a9-6df3-4dd8-b9a1-db3a18bba954",
+   "title": "تقديم مراجع تسجيل رسم الولادة (رقم الرسم والسنة).",
+   "procedureId": "dfea8b5a-719c-4dc2-b269-0996748b808b",
+   "subThematicId": "1299e7cd-eb2b-4a4a-961a-f2697510029e",
+   "correlationId": "89896d8b-3445-4a8e-a690-45e9a1b0177c",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "على الفور",
+   "durationInDays": 1
+  }
+ ]
+}

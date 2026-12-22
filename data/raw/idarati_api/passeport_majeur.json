@@ -1,0 +1,133 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/580ffdaa-2206-4650-8cde-ec5d47888789",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/580ffdaa-2206-4650-8cde-ec5d47888789",
+ "telecharge_le": "2026-12-21T22:44:45+00:00",
+ "procedure": {
+  "id": "580ffdaa-2206-4650-8cde-ec5d47888789",
+  "locale": "ar",
+  "title": " الحصول على جواز السفر البيومتري بالنسبة للأشخاص الراشدين بالمغرب",
+  "description": "تقدم وزارة الداخلية خدمة الحصول على جواز السفر البيومتري لكل مواطن مغربي راشد مقيم بالمغرب أو بالخارج يتقدم بطلب لهذا الغرض ولم يكن موضوع إجراء قضائي يحرمه من الحصول على هذه الوثيقة. ولا يمكن لطالب جواز السفر البيومتري سحب جوازه الجديد إلا بعد إلغاء جوازه القديم في حالة التجديد",
+  "price": "واجبات التمبر: 500 درهم",
+  "delay": " 15 يوما    ",
+  "averageDelay": 15,
+  "receivingAdministrations": [
+   {
+    "id": "23a45764-c7c5-4b07-a429-f7bd3451c52b",
+    "locale": "ar",
+    "title": "الملحقات الإدارية والقيادات"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "23a45764-c7c5-4b07-a429-f7bd3451c52b",
+    "locale": "ar",
+    "title": "الملحقات الإدارية والقيادات"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "35aeb784-b5e0-41c7-bd72-b042802dffcd",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "ece82675-d92d-4330-abb1-2dc904963327",
+   "locale": "ar",
+   "title": "وزارة الداخلية- مديرية الأمن والمستندات",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "4fa04bcf-3a7e-4588-a317-cf012b928dcf",
+   "title": "استمارة طلب الحصول على جواز السفر البيومتري، المتوفرة على بوابة وزارة الداخلية www.passeport.ma ، معبأة وموقعة ومؤرخة من طرف صاحب الطلب",
+   "procedureId": "580ffdaa-2206-4650-8cde-ec5d47888789",
+   "subThematicId": "da07d580-7fb7-4fd8-b953-a5ba7e7a219b",
+   "correlationId": "297b250b-2c68-41a6-a36b-7da855f1359a",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "9d1dcfd2-126b-4083-8fd7-bb09194627b7",
+   "title": "التمبر الإلكتروني لإتمام ملء الاستمارة ولتبرير دفع واجبات التمبر المحدثة بموجب التشريع الجاري به العمل",
+   "procedureId": "580ffdaa-2206-4650-8cde-ec5d47888789",
+   "subThematicId": "da07d580-7fb7-4fd8-b953-a5ba7e7a219b",
+   "correlationId": "e4225c33-9bee-47de-bb09-ac0a2a8f7342",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "84c6f0a7-ddc3-4ca2-a3a8-53d980ce176f",
+   "title": "نسخة من البطاقة الوطنية للتعريف الإلكترونية سارية الصلاحية",
+   "procedureId": "580ffdaa-2206-4650-8cde-ec5d47888789",
+   "subThematicId": "da07d580-7fb7-4fd8-b953-a5ba7e7a219b",
+   "correlationId": "a1caf4d6-5fb1-4ff5-9131-796258fee35a",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "982cb9f8-d85b-465b-accd-9e27d5a50d68",
+   "title": "صورة فوتوغرافية للتعريف حديثة، ذات خلفية بيضاء أو زرقاء أو رمادية، (حجم 35x45 مم)، تظهر بوضوح ملامح وجه صاحب الطلب",
+   "procedureId": "580ffdaa-2206-4650-8cde-ec5d47888789",
+   "subThematicId": "da07d580-7fb7-4fd8-b953-a5ba7e7a219b",
+   "correlationId": "c0d19407-212a-42e1-9907-874ac84757c1",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  },
+  {
+   "id": "356ebe2f-0661-4d64-8a00-fd47288385ef",
+   "title": "في حالة التجديد، الإدلاء بجواز السفر القديم أو ما يبرر مصيره",
+   "procedureId": "580ffdaa-2206-4650-8cde-ec5d47888789",
+   "subThematicId": "da07d580-7fb7-4fd8-b953-a5ba7e7a219b",
+   "correlationId": "47f41ace-145a-4abd-9ed0-f979851e067b",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 4
+  },
+  {
+   "id": "e9802402-d6ef-4b0b-8d5c-1fb6bc615173",
+   "title": "في حالة سرقة أو ضياع جواز السفر، الإدلاء بشهادة التصريح بالسرقة أو الضياع تشير إلى رقم الجواز المسروق أو الضائع",
+   "procedureId": "580ffdaa-2206-4650-8cde-ec5d47888789",
+   "subThematicId": "da07d580-7fb7-4fd8-b953-a5ba7e7a219b",
+   "correlationId": "f262e38d-d40b-4349-b915-a501e6386ac4",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 5
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": " 15 يوما    ",
+   "durationInDays": 15
+  }
+ ]
+}

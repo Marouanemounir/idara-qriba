@@ -1,0 +1,290 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/0de22737-c069-4cb8-8bd8-3a80e3e8728c",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/0de22737-c069-4cb8-8bd8-3a80e3e8728c",
+ "telecharge_le": "2026-12-21T22:44:45+00:00",
+ "procedure": {
+  "id": "0de22737-c069-4cb8-8bd8-3a80e3e8728c",
+  "locale": "ar",
+  "title": "الحصول على جواز السفر البيومتري بالنسبة للقاصرين أقل من 12 سنة بالمغرب",
+  "description": "تقدم وزارة الداخلية خدمة الحصول على جواز بيوميتيري للقاصرين أقل من 12 سنة لفائدة المغاربة المقيمين بالمغرب أو بالخارج، شرط ألا يكون المتقدم بالطلب موضوع إجراء قضائي يحرمه من الحصول على هذه الوثيقة. ويسلم جواز السفر البيومتري للقاصر أقل من 12 سنة بناء على طلب نائبه الشرعي. \nينجز جواز السفر البيومتري بالنسبة للقاصرين أقل من 12 سنة غير الحاصلين على البطاقة الوطنية للتعريف الإلكترونية، اعتمادا على نسخة موجزة من رسم الولادة أو نسخة كاملة من سجل الحالة المدنية، في حالة التجديد. ولا يمكن لطالب جواز السفر البيومتري سحب جوازه الجديد إلا بعد إلغاء جوازه القديم\n\n\nينجز جواز السفر البيومتري بالنسبة للقاصرين أقل من 12 سنة غير الحاصلين على البطاقة الوطنية للتعريف الإلكترونية، اعتمادا على نسخة موجزة من رسم الولادة أو نسخة كاملة من سجل الحالة المدنية، في حالة التجديد. ولا يمكن لطالب جواز السفر البيومتري سحب جوازه الجديد إلا بعد إلغاء جوازه القديم في حالة التجديد.",
+  "price": "واجبات التمبر: 500 درهم. \nملحوظة: يعفى أبناء الجالية المغربية المقيمة بالخارج الذين تقل أعمارهم عن 18 سنة من واجبات التمبر عند طلب الحصول على جواز السفر البيومتري، وذلك وفقا لمقتضيات الفقرة التاسعة من المادة 250 من قانون المالية رقم 10-43 للسنة المالية 2011 ",
+  "delay": "  15 يوما ",
+  "averageDelay": 15,
+  "receivingAdministrations": [
+   {
+    "id": "3f3f3d46-18d7-46d2-9504-a372d65b54bb",
+    "locale": "ar",
+    "title": "الملحقات الادارية أو القيادات"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "3f3f3d46-18d7-46d2-9504-a372d65b54bb",
+    "locale": "ar",
+    "title": "الملحقات الادارية أو القيادات"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "35aeb784-b5e0-41c7-bd72-b042802dffcd",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "ece82675-d92d-4330-abb1-2dc904963327",
+   "locale": "ar",
+   "title": "وزارة الداخلية- مديرية الأمن والمستندات",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "3c80cc00-ac47-4bcc-ae5b-7b52fffb9df8",
+   "title": "استمارة طلب الحصول على جواز السفر البيومتري، المتوفرة على بوابة وزارة الداخلية: www.passeport.ma، معبأة وموقعة ومؤرخة من طرف النائب الشرعي للقاصر",
+   "procedureId": "0de22737-c069-4cb8-8bd8-3a80e3e8728c",
+   "subThematicId": "da07d580-7fb7-4fd8-b953-a5ba7e7a219b",
+   "correlationId": "01d13823-0aa9-48b5-9abf-035dec33a0ca",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "e6993a47-b9f8-4dd3-9abb-493e3579835c",
+   "title": "التمبر الإلكتروني لإتمام ملء الاستمارة ولتبرير دفع واجبات التمبر المحدثة بموجب التشريع الجاري به العمل",
+   "procedureId": "0de22737-c069-4cb8-8bd8-3a80e3e8728c",
+   "subThematicId": "da07d580-7fb7-4fd8-b953-a5ba7e7a219b",
+   "correlationId": "131dcf36-b3d6-4bae-a326-3fc276fc65d7",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "65a50fc2-e05e-4dd1-a62b-76ab4795b612",
+   "title": "نسخة موجزة أو كاملة من رسم الولادة لا تتعدى مدة تسليمها 3 أشهر أو نسخة من الدفتر العائلي مع تقديم هذا الدفتر",
+   "procedureId": "0de22737-c069-4cb8-8bd8-3a80e3e8728c",
+   "subThematicId": "da07d580-7fb7-4fd8-b953-a5ba7e7a219b",
+   "correlationId": "8017335b-45a6-4d97-be4b-f51e72ecdf45",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "a86aafed-210f-4a7e-8097-19cdd2aac07e",
+   "title": "وثيقة تثبت عنوان الإقامة لا تتعدى مدة تسليمها 3 أشهر، إذا تعلق الأمر بقاصر غير قاطن مع والديه أو مع نائبه الشرعي",
+   "procedureId": "0de22737-c069-4cb8-8bd8-3a80e3e8728c",
+   "subThematicId": "da07d580-7fb7-4fd8-b953-a5ba7e7a219b",
+   "correlationId": "105328bb-370e-47d7-a977-c69844c7ff37",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  },
+  {
+   "id": "ab139d21-a19b-4e3b-802a-ce92c51f9f9b",
+   "title": "صورة فوتوغرافية للتعريف حديثة، ذات خلفية بيضاء أو زرقاء أو رمادية، (حجم 35x45 مم)، تظهر بوضوح ملامح وجه صاحب الطلب",
+   "procedureId": "0de22737-c069-4cb8-8bd8-3a80e3e8728c",
+   "subThematicId": "da07d580-7fb7-4fd8-b953-a5ba7e7a219b",
+   "correlationId": "bd21cc78-8626-48bc-b19a-d5027bc32f46",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 4
+  },
+  {
+   "id": "2f9a9991-8377-4a3b-b384-1b3e8e27476d",
+   "title": "وثيقة تثبت هوية والدي القاصر(بالنسبة للوالدين المغاربة يجب الادلاء بنسخة من البطاقة الوطنية للتعريف الالكترونية وبالنسبة للوالدين غير المغاربة يجب الإدلاء بنسخة من بطاقة التسجيل بالمغرب أو نسخة من جواز السفر)",
+   "procedureId": "0de22737-c069-4cb8-8bd8-3a80e3e8728c",
+   "subThematicId": "da07d580-7fb7-4fd8-b953-a5ba7e7a219b",
+   "correlationId": "02cda58a-5295-4da4-bba4-a787391f7054",
+   "linkedProcedures": [
+    {
+     "id": "d7b44d32-0379-45ea-97fa-17933905d400",
+     "locale": "ar",
+     "title": "الحصول على البطاقة الوطنية للتعريف ( بالنسبة للمغاربة المقيمين بالخارج)",
+     "description": "الحصول على البطاقة الوطنية للتعريف",
+     "price": "75 درهما بالنسبة للرسوم القنصلية\n30 درهما بالنسبة لتعرفة على الخدمات (SEGMA)",
+     "delay": "60يوما",
+     "averageDelay": 60,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "d07c9231-446e-421e-9032-66539fcb6458",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "35aeb784-b5e0-41c7-bd72-b042802dffcd",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "af21c1e1-efe2-47fe-9833-106bb0c364b8",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    },
+    {
+     "id": "eb22a3f6-95fb-423f-8964-39c6bcedc13c",
+     "locale": "ar",
+     "title": "البطاقة الوطنية للتعريف الإلكترونية",
+     "description": "إثبات الهوية؛ قضاء المصالح الإدارية؛ إنجاز جواز السفر؛ الإدلاء بها لدى المؤسسات العمومية أو الخاصة عند الاقتضاء؛  ولوج بعض الخدمات عن بعد...",
+     "price": "واجبات التنبر: 75 درهم 50 درهما (بالنسبة للأطفال أقل من 12 سنة)",
+     "delay": "10 أيام بالنسبة للمواطنين المقيمين بالمغرب 30 يوما بالنسبة للمغاربة المقيمين بالخارج ",
+     "averageDelay": 30,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "d07c9231-446e-421e-9032-66539fcb6458",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "35aeb784-b5e0-41c7-bd72-b042802dffcd",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "c96fa715-c213-40ca-a7b8-1e2459c58a74",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    }
+   ],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 5
+  },
+  {
+   "id": "9acfa241-ed17-4273-9154-b3e60f2565f6",
+   "title": "وثيقة تثبت هوية النائب الشرعي وصفته عندما لا يتعلق الأمر بالأب أو الأم",
+   "procedureId": "0de22737-c069-4cb8-8bd8-3a80e3e8728c",
+   "subThematicId": "da07d580-7fb7-4fd8-b953-a5ba7e7a219b",
+   "correlationId": "b23a945f-3086-4b11-8d05-b291838797ea",
+   "linkedProcedures": [
+    {
+     "id": "d7b44d32-0379-45ea-97fa-17933905d400",
+     "locale": "ar",
+     "title": "الحصول على البطاقة الوطنية للتعريف ( بالنسبة للمغاربة المقيمين بالخارج)",
+     "description": "الحصول على البطاقة الوطنية للتعريف",
+     "price": "75 درهما بالنسبة للرسوم القنصلية\n30 درهما بالنسبة لتعرفة على الخدمات (SEGMA)",
+     "delay": "60يوما",
+     "averageDelay": 60,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "d07c9231-446e-421e-9032-66539fcb6458",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "35aeb784-b5e0-41c7-bd72-b042802dffcd",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "af21c1e1-efe2-47fe-9833-106bb0c364b8",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    },
+    {
+     "id": "eb22a3f6-95fb-423f-8964-39c6bcedc13c",
+     "locale": "ar",
+     "title": "البطاقة الوطنية للتعريف الإلكترونية",
+     "description": "إثبات الهوية؛ قضاء المصالح الإدارية؛ إنجاز جواز السفر؛ الإدلاء بها لدى المؤسسات العمومية أو الخاصة عند الاقتضاء؛  ولوج بعض الخدمات عن بعد...",
+     "price": "واجبات التنبر: 75 درهم 50 درهما (بالنسبة للأطفال أقل من 12 سنة)",
+     "delay": "10 أيام بالنسبة للمواطنين المقيمين بالمغرب 30 يوما بالنسبة للمغاربة المقيمين بالخارج ",
+     "averageDelay": 30,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "d07c9231-446e-421e-9032-66539fcb6458",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "35aeb784-b5e0-41c7-bd72-b042802dffcd",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "c96fa715-c213-40ca-a7b8-1e2459c58a74",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    }
+   ],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 6
+  },
+  {
+   "id": "88f8ff12-4752-44c1-aa6c-ae590728c0d2",
+   "title": "في حالة التجديد، الإدلاء بجواز السفر القديم أو ما يبرر مصيره",
+   "procedureId": "0de22737-c069-4cb8-8bd8-3a80e3e8728c",
+   "subThematicId": "da07d580-7fb7-4fd8-b953-a5ba7e7a219b",
+   "correlationId": "19cd65c6-ad07-4216-8e9f-0405e36c2e84",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 7
+  },
+  {
+   "id": "b2b6b029-4a4f-421c-9670-f52681b6e2de",
+   "title": "في حالة سرقة أو ضياع جواز السفر، الإدلاء بشهادة التصريح بالسرقة أو الضياع تشير إلى رقم الجواز المسروق أو الضائع",
+   "procedureId": "0de22737-c069-4cb8-8bd8-3a80e3e8728c",
+   "subThematicId": "da07d580-7fb7-4fd8-b953-a5ba7e7a219b",
+   "correlationId": "0bf30eeb-db13-4c46-af0d-0e3ebbac0e90",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 8
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "  15 يوما ",
+   "durationInDays": 15
+  }
+ ]
+}

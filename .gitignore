@@ -1,0 +1,9 @@
+.venv/
+.env
+__pycache__/
+*.pbf
+data/raw/osm/
+data/interim/osrm/
+.pytest_cache/
+.claude/settings.local.json
+*.log

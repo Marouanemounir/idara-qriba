@@ -1,0 +1,22 @@
+id: casier_judiciaire
+nom: {fr: "Extrait du casier judiciaire (bulletin n° 3)", ar: "السجل العدلي (البطاقة رقم 3)"}
+type_guichet: tribunal
+guichet: {fr: "Tribunal de première instance du lieu de naissance", ar: "المحكمة الابتدائية ديال بلاصة الازدياد"}
+competence:
+  regle: ressort
+  etiquette: officiel
+  source: "Portail du casier judiciaire (tribunal de naissance) ; décret 2.23.665, tableau 1, à jour au 16/03/2026 (ressort de chaque commune)"
+precision: {fr: "Je suppose que vous êtes né(e) dans la commune indiquée. Avec la demande en ligne, vous pouvez choisir un autre tribunal pour le retrait.", ar: "كنفترض أنك تزاديتي فهاد الجماعة. إلا درتي الطلب فالأنترنيت، تقدر تختار محكمة خرى للسحب."}
+en_ligne: {url: "https://casierjudiciaire.justice.gov.ma/", fr: "Vous pouvez éviter le déplacement : réception gratuite par e-mail avec un téléphone NFC et la CNIE, ou par courrier recommandé (25 DH au Maroc).", ar: "تقدر ما تتنقلش: كيوصلك فابور فالإيميل إلا عندك تيليفون فيه NFC والبطاقة الوطنية، ولا بالبريد المضمون (25 درهم فالمغرب)."}
+frais: {valeur: 10, etiquette: officiel, detail: "timbre ; montant de la liste 2016, identique sur le portail pour les personnes nées à l'étranger"}
+delai: {fr: "non indiqué", ar: "ما مذكورش"}
+nb_deplacements: 1
+pieces:
+  - "Une pièce qui prouve votre identité"
+pieces_ar:
+  - "ما يثبت الهوية"
+mots_cles: ["casier judiciaire", casier, "bulletin n 3", "bulletin numero 3", "fiche anthropometrique", "sijil 3adli", "sijil l3adli", "sijil adli", "السجل العدلي", "سجل عدلي", "حسن السيرة"]
+source:
+  nom: "Portail du casier judiciaire (ministère de la Justice)"
+  url: "https://casierjudiciaire.justice.gov.ma/Infos/CJ.aspx"
+  consulte_le: "2026-12-21"

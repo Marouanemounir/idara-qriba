@@ -1,0 +1,236 @@
+"""Stateless dialogue. The client keeps the small context; the server stores and logs nothing."""
+import re
+
+from .data import Store
+from .llm import understand as llm_understand
+from .service import NotFound, cost_for
+from .understand import Matcher, key, language, norm
+
+T = {
+    "fr": {
+        "aide": "Bonjour, je suis Idara Qriba. Dites-moi votre commune et votre démarche, par exemple « passeport à Rissani ». Je connais : {liste}.\nJe ne garde aucun message. N'envoyez ni nom ni numéro de carte.",
+        "inconnu": "Je ne sais pas. Je n'ai pas de fiche vérifiée pour cette demande, et je préfère ne pas inventer.\nJe connais : {liste}.",
+        "commune": "{demarche} : dans quelle commune êtes-vous ?",
+        "commune_inconnue": "Je ne reconnais pas cette commune. Pouvez-vous réécrire son nom ?",
+        "demarche": "D'accord, {commune}. Pour quelle démarche ? Je connais : {liste}.",
+        "choix_demarche": "Quelle démarche voulez-vous ?",
+        "choix_commune": "De quelle commune parlez-vous ?",
+        "confirmer": "Vous voulez dire {commune} ({province}) ?",
+        "hors_zone": "Je ne sais pas pour {commune} : je couvre seulement {regions} pour le moment.",
+        "non": "D'accord. Quel est le nom de votre commune ?",
+    },
+    "ar": {
+        "aide": "السلام، أنا إدارة قريبة. قول ليا الجماعة ديالك والوثيقة اللي بغيتي، مثلا « الباسبور فالريصاني ». كنعرف: {liste}.\nما كنسجل حتى رسالة. ما تصيفطش السمية ولا رقم البطاقة.",
+        "inconnu": "ما عرفتش. ما عنديش فيشة مؤكدة لهاد الطلب، وما بغيتش نخترع ليك.\nكنعرف: {liste}.",
+        "commune": "{demarche}: فأينا جماعة ساكن؟",
+        "commune_inconnue": "ما عرفتش هاد الجماعة. عاود كتب ليا سميتها عفاك.",
+        "demarche": "مزيان، {commune}. شنو الوثيقة اللي بغيتي؟ كنعرف: {liste}.",
+        "choix_demarche": "شنو الوثيقة اللي بغيتي؟",
+        "choix_commune": "على أينا جماعة كتهضر؟",
+        "confirmer": "واش قصدك {commune} ({province})؟",
+        "hors_zone": "ما عرفتش بالنسبة ل {commune}: دابا كنغطي غير {regions}.",
+        "non": "واخا. شنو سمية الجماعة ديالك؟",
+    },
+}
+YES = {"oui", "ok", "yes", "ah", "iyeh", "ayeh", "wah", "نعم", "ايه", "اه", "واه", "اييه"}
+NO = {"non", "no", "la", "لا"}
+GREET = {"bonjour", "salut", "salam", "slm", "bonsoir", "hello", "aide", "help", "menu", "السلام", "سلام", "عليكم", "مرحبا", "alaykoum", "3alikom"}
+
+
+def num(v, digits=0):
+    return f"{v:,.{digits}f}".replace(",", " ").replace(".", ",")
+
+
+def dh(v):
+    return num(v, 0 if float(v).is_integer() or v >= 100 else 2)
+
+
+def duration(m: float, lang: str) -> str:
+    h, r = divmod(int(round(m)), 60)
+    if lang == "ar":
+        return f"{h} س و {r} د" if h and r else f"{h} س" if h else f"{r} دقيقة"
+    return f"{h} h {r:02d}" if h else f"{r} min"
+
+
+def write(r: dict, lang: str) -> str:
+    """Fill the template. Every number comes from the engine, with its label."""
+    L, loc, t, c = [], r["guichet"]["localise"], r["trajet"], r["cout"]
+    h = r["hypotheses"]
+    n, total = h["nb_deplacements"]["valeur"], c["total"]["valeur"]
+    fr = lang == "fr"
+    L.append(f"*{r['demarche'][lang]}*, {r['commune']['nom_affiche'] if fr else r['commune']['nom_ar']}")
+    if r["en_ligne"]:
+        L.append(f"💻 {r['en_ligne'][lang]}\n{r['en_ligne']['url']}")
+    L.append(f"📍 {'Guichet compétent' if fr else 'الإدارة المختصة'} : {r['guichet']['competent'][lang]}")
+    if loc:
+        name = loc["nom"] if fr else f"{loc['nom_type_ar']}، {loc['commune_ar']}"
+        extra = "" if r["guichet"]["etiquette"] == "officiel" else (" [hypothèse : à confirmer avant de partir]" if fr else " [فرضية: تأكد قبل ما تمشي]")
+        if loc["a_confirmer"] and not extra:
+            extra += f" [{loc['a_confirmer']}]" if fr else " [تأكد من العنوان قبل ما تمشي]"
+        L.append(f"➡️ {name}{extra}")
+        m, km = t["minutes_aller"]["valeur"], t["km_aller"]["valeur"]
+        if loc["dans_la_commune"]:
+            L.append("🚗 Dans votre commune. Depuis un douar éloigné, comptez plus." if fr else "🚗 فالجماعة ديالك. إلا كنتي فدوار بعيد، زيد الوقت.")
+        else:
+            L.append(f"🚗 {'Trajet' if fr else 'الطريق'} : {duration(m, lang)}, {num(km)} km {'aller, en voiture [calculé]' if fr else 'ذهاب، بالطوموبيل [محسوب]'}")
+    else:
+        if r["guichet"]["type"] == "commune":
+            L.append("❓ C'est votre commune, mais l'adresse du bureau manque dans mes données." if fr else "❓ هي الجماعة ديالك، ولكن العنوان ديال المكتب ما كاينش فالمعطيات ديالي.")
+        else:
+            L.append("❓ Je ne sais pas où il se trouve exactement : il manque dans mes données. Demandez à votre commune." if fr
+                     else "❓ ما عرفتش فين كاين بالضبط: ما كاينش فالمعطيات ديالي. سول الجماعة ديالك.")
+    f = r["frais"]
+    fee = "indisponible" if f["valeur"] is None else f"{dh(f['valeur'])} DH"
+    L.append(f"🧾 {'Frais' if fr else 'الواجبات'} : {fee} [{'officiel' if fr else 'رسمي'}]" + (f", {f['detail']}" if fr else ""))
+    if total is not None:
+        tr, lo = c["transport_aller_retour"]["valeur"], c["temps_perdu_aller_retour"]["valeur"]
+        if fr:
+            L.append(f"💰 Coût total estimé : {dh(total)} DH\n= {dh(f['valeur'])} de frais + {n:g} aller-retour x ({dh(tr)} de transport + {dh(lo)} de temps)"
+                     f"\n[hypothèses : {n:g} déplacement(s), {dh(h['tarif_km_dh']['valeur'])} DH/km, {dh(h['valeur_heure_dh']['valeur'])} DH/h ; attente non comptée]")
+        else:
+            L.append(f"💰 التكلفة التقديرية : {dh(total)} DH\n= {dh(f['valeur'])} واجبات + {n:g} ذهاب وإياب x ({dh(tr)} نقل + {dh(lo)} وقت)"
+                     f"\n[فرضيات : {n:g} تنقل، {dh(h['tarif_km_dh']['valeur'])} DH/km، {dh(h['valeur_heure_dh']['valeur'])} DH/h]")
+    else:
+        L.append("💰 Coût total : indisponible" if fr else "💰 التكلفة الإجمالية : ما متوفراش")
+    L.append(f"⏳ {'Délai' if fr else 'المدة'} : {r['delai'][lang]}")
+    docs = r["pieces"][lang]
+    if docs:
+        L.append(("📄 Pièces à apporter :" if fr else "📄 الوثائق المطلوبة :") + "".join(f"\n• {d}" for d in docs))
+    else:
+        L.append("📄 Pièces : je ne sais pas, je n'ai pas trouvé de liste officielle." if fr else "📄 الوثائق : ما عرفتش، ما لقيتش لائحة رسمية.")
+    if r["precision"]:
+        L.append(f"ℹ️ {r['precision'][lang]}")
+    d = "/".join(reversed(r["source"]["consulte_le"].split("-")))
+    L.append(f"🔎 Source : {r['source']['nom']}, consultée le {d}\n{r['source']['url']}" if fr else f"🔎 المصدر : {r['source']['nom']}، {d}\n{r['source']['url']}")
+    text = "\n\n".join(L)
+    # Keep amounts and units together inside right-to-left text
+    return text if fr else re.sub(r"\d[\d ,]*(?:DH/km|DH/h|DH|km)", lambda m: f"\u2066{m.group(0)}\u2069", text)
+
+
+class Bot:
+    def __init__(self, store: Store, llm=llm_understand):
+        self.store, self.m, self.llm = store, Matcher(store), llm
+
+    def _list(self, lang):
+        return ("، " if lang == "ar" else ", ").join(s["nom"][lang] for s in self.store.sheets.values())
+
+    def _say(self, lang, tpl, kind, ctx, options=None, result=None, **kw):
+        text = T[lang][tpl].format(liste=self._list(lang), regions=", ".join(self.store.regions.values()), **kw)
+        return {"type": kind, "texte": text, "langue": lang, "contexte": ctx, "options": [o["libelle"] for o in options or []], "resultat": result}
+
+    def _name(self, code, lang):
+        c = self.store.communes[code]
+        return c["nom_ar"] if lang == "ar" and c["nom_ar"] else c["nom_affiche"]
+
+    def _choose_commune(self, codes, pid, lang, confirm):
+        com = self.store.communes
+        opts = [{"commune": c, "libelle": f"{self._name(c, lang)} ({com[c]['province']})"} for c in codes[:6]]
+        ctx = {"demarche": pid, "commune": None, "choix": [o["commune"] for o in opts], "langue": lang}
+        if confirm and len(opts) == 1:
+            r = self._say(lang, "confirmer", "question", ctx, commune=self._name(codes[0], lang), province=com[codes[0]]["province"])
+            r["options"] = ["Oui", "Non"] if lang == "fr" else ["نعم", "لا"]
+            return r
+        r = self._say(lang, "choix_commune", "question", ctx, opts)
+        r["texte"] += "".join(f"\n{i}. {o['libelle']}" for i, o in enumerate(opts, 1))
+        return r
+
+    def _choose_procedure(self, pids, commune, lang):
+        opts = [{"libelle": self.store.sheets[p]["nom"][lang]} for p in pids]
+        r = self._say(lang, "choix_demarche", "question", {"demarche": None, "commune": commune, "choix_demarche": pids, "langue": lang}, opts)
+        r["texte"] += "".join(f"\n{i}. {o['libelle']}" for i, o in enumerate(opts, 1))
+        return r
+
+    def _clean(self, ctx) -> dict:
+        """The context comes from the client: keep only known ids."""
+        ctx = ctx if isinstance(ctx, dict) else {}
+        sheets, com = self.store.sheets, self.store.communes
+        lst = lambda k, ref: [x for x in (ctx.get(k) or []) if isinstance(x, str) and x in ref][:8] if isinstance(ctx.get(k), list) else []
+        one = lambda k, ref: ctx.get(k) if isinstance(ctx.get(k), str) and ctx.get(k) in ref else None
+        return {"demarche": one("demarche", sheets), "commune": one("commune", com), "choix": lst("choix", com),
+                "choix_demarche": lst("choix_demarche", sheets), "langue": one("langue", T)}
+
+    def _pick(self, text, items, label):
+        """Answer to a numbered question: '2', the exact label, or yes when there is one choice."""
+        t = norm(text)
+        if t.isdigit():
+            return items[int(t) - 1] if 1 <= int(t) <= len(items) else None
+        if len(items) == 1 and t in {norm(y) for y in YES}:
+            return items[0]
+        return next((i for i in items if norm(label(i)) == t), None)
+
+    def reply(self, text: str, ctx=None) -> dict:
+        ctx, text = self._clean(ctx), (text or "").strip()[:500]
+        words = set(norm(text).split())
+        short = norm(text).isdigit() or words <= {norm(w) for w in YES | NO}
+        lang = (ctx["langue"] if short else None) or language(text)
+        pid, code = ctx["demarche"], ctx["commune"]
+
+        # 1. Answer to our own question
+        if ctx["choix"]:
+            com = self.store.communes
+            c = self._pick(text, ctx["choix"], lambda x: f"{self._name(x, lang)} ({com[x]['province']})")
+            if c:
+                return self.answer(c, pid, lang)
+            if words & {norm(w) for w in NO} and len(words) == 1:
+                return self._say(lang, "non", "question", {"demarche": pid, "commune": None, "langue": lang})
+        if ctx["choix_demarche"]:
+            p = self._pick(text, ctx["choix_demarche"], lambda x: self.store.sheets[x]["nom"][lang])
+            if p:
+                return self.answer(code, p, lang)
+        if not words or words <= {norm(g) for g in GREET}:
+            return self._say(lang, "aide", "aide", {"demarche": None, "commune": code, "langue": lang})
+
+        # 2. Local rules
+        pids, rest = self.m.procedures(text)
+        blocked = [p for p in pids if self.m.excluded(p, text)]
+        if blocked:
+            r = self._say(lang, "inconnu", "je_ne_sais_pas", {"demarche": None, "commune": code, "langue": lang})
+            r["texte"] = T[lang]["inconnu"].split(".")[0] + ". " + self.store.sheets[blocked[0]]["exclure_message"][lang]
+            return r
+        codes, exact, left = self.m.communes(rest)
+        unexplained = self.m.leftover(left)
+
+        # 3. LLM only when no procedure was recognised and something remains to understand
+        waiting_commune = bool(pid) and not code
+        if not pids and unexplained and (exact or not waiting_commune):
+            d = self.llm(text, self.store.sheets)
+            if d and d["demarche"] != "inconnue" and not self.m.excluded(d["demarche"], text):
+                pids = [d["demarche"]]
+                unexplained = []
+            if d and not exact and d["commune"]:
+                # Trust the name only if the user really wrote it
+                if key(d["commune"]) and key(d["commune"]) in key(text):
+                    codes, exact, _ = self.m.communes(d["commune"])
+            if not pids:
+                return self._say(lang, "inconnu", "je_ne_sais_pas", {"demarche": None, "commune": None, "langue": lang})
+
+        if len(pids) > 1:
+            return self._choose_procedure(pids, codes[0] if exact and len(codes) == 1 else code, lang)
+        said_procedure = bool(pids)
+        pid = pids[0] if pids else pid
+        if codes and (not exact or len(codes) > 1):
+            return self._choose_commune(codes, pid, lang, confirm=not exact)
+        if codes:
+            return self.answer(codes[0], pid, lang)
+        if code and said_procedure and not unexplained:
+            return self.answer(code, pid, lang)  # "et le passeport ?" keeps the commune
+        if pid and (said_procedure and not unexplained):
+            return self._say(lang, "commune", "question", {"demarche": pid, "commune": None, "langue": lang}, demarche=self.store.sheets[pid]["nom"][lang])
+        if pid:
+            r = self._say(lang, "commune_inconnue", "je_ne_sais_pas", {"demarche": pid, "commune": None, "langue": lang})
+            return r
+        return self._say(lang, "inconnu", "je_ne_sais_pas", {"demarche": None, "commune": None, "langue": lang})
+
+    def answer(self, code, pid, lang) -> dict:
+        ctx = {"demarche": pid, "commune": code, "langue": lang}
+        if not code:
+            return self._say(lang, "commune", "question", ctx, demarche=self.store.sheets[pid]["nom"][lang])
+        if not self.store.communes[code]["en_zone"]:
+            return self._say(lang, "hors_zone", "je_ne_sais_pas", {**ctx, "commune": None}, commune=self._name(code, lang))
+        if not pid:
+            return self._say(lang, "demarche", "question", ctx, commune=self._name(code, lang))
+        try:
+            r = cost_for(self.store, code, pid)
+        except NotFound:
+            return self._say(lang, "inconnu", "je_ne_sais_pas", {**ctx, "demarche": None})
+        return {"type": "reponse", "texte": write(r, lang), "langue": lang, "contexte": ctx, "options": [], "resultat": r}

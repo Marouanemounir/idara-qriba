@@ -1,0 +1,19 @@
+id: certificat_propriete
+nom: {fr: "Certificat de propriété", ar: "شهادة الملكية"}
+type_guichet: conservation_fonciere
+guichet: {fr: "Conservation foncière dont dépend le bien", ar: "المحافظة العقارية اللي تابع ليها العقار"}
+competence:
+  regle: province
+  etiquette: hypothèse
+  source: "Règle officielle (liste 2016) : service dont ressort le bien. Je suppose le bien dans votre commune et je prends le service le plus proche dans la province."
+precision: {fr: "Je suppose que le bien est dans la commune que vous indiquez.", ar: "كنفترض أن العقار كاين فهاد الجماعة."}
+en_ligne: {url: "https://www.ancfcc.gov.ma/CertificatPropriete", fr: "Vous pouvez éviter le déplacement : la demande et le paiement se font en ligne.", ar: "تقدر ما تتنقلش: الطلب والخلاص كاينين فالأنترنيت."}
+frais: {valeur: 100, etiquette: officiel, detail: "prix affiché du service en ligne"}
+delai: {fr: "non indiqué", ar: "ما مذكورش"}
+nb_deplacements: 2
+pieces: null
+mots_cles: ["certificat de propriete", "titre foncier", "conservation fonciere", "certificat propriete", "chahadat lmilkia", "chahadat lmolkia", "lmo7afada", "شهادة الملكية", "المحافظة العقارية", "الرسم العقاري"]
+source:
+  nom: "ANCFCC, espace certificats de propriété"
+  url: "https://www.ancfcc.gov.ma/CertificatPropriete"
+  consulte_le: "2026-12-21"

@@ -1,0 +1,27 @@
+id: cnie
+nom: {fr: "Carte nationale d'identité électronique (CNIE)", ar: "البطاقة الوطنية للتعريف الإلكترونية"}
+brut: cnie
+type_guichet: police
+guichet: {fr: "Service de la CNIE (police, DGSN) dont dépend votre résidence", ar: "مصلحة البطاقة الوطنية (الأمن الوطني) اللي تابع ليها السكن ديالك"}
+competence:
+  regle: province
+  etiquette: hypothèse
+  source: "Règle officielle : service dont dépend la résidence. Le découpage n'est pas publié : je prends le poste de police le plus proche dans votre province."
+frais: {valeur: 75, etiquette: officiel, detail: "50 DH pour un enfant de moins de 12 ans"}
+delai: {fr: "10 jours", ar: "10 أيام"}
+nb_deplacements: 2
+pieces:
+  - "Extrait d'acte de naissance"
+  - "Certificat de résidence"
+  - "Photo d'identité"
+  - "Droits de timbre"
+  - "Marocains résidant à l'étranger : certificat d'immatriculation consulaire"
+  - "Personne ayant acquis la nationalité marocaine : copie de l'acte qui l'accorde"
+  - "En cas de doute sur la nationalité : certificat de nationalité marocaine"
+  - "Mineur : copie de la carte nationale du tuteur légal"
+  - "Selon le cas (mariage, veuvage) : copie de l'acte de mariage, acte de décès du conjoint, acte de naissance du conjoint, certificat de résidence, carte actuelle"
+mots_cles: [cnie, cin, cine, "carte nationale", "carte d'identite", "carte identite", "la carte nationale", lacarte, "lakart", "bita9a lwatania", "bitaqa", "bita9a", "البطاقة الوطنية", "بطاقة التعريف", "لاكارط", "البطاقة", "الكارط ناسيونال"]
+source:
+  nom: "Portail national Idarati (ministère de la Transition numérique)"
+  url: "https://www.idarati.ma/idarati-procedures/procedures/procedure/eb22a3f6-95fb-423f-8964-39c6bcedc13c"
+  consulte_le: "2026-12-21"

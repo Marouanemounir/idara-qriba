@@ -1,0 +1,320 @@
+﻿code,commune,commune_ar,province,tribunal_competent_ar,page_decret,score,statut
+3231010,Fès,جماعة فاس,Préfecture de Fès,فاس,13,100,exact
+32310103,Méchouar-Fès-El Jadid,جماعة المشور فاس الجديد,Préfecture de Fès,فاس,13,100,exact
+32310115,Oulad Tayeb,جماعة أولاد الطيب,Préfecture de Fès,فاس,13,100,exact
+32318105,Sidi Harazem,جماعة سيدي حرازم,Préfecture de Fès,فاس,13,100,exact
+32318103,Ain Bida,جماعة عين البيضاء,Préfecture de Fès,فاس,13,100,exact
+30610101,Meknès,جماعة مكناس,Préfecture de Meknès,مكناس,27,100,exact
+30610103,Al Machouar-Stinia,جماعة مشور استينية,Préfecture de Meknès,مكناس,27,100,exact
+30610109,My Idriss Zerhoun,جماعة مولاي إدريس زرهون,Préfecture de Meknès,مكناس,27,100,exact
+30610111,Ouislane,جماعة ويسلان,Préfecture de Meknès,مكناس,27,100,exact
+30610105,Boufakrane,جماعة بوفكران,Préfecture de Meknès,مكناس,27,100,exact
+30610107,Toulal,جماعة تولال,Préfecture de Meknès,مكناس,27,100,exact
+30610709,Oualili,جماعة وليلي,Préfecture de Meknès,مكناس,27,100,exact
+30610705,Mrhassiyine,جماعة المغاصيين,Préfecture de Meknès,مكناس,27,100,exact
+30610711,Sidi Abdellah Al Khayat,جماعة سيدي عبد الله الخياط,Préfecture de Meknès,مكناس,27,87,approché
+30610701,Charqaoua,جماعة شرقاوة,Préfecture de Meknès,مكناس,27,100,exact
+30610707,N'zalat Bni Amar,جماعة نزالة بني عمار,Préfecture de Meknès,مكناس,27,100,exact
+30610501,Dkhissa,جماعة الدخيسة,Préfecture de Meknès,مكناس,27,100,exact
+30610507,Oued Jdida,جماعة واد الجديدة,Préfecture de Meknès,مكناس,27,100,exact
+30610505,M'haya,جماعة المهاية,Préfecture de Meknès,مكناس,27,100,exact
+30610503,Majjate,جماعة مجاط,Préfecture de Meknès,مكناس,27,100,exact
+30610509,Sidi Slimane Moul Al Kifane,جماعة سيدي سليمان مول الكيفان,Préfecture de Meknès,مكناس,27,100,exact
+30610305,Ain Orma,جماعة عين عرمة,Préfecture de Meknès,مكناس,27,100,exact
+30610309,Dar Oum Soltane,جماعة دار أم السلطان,Préfecture de Meknès,مكناس,27,100,exact
+30610307,Ait Ouallal,جماعة آيت ولال,Préfecture de Meknès,مكناس,27,100,exact
+30610302,Ain Karma-Oued Rommane,جماعة عين كرمة-واد الرمان,Préfecture de Meknès,مكناس,27,100,exact
+30610301,Ain Jemaa,جماعة عين الجمعة,Préfecture de Meknès,مكناس,27,100,exact
+31710105,El Hajeb,جماعة الحاجب,Province d'El Hajeb,الحاجب,28,100,exact
+31710107,Sabaa Aiyoun,جماعة سبع عيون,Province d'El Hajeb,الحاجب,28,100,exact
+31710103,Ain Taoujdate,جماعة عين تاوجطات,Province d'El Hajeb,الحاجب,28,100,exact
+31710101,Agourai,جماعة أكوراي,Province d'El Hajeb,الحاجب,28,100,exact
+31710701,Ait Bourzouine,جماعة آيت بورزوين,Province d'El Hajeb,الحاجب,28,100,exact
+31710705,Iqaddar,جماعة إقدار,Province d'El Hajeb,الحاجب,28,100,exact
+31710703,Ait Naamane,جماعة آيت نعمان,Province d'El Hajeb,الحاجب,28,100,exact
+31710503,Ait Harz Allah,جماعة آيت حرز الله,Province d'El Hajeb,الحاجب,28,78,approché
+31710501,Ait Boubidmane,جماعة آيت بوبيدمان,Province d'El Hajeb,الحاجب,28,100,exact
+31710505,Bitit,جماعة بطيط,Province d'El Hajeb,الحاجب,28,100,exact
+31710507,Laqsir,جماعة لقصير,Province d'El Hajeb,الحاجب,28,100,exact
+31710309,Tamchachate,جماعة تامشاشاط,Province d'El Hajeb,الحاجب,28,100,exact
+31710303,Ait Yaazem,جماعة آيت يعزم,Province d'El Hajeb,الحاجب,28,100,exact
+31710301,Ait Ouikhalfen,جماعة آيت ويخلفن,Province d'El Hajeb,الحاجب,28,100,exact
+31710305,Jahjouh,جماعة جحجوح,Province d'El Hajeb,الحاجب,28,100,exact
+31710307,Ras Ijerri,جماعة راس إيجيري,Province d'El Hajeb,الحاجب,28,100,exact
+32710101,Azrou,جماعة أزرو,Province d'Ifrane,آزرو,28,100,exact
+32710103,Ifrane,جماعة إفران,Province d'Ifrane,آزرو,28,100,exact
+32710107,Tizguite,جماعة تزكيت,Province d'Ifrane,آزرو,28,100,exact
+32710105,Dayat-Aoua,جماعة ضاية عوا,Province d'Ifrane,آزرو,28,100,exact
+32710303,Ben Smim,جماعة بن صميم,Province d'Ifrane,آزرو,28,100,exact
+32710309,Tigrigra,جماعة تكريكرة,Province d'Ifrane,آزرو,28,100,exact
+32710311,Timahdite,جماعة تمحضيت,Province d'Ifrane,آزرو,28,100,exact
+32710301,Ain Leuh,جماعة عين اللوح,Province d'Ifrane,آزرو,28,100,exact
+32710307,Sidi El Makhfi,جماعة سيدي المخفي,Province d'Ifrane,آزرو,28,100,exact
+32710305,Oued Ifrane,جماعة واد إفران,Province d'Ifrane,آزرو,28,100,exact
+35910101,Moulay Yacoub,جماعة مولاي يعقوب,Province de Moulay Yacoub,فاس,13,100,exact
+35910103,Ain Chkef,جماعة عين الشقف,Province de Moulay Yacoub,فاس,13,100,exact
+35910305,Sebaa Rouadi,جماعة سبع رواضي,Province de Moulay Yacoub,فاس,13,100,exact
+35910303,Mikkes,جماعة ميكس,Province de Moulay Yacoub,فاس,13,100,exact
+35910307,Sebt Loudaya,جماعة سبت الأوداية,Province de Moulay Yacoub,فاس,13,100,exact
+35910503,Laajajra,جماعة لعجاجرة,Province de Moulay Yacoub,فاس,13,100,exact
+35910509,Sidi Daoud,جماعة سيدي داود,Province de Moulay Yacoub,فاس,13,100,exact
+35910507,Oulad Mimoun,جماعة أولاد ميمون,Province de Moulay Yacoub,فاس,13,100,exact
+35910505,Louadaine,جماعة الوادين,Province de Moulay Yacoub,فاس,13,100,exact
+35910502,Ain Kansara,جماعة عين قنصرة,Province de Moulay Yacoub,فاس,13,100,exact
+35910501,Ain Bou Ali,جماعة عين بوعلي,Province de Moulay Yacoub,فاس,13,100,exact
+34510109,Sefrou,جماعة صفرو,Province de Sefrou,صفرو,15,100,exact
+34510105,Immouzzer-Kandar,جماعة إيموزار كندر,Province de Sefrou,صفرو,15,100,exact
+34510101,Bhalil,جماعة البهاليل,Province de Sefrou,صفرو,15,83,approché
+34510103,El Menzel,جماعة المنزل,Province de Sefrou,صفرو,15,80,approché
+34510107,Ribate El Kheir,جماعة رباط الخير,Province de Sefrou,صفرو,15,100,exact
+34510707,Kandar Sidi Khiar,جماعة كندر سيدي اخيار,Province de Sefrou,صفرو,15,100,exact
+34510709,Laanoussar,جماعة العنوصر,Province de Sefrou,صفرو,15,100,exact
+34510713,Tazouta,جماعة تازوطة,Province de Sefrou,صفرو,15,100,exact
+34510703,Ahl Sidi Lahcen,جماعة أهل سيدي لحسن,Province de Sefrou,صفرو,15,100,exact
+34510711,Sidi Youssef Ben Ahmed,جماعة سيدي يوسف بن احمد,Province de Sefrou,صفرو,15,100,exact
+34510701,Aghbalou Aqorar,جماعة اغبالو أقورار,Province de Sefrou,صفرو,15,100,exact
+34510705,Azzaba,جماعة عزابة,Province de Sefrou,صفرو,15,100,exact
+34510303,Ain Timguenai,جماعة عين تمكناي,Province de Sefrou,صفرو,15,100,exact
+34510311,Mtarnagha,جماعة امطرناغة,Province de Sefrou,صفرو,15,100,exact
+34510313,Oulad Mkoudou,جماعة أولاد امكودو,Province de Sefrou,صفرو,15,100,exact
+34510317,Tafajight,جماعة تافجيغت,Province de Sefrou,صفرو,15,100,exact
+34510301,Adrej,جماعة أدرج,Province de Sefrou,صفرو,15,100,exact
+34510307,Dar El Hamra,جماعة دار الحمراء,Province de Sefrou,صفرو,15,100,exact
+34510309,Irhzrane,جماعة إغزران,Province de Sefrou,صفرو,15,100,exact
+34510315,Ras Tabouda,جماعة راس تابودة,Province de Sefrou,صفرو,15,100,exact
+34510305,Bir Tam-Tam,جماعة بئر طم طم,Province de Sefrou,صفرو,15,100,exact
+34510501,Ain Cheggag,جماعة عين الشكاك,Province de Sefrou,صفرو,15,100,exact
+34510503,Ait Sebaa Lajrouf,جماعة آيت السبع لجروف,Province de Sefrou,صفرو,15,100,exact
+31310101,Boulemane,جماعة بولمان,Province de Boulemane,بولمان,16,100,exact
+31310103,Missour,جماعة ميسور,Province de Boulemane,بولمان,16,100,exact
+31310105,Outat El Haj,جماعة أوطاط الحاج,Province de Boulemane,بولمان,16,100,exact
+31310102,Imouzzer Marmoucha,جماعة إيموزار مرموشة,Province de Boulemane,بولمان,16,100,exact
+31310311,Guigou,جماعة كيكو,Province de Boulemane,بولمان,16,100,exact
+31310309,Enjil,جماعة انجيل,Province de Boulemane,بولمان,16,80,approché
+31310315,Skoura M'daz,جماعة سكورة-مداز,Province de Boulemane,بولمان,16,100,exact
+31310901,Ait Bazza,جماعة آيت بازة,Province de Boulemane,بولمان,16,100,exact
+31310905,Almis Marmoucha,جماعة الميس مرموشة,Province de Boulemane,بولمان,16,100,exact
+31310917,Talzemt,جماعة تالزمت,Province de Boulemane,بولمان,16,100,exact
+31310903,Ait El Mane,جماعة آيت المان,Province de Boulemane,بولمان,16,86,approché
+31310913,Serghina,جماعة سرغينة,Province de Boulemane,بولمان,16,100,exact
+31310907,El Mers,جماعة المرس,Province de Boulemane,بولمان,16,100,exact
+31310501,Ksabi-Moulouya,جماعة القصابي-ملوية,Province de Boulemane,بولمان,16,100,exact
+31310503,Ouizeght,جماعة ويزغت,Province de Boulemane,بولمان,16,100,exact
+31310505,Sidi Boutayeb,جماعة سيدي بوطيب,Province de Boulemane,بولمان,16,100,exact
+31310707,Oulad Ali Youssef,جماعة أولاد علي يوسف,Province de Boulemane,بولمان,16,100,exact
+31310701,El Orjane,جماعة العرجان,Province de Boulemane,بولمان,16,100,exact
+31310709,Tissaf,جماعة تيساف,Province de Boulemane,بولمان,16,100,exact
+31310703,Ermila,جماعة الرميلة,Province de Boulemane,بولمان,16,100,exact
+31310705,Fritissa,جماعة افريطيسة,Province de Boulemane,بولمان,16,100,exact
+35310105,Taounate,جماعة تاونات,Province de Taounate,تاونات,13,100,exact
+35310103,Karia Ba Mohamed,جماعة قرية با محمد,Province de Taounate,تاونات,13,100,exact
+35310101,Rhafsai,جماعة غفساي,Province de Taounate,تاونات,13,100,exact
+35310107,Thar Es-Souk,جماعة طهر السوق,Province de Taounate,تاونات,13,100,exact
+35310109,Tissa,جماعة تيسة,Province de Taounate,تاونات,13,100,exact
+35310503,Bouchabel,جماعة بوشابل,Province de Taounate,تاونات,13,83,approché
+35310507,Jbabra,جماعة اجبابرة,Province de Taounate,تاونات,13,86,approché
+35310517,Sidi El Abed,جماعة سيدي العابد,Province de Taounate,تاونات,13,100,exact
+35310509,Loulja,جماعة الولجة,Province de Taounate,تاونات,13,100,exact
+35310513,Moulay Abdelkrim,جماعة مولاي عبد الكريم,Province de Taounate,تاونات,13,100,exact
+35310501,Bni Snous,جماعة بني سنوس,Province de Taounate,تاونات,13,100,exact
+35310515,Moulay Bouchta,جماعة مولاي بوشتى,Province de Taounate,تاونات,13,100,exact
+35310511,Mkansa,جماعة المكانسة,Province de Taounate,تاونات,13,86,approché
+35310505,Rhouazi,جماعة الغوازي,Province de Taounate,تاونات,13,100,exact
+35310309,Ourtzarh,جماعة أورتزاغ,Province de Taounate,تاونات,13,100,exact
+35310303,Galaz,جماعة كلاز,Province de Taounate,تاونات,13,100,exact
+35310313,Sidi Haj M'hamed,جماعة سيدي الحاج امحمد,Province de Taounate,تاونات,13,100,exact
+35310317,Sidi Yahia Bni Zeroual,جماعة سيدي يحيى بني زروال,Province de Taounate,تاونات,13,100,exact
+35310307,Oudka,جماعة ودكة,Province de Taounate,تاونات,13,100,exact
+35310311,Ratba,جماعة الرتبة,Province de Taounate,تاونات,13,100,exact
+35310301,El Bibane,جماعة البيبان,Province de Taounate,تاونات,13,100,exact
+35310315,Sidi Mokhfi,جماعة سيدي المخفي,Province de Taounate,تاونات,13,100,exact
+35310323,Timezgana,جماعة تمزكانة,Province de Taounate,تاونات,13,100,exact
+35310305,Kissane,جماعة كيسان,Province de Taounate,تاونات,13,100,exact
+35310319,Tabouda,جماعة تبودة,Province de Taounate,تاونات,13,100,exact
+35310321,Tafrant,جماعة تافرانت,Province de Taounate,تاونات,13,100,exact
+35310701,Ain Mediouna,جماعة عين مديونة,Province de Taounate,تاونات,13,100,exact
+35310703,Bni Oulid,جماعة بني وليد,Province de Taounate,تاونات,13,100,exact
+35310707,Bouadel,جماعة بوعادل,Province de Taounate,تاونات,13,100,exact
+35310709,Bouhouda,جماعة بوهودة,Province de Taounate,تاونات,13,100,exact
+35310721,Zrizer,جماعة الزريزر,Province de Taounate,تاونات,13,100,exact
+35310713,Khlalfa,جماعة الخلالفة,Province de Taounate,تاونات,13,100,exact
+35310717,Rghioua,جماعة ارغيوة,Province de Taounate,تاونات,13,100,exact
+35310715,Mezraoua,جماعة مزراوة,Province de Taounate,تاونات,13,100,exact
+35310719,Tamedit,جماعة تمضيت,Province de Taounate,تاونات,13,100,exact
+35310705,Bni Ounjel Tafraout,جماعة بني ونجل تافراوت,Province de Taounate,تاونات,13,100,exact
+35310711,Fennassa Bab El Hit,جماعة فناسة باب الحيط,Province de Taounate,تاونات,13,100,exact
+35310909,El Bsabsa,جماعة البسابسا,Province de Taounate,تاونات,13,100,exact
+35310913,Oued Jemaa,جماعة واد الجمعة,Province de Taounate,تاونات,13,100,exact
+35310921,Ras El Oued,جماعة راس الواد,Province de Taounate,تاونات,13,100,exact
+35310923,Sidi M'hamed Ben Lahcen,جماعة سيدي امحمد بن لحسن,Province de Taounate,تاونات,13,100,exact
+35310905,Ain Maatouf,جماعة عين معطوف,Province de Taounate,تاونات,13,100,exact
+35310901,Ain Aicha,جماعة عين عائشة,Province de Taounate,تاونات,13,100,exact
+35310917,Oulad Daoud,جماعة أولاد داود,Province de Taounate,تاونات,13,100,exact
+35310907,Bouarouss,جماعة بوعروس,Province de Taounate,تاونات,13,100,exact
+35310903,Ain Legdah,جماعة عين لكدح,Province de Taounate,تاونات,13,100,exact
+35310915,Oulad Ayyad,جماعة أولاد عياد,Province de Taounate,تاونات,13,100,exact
+35310911,Messassa,جماعة مساسة,Province de Taounate,تاونات,13,100,exact
+35310919,Outabouabane,جماعة أوطا بوعبان,Province de Taounate,تاونات,13,100,exact
+35610111,Taza,جماعة تازة,Province de Taza,تازة,16,100,exact
+35610107,Tahla,جماعة تاهلة,Province de Taza,تازة,16,100,exact
+35610101,Aknoul,جماعة أكنول,Province de Taza,تازة,16,80,approché
+35610105,Ouad Amlil,جماعة واد امليل,Province de Taza,تازة,16,88,approché
+35610303,Bourd,جماعة بورد,Province de Taza,تازة,16,100,exact
+35610301,Ajdir,جماعة أجدير,Province de Taza,تازة,16,100,exact
+35610305,Gzenaya Al Janoubia,جماعة اكزناية الجنوبية,Province de Taza,تازة,16,100,exact
+35610307,Jbarna,جماعة اجبارنة,Province de Taza,تازة,16,100,exact
+35610309,Sidi Ali Bourakba,جماعة سيدي علي بورقبة,Province de Taza,تازة,16,100,exact
+35610311,Tizi Ouasli,جماعة تيزي وسلي,Province de Taza,تازة,16,100,exact
+35610901,Ait Saghrouchen,جماعة آيت سغروشن,Province de Taza,تازة,16,100,exact
+35610911,Tazarine,جماعة تازارين,Province de Taza,تازة,16,100,exact
+35610903,Bouyablane,جماعة بويبلان,Province de Taza,تازة,16,100,exact
+35610907,Matmata,جماعة مطماطة,Province de Taza,تازة,16,100,exact
+35610909,Smia,جماعة الصميعة,Province de Taza,تازة,16,100,exact
+35610913,Zrarda,جماعة الزراردة,Province de Taza,تازة,16,100,exact
+35611101,Bni Ftah,جماعة بني افتح,Province de Taza,تازة,16,100,exact
+35611115,Traiba,جماعة اترايبة,Province de Taza,تازة,16,86,approché
+35611111,Taifa,جماعة الطايفة,Province de Taza,تازة,16,100,exact
+35611107,Kaf El Ghar,جماعة كاف الغار,Province de Taza,تازة,16,100,exact
+35611109,Msila,جماعة امسيلة,Province de Taza,تازة,16,100,exact
+35611103,Brarha,جماعة برارحة,Province de Taza,تازة,16,100,exact
+35611105,El Gouzate,جماعة الكوزات,Province de Taza,تازة,16,100,exact
+35611113,Tainaste,جماعة تيناست,Province de Taza,تازة,16,100,exact
+35611301,Bab Boudir,جماعة باب بودر,Province de Taza,تازة,16,100,exact
+35611303,Bab Marzouka,جماعة باب مرزوقة,Province de Taza,تازة,16,100,exact
+35611307,Galdamane,جماعة كلدمان,Province de Taza,تازة,16,100,exact
+35611311,Meknassa Al Gharbia,جماعة مكناسة الغربية,Province de Taza,تازة,16,100,exact
+35611309,Meknassa Acharqia,جماعة مكناسة الشرقية,Province de Taza,تازة,16,100,exact
+35611305,Bni Lent,جماعة بني لنث,Province de Taza,تازة,16,100,exact
+35611313,Oulad Chrif,جماعة أولاد الشريف,Province de Taza,تازة,16,100,exact
+35611315,Maghraoua,جماعة مغراوة,Province de Taza,تازة,16,100,exact
+35610709,Oulad Zbair,جماعة أولاد ازباير,Province de Taza,تازة,16,100,exact
+35610705,Bouhlou,جماعة بوحلو,Province de Taza,تازة,16,100,exact
+35610703,Bouchfaa,جماعة بوشفاعة,Province de Taza,تازة,16,100,exact
+35610707,Ghiata Al Gharbia,جماعة غياثة الغربية,Province de Taza,تازة,16,100,exact
+35610711,Rbaa El Fouki,جماعة الربع الفوقي,Province de Taza,تازة,16,100,exact
+35610701,Bni Frassen,جماعة بني فراسن,Province de Taza,تازة,16,100,exact
+82010105,Errachidia,جماعة الرشيدية,Province d'Errachidia,الرشيدية,29,100,exact
+82010101,Arfoud,جماعة أرفود,Province d'Errachidia,أرفود,29,100,exact
+82010109,Goulmima,جماعة كلميمة,Province d'Errachidia,الرشيدية,29,100,exact
+82010111,Jorf,جماعة الجرف,Province d'Errachidia,أرفود,29,100,exact
+82010113,Moulay Ali Cherif,جماعة مولاي علي الشريف,Province d'Errachidia,أرفود,29,100,exact
+82010103,Boudnib,جماعة بودنيب,Province d'Errachidia,الرشيدية,29,100,exact
+82010115,Tinejdad,جماعة تنجداد,Province d'Errachidia,الرشيدية,29,100,exact
+82010307,Es-Sifa,جماعة السيفا,Province d'Errachidia,أرفود,29,100,exact
+82010303,Aarab Sebbah Ziz,جماعة عرب صباح زيز,Province d'Errachidia,أرفود,29,100,exact
+82010301,Aarab Sebbah Gheris,جماعة اعرب صباح اغريس,Province d'Errachidia,أرفود,29,100,exact
+82010309,Fezna,جماعة فزنا,Province d'Errachidia,أرفود,29,100,exact
+82011101,Bni M'hamed-Sijelmassa,جماعة بني امحمد سجلماسة,Province d'Errachidia,أرفود,29,100,exact
+82011103,Er-Rissani,جماعة الريصاني,Province d'Errachidia,أرفود,29,100,exact
+82011105,Es-Sfalat,جماعة السفلات,Province d'Errachidia,أرفود,29,100,exact
+82011107,Et-Taous,جماعة الطاوس,Province d'Errachidia,أرفود,29,100,exact
+82011109,Sidi Ali,جماعة سيدي علي,Province d'Errachidia,أرفود,29,100,exact
+82010701,Aoufous,جماعة أوفوس,Province d'Errachidia,أرفود,29,100,exact
+82010705,Er-Rteb,جماعة الرتب,Province d'Errachidia,أرفود,29,100,exact
+82010709,Oued Naam,جماعة وادي النعام,Province d'Errachidia,الرشيدية,29,100,exact
+82010703,Chorfa M'daghra,جماعة شرفاء مدغرة,Province d'Errachidia,الرشيدية,29,100,exact
+82010707,Lkheng,جماعة الخنك,Province d'Errachidia,الرشيدية,29,100,exact
+82011309,Gheris Es-Soufli,جماعة اغريس السفلي,Province d'Errachidia,الرشيدية,29,100,exact
+82011307,Gheris El Ouloui,جماعة اغريس العلوي,Province d'Errachidia,الرشيدية,29,100,exact
+82011313,Tadighoust,جماعة تاديغوست,Province d'Errachidia,الرشيدية,29,100,exact
+82011302,Amellagou,جماعة املاكو,Province d'Errachidia,الرشيدية,29,100,exact
+82011501,Aghbalou-N'kerdous,جماعة اغبالو انكردوس,Province d'Errachidia,الرشيدية,29,100,exact
+82011511,Melaab,جماعة ملعب,Province d'Errachidia,أرفود,29,100,exact
+82011505,Ferkla Es-Soufla,جماعة فركلة السفلى,Province d'Errachidia,الرشيدية,29,100,exact
+82011503,Ferkla El Oulia,جماعة فركلة العليا,Province d'Errachidia,الرشيدية,29,100,exact
+84010107,Ouarzazate,جماعة ورزازات,Province d'Ouarzazate,ورزازات,22,100,exact
+84010109,Taznakht,جماعة تازناخت,Province d'Ouarzazate,ورزازات,22,100,exact
+84010303,Amerzgane,جماعة امرزكان,Province d'Ouarzazate,ورزازات,22,100,exact
+84010301,Ait Zineb,جماعة آيت زينب,Province d'Ouarzazate,ورزازات,22,100,exact
+84010315,Telouet,جماعة تلوات,Province d'Ouarzazate,ورزازات,22,100,exact
+84010307,Ighrem N'ougdal,جماعة اغرم نوكدال,Province d'Ouarzazate,ورزازات,22,100,exact
+84010317,Tidili,جماعة تيدلي,Province d'Ouarzazate,ورزازات,22,100,exact
+84010305,Iznaguen,جماعة ازناكن,Province d'Ouarzazate,ورزازات,22,100,exact
+84010311,Ouisselsate,جماعة وسلسات,Province d'Ouarzazate,ورزازات,22,100,exact
+84010309,Khouzama,جماعة خزامة,Province d'Ouarzazate,ورزازات,22,100,exact
+84010313,Siroua,جماعة سروا,Province d'Ouarzazate,ورزازات,22,100,exact
+84010709,Tarmigt,جماعة ترميكت,Province d'Ouarzazate,ورزازات,22,100,exact
+84010703,Idelsane,جماعة ادلسان,Province d'Ouarzazate,ورزازات,22,100,exact
+84010707,Skoura Ahl El Oust,جماعة سكورة اهل الوسط,Province d'Ouarzazate,ورزازات,22,100,exact
+84010711,Toundoute,جماعة توندوت,Province d'Ouarzazate,ورزازات,22,100,exact
+84010705,Imi-N'oulaoune,جماعة إمي نولاون,Province d'Ouarzazate,ورزازات,22,100,exact
+84010701,Ghassate,جماعة غسات,Province d'Ouarzazate,ورزازات,22,100,exact
+83630103,Midelt,جماعة ميدلت,Province de Midelt,ميدلت,29,100,exact
+83630107,Er-Rich,جماعة الريش,Province de Midelt,الريش,30,100,exact
+83630115,Boumia,جماعة بومية,Province de Midelt,ميدلت,29,100,exact
+83630905,Guers Tiaallaline,جماعة كرس تعلالين,Province de Midelt,الريش,30,100,exact
+83630909,M'zizel,جماعة امزيزل,Province de Midelt,الريش,30,100,exact
+83630911,Sidi Aayad,جماعة سيدي عياد,Province de Midelt,الريش,30,100,exact
+83630901,En-Nzala,جماعة النزالة,Province de Midelt,الريش,30,100,exact
+83630913,Zaouiat Sidi Hamza,جماعة زاوية سيدي حمزة,Province de Midelt,الريش,30,100,exact
+83630907,Guir,جماعة كير,Province de Midelt,الريش,30,100,exact
+83630903,Gourrama,جماعة كرامة,Province de Midelt,الريش,30,100,exact
+83631501,Ait Yahya,جماعة آيت يحيى,Province de Midelt,الريش,30,100,exact
+83631503,Amouguer,جماعة أموكر,Province de Midelt,الريش,30,100,exact
+83631507,Imilchil,جماعة إملشيل,Province de Midelt,الريش,30,100,exact
+83631505,Bou-Azmou,جماعة بوازمو,Province de Midelt,الريش,30,100,exact
+83631509,Outerbat,جماعة اوتربات,Province de Midelt,الريش,30,100,exact
+83630719,Mibladen,جماعة ميبلادن,Province de Midelt,ميدلت,29,100,exact
+83630711,Amersid,جماعة أمرصيد,Province de Midelt,ميدلت,29,100,exact
+83630709,Ait Izdeg,جماعة آيت ازدك,Province de Midelt,ميدلت,29,100,exact
+83630705,Ait Ayach,جماعة آيت عياش,Province de Midelt,ميدلت,29,100,exact
+83630707,Ait Ben Yacoub,جماعة آيت بن يعقوب,Province de Midelt,ميدلت,29,100,exact
+83630717,Itzer,جماعة إيتزر,Province de Midelt,ميدلت,29,100,exact
+83630729,Zaida,جماعة زايدة,Province de Midelt,ميدلت,29,100,exact
+83630523,Tanourdi,جماعة تنوردي,Province de Midelt,ميدلت,29,100,exact
+83630525,Tizi N'ghachou,جماعة تيزي نغشو,Province de Midelt,ميدلت,29,100,exact
+83630501,Aghbalou,جماعة أغبالو,Province de Midelt,ميدلت,29,100,exact
+83630521,Sidi Yahia Ou Youssef,جماعة سيدي يحيى أيوسف,Province de Midelt,ميدلت,29,100,exact
+83631727,Tounfite,جماعة تونفيت,Province de Midelt,ميدلت,29,100,exact
+83631703,Agoudim,جماعة أكديم,Province de Midelt,ميدلت,29,100,exact
+83631713,Anemzi,جماعة أنمزي,Province de Midelt,ميدلت,29,100,exact
+85770111,Tinghir,جماعة تنغير,Province de Tinghir,تنغير,24,100,exact
+85770103,Boumalne-Dades,جماعة بومالن دادس,Province de Tinghir,تنغير,24,100,exact
+85770105,Kalâat M'gouna,جماعة قلعة مكونة,Province de Tinghir,تنغير,24,100,exact
+85770507,Ait Sedrate Jebel Soufla,جماعة آيت سدرات الجبل السفلى,Province de Tinghir,تنغير,24,100,exact
+85770505,Ait Sedrate Jbel El Oulia,جماعة آيت سدرات الجبل العليا,Province de Tinghir,تنغير,24,100,exact
+85770513,Ait Youl,جماعة آيت يول,Province de Tinghir,تنغير,24,83,approché
+85770517,Ikniouen,جماعة اكنيون,Province de Tinghir,تنغير,24,100,exact
+85770521,M'semrir,جماعة امسمرير,Province de Tinghir,تنغير,24,100,exact
+85770529,Tilmi,جماعة تلمي,Province de Tinghir,تنغير,24,100,exact
+85770909,Ait Sedrate Sahl Charkia,جماعة آيت سدرات السهل الشرقية,Province de Tinghir,تنغير,24,94,approché
+85770911,Ait Sedrate Sahl El-Gharbia,جماعة آيت سدرات السهل الغربية,Province de Tinghir,تنغير,24,100,exact
+85770903,Ait Ouassif,جماعة آيت واسيف,Province de Tinghir,تنغير,24,100,exact
+85770925,Souk Lakhmis Dades,جماعة سوق الخميس دادس,Province de Tinghir,تنغير,24,100,exact
+85770915,Ighil N'oumgoun,جماعة اغيل نومكون,Province de Tinghir,تنغير,24,100,exact
+85770719,Imider,جماعة اميضر,Province de Tinghir,تنغير,24,100,exact
+85770723,Ouaklim,جماعة واكليم,Province de Tinghir,تنغير,24,100,exact
+85770731,Toudgha El Oulia,جماعة تودغى العليا,Province de Tinghir,تنغير,24,100,exact
+85770727,Taghzoute N'ait Atta,جماعة تغزوت نايت عطى,Province de Tinghir,تنغير,24,100,exact
+85770701,Ait El Farsi,جماعة آيت الفرسي,Province de Tinghir,تنغير,24,100,exact
+85770733,Toudgha Essoufla,جماعة تودغى السفلى,Province de Tinghir,تنغير,24,100,exact
+85770205,Alnif,جماعة النيف,Province de Tinghir,تنغير,24,100,exact
+85770221,M'ssici,جماعة مصيسي,Province de Tinghir,تنغير,24,100,exact
+85770211,H'ssyia,جماعة حصيا,Province de Tinghir,تنغير,24,100,exact
+85770301,Ait Hani,جماعة آيت هاني,Province de Tinghir,تنغير,24,100,exact
+85770305,Assoul,جماعة اسول,Province de Tinghir,تنغير,24,100,exact
+85870113,Zagora,جماعة زاكورة,Province de Zagora,زاكورة,23,100,exact
+85870101,Agdz,جماعة أكدز,Province de Zagora,زاكورة,23,75,approché
+85870713,Bouzeroual,جماعة بوزروال,Province de Zagora,زاكورة,23,100,exact
+85870745,Tinzouline,جماعة تنزولين,Province de Zagora,زاكورة,23,100,exact
+85870709,Bleida,جماعة ابليدة,Province de Zagora,زاكورة,23,100,exact
+85870715,Errouha,جماعة الروحا,Province de Zagora,زاكورة,23,100,exact
+85870743,Ternata,جماعة ترناتة,Province de Zagora,زاكورة,23,100,exact
+85870711,Bni Zoli,جماعة بني زولي,Province de Zagora,زاكورة,23,100,exact
+85870729,Taftechna,جماعة تافتشنا,Province de Zagora,زاكورة,23,100,exact
+85870935,Tamegroute,جماعة تامكروت,Province de Zagora,زاكورة,23,100,exact
+85870917,Fezouata,جماعة فزواطة,Province de Zagora,زاكورة,23,100,exact
+85870923,M'hamid El Ghizlane,جماعة امحاميد الغزلان,Province de Zagora,زاكورة,23,100,exact
+85870933,Tagounite,جماعة تاكونيت,Province de Zagora,زاكورة,23,100,exact
+85870919,Ktaoua,جماعة كتاوة,Province de Zagora,زاكورة,23,100,exact
+85870337,Tamezmoute,جماعة تمزموط,Province de Zagora,زاكورة,23,100,exact
+85870327,Oulad Yahia Lagraire,جماعة أولاد يحيى لكراير,Province de Zagora,زاكورة,23,100,exact
+85870303,Afra,جماعة أفرا,Province de Zagora,زاكورة,23,100,exact
+85870321,Mezguita,جماعة مزكيطة,Province de Zagora,زاكورة,23,100,exact
+85870339,Tansifte,جماعة تنسيفت,Province de Zagora,زاكورة,23,100,exact
+85870301,Afella N'dra,جماعة أفلاندرا,Province de Zagora,زاكورة,23,100,exact
+85871131,Taghbalte,جماعة تغبالت,Province de Zagora,زاكورة,23,100,exact
+85871105,Ait Boudaoud,جماعة آيت بوداود,Province de Zagora,زاكورة,23,100,exact
+85871141,Tazarine,جماعة تازارين,Province de Zagora,زاكورة,23,100,exact
+85871125,N'kob,جماعة النقوب,Province de Zagora,زاكورة,23,100,exact
+85871107,Ait Ouallal,جماعة آيت ولال,Province de Zagora,زاكورة,23,100,exact

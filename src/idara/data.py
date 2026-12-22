@@ -1,0 +1,87 @@
+"""Read-only access to the processed tables, procedure sheets and settings."""
+import json
+import re
+from functools import cached_property
+from pathlib import Path
+
+import pandas as pd
+import yaml
+
+ROOT = Path(__file__).resolve().parents[2]
+TYPE_FR = {
+    "autorite_locale": "Caïdat ou annexe administrative", "police": "Poste de police (DGSN)",
+    "tribunal": "Tribunal de première instance", "cnss": "Agence CNSS",
+    "conservation_fonciere": "Service de la conservation foncière", "commune": "Commune, bureau d'état civil",
+}
+TYPE_AR = {
+    "autorite_locale": "القيادة ولا الملحقة الإدارية", "police": "مركز الأمن الوطني",
+    "tribunal": "المحكمة الابتدائية", "cnss": "وكالة CNSS",
+    "conservation_fonciere": "المحافظة العقارية", "commune": "الجماعة، مكتب الحالة المدنية",
+}
+
+
+def load_yaml(path: Path):
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def none(v):
+    return None if v is None or pd.isna(v) else v
+
+
+class Store:
+    def __init__(self, root: Path = ROOT):
+        self.root = root
+
+    @cached_property
+    def regions(self) -> dict[str, str]:
+        names = load_yaml(self.root / "config/app.yaml")["regions"]
+        conf = [load_yaml(self.root / f"config/regions/{n}.yaml") for n in names]
+        return {str(c["code_hcp"]): c["nom"] for c in conf}
+
+    @cached_property
+    def hypotheses(self) -> dict:
+        return load_yaml(self.root / "config/hypotheses.yaml")
+
+    @cached_property
+    def communes(self) -> dict[str, dict]:
+        cols = ["code", "niveau", "nom_affiche", "nom_ar", "province", "code_province", "code_region", "region", "population", "menages", "taux_pauvrete_2024"]
+        df = pd.read_parquet(self.root / "data/processed/communes.parquet", columns=cols)
+        df = df[df.niveau.eq("commune")]
+        out = {}
+        for r in df.to_dict("records"):
+            r = {k: none(v) for k, v in r.items()}
+            r["nom_ar"] = re.sub(r"^جماعة\s+", "", r["nom_ar"] or "").strip()
+            r["en_zone"] = str(r["code_region"]) in self.regions
+            out[r["code"]] = r
+        return out
+
+    @cached_property
+    def offices(self) -> dict[int, dict]:
+        df = pd.read_parquet(self.root / "data/processed/guichets.parquet", columns=["ligne", "nom_fr", "code", "nom_affiche", "province", "lon", "lat"])
+        return {int(r["ligne"]): {k: none(v) for k, v in r.items()} for r in df.to_dict("records")}
+
+    @cached_property
+    def to_confirm(self) -> dict[int, str]:
+        """Added offices whose position or opening is not certain yet: line number -> reason."""
+        out = {}
+        for base, name in ((900000, "tribunaux_ajoutes"), (910000, "guichets_osm")):
+            df = pd.read_csv(self.root / f"data/corrections/{name}.csv", encoding="utf-8-sig")
+            out |= {base + i: c for i, c in df.confiance.items() if c != "sûr"}
+        return out
+
+    @cached_property
+    def distances(self) -> dict[tuple, dict]:
+        df = pd.read_parquet(self.root / "data/processed/distances.parquet")
+        return {(r["code"], r["type_guichet"], r["portee"]): {k: none(v) for k, v in r.items()} for r in df.to_dict("records")}
+
+    @cached_property
+    def sheets(self) -> dict[str, dict]:
+        out = {}
+        for path in sorted((self.root / "data/fiches").glob("*.yaml")):
+            s = load_yaml(path)
+            if s.get("brut"):  # Arabic list = official wording, untouched
+                raw = json.loads((self.root / f"data/raw/idarati_api/{s['brut']}.json").read_text(encoding="utf-8"))
+                docs = sorted(raw["documents"], key=lambda d: d.get("sort", 0))
+                s["pieces_ar"] = [re.sub(r"\s+", " ", d["title"]).strip(" .؛") for d in docs]
+            out[s["id"]] = s
+        return out

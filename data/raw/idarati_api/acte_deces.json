@@ -1,0 +1,68 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/62b8342e-570e-4d74-b180-7c830793d97f",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/62b8342e-570e-4d74-b180-7c830793d97f",
+ "telecharge_le": "2026-12-21T22:44:46+00:00",
+ "procedure": {
+  "id": "62b8342e-570e-4d74-b180-7c830793d97f",
+  "locale": "ar",
+  "title": "الحصول على نسخة موجزة أو كاملة من رسم الوفاة",
+  "description": "الحصول على نسخة موجزة أو كاملة من رسم الوفاة",
+  "price": "مصاريف الشيات : درهمان لكل نسخة ",
+  "delay": "على الفور",
+  "averageDelay": 1,
+  "receivingAdministrations": [
+   {
+    "id": "df4c6dab-3f32-432c-9c8a-cca4732c856e",
+    "locale": "ar",
+    "title": "الجماعة التابع لها مكتب الحالة المدنية الماسك لرسم الوفاة"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "df4c6dab-3f32-432c-9c8a-cca4732c856e",
+    "locale": "ar",
+    "title": "الجماعة التابع لها مكتب الحالة المدنية الماسك لرسم الوفاة"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "27f734c1-797d-400c-98bf-853bf6205b5c",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "925069a9-37d9-428c-9024-29c9b29e13c2",
+   "locale": "ar",
+   "title": "الجماعة",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "22651b5b-5a31-4ccf-ba42-b4bf11769853",
+   "title": "نسخة موجزة أو كاملة  قديمة لرسم الوفاة او مراجع الرسم",
+   "procedureId": "62b8342e-570e-4d74-b180-7c830793d97f",
+   "subThematicId": "1299e7cd-eb2b-4a4a-961a-f2697510029e",
+   "correlationId": "3b5dfd56-da11-4096-8d08-93551f37a115",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "على الفور",
+   "durationInDays": 1
+  }
+ ]
+}
