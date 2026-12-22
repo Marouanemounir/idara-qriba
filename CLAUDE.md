@@ -45,7 +45,8 @@ Régions détaillées : Drâa-Tafilalet et Fès-Meknès (319 communes), plus une
 - Python 3.12, FastAPI, pandas, parquet. Trajets OSRM précalculés (`data/processed/distances.parquet`), pas de Docker pour la démo.
 - Compréhension : règles locales d'abord, puis Groq (`openai/gpt-oss-120b`), puis NVIDIA en secours. PAS de Claude. Le modèle ne fait que classer : il n'écrit jamais la réponse.
 - Pas de base vectorielle : liste fermée de fiches YAML (`data/fiches/`).
-- WhatsApp : bac à sable 360dialog (Twilio indisponible au Maroc ; 25 envois, un seul téléphone) ; plan B : chat web. Vocal : MoulSot v0.3 (Space public, lent), secours Whisper sur Groq.
+- Canal de démo : Telegram (`lancer_telegram.py`, texte et vocal) ; secours : chat web, puis WhatsApp par 360dialog (texte seul, 25 envois). WhatsApp Meta est codé, mais le compte est bloqué (erreur 131031).
+- Vocal : Voxtral (Mistral) écrit, Whisper large-v3 (Groq) vérifie qu'on parle et sert de secours. Voix : clone Mistral d'une personne qui a donné son accord (`data/voix_reference/`, jamais dans git), secours `edge-tts`. MoulSot écarté car trop lent.
 
 ## Règles de travail
 - Ne jamais inventer de donnée ou de chiffre. Chaque valeur garde sa source, sa date et son niveau géographique.

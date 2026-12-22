@@ -42,6 +42,20 @@ Les clés Groq et NVIDIA sont facultatives : copier `.env.example` en `.env`, pu
 ## WhatsApp
 Application séparée (`src/idara/whatsapp.py`, port 8001), lancée par `lancer_whatsapp.py`. Guide : [docs/whatsapp.md](docs/whatsapp.md).
 
+## Vocal (chat web)
+Bouton « Parler » sur http://localhost:8000 : question orale en darija ou en français, réponse écrite et lue à voix haute (`src/idara/voice.py`).
+- Écoute : Voxtral (`voxtral-small-transcribe-3-1`, si `MISTRAL_API_KEY`) écrit la darija telle qu'elle est dite ; Whisper `large-v3` sur Groq (`GROQ_API_KEY` obligatoire) vérifie que quelqu'un parle et sert de secours. Voix : `edge-tts`, client gratuit non officiel des voix marocaines de Microsoft, pour la démo seulement.
+- Voix clonée (Mistral `voxtral-mini-tts-3-1`, 13 $ par million de caractères au 22/12/2026) : `MISTRAL_API_KEY` dans `.env`, puis un enregistrement de 10 à 30 s d'une personne **qui a donné son accord** dans `data/voix_reference/` (exclu de git), puis `pipeline/try_mistral.py`. En cas de panne, la voix précédente reprend.
+- Voix darija préparée : `pipeline/build_voice.py` enregistre dans `data/processed/voix/` les phrases des questions de `config/questions_demo.txt` (modèle `medmac01/darija_xtt_2.0`, licence non indiquée par l'auteur : démo seulement). Une réponse dont une phrase manque garde la voix en ligne.
+  Le service hébergé gratuit s'arrête après quelques phrases par jour : `build_voice.py --colab` écrit `colab/voix_darija.ipynb` à lancer sur Google Colab (GPU T4 gratuit), puis `build_voice.py --import voix.zip` garde les meilleures prises.
+- Voix d'homme au lieu de la voix de femme : `VOIX_DARIJA=ar-MA-JamalNeural` dans `.env`.
+- Essais du 22/12/2026 sur des audios de synthèse : MoulSot v0.3 (démo en ligne, sans carte graphique) 22 s et Imilchil mal reconnu, Whisper 1 s et correct. Voix XTTS darija en ligne : 1 échec sur 3 et mots déformés. À réévaluer avec un serveur à carte graphique.
+- L'audio n'est ni enregistré ni journalisé chez nous, mais la voix part chez Groq et le texte lu chez Microsoft.
+- Le micro ne marche que sur `localhost` ou en HTTPS.
+- Telegram (`TELEGRAM_TOKEN`, donné par @BotFather) : `.venv\Scripts\python.exe -X utf8 lancer_telegram.py`. Un vocal reçoit une note vocale avec un texte court (guichet, coût, pièces, source) ; un texte reçoit la réponse complète. Pas d'adresse publique à ouvrir.
+- WhatsApp par Meta (`WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_APP_SECRET`) : un vocal reçoit une réponse écrite et une réponse audio. `lancer_whatsapp.py` enregistre l'adresse tout seul ; `--360dialog` force le canal de secours, en texte seul. Essai du 22/12/2026 : messages reçus, mais Meta bloque les réponses tant que l'entreprise n'est pas vérifiée (erreur 131031).
+- WhatsApp : le bac à sable 360dialog ne laisse pas télécharger les vocaux reçus (essai du 22/12/2026, codes 401 et 404). Le bot y demande d'écrire.
+
 ## Tribunaux
 9 tribunaux absents des données ouvertes ont été ajoutés d'après le décret 2.23.665 (`data/corrections/`). Le tribunal affiché est celui du ressort de la commune.
 Ordre pour tout recalculer : `build_processed.py`, `add_offices.py`, `build_distances.py` (OSRM doit tourner sur le port 5000).
