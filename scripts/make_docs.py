@@ -58,8 +58,8 @@ def profile(df, name, level, note=""):
 
 def dictionary_md():
     out = ["# Dictionnaire des données", "", f"Généré le {TODAY}. Tables prêtes pour l'affichage dans `data/processed/` ; profil des sources brutes en fin de document.", "",
-           "Étiquettes de fiabilité : **officiel** (valeur publiée telle quelle), **calcule** (dérivée par nous d'une source officielle), "
-           "**hypothese** (correspondance ou valeur à valider), **indisponible**.", "", "## Tables traitées", ""]
+           "Étiquettes de fiabilité : **officiel** (valeur publiée telle quelle), **calculé** (dérivée par nous d'une source officielle), "
+           "**hypothèse** (correspondance ou valeur à valider), **indisponible**.", "", "## Tables traitées", ""]
     out += profile(pd.read_parquet(PROCESSED / "communes.parquet"), "communes.parquet", "commune (1 503 communes HCP, code géographique HCP)",
                    "Clé : `code` (code HCP). `geo_source` : osm_contour / osm_lieu / siege_commune. `pauvrete_niveau_geo_*` dit à quel niveau le taux est publié.")
     out += profile(pd.read_parquet(PROCESSED / "guichets.parquet"), "guichets.parquet", "point (guichet), rattaché à une commune",

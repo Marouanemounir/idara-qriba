@@ -1,8 +1,8 @@
 # Dictionnaire des données
 
-Généré le 2026-12-21. Tables prêtes pour l'affichage dans `data/processed/` ; profil des sources brutes en fin de document.
+Généré le 2026-12-22. Tables prêtes pour l'affichage dans `data/processed/` ; profil des sources brutes en fin de document.
 
-Étiquettes de fiabilité : **officiel** (valeur publiée telle quelle), **calcule** (dérivée par nous d'une source officielle), **hypothese** (correspondance ou valeur à valider), **indisponible**.
+Étiquettes de fiabilité : **officiel** (valeur publiée telle quelle), **calculé** (dérivée par nous d'une source officielle), **hypothèse** (correspondance ou valeur à valider), **indisponible**.
 
 ## Tables traitées
 
@@ -43,7 +43,7 @@ Généré le 2026-12-21. Tables prêtes pour l'affichage dans `data/processed/` 
 | `geo_a_valider` | bool | 0.0 | False |
 | `geo_etiquette` | str | 0.0 | calcule |
 | `geometrie_disponible` | bool | 0.0 | True |
-| `osm_id` | str | 0.8 | relation/2758781 |
+| `osm_id` | str | 0.7 | relation/2758781 |
 | `nb_douars` | float64 | 20.2 | 15.0 |
 | `nb_douars_disperses` | float64 | 20.2 | 9.0 |
 | `part_douars_disperses` | float64 | 20.2 | 0.6 |
@@ -95,7 +95,7 @@ Généré le 2026-12-21. Tables prêtes pour l'affichage dans `data/processed/` 
 | `frais_brut` | str | 6.7 | بالمجان |
 | `lieu_depot_brut` | str | 0.7 | المندوبيات الجهوية و الإقليمية للسياحة |
 | `lieu_delivrance_brut` | str | 3.2 | المندوبيات الجهوية و الإقليمية للسياحة |
-| `frais_dh` | float64 | 22.3 | 0.0 |
+| `frais_dh` | float64 | 22.1 | 0.0 |
 | `frais_statut` | str | 0.0 | gratuit |
 | `langue` | str | 0.0 | ar |
 | `source` | str | 0.0 | Idarati (data.gov.ma) |

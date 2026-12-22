@@ -5,6 +5,7 @@ Geolocation order (geo_source):
 2. osm_lieu      : OSM place node (city/town/village) in the same province, same name
 3. siege_commune : median of Géoportail offices typed "commune" that name-matched this commune
 Approximate name matches are kept but flagged geo_a_valider=True; they are never silent.
+Manual decisions in data/manual/communes_validees.csv (accepter / rejeter) override the automatic match.
 """
 import json
 
@@ -19,6 +20,17 @@ from common import INTERIM, PROCESSED, ROOT, match_names, norm_ar, norm_fr
 # Verified spelling differences between OSM and HCP province names (same territorial unit).
 PROVINCE_ALIASES = {"El Kelâat Es-Sraghna": "El Kelâa Des-Sraghna"}
 PROV_PREFIX = r"^(Province|Préfecture|Prefecture|Pr[ée]fecture d'arrondissements?)\s+(de la |de l'|des |du |de |d'|d’)?"
+
+
+def load_decisions():
+    path = ROOT / "data" / "manual" / "communes_validees.csv"
+    if not path.exists():
+        return pd.DataFrame(columns=["code", "osm_id", "decision"])
+    d = pd.read_csv(path, dtype=str, encoding="utf-8")
+    bad = set(d.decision) - {"accepter", "rejeter"}
+    if bad:
+        raise ValueError(f"unknown decision in {path.name}: {bad}")
+    return d
 
 
 def load_osm():
@@ -71,6 +83,19 @@ def main():
     com["osm_oid"] = [p[0] for p in pick]
     com["geo_match"] = [p[1] for p in pick]
     com["geo_a_valider"] = [p[2] for p in pick]
+
+    # Manual decisions: an accepted OSM boundary replaces the automatic pick; a rejected one is dropped.
+    oid_of = {f"{t}/{i}": o for t, i, o in zip(oc.osm_type, oc.osm_id, oc.oid)}
+    for d in load_decisions().itertuples():
+        idx = com.index[com.code == d.code]
+        if idx.empty:
+            raise ValueError(f"commune {d.code} not found")
+        if d.decision == "accepter":
+            if d.osm_id not in oid_of:
+                raise ValueError(f"{d.osm_id} not found in OSM extract")
+            com.loc[idx, ["osm_oid", "geo_match", "geo_a_valider"]] = [oid_of[d.osm_id], "validation_manuelle", False]
+        else:
+            com.loc[idx, ["osm_oid", "geo_match", "geo_a_valider"]] = [None, "rejet_manuel", False]
     # One OSM polygon must not serve two communes: keep the best, flag the others.
     dup = com.osm_oid.notna() & com.duplicated("osm_oid", keep=False)
     com.loc[dup & com.geo_a_valider, "osm_oid"] = None

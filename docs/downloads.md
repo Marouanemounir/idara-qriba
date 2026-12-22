@@ -1,6 +1,6 @@
 # Journal des téléchargements
 
-Généré le 2026-12-21 par `scripts/make_docs.py`. Données brutes dans `data/raw/` (immuables).
+Généré le 2026-12-22 par `scripts/make_docs.py`. Données brutes dans `data/raw/` (immuables).
 
 | Fichier | Jeu de données | URL | Date | Taille (o) | SHA-256 | Licence |
 |---|---|---|---|---|---|---|
