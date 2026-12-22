@@ -36,14 +36,14 @@ Généré le 2026-12-22. Tables prêtes pour l'affichage dans `data/processed/` 
 | `pauvrete_taux_2014` | float64 | 0.0 | 4.797025036041032 |
 | `pauvrete_niveau_geo_2014` | str | 0.0 | moyenne pondérée de 4 arrondissements |
 | `pauvrete_etiquette` | str | 0.0 | calcule |
-| `lat` | float64 | 0.5 | 35.762568 |
-| `lon` | float64 | 0.5 | -5.829506 |
-| `geo_source` | str | 0.5 | osm_contour |
+| `lat` | float64 | 0.0 | 35.762568 |
+| `lon` | float64 | 0.0 | -5.829506 |
+| `geo_source` | str | 0.0 | osm_contour |
 | `geo_match` | str | 0.0 | nom_fr_exact |
 | `geo_a_valider` | bool | 0.0 | False |
 | `geo_etiquette` | str | 0.0 | calcule |
 | `geometrie_disponible` | bool | 0.0 | True |
-| `osm_id` | str | 0.7 | relation/2758781 |
+| `osm_id` | str | 0.3 | relation/2758781 |
 | `nb_douars` | float64 | 20.2 | 15.0 |
 | `nb_douars_disperses` | float64 | 20.2 | 9.0 |
 | `part_douars_disperses` | float64 | 20.2 | 0.6 |

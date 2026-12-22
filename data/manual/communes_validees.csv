@@ -10,3 +10,10 @@ code,nom_fr_hcp,osm_id,candidat_osm,decision,motif,verifie_par,date
 91630723,Oued Essafa,relation/2832934,Ouad Essafa,accepter,"Même commune, orthographe différente ; même province",Hiba,2026-12-22
 102610307,Ifrane Atlas Saghir,relation/2885853,Ifrane Atlas-Saghir,accepter,"Même nom ; score bas dû au nom en tifinagh ajouté dans OSM",Hiba,2026-12-22
 34510309,Irhzrane,relation/2816261,Ighzrane,accepter,"Nom arabe identique (إغزران), province de Sefrou, contour non utilisé par une autre commune. L'ambiguïté venait d'Azzaba (relation/2808820), qui porte à tort le même nom arabe dans OSM et reste appariée à Azzaba par son nom français.",Hiba,2026-12-22
+15110505,Sebt Azzinate,relation/2752821,Ez Zinat,accepter,"Même commune sans le préfixe « Sebt » (souk du samedi) ; contour dans la préfecture de Tanger-Assilah, libre. La commune HCP « Zinat » est dans une autre province (Tétouan).",Hiba,2026-12-22
+15710301,Ain Lahsan,relation/2563431,Aïn Lahcen,accepter,"Même commune, orthographe différente (لحصن / لحسن) ; province de Tétouan, contour libre",Hiba,2026-12-22
+15710517,Dar Bni Karrich,relation/2533870,Bni Karrich,accepter,"Même commune sans le préfixe « Dar » ; province de Tétouan, contour libre",Hiba,2026-12-22
+24110307,Bsara,relation/2502035,Labsara,accepter,"Même commune avec l'article (لبصارة) ; préfecture d'Oujda-Angad, contour libre",Hiba,2026-12-22
+42810111,Souk El Arbaa,relation/2753078,Souk el Arbaa du Gharb,accepter,"Nom complet de la même ville ; province de Kénitra, contour libre",Hiba,2026-12-22
+42910309,El Ganzra,relation/2808148,El Kansera,accepter,"Même nom transcrit différemment (الكنزرة / القنصرة) ; province de Khémisset, contour libre",Hiba,2026-12-22
+64611325,Ras El Ain Chaouia,relation/2879954,Ras Al Aïn,accepter,"Même commune sans le qualificatif « Chaouia » ; province de Settat, contour libre. La commune HCP « Ras El Ain » est dans une autre province (Youssoufia).",Hiba,2026-12-22

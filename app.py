@@ -36,8 +36,8 @@ def sources_dialog():
                  hide_index=True, width="stretch")
     com = ref.communes()
     missing, pending = int(com.lat.isna().sum()), int(com.geo_a_valider.sum())
-    pending_txt = f"{pending} correspondances de noms à valider, " if pending else ""
-    st.markdown(f'<div class="iq-warn">Limites connues : {missing} communes sans coordonnées, {pending_txt}'
+    pending_txt = (f"{missing} communes sans coordonnées, " if missing else "") + (f"{pending} correspondances de noms à valider, " if pending else "")
+    st.markdown(f'<div class="iq-warn">Limites connues : {pending_txt}'
                 'types de guichets provisoires, aucun tribunal recensé au sud d\'Es-Semara dans le Géoportail 2022 (trajets du Sud surestimés), '
                 'nombre de demandes par démarche non publié.</div>', unsafe_allow_html=True)
 
