@@ -366,7 +366,7 @@ def fiche(code: str, demarche: str | None = None):
 
 
 def _num(v):
-    return None if pd.isna(v) else round(float(v), 2)
+    return None if pd.isna(v) else round(float(v), 4)  # rounded once, on display
 
 
 def sources():
