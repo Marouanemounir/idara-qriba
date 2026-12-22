@@ -40,7 +40,7 @@ def ask(monkeypatch):
 def test_darija_question(ask):
     r = ask(whisper("بغيت السجل العدلي وأنا ساكن في إملشيل."))
     assert r["resultat"]["guichet"]["localise"]["commune"] == "Er-Rich" and r["entendu"].startswith("بغيت")
-    assert "تسعمية وستة وربعين" in r["oral"] and "ساعتين وخمسة وخمسين دقيقة" in r["oral"] and "http" not in r["oral"]
+    assert "ميتين وتلاتة وخمسين" in r["oral"] and "ساعتين وخمسة وخمسين دقيقة" in r["oral"] and "http" not in r["oral"]
 
 
 def test_french_question(ask):

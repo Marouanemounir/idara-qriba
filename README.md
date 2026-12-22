@@ -71,6 +71,12 @@ Pour confirmer un tribunal : mettre `sûr` dans la colonne `confiance` de `tribu
 - Compréhension : règles locales, Groq, puis Mistral (`mistral-small-latest`) et NVIDIA en secours. Quand un secours comprend, le bot demande confirmation.
 - Absents, faute de fiche officielle courte : certificat de résidence, permis de construire, mariage, RSU.
 
+## Coût de transport (22/12/2026)
+- Par défaut : une place en grand taxi partagé ou en car, 0,5 DH/km, 6 DH au minimum, 0 DH à moins de 1 km (à pied). La réponse montre aussi l'argent à sortir, et le prix en voiture personnelle ou taxi entier (3 DH/km).
+- 0,5 DH/km est l'arrondi de la médiane de 16 trajets connus (`data/corrections/tarifs_transport.csv`) : 2 tarifs officiels locaux et 14 estimations de guides. Nous n'avons pas trouvé de tarif national au km.
+- API : `transport=partage` (défaut) ou `transport=individuel` sur `/cout`, `/carte`, `/classement` et `/simuler` ; `tarif_km` reste prioritaire.
+- Nous ne savons pas si une ligne directe existe entre deux communes : attente du départ et correspondances ne sont pas comptées.
+
 ## Limites
 - Départ du centre de la commune, pas du douar. Attente au guichet non comptée.
 - Caïdats, postes de police et mairies manquent dans certaines communes : le bot le dit.

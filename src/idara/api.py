@@ -70,8 +70,9 @@ def resolve(commune: str) -> str:
 
 @app.get("/cout")
 def cout(commune: str = Query(max_length=80), demarche: str = Query(max_length=40), nb_deplacements: float | None = Query(None, ge=0, le=20),
-         tarif_km: float | None = Query(None, ge=0, le=50), valeur_heure: float | None = Query(None, ge=0, le=1000)):
-    return cost_for(store, resolve(commune), demarche, nb_deplacements, tarif_km, valeur_heure)
+         tarif_km: float | None = Query(None, ge=0, le=50), valeur_heure: float | None = Query(None, ge=0, le=1000),
+         transport: Literal["partage", "individuel"] | None = None):
+    return cost_for(store, resolve(commune), demarche, nb_deplacements, tarif_km, valeur_heure, transport=transport)
 
 
 @app.get("/fiche/{commune}")
@@ -82,9 +83,10 @@ def fiche(commune: str):
             "demarches": [cost_for(store, code, s) for s in store.sheets] if c["couverte"] else [], "couverte": c["couverte"], "guichets_verifies": c["en_zone"]}
 
 
-def settings(tarif_km: float | None = Query(None, ge=0, le=50), valeur_heure: float | None = Query(None, ge=0, le=1000)) -> dict:
+def settings(tarif_km: float | None = Query(None, ge=0, le=50), valeur_heure: float | None = Query(None, ge=0, le=1000),
+             transport: Literal["partage", "individuel"] | None = None) -> dict:
     """Adjustable assumptions, shared by the three dashboard routes."""
-    return {"km_rate": tarif_km, "hour_value": valeur_heure}
+    return {"km_rate": tarif_km, "hour_value": valeur_heure, "transport": transport}
 
 
 @app.get("/carte")

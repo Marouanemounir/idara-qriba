@@ -1,9 +1,21 @@
 # HYPOTHÈSES réglables du calcul de coût. Aucune n'est une donnée mesurée. null = « indisponible ».
 tarif_km_dh:
-  valeur: 3.0  # validé par Marouane le 21/12/2026
-  note: "Barème de l'indemnité kilométrique, voiture personnelle (3 DH/km). Surestime sans doute un trajet en taxi partagé ou en car."
-  source: "https://www.dreamjob.ma/droit-du-travail/indemnites-deplacement-maroc/"
-  source_nature: "source secondaire, texte officiel non lu"
+  valeur: 0.5
+  note: "Une place en grand taxi partagé ou en autocar. Tarif arrondi à partir de 16 trajets connus (data/corrections/tarifs_transport.csv)."
+  source: "https://moroccoprices.com/prices/grand-taxi"
+  source_nature: "estimations de guides 2025-2026 et 2 tarifs officiels locaux ; aucun tarif national au km trouvé"
+# Moyens de transport. Le premier est celui du bot et du tableau de bord.
+transports:
+  partage:
+    nom: {fr: "grand taxi partagé ou car", ar: "الطاكسي الكبير ولا الكار"}
+    tarif_km_dh: 0.5
+    minimum_dh: 6  # plus petit tarif officiel trouvé (Martil-M'diq)
+    a_pied_km: 1  # en dessous : à pied, 0 DH
+  individuel:
+    nom: {fr: "voiture personnelle ou taxi entier", ar: "طوموبيلتك ولا طاكسي كامل"}
+    tarif_km_dh: 3.0  # indemnité kilométrique (dreamjob.ma, source secondaire) ; égal à 6 places x 0,5 DH
+    minimum_dh: 0
+    a_pied_km: 0
 valeur_heure_dh:
   valeur: 17.92
   note: "SMIG horaire brut non agricole 2026 (décret n° 2.25.983)."

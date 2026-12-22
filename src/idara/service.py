@@ -1,4 +1,6 @@
 """Single computation used by /cout and by the bot."""
+from dataclasses import replace
+
 from .cost import CALCULE, HYPOTHESE, INDISPONIBLE, OFFICIEL, Assumptions, compute, labelled
 from .data import TYPE_AR, TYPE_FR, Store
 
@@ -38,7 +40,7 @@ def find_office(store: Store, code: str, sheet: dict, overview: bool = False) ->
     return {**office, "minutes": d["minutes"], "km": km, "source_point": d["source_point"]}
 
 
-def cost_for(store: Store, commune: str, demarche: str, trips=None, km_rate=None, hour_value=None, check_zone=True) -> dict:
+def cost_for(store: Store, commune: str, demarche: str, trips=None, km_rate=None, hour_value=None, check_zone=True, transport=None) -> dict:
     c = store.communes.get(commune)
     if not c:
         raise NotFound("commune_inconnue")
@@ -48,15 +50,23 @@ def cost_for(store: Store, commune: str, demarche: str, trips=None, km_rate=None
     if not s:
         raise NotFound("demarche_inconnue")
     h = store.hypotheses
+    modes = h["transports"]
+    mode = transport or next(iter(modes))
+    m = modes[mode]
     a = Assumptions(
         s["nb_deplacements"] if trips is None else trips,
-        h["tarif_km_dh"]["valeur"] if km_rate is None else km_rate,
+        m["tarif_km_dh"] if km_rate is None else km_rate,
         h["valeur_heure_dh"]["valeur"] if hour_value is None else hour_value,
+        *((m["minimum_dh"], m["a_pied_km"]) if km_rate is None else ()),  # a rate typed by the user is applied as is
     )
     o = find_office(store, commune, s, overview=not check_zone)
     minutes, km = (o["minutes"], o["km"]) if o else (None, None)
     fee = s["frais"]["valeur"]
     res = compute(fee, km, minutes, a)
+    others = {}
+    for k, v in modes.items():
+        if k != mode and km_rate is None:
+            others[k] = {"nom": v["nom"], **labelled(compute(fee or 0, km, minutes, replace(a, km_rate=v["tarif_km_dh"], min_fare=v["minimum_dh"], walk_km=v["a_pied_km"]))["total_dh"], CALCULE, "DH", "hors frais" if fee is None else "")}
     kind = s["type_guichet"]
     here = bool(o and o["code"] == commune)
     return {
@@ -82,9 +92,10 @@ def cost_for(store: Store, commune: str, demarche: str, trips=None, km_rate=None
                 "note": "Départ du centre de la commune : depuis un douar, le trajet peut être plus long."},
         },
         "frais": {**labelled(fee, s["frais"]["etiquette"], "DH", s["source"]["url"]), "detail": s["frais"]["detail"]},
+        "transport": {"id": mode if km_rate is None else "tarif_choisi", "nom": m["nom"] if km_rate is None else {"fr": "tarif choisi", "ar": "الثمن اللي اختاريتي"}, "etiquette": HYPOTHESE, "autres": others},
         "hypotheses": {
             "nb_deplacements": labelled(a.trips, HYPOTHESE, "", h["nb_deplacements"]["note"]),
-            "tarif_km_dh": labelled(a.km_rate, HYPOTHESE, "DH/km", h["tarif_km_dh"]["note"]),
+            "tarif_km_dh": labelled(a.km_rate, HYPOTHESE, "DH/km", h["tarif_km_dh"]["note"] if mode == "partage" else m["nom"]["fr"]),
             "valeur_heure_dh": labelled(a.hour_value, HYPOTHESE, "DH/h", h["valeur_heure_dh"]["note"]),
         },
         "cout": {

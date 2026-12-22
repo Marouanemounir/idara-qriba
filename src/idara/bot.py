@@ -52,6 +52,28 @@ def duration(m: float, lang: str) -> str:
     return f"{h} h {r:02d}" if h else f"{r} min"
 
 
+def by(r: dict, lang: str) -> str:
+    """Means of transport behind the amount; nothing when the office is within walking distance."""
+    if not r["cout"]["transport_aller_retour"]["valeur"]:
+        return ""
+    if r["guichet"]["localise"]["dans_la_commune"]:
+        return ", en taxi" if lang == "fr" else " بالطاكسي"
+    return f", en {r['transport']['nom']['fr']}" if lang == "fr" else f" ب{r['transport']['nom']['ar']}"
+
+
+def dearer(r: dict, lang: str) -> str:
+    """Money really paid (time excluded), then the other means of transport. Only for trips out of the commune."""
+    loc, c, f = r["guichet"]["localise"], r["cout"], r["frais"]["valeur"]
+    if not loc or loc["dans_la_commune"] or f is None:
+        return ""
+    cash = f + r["hypotheses"]["nb_deplacements"]["valeur"] * c["transport_aller_retour"]["valeur"]
+    out = f"\n👛 Argent à sortir : {dh(cash)} DH (le reste est la valeur de votre temps)" if lang == "fr" else f"\n👛 الفلوس اللي غادي تخرج : {dh(cash)} DH (والباقي هو قيمة الوقت ديالك)"
+    for o in r["transport"]["autres"].values():
+        if o["valeur"] is not None:
+            out += f"\n🚗 En {o['nom']['fr']} : {dh(o['valeur'])} DH" if lang == "fr" else f"\n🚗 ب{o['nom']['ar']} : {dh(o['valeur'])} DH"
+    return out
+
+
 def write(r: dict, lang: str) -> str:
     """Fill the template. Every number comes from the engine, with its label."""
     L, loc, t, c = [], r["guichet"]["localise"], r["trajet"], r["cout"]
@@ -73,7 +95,7 @@ def write(r: dict, lang: str) -> str:
         if loc["dans_la_commune"]:
             L.append("🚗 Dans votre commune. Depuis un douar éloigné, comptez plus." if fr else "🚗 فالجماعة ديالك. إلا كنتي فدوار بعيد، زيد الوقت.")
         else:
-            L.append(f"🚗 {'Trajet' if fr else 'الطريق'} : {duration(m, lang)}, {num(km)} km {'aller, en voiture [calculé]' if fr else 'ذهاب، بالطوموبيل [محسوب]'}")
+            L.append(f"🚗 {'Trajet' if fr else 'الطريق'} : {duration(m, lang)}, {num(km)} km {'aller, par la route [calculé]' if fr else 'ذهاب [محسوب]'}")
     else:
         if r["guichet"]["type"] == "commune":
             L.append("❓ C'est votre commune, mais l'adresse du bureau manque dans mes données." if fr else "❓ هي الجماعة ديالك، ولكن العنوان ديال المكتب ما كاينش فالمعطيات ديالي.")
@@ -89,15 +111,15 @@ def write(r: dict, lang: str) -> str:
     if total is not None:
         tr, lo = c["transport_aller_retour"]["valeur"], c["temps_perdu_aller_retour"]["valeur"]
         if fr:
-            L.append(f"💰 Coût total estimé : {dh(total)} DH\n= {dh(f['valeur'])} de frais + {n:g} aller-retour x ({dh(tr)} de transport + {dh(lo)} de temps)"
-                     f"\n[hypothèses : {n:g} déplacement(s), {dh(h['tarif_km_dh']['valeur'])} DH/km, {dh(h['valeur_heure_dh']['valeur'])} DH/h ; attente non comptée]")
+            L.append(f"💰 Coût total estimé : {dh(total)} DH{by(r, lang)}\n= {dh(f['valeur'])} de frais + {n:g} aller-retour x ({dh(tr)} de transport + {dh(lo)} de temps)"
+                     f"\n[hypothèses : {n:g} déplacement(s), {dh(h['tarif_km_dh']['valeur'])} DH/km, {dh(h['valeur_heure_dh']['valeur'])} DH/h ; attente non comptée]" + dearer(r, lang))
         else:
-            L.append(f"💰 التكلفة التقديرية : {dh(total)} DH\n= {dh(f['valeur'])} واجبات + {n:g} ذهاب وإياب x ({dh(tr)} نقل + {dh(lo)} وقت)"
-                     f"\n[فرضيات : {n:g} تنقل، {dh(h['tarif_km_dh']['valeur'])} DH/km، {dh(h['valeur_heure_dh']['valeur'])} DH/h]")
+            L.append(f"💰 التكلفة التقديرية : {dh(total)} DH{by(r, lang)}\n= {dh(f['valeur'])} واجبات + {n:g} ذهاب وإياب x ({dh(tr)} نقل + {dh(lo)} وقت)"
+                     f"\n[فرضيات : {n:g} تنقل، {dh(h['tarif_km_dh']['valeur'])} DH/km، {dh(h['valeur_heure_dh']['valeur'])} DH/h]" + dearer(r, lang))
     elif f["valeur"] is None and c["transport_aller_retour"]["valeur"] is not None:
         access = n * (c["transport_aller_retour"]["valeur"] + c["temps_perdu_aller_retour"]["valeur"])
-        L.append(f"💰 Coût des déplacements, hors frais : {dh(access)} DH [estimation : {n:g} déplacement(s), {dh(h['tarif_km_dh']['valeur'])} DH/km, {dh(h['valeur_heure_dh']['valeur'])} DH/h]" if fr
-                 else f"💰 تكلفة التنقل بلا الواجبات : {dh(access)} DH [تقدير: {n:g} تنقل، {dh(h['tarif_km_dh']['valeur'])} DH/km]")
+        L.append(f"💰 Coût des déplacements, hors frais : {dh(access)} DH{by(r, lang)} [estimation : {n:g} déplacement(s), {dh(h['tarif_km_dh']['valeur'])} DH/km, {dh(h['valeur_heure_dh']['valeur'])} DH/h]" if fr
+                 else f"💰 تكلفة التنقل بلا الواجبات : {dh(access)} DH{by(r, lang)} [تقدير: {n:g} تنقل، {dh(h['tarif_km_dh']['valeur'])} DH/km]")
     else:
         L.append("💰 Coût total : indisponible" if fr else "💰 التكلفة الإجمالية : ما متوفراش")
     L.append(f"⏳ {'Délai' if fr else 'المدة'} : {r['delai'][lang]}")
@@ -128,7 +150,7 @@ def brief(r: dict, lang: str) -> str:
     else:
         L.append(f"❓ {r['guichet']['competent'][lang]} : " + ("adresse absente de mes données" if fr else "العنوان ما كاينش فالمعطيات ديالي"))
     fee = "indisponible" if f["valeur"] is None else f"{dh(f['valeur'])} DH"
-    cost = ("indisponible" if fr else "ما متوفراش") if total is None else f"{dh(total)} DH " + ("[estimation, avec hypothèses]" if fr else "[تقدير، فيه فرضيات]")
+    cost = ("indisponible" if fr else "ما متوفراش") if total is None else f"{dh(total)} DH " + (f"[estimation{by(r, lang)}]" if fr else f"[تقدير{by(r, lang)}]")
     if f["valeur"] is None:
         L.append(f"🧾 Frais variables [officiel] : {f['detail']}" if fr else "🧾 الواجبات كتبدل على حساب الحالة ولا الجماعة")
     else:

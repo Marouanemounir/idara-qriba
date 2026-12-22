@@ -13,6 +13,8 @@ class Assumptions:
     trips: float | None
     km_rate: float | None
     hour_value: float | None
+    min_fare: float = 0  # one way, one seat
+    walk_km: float = 0  # shorter than this: on foot, no fare
 
 
 def labelled(value, label: str, unit: str = "", source: str = "") -> dict:
@@ -27,7 +29,7 @@ def compute(fee: float | None, km_one_way: float | None, minutes_one_way: float 
     for v in (fee, km_one_way, minutes_one_way, a.trips, a.km_rate, a.hour_value):
         if v is not None and v < 0:
             raise ValueError("negative input")
-    transport = None if None in (km_one_way, a.km_rate) else 2 * km_one_way * a.km_rate
+    transport = None if None in (km_one_way, a.km_rate) else 0.0 if km_one_way < a.walk_km else 2 * max(km_one_way * a.km_rate, a.min_fare)
     lost = None if None in (minutes_one_way, a.hour_value) else 2 * minutes_one_way / 60 * a.hour_value
     total = None if None in (fee, a.trips, transport, lost) else fee + a.trips * (transport + lost)
     r = lambda x: None if x is None else round(x, 2)

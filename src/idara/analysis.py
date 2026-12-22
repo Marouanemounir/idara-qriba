@@ -59,10 +59,12 @@ class Analysis:
             "guichet": loc["nom"] if loc else None, "etiquette_guichet": r["guichet"]["etiquette"], "etiquette": r["cout"]["total"]["etiquette"],
         }
 
-    def _meta(self, demarche: str, km_rate, hour_value) -> dict:
+    def _meta(self, demarche: str, km_rate, hour_value, transport=None) -> dict:
         h, s = self.store.hypotheses, self.store.sheets[demarche]
         pick = lambda v, k: h[k]["valeur"] if v is None else v
-        return {"demarche": {"id": demarche, **s["nom"]}, "source_fiche": s["source"], "note": NOTE, "hypotheses": {
+        mode = transport or next(iter(h["transports"]))
+        km_rate = h["transports"][mode]["tarif_km_dh"] if km_rate is None else km_rate
+        return {"demarche": {"id": demarche, **s["nom"]}, "source_fiche": s["source"], "note": NOTE, "transport": {"id": mode, "nom": h["transports"][mode]["nom"]}, "hypotheses": {
             "nb_deplacements": labelled(s["nb_deplacements"], HYPOTHESE), "tarif_km_dh": labelled(pick(km_rate, "tarif_km_dh"), HYPOTHESE, "DH/km"),
             "valeur_heure_dh": labelled(pick(hour_value, "valeur_heure_dh"), HYPOTHESE, "DH/h")}}
 
