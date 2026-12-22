@@ -108,7 +108,8 @@ with sheet, st.container(border=True):
 with side:
     printable = (f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Fiche {html.escape(c["nom"])}</title>'
                  f'{ui.CSS}<style>body{{font-family:Inter,sans-serif;color:#14201C;max-width:760px;margin:24px auto}}</style></head><body>'
-                 f'<div style="font-size:.75rem;font-weight:700;color:#0F5C4D">FICHE COMMUNE · IDARA QRIBA</div>'
+                 f'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">'
+                 f'<div style="font-size:.75rem;font-weight:700;color:#0F5C4D">FICHE COMMUNE</div>{ui.logo_img(34)}</div>'
                  f'<h1 style="color:#0F5C4D;margin:0">{html.escape(c["nom"])}</h1><div dir="rtl" style="text-align:left">{html.escape(c["nom_ar"] or "")}</div>'
                  f'<p class="iq-note">Province {html.escape(c["province"])} · Région {html.escape(c["region"])} · code HCP {c["code"]}</p>'
                  f'{facts}{body}</body></html>')

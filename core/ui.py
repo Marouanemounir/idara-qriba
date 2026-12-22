@@ -49,6 +49,18 @@ def engine_label(etiquette: str | None) -> str:
     return etiquette or "indisponible"
 
 
+@st.cache_data(show_spinner=False)
+def _logo_b64() -> str:
+    import base64
+    from pathlib import Path
+    return base64.b64encode((Path(__file__).resolve().parents[1] / "assets" / "logo.png").read_bytes()).decode()
+
+
+def logo_img(height: int = 46) -> str:
+    """The Idara Qriba logo as an inline image (works in the app and in the downloaded fiche)."""
+    return f'<img src="data:image/png;base64,{_logo_b64()}" alt="Idara Qriba" style="height:{height}px;width:auto;display:block">'
+
+
 def key_labels():
     """Status keys shown under the filters: 'exemple' only when the figures are example values."""
     return ("officiel", "calcule", "hypothese", "exemple") if api.is_example() else ("officiel", "calcule", "hypothese", "indisponible")
@@ -84,7 +96,8 @@ html,body,.stMarkdown p,button,input,textarea,select{font-family:Inter,"Segoe UI
 .block-container{padding-top:3.4rem;padding-bottom:2rem;max-width:1600px}
 @media (min-width:1700px){html{font-size:17px}.block-container{max-width:1760px}}
 .iq-brand{font-family:'Space Grotesk',Inter,"Segoe UI",sans-serif;font-weight:700;font-size:1.45rem;color:#0F5C4D}
-.iq-tag{color:#46554F;margin-left:10px;font-size:.98rem}
+.iq-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.iq-logo{height:46px;width:auto;display:block}
+.iq-tag{color:#46554F;font-size:.98rem;padding-left:16px;border-left:1px solid #DCE1DA}
 h1,h2,h3{font-family:'Space Grotesk',Inter,"Segoe UI",sans-serif!important;letter-spacing:-.01em}
 .lb{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:6px;vertical-align:1px;flex:none}
 .lb.officiel{background:#0F5C4D}.lb.calcule{background:#3D5A99}.lb.hypothese{background:#E3A33B}

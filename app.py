@@ -1,12 +1,15 @@
 """Idara Qriba — dashboard for ministries and communes. Run with: streamlit run app.py"""
 import html
+from pathlib import Path
 
 import streamlit as st
 
 from core import api, ui
 from core import reference as ref
 
-st.set_page_config(page_title="Idara Qriba — coût d'accès aux démarches", layout="wide", initial_sidebar_state="collapsed")
+ASSETS = Path(__file__).resolve().parent / "assets"
+st.set_page_config(page_title="Idara Qriba — coût d'accès aux démarches", page_icon=str(ASSETS / "icone.png"), layout="wide",
+                   initial_sidebar_state="collapsed")
 ui.inject_css()
 
 ALL = "__all__"
@@ -69,8 +72,8 @@ def sources_dialog():
 
 # ---------- header ----------
 h1, h2, h3 = st.columns([4.2, 3.4, 1.4], vertical_alignment="center")
-h1.markdown('<span class="iq-brand">Idara Qriba</span>'
-            '<span class="iq-tag">Coût d\'accès aux démarches administratives</span>', unsafe_allow_html=True)
+h1.markdown(f'<div class="iq-head">{ui.logo_img(46)}'
+            '<span class="iq-tag">Coût d\'accès aux démarches administratives</span></div>', unsafe_allow_html=True)
 m = api.mode()
 if m == "exemple":
     h2.markdown('<div class="iq-banner">Moteur non configuré : temps et coûts d\'exemple</div>', unsafe_allow_html=True)
