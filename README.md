@@ -29,26 +29,29 @@ La barre de filtres (région, province, démarche) est commune aux vues. Aucune 
 
 Chaque chiffre porte une pastille : **officiel**, **calculé**, **hypothèse**, **indisponible** ou **exemple**. Le bouton « Données et fiabilité » liste les sources, leur date et leurs limites.
 
-## Données d'exemple et API
+## Moteur de calcul et données d'exemple
 
-Tant que le moteur de calcul n'est pas branché, l'application utilise `core/mock_engine.py`. Ce module répond exactement comme le contrat d'API. Ses temps de trajet sont des estimations grossières : distance à vol d'oiseau jusqu'au guichet le plus proche du bon type, × 1,35, à 45 km/h. Ils s'affichent tous comme « exemple ».
+Le tableau de bord se branche sur l'API du moteur de calcul (dépôt `idara-qriba`). Copiez `.env.example` en `.env` et renseignez son adresse :
 
-Pour brancher l'API, copiez `.env.example` en `.env` et renseignez `API_BASE_URL`. Le bandeau « données d'exemple » disparaît alors, et les pastilles reprennent les étiquettes envoyées par l'API. Si l'API ne répond pas, l'application revient aux données d'exemple et le signale.
+```
+API_BASE_URL=http://127.0.0.1:8000
+```
 
-Le dossier `mock/` contient une réponse d'exemple par endpoint, pour le développement du moteur :
+Au démarrage, `core/engine_data.py` lit pour chaque démarche le trajet que le moteur calcule par commune (temps et distance par la route, jusqu'au guichet compétent), ses frais et ses hypothèses (tarif au km, valeur de l'heure, nombre de déplacements). Les chiffres-clés, le classement, le simulateur et la fiche sont ensuite calculés sur ces trajets, avec la même formule de coût que le moteur : leurs valeurs par défaut sont celles du moteur. Une commune que le moteur ne calcule pas reste en gris, est exclue des chiffres, et la ligne « Couverture du calcul » dit combien de communes portent les moyennes.
+
+Sans `API_BASE_URL`, ou si l'API ne répond pas, l'application revient à `core/mock_engine.py` : trajets estimés à vol d'oiseau, tous affichés comme « exemple », avec un bandeau.
+
+### Ce qu'il faut côté moteur pour la vue nationale
+
+- **Activer les 12 régions** dans `config/app.yaml` (un fichier par région dans `config/regions/`). Les trajets routiers existent déjà pour 1 502 communes.
+- **Étendre le ressort des tribunaux** (décret 2.23.665) au-delà de Drâa-Tafilalet et Fès-Meknès : sans lui, le casier judiciaire n'est calculé que pour 319 communes sur 1 503.
+- Passeport (155 communes) et actes d'état civil (608) : la règle « guichet dans la commune » laisse beaucoup de communes en gris, faute de guichet recensé. C'est voulu (aucun repli sur un guichet non compétent), mais à dire au jury.
+
+Le dossier `mock/` contient une réponse d'exemple par endpoint du contrat initial :
 
 ```powershell
 .venv\Scripts\python.exe scripts\export_mock.py
 ```
-
-### Ajouts proposés au contrat
-
-Le tableau de bord sait s'en passer, mais ils évitent des calculs en double :
-
-- `GET /carte` : `temps_min` et `cout_dh` par commune ; `kpis.temps_median_min`, `kpis.population_totale`, `kpis.communes_prioritaires`.
-- `GET /fiche/{code}?demarche=` : la démarche utilisée pour le bloc « accès au guichet ».
-- `POST /simuler` : paramètres `dossiers_an`, `nb_guichets` et `attente_min` ; réponse `communes_desservies` et `dossiers_an`.
-- Étiquettes par champ plutôt que par commune : la population est officielle, le temps de trajet est calculé.
 
 ## Tests
 
@@ -56,7 +59,7 @@ Le tableau de bord sait s'en passer, mais ils évitent des calculs en double :
 .venv\Scripts\python.exe -m pytest -q
 ```
 
-Ils vérifient que les réponses suivent le contrat. Avec `API_BASE_URL` défini, les mêmes tests interrogent la vraie API.
+Ils vérifient que les réponses suivent le contrat, et que le passage au moteur (trajets du moteur, communes en gris, retour aux données d'exemple) fonctionne sans serveur.
 
 ## Données
 

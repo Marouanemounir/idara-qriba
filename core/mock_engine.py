@@ -38,6 +38,37 @@ CATALOG = [
 ]
 BY_ID = {d["id"]: d for d in CATALOG}
 
+# Engine mode: trips and assumptions come from the cost engine API (core/engine_data.py).
+_MOCK = {"catalog": list(CATALOG), "params": dict(DEFAULT_PARAMS)}
+ENGINE: dict | None = None
+LABEL = "hypothese"  # label of trips and costs: "hypothese" here (shown as example), "calcule" with the engine
+
+
+def use_engine(data: dict | None):
+    """Switch every endpoint to the engine's trips (data from engine_data.load), or back to the stand-in (None)."""
+    global ENGINE, LABEL
+    if data is ENGINE:
+        return
+    ENGINE, LABEL = data, ("calcule" if data else "hypothese")
+    CATALOG[:] = data["catalog"] if data else _MOCK["catalog"]
+    BY_ID.clear()
+    BY_ID.update({d["id"]: d for d in CATALOG})
+    DEFAULT_PARAMS.clear()
+    DEFAULT_PARAMS.update(_MOCK["params"])
+    if data:
+        # The engine's own assumptions, so that default costs equal the engine's; no waiting time counted.
+        DEFAULT_PARAMS.update({"tarif_km": data["tarif_km"], "valeur_heure": data["valeur_heure"], "attente_min": 0})
+    travel.cache_clear()
+
+
+def frais(demarche_id: str) -> float:
+    return BY_ID[demarche_id]["frais"] if ENGINE else ref.frais(demarche_id)
+
+
+def trips_per_file(demarche_id: str) -> int:
+    """Default number of trips: fixed per procedure by the engine, a single assumption otherwise."""
+    return int(BY_ID[demarche_id].get("nb_deplacements") or DEFAULT_PARAMS["nb_deplacements"]) if ENGINE else DEFAULT_PARAMS["nb_deplacements"]
+
 
 # ---------- travel model ----------
 def _haversine(lat1, lon1, lat2, lon2):
@@ -49,6 +80,8 @@ def _haversine(lat1, lon1, lat2, lon2):
 @lru_cache(maxsize=None)
 def travel(demarche_id: str) -> pd.DataFrame:
     """Per commune: nearest office of the procedure's type, distance (km) and one-way time (min)."""
+    if ENGINE:
+        return _engine_travel(demarche_id)
     com = ref.communes()
     types = BY_ID[demarche_id]["types"]
     g = ref.guichets()
@@ -80,6 +113,22 @@ def travel(demarche_id: str) -> pd.DataFrame:
     return out
 
 
+def _engine_travel(demarche_id: str) -> pd.DataFrame:
+    """The engine's road trip to the competent office; null where the engine does not compute it."""
+    trips = ENGINE["trips"].get(demarche_id, {})
+    out = ref.communes()[["code", "nom_fr", "province_code", "province", "region_code", "region", "lat", "lon", "population",
+                          "pauvrete_taux_2024"]].copy()
+    got = [trips.get(c, (None, None, None)) for c in out.code]
+    out["minutes"] = pd.to_numeric(pd.Series([g[0] for g in got], index=out.index), errors="coerce")
+    out["km"] = pd.to_numeric(pd.Series([g[1] for g in got], index=out.index), errors="coerce")
+    out.loc[out.minutes.isna(), "km"] = np.nan
+    out["guichet_nom"] = [g[2] if g[0] is not None else None for g in got]
+    out["guichet_commune_nom"] = None
+    out["guichet_approx"] = False
+    out["indisponible"] = out.minutes.isna()
+    return out
+
+
 def _mj_courts(geo: pd.DataFrame) -> pd.DataFrame:
     """Courts of first instance from the Ministry of Justice list that are missing from the 2022 geoportal.
 
@@ -105,8 +154,10 @@ def dossier_time(minutes, p):
     return p["nb_deplacements"] * (2 * minutes + p["attente_min"])
 
 
-def _params(p=None):
+def _params(p=None, demarche_id=None):
     q = dict(DEFAULT_PARAMS)
+    if demarche_id in BY_ID:
+        q["nb_deplacements"] = trips_per_file(demarche_id)
     q.update({k: v for k, v in (p or {}).items() if v is not None})
     return q
 
@@ -142,17 +193,20 @@ def regions():
 
 
 def demarches():
+    if ENGINE:
+        return [{k: x[k] for k in ("id", "nom", "administration", "type_guichet", "en_ligne")} | {"nb_deplacements": trips_per_file(x["id"])}
+                for x in CATALOG]
     d = ref.demarches_officielles()
     return [{"id": x["id"], "nom": x["nom"], "administration": d.loc[x["id"], "administration"],
              "type_guichet": x["type_guichet"], "en_ligne": x["en_ligne"]} for x in CATALOG]
 
 
 def carte(region=None, province=None, demarche=None, metric="temps", params=None):
-    p = _params(params)
-    did = demarche or CATALOG[0]["id"]
+    did = demarche if demarche in BY_ID else CATALOG[0]["id"]
+    p = _params(params, did)
     t = _select(travel(did), region, province).copy()
-    frais = ref.frais(did)
-    t["cout"] = dossier_cost(frais, t.km, t.minutes, p)
+    frais_ = frais(did)
+    t["cout"] = dossier_cost(frais_, t.km, t.minutes, p)
     if metric == "cout":
         valeur, bins, unite = t.cout, COST_BINS, "DH"
     elif metric == "hab60":
@@ -165,7 +219,7 @@ def carte(region=None, province=None, demarche=None, metric="temps", params=None
                          "lat": None if pd.isna(r.lat) else float(r.lat), "lon": None if pd.isna(r.lon) else float(r.lon),
                          "population": int(r.population), "valeur": None if pd.isna(v) else round(float(v), 1),
                          "classe": _classe(v, bins) if metric != "hab60" else (None if pd.isna(v) else (3 if v > 0 else 0)),
-                         "etiquette": "hypothese" if pd.notna(v) else "indisponible",
+                         "etiquette": LABEL if pd.notna(v) else "indisponible",
                          "temps_min": None if pd.isna(r.minutes) else round(float(r.minutes), 1),
                          "cout_dh": None if pd.isna(r.cout) else round(float(r.cout), 1)})
     geo = t.dropna(subset=["minutes"])
@@ -185,39 +239,41 @@ def carte(region=None, province=None, demarche=None, metric="temps", params=None
 
 
 def classement(region=None, province=None, params=None):
-    p = _params(params)
     rows = []
     for d in CATALOG:
+        p = _params(params, d["id"])
         t = _select(travel(d["id"]), region, province).dropna(subset=["minutes"])
-        frais = ref.frais(d["id"])
-        cost = _wmean(dossier_cost(frais, t.km, t.minutes, p), t.population)
+        if t.empty:
+            continue
+        cost = _wmean(dossier_cost(frais(d["id"]), t.km, t.minutes, p), t.population)
         hab = int(t.loc[t.minutes > 60, "population"].sum())
         rows.append({"demarche_id": d["id"], "nom": d["nom"], "type_guichet": d["type_guichet"],
                      "cout_moyen": round(cost, 1), "temps_moyen_min": round(_wmean(t.minutes, t.population), 1),
-                     "en_ligne": d["en_ligne"], "population_concernee": hab,
+                     "en_ligne": d["en_ligne"], "population_concernee": hab, "frais": frais(d["id"]),
+                     "communes_calculees": int(len(t)),
                      "_prio": cost * max(hab, 1) * (1.0 if d["en_ligne"] == "non" else 0.6 if d["en_ligne"] == "partiel" else 0.2)})
     rows.sort(key=lambda r: -r["_prio"])
-    top = rows[0]["_prio"] or 1
+    top = (rows[0]["_prio"] if rows else 1) or 1
     for i, r in enumerate(rows, 1):
         r["rang"], r["score"] = i, round(100 * r.pop("_prio") / top)
-        r["etiquettes"] = {"cout_moyen": "hypothese", "temps_moyen_min": "hypothese", "en_ligne": "hypothese",
-                           "population_concernee": "hypothese", "score": "hypothese"}
+        r["etiquettes"] = {"cout_moyen": LABEL, "temps_moyen_min": LABEL, "en_ligne": "officiel" if ENGINE else "hypothese",
+                           "population_concernee": LABEL, "score": LABEL}
     return rows
 
 
 def simuler(payload: dict):
-    p = _params(payload.get("params"))
-    did = payload["demarche_id"]
+    did = payload["demarche_id"] if payload.get("demarche_id") in BY_ID else CATALOG[0]["id"]
+    p = _params(payload.get("params"), did)
     scenario = payload.get("scenario", "en_ligne")
     t = _select(travel(did), payload.get("region"), payload.get("province")).dropna(subset=["minutes"]).copy()
-    frais = ref.frais(did)
+    frais_ = frais(did)
     t["avant_min"] = dossier_time(t.minutes, p)
-    t["avant_dh"] = dossier_cost(frais, t.km, t.minutes, p)
+    t["avant_dh"] = dossier_cost(frais_, t.km, t.minutes, p)
     delai = 0
     if scenario == "en_ligne":
         u = p["taux_usage"]
         t["apres_min"] = (1 - u) * t.avant_min + u * ONLINE_MIN
-        t["apres_dh"] = (1 - u) * t.avant_dh + u * frais
+        t["apres_dh"] = (1 - u) * t.avant_dh + u * frais_
         served = t.index
     else:
         n = int(p["nb_guichets"] if scenario == "guichet_mobile" else p["nb_relais"])
@@ -230,7 +286,7 @@ def simuler(payload: dict):
         new_km = t.km.copy()
         new_km.loc[served] = np.minimum(t.km.loc[served], one_way / 60 * SPEED_KMH / DETOUR)
         t["apres_min"] = dossier_time(new_min, p)
-        t["apres_dh"] = dossier_cost(frais, new_km, new_min, p)
+        t["apres_dh"] = dossier_cost(frais_, new_km, new_min, p)
         if scenario == "guichet_mobile":
             delai = p["frequence_jours"] / 2
     w = t.population
@@ -247,7 +303,7 @@ def simuler(payload: dict):
             "gain": {"heures": round(gain_h), "dh": round(gain_dh), "population_concernee": int(sub.population.sum())},
             "delai_attente_jours": delai,
             "carte_avant": as_map("avant_min"), "carte_apres": as_map("apres_min"),
-            "etiquettes": {"avant": "hypothese", "apres": "hypothese", "gain": "hypothese", "delai_attente_jours": "hypothese"},
+            "etiquettes": {"avant": LABEL, "apres": "hypothese", "gain": "hypothese", "delai_attente_jours": "hypothese"},
             # Proposed addition: which communes the scenario serves (mobile counter, relays).
             "communes_desservies": [] if scenario == "en_ligne" else sub.code.tolist(),
             "dossiers_an": p["dossiers_an"]}
@@ -265,7 +321,7 @@ def fiche(code: str, demarche: str | None = None):
             continue
         by_dem.append({"demarche_id": d["id"], "nom": d["nom"], "type_guichet": d["type_guichet"], "en_ligne": d["en_ligne"],
                        "temps_min": round(float(t.minutes), 1), "km": round(float(t.km), 1),
-                       "cout_dh": round(float(dossier_cost(ref.frais(d["id"]), t.km, t.minutes, DEFAULT_PARAMS)), 1),
+                       "cout_dh": round(float(dossier_cost(frais(d["id"]), t.km, t.minutes, _params(None, d["id"]))), 1),
                        "guichet": t.guichet_nom, "guichet_commune": t.guichet_commune_nom})
     by_dem.sort(key=lambda r: -r["cout_dh"])
     first = next((d for d in by_dem if d["demarche_id"] == did), None)
@@ -273,7 +329,7 @@ def fiche(code: str, demarche: str | None = None):
     reg = reg[(reg.region_code == c.region_code) & reg.minutes.notna()]
     o = np.argsort(reg.minutes.to_numpy())
     cw = np.cumsum(reg.population.to_numpy()[o])
-    med = float(reg.minutes.to_numpy()[o][np.searchsorted(cw, cw[-1] / 2)])
+    med = float(reg.minutes.to_numpy()[o][np.searchsorted(cw, cw[-1] / 2)]) if len(reg) else None
     own = travel(did).set_index("code").loc[code]
     prov = pv[(pv.niveau == "province") & (pv.code == c.province_code) & (pv.annee == "2024")]
     nat = pv[(pv.niveau == "national") & (pv.annee == "2024")]
@@ -290,8 +346,8 @@ def fiche(code: str, demarche: str | None = None):
                          "province_2024": _num(prov.taux_pauvrete.iloc[0]) if len(prov) else None,
                          "national_2024": _num(nat.taux_pauvrete.iloc[0]) if len(nat) else None, "etiquette": "officiel"},
             "guichet_plus_proche": None if first is None else {"demarche_id": did, "type": first["type_guichet"], "nom": first["guichet"], "commune": first["guichet_commune"],
-                                                                "distance_km": first["km"], "temps_min": first["temps_min"], "etiquette": "hypothese"},
-            "ecart_mediane": None if pd.isna(own.minutes) else {"valeur_min": round(float(own.minutes - med), 1), "mediane_region_min": round(med, 1), "etiquette": "hypothese"},
+                                                                "distance_km": first["km"], "temps_min": first["temps_min"], "etiquette": LABEL},
+            "ecart_mediane": None if pd.isna(own.minutes) or med is None else {"valeur_min": round(float(own.minutes - med), 1), "mediane_region_min": round(med, 1), "etiquette": LABEL},
             "top3_demarches": by_dem[:3],
             "pistes": pistes,
             "sources": [s["nom"] for s in sources() if s["niveau"] != "Démarche"]}
@@ -312,5 +368,6 @@ def sources():
         {"nom": "Tribunaux de première instance et centres judiciaires, 2025 (Ministère de la Justice, data.gov.ma)", "date": "2025", "niveau": "Juridiction", "etiquette": "officiel"},
         {"nom": "Demandes traitées sur Watiqa (data.gov.ma)", "date": "2024", "niveau": "Commune", "etiquette": "officiel"},
         {"nom": "Contours des communes (OpenStreetMap)", "date": "2026-12-20", "niveau": "Commune", "etiquette": "calcule"},
-        {"nom": "Temps de trajet et coût par dossier", "date": "—", "niveau": "Commune", "etiquette": "hypothese"},
+        {"nom": ENGINE["source_trajets"] if ENGINE else "Temps de trajet et coût par dossier", "date": "2026-12" if ENGINE else "—",
+         "niveau": "Commune", "etiquette": LABEL},
     ]

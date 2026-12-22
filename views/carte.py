@@ -21,7 +21,8 @@ pov = ref.communes().set_index("code")
 df["pauvrete"] = df.code.map(pov.pauvrete_taux_2024)
 q3 = ref.communes().pauvrete_taux_2024.quantile(0.75)
 df["prioritaire"] = (df.valeur > 60) & (df.pauvrete >= q3)
-lab = ui.engine_label(cur["communes"][0]["etiquette"] if cur["communes"] else None)
+lab = ui.engine_label(next((c["etiquette"] for c in cur["communes"] if c["etiquette"] != "indisponible"), None))
+ok = df.dropna(subset=["valeur"])
 
 
 def summary(c, frame):
@@ -34,7 +35,7 @@ def summary(c, frame):
 a = summary(cur, df)
 b = summary(nat, pd.DataFrame(nat["communes"])) if nat is not cur else None
 d = (lambda x, y, kind: ui.delta(x, y, kind)) if b else (lambda *_: "")
-frais = ref.frais(demarche)
+frais = mock_engine.frais(demarche)
 
 k1, k2, k3, k4 = st.columns(4)
 with k1:
@@ -44,14 +45,21 @@ with k2:
     ui.kpi("Temps de trajet médian", ui.dur(a["med"]), "aller simple, pour l'habitant médian", lab, d(a["med"], b and b["med"], "min"))
 with k3:
     ui.kpi("Coût réel d'un dossier", f"{ui.num(a['cost'])} DH",
-           f"dont seulement <b>{ui.num(frais)} DH</b> de frais officiels{ui.dot('officiel', 'frais officiels, liste 2016')}", lab,
+           f"dont seulement <b>{ui.num(frais)} DH</b> de frais officiels{ui.dot('officiel', 'frais officiels')}", lab,
            d(a["cost"], b and b["cost"], "dh"), style="accent",
-           tip=f"{ui.LABELS[lab]} : frais + {mock_engine.DEFAULT_PARAMS['nb_deplacements']} déplacements (transport et temps perdu)")
+           tip=f"{ui.LABELS[lab]} : frais + {mock_engine.trips_per_file(demarche)} déplacement(s) (transport et temps perdu)")
 with k4:
-    ui.kpi("Communes prioritaires", f"{int(df.prioritaire.sum())} <small>/ {ui.num(len(df))}</small>",
+    ui.kpi("Communes prioritaires", f"{int(df.prioritaire.sum())} <small>/ {ui.num(len(ok))}</small>",
            f"à plus de 1 h <b>et</b> parmi les 25 % les plus pauvres (pauvreté ≥ {ui.num(q3, 1)} %)", lab,
            tip=f"{ui.LABELS[lab]} : temps de trajet × pauvreté officielle")
 
+cov = 100 * ok.population.sum() / df.population.sum() if len(df) else 0
+src = "moteur de calcul (trajet routier jusqu'au guichet compétent)" if not api.is_example() else "valeurs d'exemple"
+missing = len(df) - len(ok)
+st.markdown(f'<div class="iq-note">Couverture du calcul : <b>{ui.num(len(ok))} communes sur {ui.num(len(df))}</b> '
+            f'({ui.num(cov, 1 if 99 < cov < 100 else 0)} % de la population) · {src} · seuil de 1 h sur l\'aller simple'
+            + (f' · <span style="color:#6B7570">{ui.num(missing)} communes en gris : trajet non calculé, exclues des chiffres</span>' if missing else "")
+            + '</div>', unsafe_allow_html=True)
 st.write("")
 left, right = st.columns([2.05, 1.15], gap="medium")
 

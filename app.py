@@ -17,7 +17,8 @@ state.setdefault("commune", None)
 
 demarches = api.demarches()
 dem_by_id = {d["id"]: d for d in demarches}
-state.setdefault("demarche", demarches[0]["id"])
+if state.get("demarche") not in dem_by_id:
+    state["demarche"] = demarches[0]["id"]
 regions = {r["code"]: r["nom"] for r in api.regions()}
 
 

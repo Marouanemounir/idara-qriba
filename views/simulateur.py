@@ -6,7 +6,7 @@ import streamlit as st
 
 from core import api, maps, ui
 from core import reference as ref
-from core.mock_engine import DEFAULT_PARAMS
+from core.mock_engine import DEFAULT_PARAMS, trips_per_file
 
 state = st.session_state
 region, province, demarche = ui.filters()
@@ -44,13 +44,13 @@ with left, st.container(border=True):
         st.markdown('<div class="iq-note">Chiffre non publié : c\'est lui qui fixe les gains annuels. À demander à l\'ADD.</div>',
                     unsafe_allow_html=True)
     with st.expander("Hypothèses avancées"):
-        p["nb_deplacements"] = st.slider("Déplacements par dossier", 1, 4, DEFAULT_PARAMS["nb_deplacements"], key="sim_dep")
-        p["tarif_km"] = st.slider("Tarif du transport (DH/km)", 0.2, 3.0, DEFAULT_PARAMS["tarif_km"], 0.1, key="sim_tkm")
-        p["valeur_heure"] = st.slider("Valeur d'une heure perdue (DH)", 5, 60, DEFAULT_PARAMS["valeur_heure"], 1, key="sim_vh")
+        p["nb_deplacements"] = st.slider("Déplacements par dossier", 1, 4, trips_per_file(demarche), key="sim_dep")
+        p["tarif_km"] = st.slider("Tarif du transport (DH/km)", 0.2, 5.0, float(DEFAULT_PARAMS["tarif_km"]), 0.1, key="sim_tkm")
+        p["valeur_heure"] = st.slider("Valeur d'une heure perdue (DH)", 5.0, 60.0, float(DEFAULT_PARAMS["valeur_heure"]), 0.5, key="sim_vh")
         p["attente_min"] = st.slider("Attente au guichet (min)", 0, 180, DEFAULT_PARAMS["attente_min"], 10, key="sim_att")
     st.button("Réinitialiser les hypothèses", on_click=reset, width="stretch")
     st.markdown(f'<div class="iq-note">Toutes ces valeurs sont des hypothèses{ui.dot("hypothese")}. '
-                f'Vitesse moyenne et temps passé en ligne : fixés par le moteur de calcul.</div>', unsafe_allow_html=True)
+                f'Trajets : ceux du moteur de calcul, quand il est branché.</div>', unsafe_allow_html=True)
 
 payload = {"demarche_id": demarche, "scenario": scenario, "region": region, "province": province, "params": p}
 res = api.simuler(payload)

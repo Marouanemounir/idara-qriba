@@ -1,8 +1,9 @@
-"""Client for the cost engine API, with the local stand-in when no API is configured.
+"""Where the figures come from: the cost engine API, or the local stand-in when it is not reachable.
 
-Set API_BASE_URL (environment variable or .env) to use the real API. If it is not set, or if a
-call fails, the stand-in in core/mock_engine.py answers instead and every engine value is shown
-as "Exemple".
+Set API_BASE_URL (environment variable or .env) to the engine's address. The dashboard then loads
+the engine's per-commune trips (core/engine_data.py) and computes key figures, rankings and
+scenarios on them, labelled "calculé". Without API_BASE_URL, or if the engine does not answer,
+core/mock_engine.py answers on its own estimates and every trip and cost is shown as "Exemple".
 """
 from __future__ import annotations
 
@@ -12,9 +13,7 @@ from pathlib import Path
 import requests
 import streamlit as st
 
-from core import mock_engine
-
-TIMEOUT = 8
+from core import engine_data, mock_engine
 
 
 def _load_env():
@@ -30,8 +29,26 @@ _load_env()
 BASE_URL = os.environ.get("API_BASE_URL", "").rstrip("/")
 
 
+@st.cache_resource(show_spinner="Chargement des trajets du moteur de calcul…", ttl=900)
+def _engine(base: str):
+    return engine_data.load(base)
+
+
 def _state():
     return st.session_state.setdefault("_api", {"fallback": False})
+
+
+def _source():
+    """Point the local engine at the API's trips when possible; remember a failure for the banner."""
+    data = None
+    if BASE_URL:
+        try:
+            data = _engine(BASE_URL)
+            _state()["fallback"] = False
+        except (requests.RequestException, ValueError, KeyError):
+            _engine.clear()
+            _state()["fallback"] = True
+    mock_engine.use_engine(data)
 
 
 def is_example() -> bool:
@@ -39,55 +56,41 @@ def is_example() -> bool:
     return not BASE_URL or _state()["fallback"]
 
 
-@st.cache_data(show_spinner=False, ttl=300)
-def _http(method: str, path: str, params=None, body=None):
-    r = requests.request(method, BASE_URL + path, params=params, json=body, timeout=TIMEOUT)
-    r.raise_for_status()
-    return r.json()
-
-
-def _call(method: str, path: str, local, params=None, body=None):
-    """Real API when configured and reachable; otherwise the stand-in (never cached as if it were real)."""
-    if BASE_URL:
-        try:
-            data = _http(method, path, params, body)
-            _state()["fallback"] = False
-            return data
-        except (requests.RequestException, ValueError):
-            _state()["fallback"] = True
-    return local()
-
-
-def _clean(d: dict) -> dict:
-    return {k: v for k, v in d.items() if v not in (None, "")}
+def engine_coverage() -> int | None:
+    """Number of communes the engine computes, or None without the engine."""
+    return None if is_example() or mock_engine.ENGINE is None else mock_engine.ENGINE.get("communes_servies")
 
 
 def regions():
-    return _call("GET", "/regions", mock_engine.regions)
+    _source()
+    return mock_engine.regions()
 
 
 def demarches():
-    return _call("GET", "/demarches", mock_engine.demarches)
+    _source()
+    return mock_engine.demarches()
 
 
 def carte(region=None, province=None, demarche=None, metric="temps"):
-    q = _clean({"region": region, "province": province, "demarche": demarche, "metric": metric})
-    return _call("GET", "/carte", lambda: mock_engine.carte(region, province, demarche, metric), params=q)
+    _source()
+    return mock_engine.carte(region, province, demarche, metric)
 
 
 def classement(region=None, province=None):
-    q = _clean({"region": region, "province": province})
-    return _call("GET", "/classement", lambda: mock_engine.classement(region, province), params=q)
+    _source()
+    return mock_engine.classement(region, province)
 
 
 def simuler(payload: dict):
-    return _call("POST", "/simuler", lambda: mock_engine.simuler(payload), body=payload)
+    _source()
+    return mock_engine.simuler(payload)
 
 
 def fiche(code: str, demarche: str | None = None):
-    q = _clean({"demarche": demarche})
-    return _call("GET", f"/fiche/{code}", lambda: mock_engine.fiche(code, demarche), params=q)
+    _source()
+    return mock_engine.fiche(code, demarche)
 
 
 def sources():
-    return _call("GET", "/sources", mock_engine.sources)
+    _source()
+    return mock_engine.sources()
