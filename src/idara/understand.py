@@ -16,7 +16,7 @@ STOP = set("centre ville commune province maroc naissance mariage carte acte ext
 
 FILLER = set(norm_w for norm_w in "habite habitant suis vis viens chez depuis pres loin obtenir avoir refaire renouveler renouvellement combien coute cout temps papiers pieces documents documents guichet aller faut dois savoir svp stp merci alors aussi et puis que qui avec sur cette celui celle nouvelle nouveau premiere fois biometrique electronique copie "
     "saken sakna sakn hna ghir nakhd njib njadded nsaweb nsawb 3ndi 3andi "
-    "بغيت بغينا نجيب نصاوب ندير ناخد نجدد فين كيفاش شحال شنو اشنو من في على ديال ديالي انا ساكن ساكنه السلام عليكم سلام عفاك خاصني واش هي هو الاوراق الوثائق نعرف جماعه عمري".split())
+    "بغيت بغينا نجيب نصاوب ندير ناخد نجدد فين كيفاش شحال شنو اشنو من في على ديال ديالي انا ساكن ساكنه السلام عليكم سلام عفاك خاصني واش هي هو الاوراق الوثائق نعرف جماعه عمري واحد واحده".split())
 
 
 def norm(s: str) -> str:

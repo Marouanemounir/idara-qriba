@@ -172,6 +172,8 @@ def to(place: str) -> str:
 def spoken(reply: dict) -> str:
     """Short text to read aloud. Same numbers as the written answer, which holds the details."""
     lang, r = reply["langue"], reply.get("resultat")
+    if reply.get("oral"):
+        return clean(reply["oral"])
     if not r:
         first = reply["texte"].split("\n")[0]
         if not reply["options"]:

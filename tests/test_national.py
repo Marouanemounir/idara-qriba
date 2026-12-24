@@ -68,8 +68,9 @@ def test_variable_fee_is_never_a_total(store, bot):
 
 
 @pytest.mark.parametrize("text", ["permis de construire à Fès", "رخصة البناء ففاس", "شهادة السكنى فمراكش", "carte grise neuve à Fès"])
-def test_still_unknown(bot, text):
-    assert bot.reply(text)["type"] == "je_ne_sais_pas"
+def test_no_full_sheet_means_no_full_answer(bot, text):
+    r = bot.reply(text)  # titles of the official list may be proposed, never a cost
+    assert r["type"] in ("question", "je_ne_sais_pas") and r["resultat"] is None and r["contexte"]["demarche"] is None and "DH" not in r["texte"]
 
 
 def test_backup_model_asks_before_answering(store):

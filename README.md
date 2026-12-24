@@ -69,7 +69,15 @@ Pour confirmer un tribunal : mettre `sûr` dans la colonne `confiance` de `tribu
 - Tribunal compétent : `data/corrections/ressort_national.csv`, 1 063 communes au nom exactement identique dans le décret 2.23.665 (la même méthode redonne les 319 communes validées sans écart), puis `pipeline/add_national_courts.py` après `build_distances.py`. 32 sièges sont placés au centre de leur commune. Sans correspondance exacte : « je ne sais pas ».
 - Frais variables (NARSA, urbanisme) : pas de total inventé, seulement le coût des déplacements.
 - Compréhension : règles locales, Groq, puis Mistral (`mistral-small-latest`) et NVIDIA en secours. Quand un secours comprend, le bot demande confirmation.
-- Absents, faute de fiche officielle courte : certificat de résidence, permis de construire, mariage, RSU.
+- Sans fiche complète : certificat de résidence, permis de construire, mariage, RSU (voir le catalogue officiel ci-dessous).
+
+## Catalogue officiel (24/12/2026)
+Sans fiche complète, le bot cherche dans la liste officielle d'Idarati (2 533 démarches, 2 209 titres), propose 5 titres au plus, et la personne choisit. La réponse donne l'administration, les frais et le lieu de dépôt s'ils sont connus, et le lien. Pièces, délai, trajet et coût : « je ne sais pas ».
+- Titres, administrations et liens : liste publique du portail (`data/raw/idarati_liste/`). Frais et lieux : fichier ouvert du 28/10/2025 (ODbL). 74 démarches n'ont pas de frais dans nos données.
+- Les pièces ne sont pas copiées en masse : il faut d'abord l'accord du ministère ou de l'ADD.
+- Titres français : `catalogue_fr.csv` (traduction automatique, 2 137 titres, non relue) et `catalogue_fr_communes.csv` (72 titres écrits par un assistant IA, à relire). Le titre arabe officiel est toujours affiché avec.
+- Mots de tous les jours à ajouter : `config/alias_demarches.yaml`.
+- Recalculer : `build_catalogue.py` ; après une mise à jour du fichier ouvert, `translate_titles.py` d'abord.
 
 ## Coût de transport (22/12/2026)
 - Par défaut : une place en grand taxi partagé ou en car, 0,5 DH/km, 6 DH au minimum, 0 DH à moins de 1 km (à pied). La réponse montre aussi l'argent à sortir, et le prix en voiture personnelle ou taxi entier (3 DH/km).

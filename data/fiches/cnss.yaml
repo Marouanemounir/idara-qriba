@@ -19,6 +19,8 @@ pieces:
   - "Liste d'immatriculation si plus de 10 salariés (imprimé 321-1-11)"
 mots_cles: [cnss, "securite sociale", "immatriculation salarie", daman, "damane", "الضمان الاجتماعي", "الضمان", "تسجيل الأجير"]
 exclure: [remboursement, retraite, pension, amo, attestation, allocation, "تعويض", "تقاعد", "شهادة"]
+# « cnss » seul est vague : avec un autre mot que ceux-ci (maternité, maladie...), cette fiche ne répond pas
+mots_compatibles: [immatriculation, immatriculer, inscription, inscrire, declarer, salarie, employe, ouvrier, "تسجيل", "نتسجل", "نسجل", "اجير", "الاجير", "خدام", "خدامة", "الخدام"]
 exclure_message: {fr: "Pour la CNSS, je ne connais que l'immatriculation d'un salarié.", ar: "بالنسبة ل CNSS كنعرف غير تسجيل الأجير."}
 source:
   nom: "Portail national Idarati (ministère de la Transition numérique)"

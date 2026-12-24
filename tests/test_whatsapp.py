@@ -114,7 +114,7 @@ def test_voice_and_images_get_a_clear_message(chat):
 
 
 def test_unknown_request_says_i_do_not_know(chat):
-    assert chat("permis de construire à Zagora").startswith("Je ne sais pas")
+    assert chat("certificat de célibat à Zagora").startswith("Je ne sais pas")
 
 
 def test_network_failure_does_not_crash(chat, monkeypatch, capfd):

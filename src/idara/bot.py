@@ -1,6 +1,7 @@
 """Stateless dialogue. The client keeps the small context; the server stores and logs nothing."""
 import re
 
+from .catalogue import Catalogue
 from .data import Store
 from .llm import understand as llm_understand
 from .service import NotFound, cost_for
@@ -8,7 +9,7 @@ from .understand import Matcher, key, language, norm
 
 T = {
     "fr": {
-        "aide": "Bonjour, je suis Idara Qriba. Dites-moi votre commune et votre démarche, par exemple « passeport à Rissani ». Je connais : {liste}.\nJe ne garde aucun message. N'envoyez ni nom ni numéro de carte.",
+        "aide": "Bonjour, je suis Idara Qriba. Dites-moi votre commune et votre démarche, par exemple « passeport à Rissani ». Je connais : {liste}.\nJe ne garde aucun message. N'envoyez ni nom ni numéro de carte.\nPour les autres démarches, je cherche dans la liste officielle ({total} titres) : administration et lien, sans les pièces.",
         "inconnu": "Je ne sais pas. Je n'ai pas de fiche vérifiée pour cette demande, et je préfère ne pas inventer.\nJe connais : {liste}.",
         "commune": "{demarche} : dans quelle commune êtes-vous ?",
         "commune_inconnue": "Je ne reconnais pas cette commune. Pouvez-vous réécrire son nom ?",
@@ -17,10 +18,13 @@ T = {
         "choix_commune": "De quelle commune parlez-vous ?",
         "confirmer": "Vous voulez dire {commune} ({province}) ?",
         "hors_zone": "Je ne sais pas pour {commune} : je n'ai pas de trajet calculé pour cette commune.",
+        "catalogue": "Je n'ai pas de fiche complète pour cette demande. Voici ce que j'ai trouvé dans la liste officielle. Laquelle voulez-vous ?",
+        "organisme": "Cette démarche existe dans plusieurs administrations. Laquelle ?",
+        "aucune": "D'accord. Essayez avec d'autres mots, ou cherchez sur le portail officiel : https://www.idarati.ma",
         "non": "D'accord. Quel est le nom de votre commune ?",
     },
     "ar": {
-        "aide": "السلام، أنا إدارة قريبة. قول ليا الجماعة ديالك والوثيقة اللي بغيتي، مثلا « الباسبور فالريصاني ». كنعرف: {liste}.\nما كنسجل حتى رسالة. ما تصيفطش السمية ولا رقم البطاقة.",
+        "aide": "السلام، أنا إدارة قريبة. قول ليا الجماعة ديالك والوثيقة اللي بغيتي، مثلا « الباسبور فالريصاني ». كنعرف: {liste}.\nما كنسجل حتى رسالة. ما تصيفطش السمية ولا رقم البطاقة.\nبالنسبة للمساطر الأخرى، كنقلب فاللائحة الرسمية ({total} عنوان): الإدارة والرابط، بلا الوثائق.",
         "inconnu": "ما عرفتش. ما عنديش فيشة مؤكدة لهاد الطلب، وما بغيتش نخترع ليك.\nكنعرف: {liste}.",
         "commune": "{demarche}: فأينا جماعة ساكن؟",
         "commune_inconnue": "ما عرفتش هاد الجماعة. عاود كتب ليا سميتها عفاك.",
@@ -29,8 +33,19 @@ T = {
         "choix_commune": "على أينا جماعة كتهضر؟",
         "confirmer": "واش قصدك {commune} ({province})؟",
         "hors_zone": "ما عرفتش بالنسبة ل {commune}: ما عنديش الطريق محسوبة لهاد الجماعة.",
+        "catalogue": "ما عنديش فيشة كاملة لهاد الطلب. هادشي اللي لقيت فاللائحة الرسمية. أينا وحدة بغيتي؟",
+        "organisme": "هاد المسطرة كاينة فبزاف ديال الإدارات. أينا وحدة؟",
+        "aucune": "واخا. جرب بكلمات أخرى، ولا قلب فالبوابة الرسمية: https://www.idarati.ma",
         "non": "واخا. شنو سمية الجماعة ديالك؟",
     },
+}
+NONE_LABEL = {"fr": "Aucune de ces démarches", "ar": "حتى وحدة"}
+# Read aloud instead of a long list of administrative titles
+ORAL = {
+    "choix": {"fr": "Je n'ai pas de fiche complète. J'ai trouvé des démarches proches dans la liste officielle. Répondez avec le numéro.",
+              "ar": "ما عنديش فيشة كاملة. لقيت مساطر قريبة فاللائحة الرسمية. جاوبني بالرقم."},
+    "partielle": {"fr": "J'ai écrit l'administration et le lien officiel. Je ne connais pas encore les pièces ni le coût total.",
+                  "ar": "كتبت ليك الإدارة والرابط الرسمي. الوثائق والتكلفة مازال ما عرفتهمش."},
 }
 YES = {"oui", "ok", "yes", "ah", "iyeh", "ayeh", "wah", "نعم", "ايه", "اه", "واه", "اييه"}
 NO = {"non", "no", "la", "لا"}
@@ -170,13 +185,13 @@ def brief(r: dict, lang: str) -> str:
 
 class Bot:
     def __init__(self, store: Store, llm=llm_understand):
-        self.store, self.m, self.llm = store, Matcher(store), llm
+        self.store, self.m, self.llm, self.cat = store, Matcher(store), llm, Catalogue(store)
 
     def _list(self, lang):
         return ("، " if lang == "ar" else ", ").join(s["nom"][lang] for s in (x if "court" not in x else {"nom": x["court"]} for x in self.store.sheets.values()))
 
     def _say(self, lang, tpl, kind, ctx, options=None, result=None, **kw):
-        text = T[lang][tpl].format(liste=self._list(lang), regions=", ".join(self.store.regions.values()), **kw)
+        text = T[lang][tpl].format(liste=self._list(lang), total=num(len(self.cat.entries)), regions=", ".join(self.store.regions.values()), **kw)
         return {"type": kind, "texte": text, "langue": lang, "contexte": ctx, "options": [o["libelle"] for o in options or []], "resultat": result}
 
     def _name(self, code, lang):
@@ -201,14 +216,53 @@ class Bot:
         r["texte"] += "".join(f"\n{i}. {o['libelle']}" for i, o in enumerate(opts, 1))
         return r
 
+    def _choose_official(self, ids, commune, lang, key="choix_catalogue"):
+        """Titles (or administrations) of the official list: the user always chooses, nothing is guessed."""
+        label = self._official_label(lang, key)
+        r = self._say(lang, "catalogue" if key == "choix_catalogue" else "organisme", "question",
+                      {"demarche": None, "commune": commune, key: ids, "langue": lang}, [{"libelle": label(i)} for i in ids])
+        r["options"].append(NONE_LABEL[lang])
+        r["texte"] += "".join(f"\n{i}. {o}" for i, o in enumerate(r["options"], 1))
+        return {**r, "oral": ORAL["choix"][lang]} if key == "choix_catalogue" else r
+
+    def _official_label(self, lang, key):
+        if key == "choix_organisme":
+            return lambda i: self.cat.by_id[i][1]["administration"]
+        return lambda i: self.cat.label(self.cat.by_id[i][0], lang)
+
+    def _search_official(self, text, commune, lang) -> dict | None:
+        found = self.cat.search(text)
+        return self._choose_official([e["id"] for e in found], commune, lang) if found else None
+
+    def _not_that_sheet(self, pid, text, code, lang) -> dict:
+        """The words are close to one of our sheets, but the request is another one: official list, or 'je ne sais pas'."""
+        where, exact, left = self.m.communes(norm(text))
+        found = self._search_official(left if exact else text, where[0] if exact and len(where) == 1 else code, lang)
+        if found:
+            return found
+        r = self._say(lang, "inconnu", "je_ne_sais_pas", {"demarche": None, "commune": code, "langue": lang})
+        r["texte"] = T[lang]["inconnu"].split(".")[0] + ". " + self.store.sheets[pid]["exclure_message"][lang]
+        return r
+
+    def _official(self, pid, commune, lang, asked_where=False) -> dict:
+        """Partial answer: only what the official list says."""
+        e, _ = self.cat.by_id[pid]
+        if e["fiche"]:
+            return self.answer(commune, e["fiche"], lang)
+        if len(e["ou"]) > 1 and not asked_where:
+            return self._choose_official([o["id"] for o in e["ou"]], commune, lang, "choix_organisme")
+        return {"type": "reponse_partielle", "texte": self.cat.write(pid, lang), "langue": lang, "contexte": {"demarche": None, "commune": commune, "langue": lang},
+                "options": [], "resultat": None, "oral": ORAL["partielle"][lang]}
+
     def _clean(self, ctx) -> dict:
         """The context comes from the client: keep only known ids."""
         ctx = ctx if isinstance(ctx, dict) else {}
         sheets, com = self.store.sheets, self.store.communes
-        lst = lambda k, ref: [x for x in (ctx.get(k) or []) if isinstance(x, str) and x in ref][:8] if isinstance(ctx.get(k), list) else []
+        lst = lambda k, ref: [x for x in (ctx.get(k) or []) if isinstance(x, str) and x in ref][:20] if isinstance(ctx.get(k), list) else []
         one = lambda k, ref: ctx.get(k) if isinstance(ctx.get(k), str) and ctx.get(k) in ref else None
         return {"demarche": one("demarche", sheets), "commune": one("commune", com), "choix": lst("choix", com),
-                "choix_demarche": lst("choix_demarche", sheets), "langue": one("langue", T)}
+                "choix_demarche": lst("choix_demarche", sheets),
+                "choix_catalogue": lst("choix_catalogue", self.cat.by_id), "choix_organisme": lst("choix_organisme", self.cat.by_id), "langue": one("langue", T)}
 
     def _pick(self, text, items, label):
         """Answer to a numbered question: '2', the exact label, or yes when there is one choice."""
@@ -238,6 +292,13 @@ class Bot:
             p = self._pick(text, ctx["choix_demarche"], lambda x: self.store.sheets[x]["nom"][lang])
             if p:
                 return self.answer(code, p, lang)
+        for k in ("choix_catalogue", "choix_organisme"):
+            if ctx[k]:
+                p = self._pick(text, ctx[k], self._official_label(lang, k))
+                if p:
+                    return self._official(p, code, lang, asked_where=k == "choix_organisme")
+                if norm(text) in {norm(NONE_LABEL[lang]), str(len(ctx[k]) + 1)} | {norm(w) for w in NO}:
+                    return self._say(lang, "aucune", "je_ne_sais_pas", {"demarche": None, "commune": code, "langue": lang})
         if not words or words <= {norm(g) for g in GREET}:
             return self._say(lang, "aide", "aide", {"demarche": None, "commune": code, "langue": lang})
 
@@ -245,11 +306,19 @@ class Bot:
         pids, rest = self.m.procedures(text)
         blocked = [p for p in pids if self.m.excluded(p, text)]
         if blocked:
-            r = self._say(lang, "inconnu", "je_ne_sais_pas", {"demarche": None, "commune": code, "langue": lang})
-            r["texte"] = T[lang]["inconnu"].split(".")[0] + ". " + self.store.sheets[blocked[0]]["exclure_message"][lang]
-            return r
+            return self._not_that_sheet(blocked[0], text, code, lang)
         codes, exact, left = self.m.communes(rest)
         unexplained = self.m.leftover(left)
+        # "cnss" alone is vague: "congé maternité cnss" is not our CNSS sheet
+        if len(pids) == 1 and (known := self.store.sheets[pids[0]].get("mots_compatibles")) and (exact or not codes):
+            if set(unexplained) - {norm(w) for w in known}:
+                return self._not_that_sheet(pids[0], text, code, lang)
+
+        # "permis de chasse" is not one of our "permis" sheets: an official title says it better
+        if pids and unexplained:
+            better = self.cat.search(self.m.communes(norm(text))[2] if exact else text, tight_only=True)  # without the commune
+            if better and not any(e["fiche"] in pids for e in better):
+                return self._choose_official([e["id"] for e in better], codes[0] if exact and len(codes) == 1 else code, lang)
 
         # 3. LLM only when no procedure was recognised and something remains to understand
         waiting_commune, guess = bool(pid) and not code, False
@@ -263,6 +332,9 @@ class Bot:
                 if key(d["commune"]) and key(d["commune"]) in key(text):
                     codes, exact, _ = self.m.communes(d["commune"])
             if not pids:
+                found = self._search_official(left if exact else rest, codes[0] if exact and len(codes) == 1 else code, lang)
+                if found:
+                    return found
                 return self._say(lang, "inconnu", "je_ne_sais_pas", {"demarche": None, "commune": None, "langue": lang})
 
         if len(pids) > 1 or guess:
