@@ -1,142 +1,263 @@
+<div align="center">
+
+<img src="docs/captures/site_accueil.webp" alt="Page d'accueil d'Idara Qriba : « Quelle démarche, dans quelle commune ? »" width="840">
+
 # Idara Qriba
 
-Le bon guichet, le trajet, le coût et les pièces d'une démarche, avant de partir.
+**Le bon guichet, le trajet, le coût et les pièces, avant de partir.**
 
-## Tout lancer
-Double-cliquer sur **`Lancer_Idara_Qriba.bat`** : site et moteur sur http://127.0.0.1:8000, tableau de bord sur http://127.0.0.1:8501. `Arreter_Idara_Qriba.bat` arrête les deux.
+Un assistant pour les habitants et un tableau de bord pour les décideurs, sur les mêmes données ouvertes du Maroc.
 
-| Partie | Pour qui | Dossier |
+[Le projet](#le-projet) · [Captures](#captures) · [Démarrage](#démarrage-rapide) · [Architecture](#architecture) · [API](#api) · [Fiabilité](#fiabilité-des-données) · [Limites](#limites-connues)
+
+</div>
+
+## Le projet
+
+Pour une démarche administrative, un habitant loin des guichets perd du temps et de l'argent : mauvais bureau, pièce oubliée, deuxième trajet. Ce coût d'accès n'est pas mesuré, donc il manque aux décisions de mise en ligne des services.
+
+Idara Qriba répond aux deux besoins avec un seul moteur de calcul :
+
+| | Assistant | Tableau de bord |
 |---|---|---|
-| Site et bot | Habitants | `web/`, `src/idara/` |
-| Tableau de bord (Hiba) | Ministères, ADD, communes | `dashboard/`, voir [son README](dashboard/README.md) |
-| Moteur de calcul | Les deux | `src/idara/`, `data/` |
+| **Pour qui** | Les habitants | Les ministères, l'ADD et les communes |
+| **Question** | Où aller, avec quoi, pour combien ? | Où et quoi mettre en ligne en premier ? |
+| **Accès** | Site web, Telegram | Application web |
+| **Langues** | Français et darija, à l'écrit ou à la voix | Français |
 
-Deux environnements Python séparés, car leurs bibliothèques demandent des versions différentes. Celui du tableau de bord :
+**Exemple.** Une personne née à Imilchil, et qui y habite, demande son casier judiciaire au tribunal d'Er-Rich, à 139 km et 2 h 55 de route. Le timbre coûte 10 DH, mais le dossier revient à **253 DH** avec le transport et le temps passé en route. L'assistant signale aussi que la demande peut se faire en ligne.
+
+### En chiffres
+
+| Couverture | |
+|---|---|
+| Communes | 1 503, et 41 arrondissements des grandes villes |
+| Guichets localisés | 17 559 |
+| Démarches avec une fiche complète | 109 |
+| Démarches du catalogue officiel (réponse partielle) | 2 533 |
+| Communes aux guichets vérifiés à la main | 319 (Drâa-Tafilalet et Fès-Meknès) |
+
+## Captures
+
+### L'assistant
+
+<table>
+<tr>
+<td width="33%"><img src="docs/captures/mobile_accueil.webp" alt="Accueil sur téléphone"></td>
+<td width="33%"><img src="docs/captures/mobile_reponse.webp" alt="Réponse en français pour un casier judiciaire à Imilchil"></td>
+<td width="33%"><img src="docs/captures/mobile_darija.webp" alt="Réponse en darija pour une carte nationale à Ouarzazate"></td>
+</tr>
+<tr>
+<td align="center">Accueil</td>
+<td align="center">Réponse en français</td>
+<td align="center">Réponse en darija</td>
+</tr>
+</table>
+
+<img src="docs/captures/site_reponse.webp" alt="Réponse complète : trajet, guichet, pièces à apporter et détail du coût, chaque valeur avec son étiquette">
+
+### Le tableau de bord
+
+**Carte** : où l'éloignement des guichets pèse le plus.
+
+<img src="docs/captures/tableau_carte.webp" alt="Carte des 1 503 communes selon le temps de trajet jusqu'au guichet">
+
+<table>
+<tr>
+<td width="50%"><img src="docs/captures/tableau_classement.webp" alt="Classement des démarches selon leurs frais officiels et leur coût caché"></td>
+<td width="50%"><img src="docs/captures/tableau_simulateur.webp" alt="Simulateur : gains si une démarche passe en ligne"></td>
+</tr>
+<tr>
+<td><b>Classement</b> : quelles démarches mettre en ligne en premier</td>
+<td><b>Simulateur</b> : ce que l'on gagne en ligne, avec un guichet mobile ou un relais</td>
+</tr>
+</table>
+
+**Fiche commune** : population, pauvreté et accès aux guichets, à imprimer.
+
+<img src="docs/captures/tableau_fiche.webp" alt="Fiche de la commune d'Imilchil">
+
+## Démarrage rapide
+
+**Il faut** : Windows, [Python 3.12](https://www.python.org/downloads/) et Git. Les données préparées sont déjà dans le dépôt.
+
+**1. Récupérer le projet**
+
 ```powershell
-py -3.12 -m venv dashboard\.venv
+git clone https://github.com/Marouanemounir/idara-qriba.git
+cd idara-qriba
 ```
+
+**2. Installer les deux environnements** (séparés, car leurs bibliothèques demandent des versions différentes)
+
 ```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+py -3.12 -m venv dashboard\.venv
 dashboard\.venv\Scripts\python.exe -m pip install -r dashboard\requirements.txt
 ```
 
-Liens entre les deux : `DASHBOARD_URL` (site vers tableau de bord, liens cachés si vide) et `SITE_URL` (tableau de bord vers site ; par défaut, l'adresse du moteur).
+**3. Lancer** : double-cliquer sur `Lancer_Idara_Qriba.bat`. Pour tout arrêter : `Arreter_Idara_Qriba.bat`.
 
-## Lancer le site seul
+| Service | Adresse |
+|---|---|
+| Assistant | http://127.0.0.1:8000 |
+| Tableau de bord | http://127.0.0.1:8501 |
+| Documentation de l'API | http://127.0.0.1:8000/docs |
+
+<details>
+<summary><b>Lancer une seule partie</b></summary>
+
+Assistant et moteur :
+
 ```powershell
 .venv\Scripts\python.exe -m uvicorn idara.api:app --app-dir src --port 8000 --no-access-log
 ```
-Chat : http://127.0.0.1:8000 ; documentation de l'API : http://127.0.0.1:8000/docs
 
-Les clés Groq et NVIDIA sont facultatives : copier `.env.example` en `.env`, puis les y coller.
+Bot Telegram (texte et vocal), avec `TELEGRAM_TOKEN` dans `.env` :
 
-## Tester
+```powershell
+.venv\Scripts\python.exe -X utf8 lancer_telegram.py
+```
+
+Tableau de bord seul : voir [dashboard/README.md](dashboard/README.md).
+
+</details>
+
+### Configuration
+
+Sans aucune clé, l'assistant répond déjà aux questions écrites simples. Pour le reste, copier `.env.example` en `.env` et remplir ce qui est utile. Le fichier `.env` ne va jamais dans git.
+
+| Variable | Rôle |
+|---|---|
+| `GROQ_API_KEY` | Comprendre les phrases plus libres ; obligatoire pour la voix |
+| `MISTRAL_API_KEY` | Meilleure écoute de la darija, et secours pour la compréhension |
+| `NVIDIA_API_KEY` | Deuxième secours pour la compréhension |
+| `TELEGRAM_TOKEN` | Bot Telegram |
+| `DASHBOARD_URL` | Lien du site vers le tableau de bord (rempli par le lanceur) |
+| `API_BASE_URL`, `SITE_URL` | Côté tableau de bord : adresses du moteur et de l'assistant |
+
+Les hypothèses de calcul se règlent dans [config/hypotheses.yaml](config/hypotheses.yaml).
+
+## Architecture
+
+```mermaid
+flowchart LR
+    H([Habitants]) --> S[Site web] & T[Bot Telegram]
+    D([Décideurs]) --> B[Tableau de bord<br>Streamlit]
+    S & T --> C[Compréhension<br>règles, puis modèle de langue]
+    C --> M[Moteur de calcul<br>FastAPI]
+    B --> M
+    M --> F[(Fiches et catalogue<br>des démarches)]
+    M --> G[(Communes, guichets<br>et trajets)]
+```
+
+- **Le modèle de langue ne fait que classer** la question : quelle démarche, quelle commune. Il n'écrit jamais la réponse, qui vient des fiches et du calcul.
+- **Les trajets sont calculés à l'avance** par la route avec OSRM et OpenStreetMap.
+- **Le tableau de bord marche sans le moteur** : il affiche alors la dernière sauvegarde, avec sa date.
+
+### Calcul du coût
+
+```
+coût = frais + nombre de déplacements × (transport + temps perdu)
+```
+
+| Élément | Valeur par défaut | Nature |
+|---|---|---|
+| Frais | Fiche de la démarche | Officiel |
+| Distance et durée | Trajet par la route jusqu'au guichet | Calculé |
+| Transport | 0,5 DH/km en grand taxi partagé ou car, 6 DH au minimum | Hypothèse |
+| Temps | 17,92 DH par heure (SMIG horaire 2026) | Hypothèse |
+| Déplacements | 1 ou 2 selon la démarche | Hypothèse |
+
+Détail et exemples : [docs/calcul_cout_dashboard.md](docs/calcul_cout_dashboard.md).
+
+### Organisation du dépôt
+
+| Dossier | Contenu |
+|---|---|
+| `src/idara/` | Moteur, API, compréhension, voix, bots |
+| `web/` | Site de l'assistant |
+| `dashboard/` | Tableau de bord |
+| `config/` | Hypothèses, régions, noms courants |
+| `data/` | Données brutes, corrections sourcées, fiches et tables prêtes |
+| `pipeline/` | Scripts qui fabriquent les données à partir des sources |
+| `tests/` | Tests du moteur, du bot et du site |
+| `docs/` | Rapports, dictionnaire de données, notes |
+
+## API
+
+| Route | Rôle |
+|---|---|
+| `GET /cout?commune=&demarche=` | Guichet, trajet et coût détaillé |
+| `GET /carte?demarche=&zone=` | Une démarche sur toutes les communes |
+| `GET /classement` | Communes ou démarches classées par coût d'accès |
+| `GET /simuler?demarche=&scenario=` | Coût avant et après une mesure |
+| `GET /fiche/{commune}` | Toutes les démarches d'une commune |
+| `GET /communes`, `/demarches`, `/sources` | Listes, sources et hypothèses |
+
+```powershell
+curl.exe "http://127.0.0.1:8000/cout?commune=Imilchil&demarche=casier_judiciaire"
+```
+
+Tous les paramètres : [docs/notes_techniques.md](docs/notes_techniques.md#routes-de-lapi).
+
+## Fiabilité des données
+
+- **Une étiquette par valeur** : officiel, calculé, hypothèse ou indisponible.
+- **Le guichet compétent, pas le plus proche.** S'il est inconnu, la réponse est « je ne sais pas ».
+- **« À confirmer »** signale les guichets non vérifiés, donc tous ceux hors de Drâa-Tafilalet et de Fès-Meknès.
+- **Source et date** accompagnent chaque fiche de démarche.
+
+| Source | Utilisation |
+|---|---|
+| [Idarati](https://www.idarati.ma), portails de la Justice et de l'ANCFCC | Démarches, frais, pièces |
+| [data.gov.ma](https://data.gov.ma) | Guichets, catalogue 2025, Watiqa |
+| Haut-Commissariat au Plan (HCP) | Population, pauvreté, codes des communes |
+| Décret n° 2.23.665 | Tribunal compétent de chaque commune |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright) | Routes et guichets manquants |
+
+Liste complète avec dates, licences et empreintes : [docs/downloads.md](docs/downloads.md).
+
+### Vie privée
+
+L'assistant ne demande que la démarche et la commune. Notre serveur n'enregistre ni les messages, ni les numéros, ni la voix (loi 09-08). Pour comprendre une phrase libre ou un vocal, il l'envoie à des services externes (Groq, Mistral, NVIDIA) ; la réponse parlée passe par Mistral ou Microsoft.
+
+## Tests
+
 ```powershell
 .venv\Scripts\python.exe -m pytest -q
 ```
 
-## Pour le tableau de bord
-| Route | Rôle |
+Pour les tests du tableau de bord, la même commande se lance depuis `dashboard/` avec son propre environnement. Les tests couvrent notamment la formule de coût, le guichet compétent et le « je ne sais pas ».
+
+## Limites connues
+
+- Le trajet part du centre de la commune, pas du douar. L'attente au guichet et celle du taxi ne sont pas comptées.
+- Des guichets manquent dans les données ouvertes. Le passeport n'est calculé que pour 155 communes, et l'acte de naissance pour 608. Détail : [docs/couverture_guichets.md](docs/couverture_guichets.md).
+- La traduction française des pièces et les textes en darija restent à relire par l'équipe.
+- Le projet tourne en local : il n'est pas encore hébergé.
+- WhatsApp est développé, mais Meta demande d'abord de vérifier l'entreprise.
+
+## Documentation
+
+| Document | Sujet |
 |---|---|
-| `/cout?commune=&demarche=` | Calcul détaillé. Réglages : `nb_deplacements`, `tarif_km`, `valeur_heure` |
-| `/fiche/{commune}` | Toutes les démarches d'une commune |
-| `/communes`, `/demarches`, `/sources` | Listes, sources et hypothèses |
+| [Notes techniques](docs/notes_techniques.md) | API complète, voix, tribunaux, NARSA, arrondissements, recalcul des données |
+| [Tableau de bord](dashboard/README.md) | Vues, moteur, données |
+| [Rapport sur les données](docs/data_report.md) | Qualité des sources et choix des régions |
+| [Dictionnaire de données](docs/data_dictionary.md) | Colonnes de chaque fichier |
+| [WhatsApp](docs/whatsapp.md) | Installation du canal |
 
-| `/carte?demarche=&zone=regions` | GeoJSON prêt à afficher. `zone=national` : une forme par province, vue grossière |
-| `/carte?demarche=&zone=toutes` | Les 1 503 communes, sans formes, utilisé par le tableau de bord. Seulement le guichet compétent : jamais de guichet de remplacement. `a_confirmer` est rempli hors des deux régions vérifiées |
-| `/classement?demarche=` | Communes les plus pénalisées. Options : `region` (8 ou 3), `critere` (`cout`, `minutes`), `limite` |
-| `/classement?par=demarche` | Démarches classées par coût d'accès, hors frais |
-| `/simuler?demarche=&scenario=` | Coût avant et après. Scénarios : `en_ligne`, `un_deplacement`, `guichet_local`. Options : `region`, `communes`, `demandes_pour_1000_hab` |
+## Équipe
 
-- `commune` accepte un code HCP ou un nom.
-- Identifiants de `demarche` : `passeport`, `cnie`, `cnss`, `acte_naissance`, `acte_deces`, `casier_judiciaire`, `certificat_propriete`.
-- `tarif_km` et `valeur_heure` marchent sur `/cout`, `/carte`, `/classement` et `/simuler`.
-- Une valeur manquante vaut `null` avec l'étiquette `indisponible`, jamais 0. Sur la carte, l'afficher en gris.
-- Les moyennes sont pondérées par la population, sur les seules communes calculées : afficher toujours `communes_calculees`.
-- Le gain annuel reste `indisponible` tant que `demandes_pour_1000_hab` n'est pas fourni : nous n'avons aucune donnée de volume.
+| | Rôle |
+|---|---|
+| [Marouane Mounir](https://github.com/Marouanemounir) | Moteur de calcul, données, assistant |
+| [Hiba](https://github.com/hibahypen) | Tableau de bord |
 
-## Où régler quoi
-- `config/hypotheses.yaml` : tarif au km, valeur de l'heure.
-- `config/app.yaml` : régions actives.
-- `data/fiches/` : les 28 fiches les plus demandées, écrites à la main, avec leur source et leur date.
-- `config/fiches_officielles.yaml` : les 81 autres fiches complètes (voir plus bas).
+Projet né au 3<sup>e</sup> Hackathon Open Data (ADD, ENSIAS Rabat, 21 et 22 décembre 2026), thème « Gouvernance et services publics », dans une équipe de cinq.
 
-## WhatsApp
-Application séparée (`src/idara/whatsapp.py`, port 8001), lancée par `lancer_whatsapp.py`. Guide : [docs/whatsapp.md](docs/whatsapp.md).
+## Licences
 
-## Site web (25/12/2026)
-Page de chat : `web/index.html`, `web/app.css`, `web/app.js`, servis par l'API (`/` et `/static`). En français ou en darija, sans dépendance à un autre site.
-- Logos et police : `web/assets/`, fabriqués par `pipeline/build_web_assets.py` à partir des deux logos à la racine. Police Alexandria (arabe et latin), licence libre OFL jointe.
-- La fiche affichée reprend le champ `resultat` de `/chat` : mêmes valeurs et mêmes étiquettes que le texte du bot.
-- « Toutes les démarches » envoie l'identifiant de la fiche, car certains titres officiels ne sont pas reconnus comme message.
-
-## Vocal (chat web)
-Bouton « Parler » sur http://localhost:8000 : question orale en darija ou en français, réponse écrite et lue à voix haute (`src/idara/voice.py`).
-- Écoute : Voxtral (`voxtral-small-transcribe-3-1`, si `MISTRAL_API_KEY`) écrit la darija telle qu'elle est dite ; Whisper `large-v3` sur Groq (`GROQ_API_KEY` obligatoire) vérifie que quelqu'un parle et sert de secours. Voix : `edge-tts`, client gratuit non officiel des voix marocaines de Microsoft, pour la démo seulement.
-- Voix clonée (Mistral `voxtral-mini-tts-3-1`, 13 $ par million de caractères au 22/12/2026) : `MISTRAL_API_KEY` dans `.env`, puis un enregistrement de 10 à 30 s d'une personne **qui a donné son accord** dans `data/voix_reference/` (exclu de git), puis `pipeline/try_mistral.py`. En cas de panne, la voix précédente reprend.
-- Voix darija préparée : `pipeline/build_voice.py` enregistre dans `data/processed/voix/` les phrases des questions de `config/questions_demo.txt` (modèle `medmac01/darija_xtt_2.0`, licence non indiquée par l'auteur : démo seulement). Une réponse dont une phrase manque garde la voix en ligne.
-  Le service hébergé gratuit s'arrête après quelques phrases par jour : `build_voice.py --colab` écrit `colab/voix_darija.ipynb` à lancer sur Google Colab (GPU T4 gratuit), puis `build_voice.py --import voix.zip` garde les meilleures prises.
-- Voix d'homme au lieu de la voix de femme : `VOIX_DARIJA=ar-MA-JamalNeural` dans `.env`.
-- Essais du 22/12/2026 sur des audios de synthèse : MoulSot v0.3 (démo en ligne, sans carte graphique) 22 s et Imilchil mal reconnu, Whisper 1 s et correct. Voix XTTS darija en ligne : 1 échec sur 3 et mots déformés. À réévaluer avec un serveur à carte graphique.
-- L'audio n'est ni enregistré ni journalisé chez nous, mais la voix part chez Groq et le texte lu chez Microsoft.
-- Le micro ne marche que sur `localhost` ou en HTTPS.
-- Telegram (`TELEGRAM_TOKEN`, donné par @BotFather) : `.venv\Scripts\python.exe -X utf8 lancer_telegram.py`. Un vocal reçoit une note vocale avec un texte court (guichet, coût, pièces, source) ; un texte reçoit la réponse complète. Pas d'adresse publique à ouvrir.
-- WhatsApp par Meta (`WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_APP_SECRET`) : un vocal reçoit une réponse écrite et une réponse audio. `lancer_whatsapp.py` enregistre l'adresse tout seul ; `--360dialog` force le canal de secours, en texte seul. Essai du 22/12/2026 : messages reçus, mais Meta bloque les réponses tant que l'entreprise n'est pas vérifiée (erreur 131031).
-- WhatsApp : le bac à sable 360dialog ne laisse pas télécharger les vocaux reçus (essai du 22/12/2026, codes 401 et 404). Le bot y demande d'écrire.
-
-## Tribunaux
-9 tribunaux absents des données ouvertes ont été ajoutés d'après le décret 2.23.665 (`data/corrections/`). Le tribunal affiché est celui du ressort de la commune.
-Ordre pour tout recalculer : `build_processed.py`, `add_offices.py`, `region_stats.py`, `add_national_courts.py`, `build_distances.py`, `add_national_courts.py` encore (la première fois pour placer les tribunaux, la seconde pour leurs trajets), `add_arrondissements.py` (OSRM doit tourner sur le port 5000).
-Pour confirmer un tribunal : mettre `sûr` dans la colonne `confiance` de `tribunaux_ajoutes.csv`.
-
-## Guichets OpenStreetMap
-14 guichets absents des données ouvertes (8 caïdats ou annexes, 6 postes de police) viennent d'OpenStreetMap : `data/corrections/guichets_osm.csv`. Gendarmeries et points sans nom sont exclus. Même colonne `confiance` que pour les tribunaux.
-
-## Couverture nationale (version 2, 22/12/2026)
-- 109 fiches complètes (28 au départ), 1 503 communes et 41 arrondissements. Guichets vérifiés dans 319 communes (Drâa-Tafilalet, Fès-Meknès) ; ailleurs, chaque guichet porte « à confirmer ». `couverture_nationale: false` dans `config/app.yaml` revient aux deux régions. Le tableau de bord reste sur les deux régions vérifiées.
-- Tribunal compétent : `data/corrections/ressort_national.csv`, 1 063 communes au nom exactement identique dans le décret 2.23.665 (la même méthode redonne les 319 communes validées sans écart), puis `pipeline/add_national_courts.py` après `build_distances.py`. 32 sièges sont placés au centre de leur commune. Sans correspondance exacte : « je ne sais pas ».
-- Frais variables (NARSA, urbanisme) : pas de total inventé, seulement le coût des déplacements.
-- Compréhension : règles locales, Groq, puis Mistral (`mistral-small-latest`) et NVIDIA en secours. Quand un secours comprend, le bot demande confirmation.
-- Sans fiche complète : certificat de résidence, mariage, RSU (voir le catalogue officiel ci-dessous).
-
-## Catalogue officiel (24/12/2026)
-Sans fiche complète, le bot cherche dans la liste officielle d'Idarati (2 533 démarches, 2 209 titres), propose 5 titres au plus, et la personne choisit. La réponse donne l'administration, les frais et le lieu de dépôt s'ils sont connus, et le lien. Pièces, délai, trajet et coût : « je ne sais pas ».
-- Titres, administrations et liens : liste publique du portail (`data/raw/idarati_liste/`). Frais et lieux : fichier ouvert du 28/10/2025 (ODbL). 74 démarches n'ont pas de frais dans nos données.
-- Titres français : `catalogue_fr.csv` (traduction automatique, 2 137 titres, non relue) et `catalogue_fr_communes.csv` (72 titres écrits par un assistant IA, à relire). Le titre arabe officiel est toujours affiché avec.
-- Mots de tous les jours à ajouter : `config/alias_demarches.yaml`.
-- Recalculer : `build_catalogue.py` ; après une mise à jour du fichier ouvert, `translate_titles.py` d'abord.
-
-## Fiches complètes ajoutées (25/12/2026)
-81 démarches des habitants (CNSS, état civil, urbanisme, permis et véhicules, conservation foncière) ont maintenant les pièces, le guichet, les frais, le délai et le coût : 109 fiches complètes au total.
-- Source : fiches publiques d'Idarati, 81 seulement, avec l'accord d'un membre de l'ADD rapporté par l'équipe. Garder une trace écrite de cet accord.
-- `config/fiches_officielles.yaml` règle chaque fiche, `data/corrections/pieces_fr.csv` contient les 293 pièces en français (**traduites par un assistant IA, à relire**). Le texte arabe officiel est affiché aux questions en arabe.
-- Le portail coupe certains textes longs à 255 caractères : la traduction finit alors par « … ».
-- `nb_deplacements` est notre hypothèse : 1 si le dossier est seulement déposé ou réglé tout de suite, 2 s'il faut revenir.
-- Recalculer : `download_procedures.py`, `build_sheets.py`, puis `build_catalogue.py`. `build_sheets.py` s'arrête si une pièce n'est pas traduite ou si un montant n'est pas dans le texte officiel ; les tests vérifient aussi les délais et les numéros d'imprimés.
-- Le bot trouve ces fiches par le catalogue et par la ligne `aussi` (façons courantes de demander). Il liste encore les 28 principales, et seules celles-ci sont envoyées au modèle de langue.
-- API : `/demarches`, `/fiche/{commune}` et `/classement?par=demarche` gardent les 28 fiches ; `toutes=true` donne les 109. `/cout` et `/carte` acceptent toutes les fiches.
-
-## Toutes les communes et les arrondissements (25/12/2026)
-- Sidi Mohamed Benmansour (Kénitra), la seule commune sans position, part maintenant du village du même nom dans OpenStreetMap (`data/corrections/points_ajoutes.csv`).
-- 41 arrondissements : Tanger, Fès, Rabat, Salé, Casablanca, Marrakech. État civil et caïdat : seulement un guichet situé dans l'arrondissement, sinon « adresse absente » (5 sans bureau connu, 4 sans annexe connue). Tribunal : celui de la ville. Tout est « à confirmer », même à Fès.
-- Le point de départ est le quartier du même nom dans OpenStreetMap (35), sinon le centre des services publics de l'arrondissement (6, hypothèse).
-- Sans la ville, le bot demande confirmation (« Agdal » : Fès ou Rabat ?). Autres noms : `config/arrondissements.yaml`.
-- Les arrondissements restent hors du tableau de bord : leurs habitants sont déjà comptés dans la ville.
-- Faux guichets écartés (`NOT_A_DESK` dans `build_processed.py`) : confédération de transporteurs, bureau d'autorisations de marchandises, polycliniques CNSS, salle sportive, médiathèque.
-- Guichets connus par région : `docs/couverture_guichets.md` et `docs/trous_guichets.csv` (`pipeline/coverage_report.py`).
-
-## Centres NARSA (25/12/2026)
-- La NARSA ne publie pas de liste avec adresses que nous ayons trouvée : 44 provinces restent sans centre connu, le bot y répond « je ne sais pas ».
-- Ajoutés : Kénitra, Settat, Berkane, Guercif, Chtouka-Aït Baha (OpenStreetMap, « position à confirmer », dans `guichets_osm.csv`) ; Ouarzazate et Agadir étaient dans les données ouvertes mais mal classés.
-- `data/corrections/narsa_presence.csv` : 7 provinces où des marchés publics de 2026 prouvent des locaux NARSA, sans adresse. À compléter en premier.
-- `data/corrections/ressort_narsa.csv` : Fahs-Anjra et M'diq-Fnideq dépendent de Tanger ou de Tétouan (Cour des comptes, 2018), sans que le texte dise lequel. Écrire `sûr` dans `confiance` pour l'utiliser.
-
-## Coût de transport (22/12/2026)
-- Par défaut : une place en grand taxi partagé ou en car, 0,5 DH/km, 6 DH au minimum, 0 DH à moins de 1 km (à pied). La réponse montre aussi l'argent à sortir, et le prix en voiture personnelle ou taxi entier (3 DH/km).
-- 0,5 DH/km est l'arrondi de la médiane de 16 trajets connus (`data/corrections/tarifs_transport.csv`) : 2 tarifs officiels locaux et 14 estimations de guides. Nous n'avons pas trouvé de tarif national au km.
-- API : `transport=partage` (défaut) ou `transport=individuel` sur `/cout`, `/carte`, `/classement` et `/simuler` ; `tarif_km` reste prioritaire.
-- Nous ne savons pas si une ligne directe existe entre deux communes : attente du départ et correspondances ne sont pas comptées.
-
-## Limites
-- Départ du centre de la commune, pas du douar. Attente au guichet non comptée.
-- Caïdats, postes de police et mairies manquent dans certaines communes : le bot le dit.
-- Le français des pièces est notre traduction du texte arabe officiel.
+Le code n'a pas encore de licence : sa réutilisation demande l'accord des auteurs. Les données gardent la licence de leur source, notamment l'ODbL pour data.gov.ma et OpenStreetMap. La police Alexandria est sous licence OFL.
