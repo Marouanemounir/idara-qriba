@@ -1,0 +1,110 @@
+[
+ {
+  "demarche_id": "D16FR-0042",
+  "nom": "Renouvellement de la CNIE",
+  "type_guichet": "Police — CNIE",
+  "cout_moyen": 301.8,
+  "temps_moyen_min": 64.9,
+  "en_ligne": "non",
+  "population_concernee": 1225649,
+  "rang": 1,
+  "score": 100,
+  "etiquettes": {
+   "cout_moyen": "hypothese",
+   "temps_moyen_min": "hypothese",
+   "en_ligne": "hypothese",
+   "population_concernee": "hypothese",
+   "score": "hypothese"
+  }
+ },
+ {
+  "demarche_id": "D16FR-0030",
+  "nom": "Certificat de résidence",
+  "type_guichet": "Police",
+  "cout_moyen": 246.8,
+  "temps_moyen_min": 64.9,
+  "en_ligne": "non",
+  "population_concernee": 1225649,
+  "rang": 2,
+  "score": 82,
+  "etiquettes": {
+   "cout_moyen": "hypothese",
+   "temps_moyen_min": "hypothese",
+   "en_ligne": "hypothese",
+   "population_concernee": "hypothese",
+   "score": "hypothese"
+  }
+ },
+ {
+  "demarche_id": "D16FR-0013",
+  "nom": "Passeport biométrique (majeur)",
+  "type_guichet": "Annexe administrative / caïdat",
+  "cout_moyen": 433.9,
+  "temps_moyen_min": 37.6,
+  "en_ligne": "non",
+  "population_concernee": 458831,
+  "rang": 3,
+  "score": 54,
+  "etiquettes": {
+   "cout_moyen": "hypothese",
+   "temps_moyen_min": "hypothese",
+   "en_ligne": "hypothese",
+   "population_concernee": "hypothese",
+   "score": "hypothese"
+  }
+ },
+ {
+  "demarche_id": "D16FR-0020",
+  "nom": "Extrait du casier judiciaire",
+  "type_guichet": "Tribunal",
+  "cout_moyen": 145.7,
+  "temps_moyen_min": 38.1,
+  "en_ligne": "non",
+  "population_concernee": 501597,
+  "rang": 4,
+  "score": 20,
+  "etiquettes": {
+   "cout_moyen": "hypothese",
+   "temps_moyen_min": "hypothese",
+   "en_ligne": "hypothese",
+   "population_concernee": "hypothese",
+   "score": "hypothese"
+  }
+ },
+ {
+  "demarche_id": "D16FR-0025",
+  "nom": "Légalisation de signature",
+  "type_guichet": "Commune",
+  "cout_moyen": 87.5,
+  "temps_moyen_min": 23.4,
+  "en_ligne": "non",
+  "population_concernee": 19123,
+  "rang": 5,
+  "score": 0,
+  "etiquettes": {
+   "cout_moyen": "hypothese",
+   "temps_moyen_min": "hypothese",
+   "en_ligne": "hypothese",
+   "population_concernee": "hypothese",
+   "score": "hypothese"
+  }
+ },
+ {
+  "demarche_id": "D16FR-0073",
+  "nom": "Extrait d'acte de naissance",
+  "type_guichet": "Commune — état civil",
+  "cout_moyen": 87.5,
+  "temps_moyen_min": 23.4,
+  "en_ligne": "partiel",
+  "population_concernee": 19123,
+  "rang": 6,
+  "score": 0,
+  "etiquettes": {
+   "cout_moyen": "hypothese",
+   "temps_moyen_min": "hypothese",
+   "en_ligne": "hypothese",
+   "population_concernee": "hypothese",
+   "score": "hypothese"
+  }
+ }
+]

@@ -1,0 +1,87 @@
+{
+ "commune": {
+  "code": "83631507",
+  "nom": "Imilchil",
+  "nom_ar": "إملشيل",
+  "province": "Midelt",
+  "province_code": "8363",
+  "region": "Drâa-Tafilalet",
+  "region_code": "8"
+ },
+ "population": {
+  "valeur": 9164,
+  "menages": 2056,
+  "etiquette": "officiel"
+ },
+ "pauvrete": {
+  "taux_2024": 35.75,
+  "taux_2014": 50.02,
+  "province_2024": 10.48,
+  "national_2024": 6.75,
+  "etiquette": "officiel"
+ },
+ "guichet_plus_proche": {
+  "demarche_id": "D16FR-0020",
+  "type": "Tribunal",
+  "nom": "Tribunal De Première Instance De Beni Mellal",
+  "commune": "Béni Mellal",
+  "distance_km": 84.9,
+  "temps_min": 123.2,
+  "etiquette": "hypothese"
+ },
+ "ecart_mediane": {
+  "valeur_min": 39.1,
+  "mediane_region_min": 84.1,
+  "etiquette": "hypothese"
+ },
+ "top3_demarches": [
+  {
+   "demarche_id": "D16FR-0013",
+   "nom": "Passeport biométrique (majeur)",
+   "type_guichet": "Annexe administrative / caïdat",
+   "en_ligne": "non",
+   "temps_min": 105.8,
+   "km": 71.9,
+   "cout_dh": 665.8,
+   "guichet": "Cercle D'assoul",
+   "guichet_commune": "Assoul"
+  },
+  {
+   "demarche_id": "D16FR-0042",
+   "nom": "Renouvellement de la CNIE",
+   "type_guichet": "Police — CNIE",
+   "en_ligne": "non",
+   "temps_min": 123.8,
+   "km": 85.4,
+   "cout_dh": 502.1,
+   "guichet": "Police",
+   "guichet_commune": "Béni Mellal"
+  },
+  {
+   "demarche_id": "D16FR-0030",
+   "nom": "Certificat de résidence",
+   "type_guichet": "Police",
+   "en_ligne": "non",
+   "temps_min": 123.8,
+   "km": 85.4,
+   "cout_dh": 447.1,
+   "guichet": "Police",
+   "guichet_commune": "Béni Mellal"
+  }
+ ],
+ "pistes": [
+  "Inscrire la commune dans la tournée d'un guichet mobile (scénario à simuler).",
+  "Orienter les habitants vers Watiqa pour les extraits d'état civil.",
+  "Vérifier sur place les guichets absents du fichier de 2022."
+ ],
+ "sources": [
+  "Population légale, RGPH 2024 (HCP)",
+  "Pauvreté multidimensionnelle (HCP)",
+  "Population et ménages par douars (HCP)",
+  "Géoportail des administrations (data.gov.ma)",
+  "Tribunaux de première instance et centres judiciaires, 2025 (Ministère de la Justice, data.gov.ma)",
+  "Demandes traitées sur Watiqa (data.gov.ma)",
+  "Contours des communes (OpenStreetMap)",
+  "Temps de trajet et coût par dossier"
+ ]
+}

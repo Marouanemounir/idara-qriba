@@ -1,0 +1,335 @@
+<title>Comprendre Idara Qriba</title>
+<meta name="claude:search" content="Guide de lecture du tableau de bord Idara Qriba, page par page : en-tête et filtres, chiffres-clés, carte des communes, classement des démarches, simulateur et fiche commune. Chaque partie montre une capture d'écran avec des repères numérotés et leur explication. Sert de manuel d'utilisation et de support pour préparer une démonstration.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F6F7F4,#0E1A17);--ink:light-dark(#14201C,#E7EEEA);--soft:light-dark(#46554F,#A9B8B1);
+--card:light-dark(#FFFFFF,#15241F);--line:light-dark(#DCE1DA,#2A3B35);--main:light-dark(#0F5C4D,#5FC2A8);
+--band:light-dark(#0F5C4D,#0A3D33);--onband:#F2FBF7;--red:light-dark(#A51C30,#F07A8A);
+--c1:#F3D9A4;--c2:#E3A33B;--c3:#C0601A;--c4:#8E2F12;
+--off:#0F5C4D;--calc:#3D5AA8;--hyp:#E3A33B;--ind:#A3ABA7}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,"Segoe UI",sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:700;margin-bottom:.4em}
+h3{font-size:20px;font-weight:600;margin:1.8em 0 .5em}
+p{margin:.5em 0;max-width:72ch}
+a{color:var(--main)}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band);color:var(--onband);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
+.hero .logo{background:#F6F7F4;border-radius:12px;padding:10px 16px;display:inline-block;margin-bottom:22px}
+.hero .logo img{height:48px;display:block}
+.hero p{font-size:18px;color:#D6EDE5}
+.hero b{color:#fff}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.flow div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:14px 16px;position:relative}
+.flow div b{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:17px;margin-bottom:4px}
+.flow div span{font-size:14px;color:#CFE6DE}
+.flow div:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translate(50%,-50%);color:#9FD6C6;font-size:18px}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}.flow div:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-12px;transform:translate(50%,50%)}}
+.nav{display:flex;gap:8px;overflow-x:auto;padding-block:12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav a{flex:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink);font-size:14px;min-height:40px;display:flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{border-color:var(--main);outline:none}
+html{scroll-padding-top:72px}
+section+section{border-top:1px solid var(--line)}
+.lead{font-size:18px;color:var(--soft)}
+figure{margin:22px 0 10px}
+.shot{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#F6F7F4;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.shot img{display:block;width:100%;height:auto}
+.shot.narrow{max-width:470px}
+.pin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--red);color:#fff;font:700 13px/26px Inter,sans-serif;text-align:center;box-shadow:0 0 0 3px rgba(255,255,255,.9)}
+figcaption{font-size:13px;color:var(--soft);margin-top:6px}
+ol.keys{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px 22px}
+ol.keys li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start}
+ol.keys li::before{content:attr(data-n);width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font:700 13px/26px Inter,sans-serif;text-align:center}
+ol.keys b{color:var(--ink)}
+.duo{display:grid;grid-template-columns:minmax(0,470px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:18px 0}
+.box.warn{border-left:4px solid var(--c3)}
+.box.ok{border-left:4px solid var(--main)}
+.formula{font-family:"Space Grotesk",Inter,sans-serif;font-size:clamp(17px,2.2vw,22px);font-weight:600;line-height:1.4}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;margin-top:12px;font-size:15px;max-width:560px}
+.calc span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.calc .tot{border-top:1px solid var(--line);padding-top:6px;font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:10px 18px;margin:10px 0}
+.tags span{display:flex;align-items:center;gap:8px;font-size:15px}
+.dot{width:11px;height:11px;border-radius:50%;flex:none}
+.scale{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;margin:8px 0}
+.scale i{display:inline-block;width:22px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:13px}
+tr:last-child td{border-bottom:0}
+code{font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1px 6px;overflow-wrap:anywhere}
+.foot{color:var(--soft);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+</style>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="logo"><img src="img/logo.png" alt="Idara Qriba"></div>
+    <h1>Comprendre Idara Qriba</h1>
+    <p>Le tableau de bord répond à une seule question : <b>combien coûte vraiment une démarche administrative à ceux qui vivent loin du guichet</b>, commune par commune, pour les 1 503 communes du Maroc. Ce guide le décortique page par page.</p>
+    <div class="flow">
+      <div><b>Données officielles</b><span>HCP (population, pauvreté), data.gov.ma (guichets, démarches, tribunaux)</span></div>
+      <div><b>Moteur de calcul</b><span>trajet par la route jusqu'au guichet compétent, pour chaque commune</span></div>
+      <div><b>Coût estimé</b><span>frais officiels + transport + temps perdu, par dossier</span></div>
+      <div><b>Tableau de bord</b><span>carte, classement, simulateur, fiche commune</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav band" aria-label="Sections" style="padding-block:10px">
+  <a href="#calcul">Le calcul</a><a href="#entete">En-tête et filtres</a><a href="#carte">Carte</a><a href="#classement">Classement</a>
+  <a href="#simulateur">Simulateur</a><a href="#fiche">Fiche commune</a><a href="#fiabilite">Fiabilité</a><a href="#demo">Lancer la démo</a>
+</nav>
+
+<main>
+<section class="band" id="calcul"><div class="wrap">
+  <h2>D'où vient chaque chiffre</h2>
+  <p class="lead">Tout part d'un trajet : celui qu'un habitant fait du centre de sa commune jusqu'au guichet qui est compétent pour sa démarche. Le moteur ne remplace jamais ce guichet par un autre plus proche qui n'aurait pas le droit de traiter le dossier.</p>
+  <div class="box ok">
+    <div class="formula">Coût estimé d'un dossier = frais officiels + déplacements × (transport aller-retour + temps perdu aller-retour)</div>
+    <p><b>Transport aller-retour</b> = 2 × max(km aller × 0,5 DH ; 6 DH) : le prix d'une place en grand taxi partagé ou en car, avec 6 DH au minimum par trajet. Sous 1 km, le trajet se fait à pied : 0 DH.</p>
+    <p><b>Temps perdu aller-retour</b> = 2 × durée aller × 17,92 DH par heure (SMIG horaire 2026).</p>
+    <p>Frais et nombre de déplacements (1 ou 2) viennent de la fiche de chaque démarche. Le tarif de 0,5 DH/km est la médiane de 16 trajets connus : c'est une hypothèse, modifiable dans le simulateur, comme la valeur de l'heure. L'attente au guichet et l'attente du taxi ne sont pas comptées.</p>
+    <div class="calc">
+      <span>Exemple : Imilchil (Midelt), carte nationale d'identité (CNIE)</span><span></span>
+      <span>Frais officiels</span><span>75 DH</span>
+      <span>Transport : 2 × max(138,26 km × 0,5 ; 6)</span><span>138,26 DH</span>
+      <span>Temps perdu : 2 × 173,8 min × 17,92 DH/h</span><span>103,81 DH</span>
+      <span class="tot">Coût estimé : 75 + 2 déplacements × (138,26 + 103,81)</span><span class="tot">559,13 DH</span>
+      <span>En voiture personnelle ou taxi entier (3 DH/km), pour comparer</span><span>1 941,72 DH</span>
+    </div>
+    <p class="foot">Le guichet compétent est le poste de police d'Er-Rich, à 138 km par la route. La carte coûte 75 DH au guichet, mais un habitant d'Imilchil paie au total plus de 7 fois ce prix. Quand les frais varient selon le dossier (permis de conduire, carte grise, permis d'habiter, permis de réparation), aucun total n'est donné.</p>
+  </div>
+</div></section>
+
+<section class="band" id="entete"><div class="wrap">
+  <h2>En-tête et filtres : présents sur toutes les pages</h2>
+  <p class="lead">On choisit ici le territoire et la démarche. Le choix reste le même quand on passe d'une page à l'autre, et il s'inscrit dans l'adresse de la page : un lien copié rouvre exactement le même écran.</p>
+  <figure>
+    <div class="shot"><img src="img/01_entete.png" alt="En-tête du tableau de bord avec le logo, les filtres et le bouton Réinitialiser">
+      <span class="pin" style="left:1.5%;top:14%">1</span><span class="pin" style="left:84%;top:10%">2</span>
+      <span class="pin" style="left:1.5%;top:58%">3</span><span class="pin" style="left:18.5%;top:58%">4</span>
+      <span class="pin" style="left:35.5%;top:58%">5</span><span class="pin" style="left:60.6%;top:44%">6</span>
+      <span class="pin" style="left:88.5%;top:56%">7</span><span class="pin" style="left:73.6%;top:89%">8</span></div>
+  </figure>
+  <ol class="keys">
+    <li data-n="1"><span><b>Logo</b> et intitulé. Juste au-dessus, la navigation entre les quatre pages : Carte, Classement, Simulateur, Fiche commune.</span></li>
+    <li data-n="2"><span><b>Données et fiabilité</b> : la liste des sources avec leur date, leur origine et la méthode de calcul.</span></li>
+    <li data-n="3"><span><b>Région</b> : « Toutes les régions » donne la vue nationale.</span></li>
+    <li data-n="4"><span><b>Province ou préfecture</b> : la liste ne propose que les provinces de la région choisie.</span></li>
+    <li data-n="5"><span><b>Démarche</b> : les 28 démarches du moteur de calcul. La CNSS est choisie par défaut, car le moteur la calcule pour 1 502 communes sur 1 503.</span></li>
+    <li data-n="6"><span><b>Périmètre actif</b> : le territoire choisi, son nombre de communes et sa population 2024.</span></li>
+    <li data-n="7"><span><b>Réinitialiser</b> : retour à la vue nationale, avec les hypothèses du simulateur remises à zéro.</span></li>
+    <li data-n="8"><span><b>Pastilles</b> : leur couleur donne le statut de chaque chiffre (voir la section Fiabilité).</span></li>
+  </ol>
+</div></section>
+
+<section class="band" id="carte"><div class="wrap">
+  <h2>Carte : où l'éloignement pèse le plus</h2>
+  <p class="lead">C'est la page d'ouverture. Elle montre, pour la démarche choisie, le poids du trajet dans chaque commune.</p>
+
+  <h3>Les quatre chiffres-clés</h3>
+  <figure>
+    <div class="shot"><img src="img/02_chiffres_cles.png" alt="Les quatre chiffres-clés de la vue nationale pour la CNSS">
+      <span class="pin" style="left:1.5%;top:6%">1</span><span class="pin" style="left:26%;top:6%">2</span>
+      <span class="pin" style="left:50.6%;top:6%">3</span><span class="pin" style="left:75.2%;top:6%">4</span>
+      <span class="pin" style="left:.8%;top:87%">5</span></div>
+    <figcaption>Vue nationale, immatriculation d'un salarié à la CNSS.</figcaption>
+  </figure>
+  <ol class="keys">
+    <li data-n="1"><span><b>Habitants à plus de 1 h du guichet</b> : la part et le nombre d'habitants dont le trajet aller dépasse une heure.</span></li>
+    <li data-n="2"><span><b>Temps de trajet médian</b> : la moitié des habitants vit plus près, l'autre moitié plus loin. Il compte en aller simple.</span></li>
+    <li data-n="3"><span><b>Coût estimé d'un dossier</b> : la moyenne pondérée par la population, avec à côté la part des frais officiels. Quand on filtre une région, un badge la compare au Maroc.</span></li>
+    <li data-n="4"><span><b>Communes prioritaires</b> : à plus de 1 h du guichet <b>et</b> parmi les 25 % de communes les plus pauvres (pauvreté HCP 2024 d'au moins 17 %).</span></li>
+    <li data-n="5"><span><b>Couverture du calcul</b> : combien de communes, et quelle part de la population, portent ces moyennes. Les communes non calculées sont exclues.</span></li>
+  </ol>
+
+  <h3>La carte et la liste des communes les plus éloignées</h3>
+  <figure>
+    <div class="shot"><img src="img/03_carte.png" alt="Carte du Maroc colorée par temps de trajet, avec la liste des communes les plus éloignées">
+      <span class="pin" style="left:2.7%;top:3.5%">1</span><span class="pin" style="left:2.7%;top:13%">2</span>
+      <span class="pin" style="left:21.8%;top:13%">3</span><span class="pin" style="left:33%;top:45%">4</span>
+      <span class="pin" style="left:2.7%;top:91%">5</span><span class="pin" style="left:65.2%;top:3%">6</span></div>
+  </figure>
+  <ol class="keys">
+    <li data-n="1"><span><b>Couleur de la carte</b> : temps de trajet, coût par dossier, habitants à plus de 1 h ou pauvreté.</span></li>
+    <li data-n="2"><span><b>Communes prioritaires</b> : contour noir épais.</span></li>
+    <li data-n="3"><span><b>Guichets</b> : les points des guichets. La case est grisée quand ce type de guichet n'est pas localisé dans les données.</span></li>
+    <li data-n="4"><span><b>Une forme par commune</b> : le survol affiche le nom, le trajet, le coût, le guichet, la population et la pauvreté. Un clic sélectionne la commune.</span></li>
+    <li data-n="5"><span><b>Légende à seuils fixes</b> : les mêmes seuils pour toutes les régions, donc les cartes se comparent entre elles.</span></li>
+    <li data-n="6"><span><b>Les communes les plus éloignées</b> : un clic sur une ligne sélectionne la commune.</span></li>
+  </ol>
+  <div class="scale"><span><i style="background:var(--c1)"></i>moins de 30 min</span><span><i style="background:var(--c2)"></i>30 min à 1 h</span><span><i style="background:var(--c3)"></i>1 h à 2 h</span><span><i style="background:var(--c4)"></i>plus de 2 h</span><span><i style="background:#DCDFDA"></i>trajet non calculé</span></div>
+
+  <h3>Le panneau d'une commune sélectionnée</h3>
+  <div class="duo">
+    <figure style="margin:0">
+      <div class="shot narrow"><img src="img/04_panneau_commune.png" alt="Panneau de la commune d'Imilchil">
+        <span class="pin" style="left:5.8%;top:8%">1</span><span class="pin" style="left:5.8%;top:21.5%">2</span>
+        <span class="pin" style="left:5.8%;top:72%">3</span><span class="pin" style="left:5.8%;top:87.5%">4</span>
+        <span class="pin" style="left:5.8%;top:97%">5</span></div>
+      <figcaption>Imilchil, casier judiciaire, Drâa-Tafilalet.</figcaption>
+    </figure>
+    <ol class="keys" style="grid-template-columns:minmax(0,1fr);margin-top:0">
+      <li data-n="1"><span><b>Nom, province, région et code HCP</b> de la commune.</span></li>
+      <li data-n="2"><span><b>Les faits</b> : guichet compétent, trajet aller, coût estimé (en grand taxi partagé ou en car), le même coût en voiture ou en taxi entier pour comparer, population, pauvreté, part de douars dispersés. Chacun porte sa pastille.</span></li>
+      <li data-n="3"><span><b>Encadré « prioritaire »</b> : il s'affiche quand la commune remplit les deux conditions.</span></li>
+      <li data-n="4"><span><b>Ouvrir la fiche</b> mène à la fiche A4 de la commune. <b>Simuler</b> ouvre le simulateur sur la région de la commune, avec le scénario du guichet mobile.</span></li>
+      <li data-n="5"><span><b>Désélectionner</b> : retour à la liste des communes les plus éloignées.</span></li>
+    </ol>
+  </div>
+
+  <h3>Quand le trajet n'est pas calculé</h3>
+  <p>Le tableau de bord n'invente pas de valeur. Une commune que le moteur ne calcule pas reste en gris, avec la raison. Si aucune commune du périmètre n'est calculée, les chiffres-clés affichent « — ».</p>
+  <figure>
+    <div class="shot"><img src="img/05_perimetre_vide.png" alt="Chiffres-clés vides pour le casier judiciaire dans la province d'Assa-Zag">
+      <span class="pin" style="left:1.2%;top:23%">1</span><span class="pin" style="left:3%;top:63%">2</span>
+      <span class="pin" style="left:1.2%;top:90%">3</span></div>
+    <figcaption>Casier judiciaire, province d'Assa-Zag : le tribunal du ressort n'est pas encore rattaché à ces communes dans le moteur.</figcaption>
+  </figure>
+  <div class="duo">
+    <figure style="margin:0">
+      <div class="shot narrow"><img src="img/06_commune_grise.png" alt="Panneau d'une commune dont le trajet n'est pas calculé">
+        <span class="pin" style="left:92%;top:24%">4</span><span class="pin" style="left:5.8%;top:60%">5</span></div>
+    </figure>
+    <ol class="keys" style="grid-template-columns:minmax(0,1fr);margin-top:0">
+      <li data-n="1"><span><b>Le motif</b>, déduit de la règle de compétence de la démarche.</span></li>
+      <li data-n="2"><span><b>« — » au lieu d'un chiffre</b> : rien n'est estimé à la place du moteur.</span></li>
+      <li data-n="3"><span><b>Couverture</b> : ici, 0 commune sur 7.</span></li>
+      <li data-n="4"><span><b>Pastilles grises</b> : le statut « indisponible ». La population et la pauvreté restent affichées, car elles sont officielles.</span></li>
+      <li data-n="5"><span><b>Les trois motifs possibles</b> : le tribunal du ressort n'est pas encore rattaché à la commune ; aucun guichet du bon type n'est recensé dans la commune (passeport, état civil) ; aucun n'est recensé dans la province (CNIE, conservation foncière).</span></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band" id="classement"><div class="wrap">
+  <h2>Classement : quelles démarches mettre en ligne en premier</h2>
+  <p class="lead">Cette page compare les 28 démarches sur le territoire choisi. Elle sert à décider où mettre l'effort de numérisation.</p>
+  <figure>
+    <div class="shot"><img src="img/07_classement_graphique.png" alt="Graphique des frais officiels et du coût caché par démarche">
+      <span class="pin" style="left:1.2%;top:12%">1</span><span class="pin" style="left:2.7%;top:30%">2</span>
+      <span class="pin" style="left:23.5%;top:37.5%">3</span><span class="pin" style="left:22.8%;top:60.5%">4</span></div>
+  </figure>
+  <ol class="keys">
+    <li data-n="1"><span><b>Comparer avec prudence</b> : les démarches ne sont pas calculées sur les mêmes communes (de 155 à 1 502). Une démarche calculée surtout en ville paraît moins coûteuse qu'elle ne l'est pour le rural.</span></li>
+    <li data-n="2"><span><b>Coût estimé d'un dossier</b> : une barre par démarche, découpée en deux parts.</span></li>
+    <li data-n="3"><span><b>Vert : les frais officiels</b>, le prix affiché au guichet. <b>Orange : le coût caché</b>, le transport et le temps perdu.</span></li>
+    <li data-n="4"><span><b>À lire</b> : la CNSS est gratuite au guichet, mais l'accès coûte en moyenne 84 DH. Pour le passeport, ce sont surtout les 500 DH de frais.</span></li>
+  </ol>
+  <figure>
+    <div class="shot"><img src="img/08_classement_tableau.png" alt="Tableau triable des démarches avec recherche et bouton Simuler">
+      <span class="pin" style="left:1.5%;top:3.5%">1</span><span class="pin" style="left:79%;top:15%">2</span>
+      <span class="pin" style="left:5.3%;top:25%">3</span><span class="pin" style="left:40.3%;top:25%">4</span>
+      <span class="pin" style="left:5.3%;top:31%">5</span></div>
+  </figure>
+  <ol class="keys">
+    <li data-n="1"><span><b>Recherche</b> par nom de démarche ou de guichet.</span></li>
+    <li data-n="2"><span><b>Exporter CSV</b> : le tableau, à ouvrir dans Excel.</span></li>
+    <li data-n="3"><span><b>Tri</b> : un clic sur un en-tête trie la colonne. Une case cochée choisit la démarche à simuler.</span></li>
+    <li data-n="4"><span><b>Communes calculées</b> : la base de chaque moyenne, à lire avec l'avertissement ci-dessus.</span></li>
+    <li data-n="5"><span><b>Lignes en rose</b> : démarches coûteuses (priorité d'au moins 50) et sans aucune option en ligne.</span></li>
+    <li data-n="6"><span><b>Simuler</b> (sous le tableau, une fois une ligne cochée) : ouvre le simulateur sur cette démarche, avec les mêmes filtres.</span></li>
+  </ol>
+  <div class="box warn">
+    <p><b>Priorité</b> = coût estimé × habitants à plus de 1 h, réduite quand la démarche est déjà partiellement en ligne. Le vrai nombre de demandes par démarche n'est pas publié : les habitants éloignés en tiennent lieu.</p>
+    <p><b>Trajet moyen et trajet médian</b> : le classement donne une <b>moyenne</b> (26 min pour la CNSS), la carte une <b>médiane</b> (12 min). Les quelques communes très éloignées du Sud tirent la moyenne vers le haut. Les deux chiffres sont justes, mais ils ne mesurent pas la même chose.</p>
+  </div>
+</div></section>
+
+<section class="band" id="simulateur"><div class="wrap">
+  <h2>Simulateur : que gagnerait-on</h2>
+  <p class="lead">On choisit une mesure, et la page montre ce qu'elle changerait, par dossier puis par an.</p>
+  <figure>
+    <div class="shot"><img src="img/09_simulateur.png" alt="Simulateur, scénario en ligne, casier judiciaire, Drâa-Tafilalet">
+      <span class="pin" style="left:2.7%;top:3.5%">1</span><span class="pin" style="left:2.7%;top:16%">2</span>
+      <span class="pin" style="left:3.9%;top:26.5%">3</span><span class="pin" style="left:3.9%;top:42%">4</span>
+      <span class="pin" style="left:31.2%;top:12.5%">5</span><span class="pin" style="left:57.6%;top:12.5%">6</span>
+      <span class="pin" style="left:31.2%;top:31.5%">7</span><span class="pin" style="left:32.4%;top:49%">8</span>
+      <span class="pin" style="left:76%;top:49%">9</span></div>
+    <figcaption>Casier judiciaire en ligne, Drâa-Tafilalet, 40 % d'usagers.</figcaption>
+  </figure>
+  <ol class="keys">
+    <li data-n="1"><span><b>Trois scénarios</b> : <b>en ligne</b> ; <b>guichet mobile</b> dans les communes prioritaires, avec le délai d'attente qu'il crée ; <b>relais de proximité</b>, présenté comme une simulation et non comme un service existant.</span></li>
+    <li data-n="2"><span><b>Usagers qui passent en ligne</b> : la part des dossiers qui ne demandent plus de déplacement.</span></li>
+    <li data-n="3"><span><b>Dossiers par an</b> : 50 000 par défaut. Ce nombre n'est pas publié, et c'est lui qui fixe tous les gains annuels.</span></li>
+    <li data-n="4"><span><b>Hypothèses avancées</b> : nombre de déplacements, tarif au km, valeur de l'heure, attente. <b>Réinitialiser les hypothèses</b> remet les valeurs du moteur.</span></li>
+    <li data-n="5"><span><b>Économie par dossier</b> : en DH, en % du coût et en temps.</span></li>
+    <li data-n="6"><span><b>Avant → après</b> : l'ancienne valeur est barrée, la nouvelle en vert.</span></li>
+    <li data-n="7"><span><b>Par an</b> : heures et dirhams gagnés. Ils sont marqués « hypothèse », car ils dépendent du volume supposé.</span></li>
+    <li data-n="8"><span><b>Carte des gains</b> : plus le vert est foncé, plus la commune gagne de temps par dossier.</span></li>
+    <li data-n="9"><span><b>Les communes qui gagnent le plus</b>, avec leur gain par dossier.</span></li>
+  </ol>
+</div></section>
+
+<section class="band" id="fiche"><div class="wrap">
+  <h2>Fiche commune : une page à apporter en réunion</h2>
+  <p class="lead">Toutes les communes ont leur fiche, même celles sans coordonnées. On l'ouvre depuis la carte ou en choisissant la commune dans la liste. Elle se télécharge au format A4, à imprimer ou à enregistrer en PDF.</p>
+  <figure>
+    <div class="shot"><img src="img/10_fiche.png" alt="Fiche de la commune d'Imilchil">
+      <span class="pin" style="left:2.7%;top:3%">1</span><span class="pin" style="left:51%;top:4%">2</span>
+      <span class="pin" style="left:77%;top:8%">3</span><span class="pin" style="left:2.7%;top:19.5%">4</span>
+      <span class="pin" style="left:2.7%;top:33%">5</span><span class="pin" style="left:2.7%;top:54.5%">6</span>
+      <span class="pin" style="left:2.7%;top:70.5%">7</span><span class="pin" style="left:2.7%;top:85.5%">8</span></div>
+  </figure>
+  <ol class="keys">
+    <li data-n="1"><span><b>Identité</b> : nom en français et en arabe, province, région, code HCP.</span></li>
+    <li data-n="2"><span><b>Mini-carte</b> : la commune dans sa province.</span></li>
+    <li data-n="3"><span><b>Télécharger la fiche</b>, Voir sur la carte, Simuler un guichet mobile.</span></li>
+    <li data-n="4"><span><b>Population, pauvreté, douars</b> : le rang de pauvreté est calculé dans la province (ici, la plus pauvre des 29 communes).</span></li>
+    <li data-n="5"><span><b>Pauvreté comparée</b> : 2014, 2024, la province, le Maroc. Un encadré s'ajoute quand l'écart avec le pays est fort (ici, 5 fois plus).</span></li>
+    <li data-n="6"><span><b>Accès au guichet</b> pour la démarche choisie : guichet compétent, distance, trajet, écart à la médiane de la région.</span></li>
+    <li data-n="7"><span><b>Les 3 démarches qui coûtent le plus</b> aux habitants, parmi celles que le moteur calcule pour cette commune.</span></li>
+    <li data-n="8"><span><b>Pistes</b> et <b>sources</b> de la fiche.</span></li>
+  </ol>
+</div></section>
+
+<section class="band" id="fiabilite"><div class="wrap">
+  <h2>Fiabilité : comment lire les pastilles</h2>
+  <div class="tags">
+    <span><i class="dot" style="background:var(--off)"></i><b>Officiel</b> : publié tel quel (HCP, data.gov.ma, Idarati, Bulletin officiel)</span>
+    <span><i class="dot" style="background:var(--calc)"></i><b>Calculé</b> : tiré de sources officielles (trajets, coûts, rangs)</span>
+    <span><i class="dot" style="background:var(--hyp)"></i><b>Hypothèse</b> : valeur supposée, modifiable (tarif au km, valeur de l'heure, volume)</span>
+    <span><i class="dot" style="background:var(--ind)"></i><b>Indisponible</b> : aucune donnée, commune en gris</span>
+  </div>
+  <div class="tbl"><table class="stack">
+    <thead><tr><th>Situation</th><th>Ce que montre le tableau de bord</th></tr></thead>
+    <tbody>
+      <tr><td>Moteur branché</td><td>Les chiffres du moteur, sans bandeau.</td></tr>
+      <tr><td>Moteur injoignable</td><td>Les derniers résultats valides du moteur, avec le bandeau « résultats sauvegardés le … ». Jamais de valeurs d'exemple.</td></tr>
+      <tr><td>Aucune sauvegarde</td><td>Un message qui demande de lancer le moteur. Aucun chiffre.</td></tr>
+      <tr><td>Développement sans moteur</td><td>Les valeurs d'exemple, marquées « exemple » avec un bandeau.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Les limites à dire au jury</h3>
+  <ol class="keys">
+    <li data-n="1"><span><b>Point de départ</b> : le centre de la commune, pas le douar. Les douars dispersés sont donc encore plus loin.</span></li>
+    <li data-n="2"><span><b>Sources hors data.gov.ma et HCP</b> : les contours des communes et le réseau routier viennent d'OpenStreetMap, faute d'équivalent public. La valeur de l'heure (SMIG) vient d'une source secondaire.</span></li>
+    <li data-n="3"><span><b>Couverture inégale</b> : casier judiciaire 1 381 communes, passeport 155, actes d'état civil 608. Le moteur ne se rabat jamais sur un guichet non compétent.</span></li>
+    <li data-n="4"><span><b>Volume de dossiers</b> : il n'est pas publié, donc les gains annuels restent des hypothèses.</span></li>
+    <li data-n="5"><span><b>Guichets du Géoportail 2022</b> : « Aucun guichet recensé dans la source 2022 » ne veut pas dire qu'il n'en existe aucun.</span></li>
+  </ol>
+</div></section>
+
+<section class="band" id="demo"><div class="wrap">
+  <h2>Lancer la démonstration</h2>
+  <ol class="keys" style="grid-template-columns:minmax(0,1fr)">
+    <li data-n="1"><span>Double-cliquer sur <code>Lancer_Idara_Qriba.bat</code>. Il démarre le moteur de calcul, puis le tableau de bord, et ouvre <code>http://localhost:8501</code>.</span></li>
+    <li data-n="2"><span>Sans réseau, tout fonctionne en local, avec une police système à la place des polices en ligne.</span></li>
+    <li data-n="3"><span>Si le moteur ne démarre pas, l'application affiche les derniers résultats sauvegardés, avec leur date.</span></li>
+    <li data-n="4"><span>Dernier secours : <code>docs/maquette/maquette.html</code>, qui s'ouvre dans n'importe quel navigateur.</span></li>
+    <li data-n="5"><span><code>Arreter_Idara_Qriba.bat</code> arrête tout à la fin.</span></li>
+  </ol>
+  <p class="foot" style="margin-top:28px">Captures prises le 22/12/2026 avec le moteur de calcul branché sur les 12 régions. Les chiffres changent si le moteur change.</p>
+</div></section>
+</main>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>

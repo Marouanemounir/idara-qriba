@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.env
+# Large raw extract (245 MB): re-download, see docs/downloads.md
+data/raw/osm/*.osm.pbf
+data/interim/osm_admin_areas.geojson
+# Copy of an earlier download session; same files as data/raw
+donnees/
+.pytest_cache/
+.claude/

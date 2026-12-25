@@ -1,0 +1,62 @@
+[
+ {
+  "nom": "Population légale, RGPH 2024 (HCP)",
+  "date": "2024-11",
+  "niveau": "Commune",
+  "etiquette": "officiel"
+ },
+ {
+  "nom": "Pauvreté multidimensionnelle (HCP)",
+  "date": "2025-05",
+  "niveau": "Commune",
+  "etiquette": "officiel"
+ },
+ {
+  "nom": "Population et ménages par douars (HCP)",
+  "date": "2025-10",
+  "niveau": "Douar",
+  "etiquette": "officiel"
+ },
+ {
+  "nom": "Démarches Idarati (data.gov.ma)",
+  "date": "2025-10-28",
+  "niveau": "Démarche",
+  "etiquette": "officiel"
+ },
+ {
+  "nom": "Démarches administratives (data.gov.ma)",
+  "date": "2016-12",
+  "niveau": "Démarche",
+  "etiquette": "officiel"
+ },
+ {
+  "nom": "Géoportail des administrations (data.gov.ma)",
+  "date": "2022-05",
+  "niveau": "Point",
+  "etiquette": "officiel"
+ },
+ {
+  "nom": "Tribunaux de première instance et centres judiciaires, 2025 (Ministère de la Justice, data.gov.ma)",
+  "date": "2025",
+  "niveau": "Juridiction",
+  "etiquette": "officiel"
+ },
+ {
+  "nom": "Demandes traitées sur Watiqa (data.gov.ma)",
+  "date": "2024",
+  "niveau": "Commune",
+  "etiquette": "officiel"
+ },
+ {
+  "nom": "Contours des communes (OpenStreetMap)",
+  "date": "2026-12-20",
+  "niveau": "Commune",
+  "etiquette": "calcule"
+ },
+ {
+  "nom": "Temps de trajet et coût par dossier",
+  "date": "—",
+  "niveau": "Commune",
+  "etiquette": "hypothese"
+ }
+]

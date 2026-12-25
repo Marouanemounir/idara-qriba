@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idara Qriba — maquette du tableau de bord</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F7F4; --ink:#14201C; --main:#0F5C4D; --main-10:#E3EEEA; --muted:#46554F; --soft:#66746F; --line:#DCE1DA; --card:#FFFFFF;
+  --c0:#F3D9A4; --c1:#E3A33B; --c2:#C0601A; --c3:#8E2F12; --na:#C9CFCB; --out:#E9ECE7; --gap:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,"Segoe UI",sans-serif}
+h1,h2,h3,.disp{font-family:"Space Grotesk",Inter,system-ui,"Segoe UI",sans-serif;letter-spacing:-.01em;margin:0}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit;color:inherit}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+b{font-weight:650}
+.sp{flex:1}
+.muted{color:var(--muted)}
+
+/* reliability dots: one discreet marker per figure, full label on hover */
+.lb{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:6px;vertical-align:1px;flex:none;cursor:help}
+.lb.off{background:var(--main)}
+.lb.calc{background:#3D5A99}
+.lb.hyp{background:var(--c1)}
+.lb.ind{background:#A3ABA7}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:20px;height:64px;padding:0 24px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Space Grotesk",Inter,system-ui,"Segoe UI",sans-serif;font-weight:700;font-size:19px;color:var(--main)}
+.brand i{width:32px;height:32px;border-radius:8px;background:var(--main);display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+nav{display:flex;gap:2px;height:100%}
+nav a{display:flex;align-items:center;padding:0 16px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent}
+nav a.on{color:var(--main);border-bottom-color:var(--main)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter,system-ui,"Segoe UI",sans-serif;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:#B9C2BC}
+.btn.primary{background:var(--main);border-color:var(--main);color:#fff}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--main)}
+.btn.wide{width:100%}
+.banner{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:999px;border:2px dashed var(--c3);color:var(--c3);font-weight:700;font-size:13px;background:#FFF7EE}
+
+/* filters */
+.filters{display:flex;align-items:center;gap:12px;padding:12px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:var(--bg);position:sticky;top:64px;z-index:15}
+.select{display:flex;flex-direction:column;justify-content:center;min-height:52px;min-width:210px;padding:4px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);position:relative}
+.select small{font-size:12px;font-weight:600;color:var(--soft)}
+.select select{appearance:none;border:0;background:transparent;font-weight:600;padding:0 22px 0 0;min-height:26px;cursor:pointer;outline:none;width:100%}
+.select::after{content:"▾";position:absolute;right:12px;top:20px;color:var(--soft);pointer-events:none}
+.select:focus-within{border-color:var(--main);box-shadow:0 0 0 3px var(--main-10)}
+.scope{white-space:nowrap;font-size:14px;display:flex;align-items:center;gap:8px;padding:0 14px;min-height:52px;border-radius:8px;background:var(--main-10);color:var(--main);font-weight:600}
+.scope b{font-family:"Space Grotesk",Inter,system-ui,"Segoe UI",sans-serif;font-size:17px}
+.keys{margin-left:auto;display:flex;gap:14px;font-size:13px;color:var(--muted)}
+.keys span{display:flex;align-items:center;gap:5px}
+.keys .lb{margin:0}
+
+/* layout */
+.screen{display:none}
+.screen.on{display:block}
+.page{padding:16px 24px 32px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.q{font-size:22px;margin:0 0 12px}
+.q small{display:block;font:500 14px Inter,system-ui,"Segoe UI",sans-serif;color:var(--muted);margin-top:2px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+.kpi{padding:14px 16px;min-height:124px}
+.kpi .lab{font-size:14px;font-weight:600;color:var(--muted);display:flex;align-items:center}
+.kpi .val{font-family:"Space Grotesk",Inter,system-ui,"Segoe UI",sans-serif;font-size:36px;font-weight:700;line-height:1.15;margin-top:4px}
+.kpi .val small{font:600 17px Inter,system-ui,"Segoe UI",sans-serif;color:var(--soft);margin-left:4px}
+.kpi .sub{font-size:13.5px;color:var(--muted)}
+.kpi.accent{background:#FFF8EC;border-color:#F0D39E}
+.kpi.accent .val{color:var(--c3)}
+.delta{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:6px;font-size:13px;font-weight:700}
+.delta.up{background:#F8E3DA;color:var(--c3)}
+.delta.down{background:var(--main-10);color:var(--main)}
+.delta.eq{background:#EEF0EC;color:var(--muted)}
+.coverage{font-size:13.5px;color:var(--muted);margin:8px 2px var(--gap)}
+.grid-map{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:var(--gap)}
+.maphead{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;font-weight:600;font-size:14px;color:var(--muted);border:0;border-right:1px solid var(--line);background:transparent;white-space:nowrap;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--main);color:#fff}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 6px;font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--main);margin:0;cursor:pointer}
+.mapbox{position:relative;height:520px}
+.mapbox svg{display:block;width:100%;height:100%}
+svg .c{stroke:#fff;stroke-width:.5;vector-effect:non-scaling-stroke;cursor:pointer}
+svg .c.x{cursor:default}
+svg .c:hover{stroke:var(--ink);stroke-width:1.2}
+svg .c.x:hover{stroke:#fff;stroke-width:.5}
+svg .h{stroke:var(--ink);stroke-width:.6;vector-effect:non-scaling-stroke;pointer-events:none}
+svg .v{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3;vector-effect:non-scaling-stroke;pointer-events:none}
+svg .sel{fill:none;stroke:var(--ink);stroke-width:3;vector-effect:non-scaling-stroke;pointer-events:none}
+svg .ring{fill:none;stroke:var(--main);stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none}
+svg .g{fill:var(--ink);stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none}
+svg .popc{fill:rgba(15,92,77,.12);stroke:var(--main);stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none}
+svg .pvd{stroke:#fff;stroke-width:.8;vector-effect:non-scaling-stroke;pointer-events:none}
+.mlegend{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;min-width:230px;max-width:280px}
+.mlegend h4{margin:0 0 6px;font-size:13px;display:flex;align-items:center}
+.mlegend .r{display:flex;align-items:center;gap:8px;margin:3px 0}
+.mlegend .r i{width:22px;height:14px;border-radius:3px;flex:none}
+.mlegend .sep{height:1px;background:var(--line);margin:6px 0}
+.hatch{background:repeating-linear-gradient(45deg,#fff 0 3px,#14201C 3px 4.5px);border:1px solid var(--ink)}
+.dash{border:1.5px dashed var(--ink);background:#fff}
+.dotg{width:10px!important;height:10px!important;border-radius:50%!important;background:var(--ink);margin:0 6px}
+.mnote{position:absolute;right:12px;top:12px;font-size:12.5px;color:var(--muted);background:rgba(255,255,255,.92);padding:4px 8px;border-radius:6px;max-width:300px;text-align:right}
+.zoom{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px}
+.side{padding:14px 16px;display:flex;flex-direction:column}
+.side h2{font-size:18px}
+.side .meta{color:var(--muted);font-size:13.5px;margin:2px 0 10px}
+.li{display:grid;grid-template-columns:26px 1fr auto 64px;align-items:center;gap:8px;min-height:44px;padding:4px 6px;border-radius:8px;cursor:pointer;border:0;background:transparent;text-align:left;width:100%}
+.li:hover,.li.on{background:#F1F4F0}
+.li .rk{font-weight:700;color:var(--soft);text-align:center}
+.li .nm b{display:block;font-size:14.5px;line-height:1.2}
+.li .nm small{color:var(--soft);font-size:12.5px}
+.li .tm{font-weight:700;font-variant-numeric:tabular-nums;padding:3px 8px;border-radius:6px;color:#fff;font-size:13.5px;white-space:nowrap}
+.li .pv{text-align:right;font-size:13px;color:var(--muted)}
+.lihead{display:grid;grid-template-columns:26px 1fr auto 64px;gap:8px;font-size:12px;color:var(--soft);font-weight:600;padding:0 6px 4px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.lihead span{display:flex;align-items:center}
+dl.facts{display:grid;grid-template-columns:1fr auto;gap:9px 10px;margin:4px 0 12px}
+dl.facts dt{color:var(--muted);font-size:14px}
+dl.facts dd{margin:0;text-align:right;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:flex-end}
+.rule{height:1px;background:var(--line);margin:12px 0}
+.warn{display:flex;gap:10px;padding:10px 12px;border-radius:8px;background:#FFF4E5;border:1px solid #F0CF9A;font-size:13.5px;color:#5C3A05}
+.none{font-size:13.5px;color:var(--muted);background:#F1F4F0;border-radius:8px;padding:8px 10px;margin:4px 0 10px}
+.btnrow{display:flex;gap:8px}
+.btnrow .btn{flex:1}
+#tip{position:fixed;pointer-events:none;background:#14201C;color:#fff;padding:7px 10px;border-radius:7px;font-size:13px;line-height:1.35;z-index:60;display:none;max-width:280px;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#tip small{color:#C9D3CE}
+
+/* ranking */
+table{border-collapse:collapse;width:100%}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap;background:#FAFBF9}
+th[data-k]{cursor:pointer;user-select:none}
+th[data-k]::after{content:" ↕";color:#9AA6A1}
+th.asc::after{content:" ↑";color:var(--main)}
+th.desc::after{content:" ↓";color:var(--main)}
+tr.alert td{background:#FDF3EE}
+tr.alert td:first-child{box-shadow:inset 4px 0 0 var(--c3)}
+td.rk{font-family:"Space Grotesk",Inter,system-ui,"Segoe UI",sans-serif;font-size:18px;font-weight:700;color:var(--soft)}
+.al{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:13px;font-weight:600;color:var(--c3)}
+.al::before{content:"!";display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--c3);color:#fff;font-size:11px;font-weight:800}
+.stack{display:flex;height:12px;width:220px;border-radius:3px;overflow:hidden;background:#EEF0EC}
+.stack .f{background:var(--main)}
+.stack .h{background:var(--c2)}
+.stk{display:flex;gap:8px;align-items:baseline;margin-top:4px;font-size:13px;color:var(--muted)}
+.stk b{color:var(--ink);font-size:15px}
+.pill{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;font-weight:700;font-size:13px}
+.pill.non{background:#F8E3DA;color:var(--c3)}
+.pill.partiel{background:#FDF1DC;color:#7A4A06}
+.pill.oui{background:var(--main-10);color:var(--main)}
+.score{display:inline-block;width:64px;height:9px;border-radius:5px;background:#EDEFEA;margin-right:8px;vertical-align:middle;overflow:hidden}
+.score i{display:block;height:100%;background:var(--c3)}
+.tablehead{display:flex;align-items:center;gap:16px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.search{display:flex;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;background:#fff;min-width:340px}
+.search input{border:0;outline:none;flex:1;min-height:40px;background:transparent}
+.search:focus-within{border-color:var(--main);box-shadow:0 0 0 3px var(--main-10)}
+.leg2{display:flex;gap:16px;align-items:center;font-size:13.5px;color:var(--muted)}
+.leg2 span{display:flex;align-items:center}
+.leg2 i{display:inline-block;width:14px;height:12px;border-radius:2px;margin-right:6px}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+
+/* simulator */
+.grid-sim{display:grid;grid-template-columns:380px minmax(0,1fr);gap:var(--gap)}
+.ctl{padding:16px 18px;align-self:start}
+.ctl h3{font-size:16px;margin:16px 0 4px}
+.ctl .seg{width:100%}
+.ctl .seg button{flex:1;padding:0 8px}
+.hint{font-size:12.5px;color:var(--soft);margin-top:6px}
+.slider{margin:14px 0 4px}
+.slider .lab{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;gap:8px}
+.slider .lab span{display:flex;align-items:center}
+.slider .lab b{font-family:"Space Grotesk",Inter,system-ui,"Segoe UI",sans-serif;font-size:18px;white-space:nowrap}
+.slider input[type=range]{width:100%;height:40px;accent-color:var(--main);margin:0;cursor:pointer}
+.slider.key{padding:10px 12px;border-radius:8px;background:#FFF8EC;border:1px solid #F0D39E}
+.slider.key .note{font-size:13px;color:#5C3A05}
+details.adv{margin-top:12px;border:1px solid var(--line);border-radius:8px;padding:0 12px}
+details.adv summary{min-height:44px;display:flex;flex-direction:column;justify-content:center;font-weight:600;cursor:pointer;padding:6px 0}
+details.adv summary small{font-weight:500;color:var(--soft)}
+details.adv[open]{padding-bottom:10px}
+.hero{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:var(--gap)}
+.hero.four{grid-template-columns:1.3fr 1fr 1fr 1fr}
+.hero .card{padding:14px 18px}
+.hero .main{background:var(--main);border-color:var(--main);color:#fff}
+.hero .main .big{font-family:"Space Grotesk",Inter,system-ui,"Segoe UI",sans-serif;font-size:44px;font-weight:700;line-height:1.1}
+.hero .main .big2{font-family:"Space Grotesk",Inter,system-ui,"Segoe UI",sans-serif;font-size:24px;font-weight:700;opacity:.95}
+.hero .main .sub{font-size:14.5px;opacity:.95;display:flex;align-items:center}
+.hero .ab{font-size:13.5px;color:var(--muted);font-weight:600;display:flex;align-items:center}
+.hero .abv{display:flex;align-items:baseline;gap:10px;margin-top:4px;flex-wrap:wrap}
+.hero .abv .o{font-family:"Space Grotesk",Inter,system-ui,"Segoe UI",sans-serif;font-size:20px;color:var(--soft);text-decoration:line-through}
+.hero .abv .n{font-family:"Space Grotesk",Inter,system-ui,"Segoe UI",sans-serif;font-size:28px;font-weight:700;color:var(--main)}
+.hero .wait{background:#FFF8EC;border-color:#F0D39E}
+.hero .wait .n{color:var(--c3)}
+.year{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:var(--gap)}
+.year .card{padding:12px 16px}
+.year .val{font-family:"Space Grotesk",Inter,system-ui,"Segoe UI",sans-serif;font-size:26px;font-weight:700}
+.year .lab{font-size:13.5px;color:var(--muted);display:flex;align-items:center}
+.simmap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:var(--gap);margin-top:var(--gap)}
+.simmap .card{padding:10px 12px}
+.simmap h3{font-size:15px;margin:2px 2px 6px;display:flex;align-items:center}
+.simmap .mapbox{height:380px}
+.glegend{display:flex;gap:12px;font-size:12.5px;color:var(--muted);flex-wrap:wrap;margin-top:6px}
+.glegend i{display:inline-block;width:16px;height:11px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.toplist{list-style:none;margin:0;padding:0}
+.toplist li{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:36px;border-bottom:1px solid var(--line);font-size:14px}
+.toplist li b{font-family:"Space Grotesk",Inter,system-ui,"Segoe UI",sans-serif;color:var(--main);white-space:nowrap}
+.toplist small{color:var(--soft)}
+
+/* fiche A4 */
+.a4wrap{display:flex;justify-content:center;gap:24px;padding:20px 24px 32px;align-items:flex-start}
+.a4{width:794px;min-height:1123px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 24px rgba(20,32,28,.10);padding:40px 48px 28px;position:relative;flex:none}
+.a4 .head{display:grid;grid-template-columns:1fr 280px;gap:20px;border-bottom:3px solid var(--main);padding-bottom:14px;margin-bottom:16px}
+.a4 h1{font-size:34px;color:var(--main);line-height:1.1}
+.a4 .ar{font-size:24px;font-family:"Segoe UI",Tahoma,sans-serif;color:var(--muted);margin-top:2px}
+.a4 .kick{font-size:12px;font-weight:700;color:var(--main);letter-spacing:.04em}
+.a4 .loc{font-size:14px;color:var(--muted);margin-top:6px}
+.a4 .minimap .mapbox{height:180px;width:280px}
+.a4 .minimap small{display:block;text-align:center;font-size:12px;color:var(--soft)}
+.a4 .facts3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}
+.a4 .fact{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.a4 .fact .val{font-family:"Space Grotesk",Inter,system-ui,"Segoe UI",sans-serif;font-size:26px;font-weight:700;line-height:1.2}
+.a4 .fact .val.s{font-size:17px;line-height:1.25}
+.a4 .fact .lab{font-size:13px;color:var(--muted)}
+.a4 h2{font-size:17px;margin:16px 0 8px;display:flex;align-items:center}
+.pb{display:grid;grid-template-columns:190px 1fr 60px;align-items:center;gap:10px;margin:5px 0;font-size:14px}
+.pb .bar{height:16px;background:#F1F3EF;border-radius:3px;overflow:hidden}
+.pb .bar i{display:block;height:100%;border-radius:3px}
+.pb b{text-align:right}
+.callout2{padding:10px 14px;border-radius:8px;background:#FDF3EE;border-left:4px solid var(--c3);font-size:14.5px;margin:8px 0}
+.a4 table th,.a4 table td{padding:8px 8px;font-size:14px}
+.a4 ol{margin:0;padding-left:20px;font-size:14.5px}
+.a4 ol li{margin:5px 0}
+.a4 .src{margin-top:20px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.actions{display:flex;flex-direction:column;gap:12px;width:300px;position:sticky;top:150px}
+.picker{display:flex;flex-direction:column;gap:4px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.picker small{font-size:12px;font-weight:600;color:var(--soft)}
+.picker input{border:0;outline:none;min-height:32px;font-weight:600;background:transparent}
+.picker:focus-within{border-color:var(--main);box-shadow:0 0 0 3px var(--main-10)}
+
+/* data & reliability drawer */
+.dim{position:fixed;inset:0;background:rgba(20,32,28,.40);display:none;z-index:40}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:620px;max-width:100%;background:#fff;box-shadow:-8px 0 24px rgba(20,32,28,.15);padding:20px 24px;overflow:auto;display:none;z-index:50}
+body.sources .dim,body.sources .drawer{display:block}
+.drawer h2{font-size:21px}
+.drawer h3{font-size:16px;margin:18px 0 6px}
+.drawer p,.drawer li{font-size:14px;color:var(--muted)}
+.drawer ul{padding-left:18px;margin:6px 0}
+.drawer table td,.drawer table th{padding:8px 6px;font-size:13.5px}
+.legendtags{display:grid;grid-template-columns:130px 1fr;gap:9px 12px;align-items:center;font-size:14px;margin:12px 0 16px}
+.legendtags span:nth-child(odd){display:flex;align-items:center;gap:6px;font-weight:700}
+.legendtags .lb{margin:0}
+.drawer td .lb{margin:0 6px 0 0}
+.drawer td:last-child{white-space:nowrap}
+
+@media print{
+  body{background:#fff}
+  .top,.filters,.actions,#tip,.dim,.drawer,.screen:not(#s-fiche){display:none!important}
+  #s-fiche{display:block!important}
+  .a4wrap{padding:0}
+  .a4{box-shadow:none;border:0;width:auto;min-height:0;padding:0}
+  @page{size:A4;margin:14mm}
+}
+</style>
+</head>
+<body>
+<div id="tip"></div>
+
+<header class="top">
+  <div class="brand"><i>IQ</i>Idara Qriba</div>
+  <nav id="nav">
+    <a href="#carte" data-v="carte">Carte</a>
+    <a href="#classement" data-v="classement">Classement</a>
+    <a href="#simulateur" data-v="simulateur">Simulateur</a>
+    <a href="#fiche" data-v="fiche">Fiche commune</a>
+  </nav>
+  <div class="sp"></div>
+  <span class="banner" title="Les temps de trajet, coûts et gains sont des valeurs d'exemple tant que le moteur de calcul n'est pas branché.">Données d'exemple : temps, coûts et gains</span>
+  <button class="btn" id="open-src">Données et fiabilité</button>
+</header>
+
+<div class="filters" id="filters">
+  <label class="select"><small>Région</small><select id="f-reg"></select></label>
+  <label class="select"><small>Province ou préfecture</small><select id="f-prov"></select></label>
+  <label class="select" style="min-width:290px"><small>Démarche</small><select id="f-dem"></select></label>
+  <div class="scope" id="scope"></div>
+  <button class="btn ghost" id="reset">Réinitialiser</button>
+  <div class="keys" id="keys"></div>
+</div>
+
+<section class="screen" id="s-carte"><div class="page">
+  <h1 class="q" id="carte-q"></h1>
+  <div class="kpis" id="kpis"></div>
+  <div class="coverage" id="coverage"></div>
+  <div class="grid-map">
+    <div class="card">
+      <div class="maphead">
+        <div class="seg" id="metric"><button data-m="temps">Temps de trajet</button><button data-m="cout">Coût par dossier</button><button data-m="hab60">Habitants à plus de 1 h</button></div>
+        <div class="sp"></div>
+        <label class="chk"><input type="checkbox" data-l="prio">Prioritaires</label>
+        <label class="chk"><input type="checkbox" data-l="gui">Guichets</label>
+        <label class="chk"><input type="checkbox" data-l="pop">Population</label>
+        <label class="chk"><input type="checkbox" data-l="pv">Pauvreté</label>
+      </div>
+      <div class="mapbox" id="map-carte"><div class="mlegend" id="legend"></div><div class="mnote" id="mnote"></div></div>
+    </div>
+    <aside class="card side" id="side"></aside>
+  </div>
+</div></section>
+
+<section class="screen" id="s-classement"><div class="page">
+  <h1 class="q" id="cl-q"></h1>
+  <div class="card">
+    <div class="tablehead">
+      <label class="search"><input id="cl-search" type="search" placeholder="Rechercher une démarche ou un guichet" aria-label="Rechercher"></label>
+      <div class="leg2" id="cl-leg"></div>
+      <div class="sp"></div>
+      <button class="btn" id="cl-csv">Exporter CSV</button>
+    </div>
+    <table>
+      <thead><tr>
+        <th class="num" data-k="rang">#</th><th data-k="nom">Démarche</th><th data-k="type">Guichet</th>
+        <th data-k="cout">Coût d'accès par dossier</th><th class="num" data-k="min">Trajet moyen (aller)</th>
+        <th data-k="en_ligne">En ligne</th><th class="num" data-k="hab">Habitants à plus de 1 h</th><th class="num" data-k="score">Priorité</th><th></th>
+      </tr></thead>
+      <tbody id="cl-body"></tbody>
+    </table>
+    <div style="padding:12px 16px;font-size:13.5px;color:var(--muted)" id="cl-note"></div>
+  </div>
+</div></section>
+
+<section class="screen" id="s-simulateur"><div class="page">
+  <h1 class="q" id="sim-q"></h1>
+  <div class="grid-sim">
+    <div class="card ctl" id="sim-ctl"></div>
+    <div id="sim-out"></div>
+  </div>
+</div></section>
+
+<section class="screen" id="s-fiche">
+  <div class="a4wrap">
+    <div class="a4" id="a4"></div>
+    <div class="actions">
+      <label class="picker"><small>Choisir une commune (toutes les communes du Maroc)</small>
+        <input id="fi-pick" list="fi-list" placeholder="Tapez un nom de commune" autocomplete="off"></label>
+      <datalist id="fi-list"></datalist>
+      <button class="btn primary" id="fi-print">Imprimer ou enregistrer en PDF</button>
+      <button class="btn" id="fi-map">Voir sur la carte</button>
+      <button class="btn" id="fi-sim">Simuler un guichet mobile</button>
+      <div style="font-size:13px;color:var(--muted)">Format A4, prêt à imprimer pour une réunion avec la commune. La démarche de la barre de filtres fixe le guichet évalué.</div>
+    </div>
+  </div>
+</section>
+
+<div class="dim" id="dim"></div>
+<aside class="drawer" id="drawer"></aside>
+
+<script>
+"use strict";
+const D = __DATA__;
+const C = D.communes, N = C.code.length, P0 = Object.assign({}, D.params), K = D.consts;
+const DEM = Object.fromEntries(D.demarches.map(d => [d.id, d]));
+const REG = Object.fromEntries(D.regions.map(r => [r.code, r.nom]));
+const PROV = Object.fromEntries(D.provinces.map(p => [p.code, p]));
+const IDX = Object.fromEntries(C.code.map((c, i) => [c, i]));
+const COST = ["#F3D9A4", "#E3A33B", "#C0601A", "#8E2F12"], GAIN = ["#E3EEEA", "#9CC7BA", "#4E9483", "#0F5C4D"], PVC = ["#E4E8E2", "#A9B5AF", "#5E6E67", "#14201C"];
+const NA = "#C9CFCB", OUT = "#E9ECE7";
+
+/* ---------- formatting ---------- */
+const NF = {};
+const fmt = (v, d = 0) => v == null || isNaN(v) ? "—" : (NF[d] ||= new Intl.NumberFormat("fr-FR", {minimumFractionDigits: d, maximumFractionDigits: d})).format(v);
+function dur(m) {
+  if (m == null || isNaN(m)) return "—";
+  m = Math.round(Math.abs(m));
+  if (m < 60) return m + " min";
+  const h = Math.floor(m / 60), r = m % 60;
+  return h + " h" + (r ? " " + String(r).padStart(2, "0") : "");
+}
+function big(n) {
+  if (n == null || isNaN(n)) return "—";
+  const a = Math.abs(n);
+  if (a >= 1e6) return fmt(n / 1e6, a >= 1e7 ? 1 : 2).replace(/,?0+$/, "") + " M";
+  if (a >= 1e4) return fmt(n / 1e3) + " k";
+  return fmt(n);
+}
+const dh = v => v == null || isNaN(v) ? "—" : fmt(v) + " DH";
+const pct = (v, d = 0) => v == null || isNaN(v) ? "—" : fmt(v, d) + " %";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const LBL = {off: "Officiel", calc: "Calculé", hyp: "Hypothèse", ind: "Indisponible"};
+const TIPS = {off: "Officiel : publié tel quel par une administration", calc: "Calculé : dérivé d'une source officielle",
+  hyp: "Hypothèse : valeur d'exemple ou supposée, à remplacer par le moteur de calcul", ind: "Indisponible : aucune donnée"};
+const dot = (k, t) => `<span class="lb ${k}" title="${esc(t || TIPS[k])}"></span>`;
+const labKind = s => ({officiel: "off", calcule: "calc", hypothese: "hyp", indisponible: "ind"}[s] || "ind");
+
+/* ---------- state (kept across views and in the address) ---------- */
+const DEF = () => ({v: "carte", r: "", p: "", d: D.demarches[0].id, c: "", m: "temps", L: {prio: true, gui: false, pop: false, pv: false},
+  sc: "en_ligne", P: Object.assign({}, P0), sort: "score", dir: -1, q: "", src: false});
+let S = DEF();
+const PK = {taux_usage: "tu", dossiers_an: "da", frequence_jours: "fj", nb_guichets: "ng", nb_relais: "nr", nb_deplacements: "nd", tarif_km: "tk", valeur_heure: "vh", attente_min: "at"};
+function toHash() {
+  const q = new URLSearchParams();
+  if (S.r) q.set("r", S.r); if (S.p) q.set("p", S.p); if (S.d !== D.demarches[0].id) q.set("d", S.d); if (S.c) q.set("c", S.c);
+  if (S.m !== "temps") q.set("m", S.m); if (S.sc !== "en_ligne") q.set("sc", S.sc);
+  const l = Object.entries(S.L).filter(([, v]) => v).map(([k]) => k).join("."); if (l !== "prio") q.set("l", l || "-");
+  for (const [k, a] of Object.entries(PK)) if (S.P[k] !== P0[k]) q.set(a, S.P[k]);
+  if (S.src) q.set("src", "1");
+  const s = q.toString();
+  return "#" + S.v + (s ? "?" + s : "");
+}
+function fromHash() {
+  const h = location.hash.slice(1), [v, qs] = h.split("?"), q = new URLSearchParams(qs || "");
+  const s = DEF();
+  if (["carte", "classement", "simulateur", "fiche"].includes(v)) s.v = v;
+  if (REG[q.get("r")]) s.r = q.get("r");
+  if (PROV[q.get("p")]) { s.p = q.get("p"); s.r = PROV[s.p].region; }
+  if (DEM[q.get("d")]) s.d = q.get("d");
+  if (q.get("c") in IDX) s.c = q.get("c");
+  if (["temps", "cout", "hab60"].includes(q.get("m"))) s.m = q.get("m");
+  if (["en_ligne", "guichet_mobile", "relais"].includes(q.get("sc"))) s.sc = q.get("sc");
+  if (q.has("l")) { const l = q.get("l").split("."); for (const k in s.L) s.L[k] = l.includes(k); }
+  for (const [k, a] of Object.entries(PK)) if (q.has(a) && !isNaN(+q.get(a))) s.P[k] = +q.get(a);
+  s.src = q.get("src") === "1";
+  s.sort = S.sort; s.dir = S.dir; s.q = S.q;
+  return s;
+}
+let writing = false;
+function commit() { const h = toHash(); if (h !== location.hash) { writing = true; history.replaceState(null, "", h); writing = false; } render(); }
+function go(view, patch = {}) { Object.assign(S, patch, {v: view}); history.pushState(null, "", toHash()); render(); scrollTo(0, 0); }
+addEventListener("hashchange", () => { if (!writing) { S = fromHash(); render(); } });
+addEventListener("popstate", () => { S = fromHash(); render(); });
+
+/* ---------- selection and the cost model (same formulas as core/mock_engine.py) ---------- */
+function scope(s = S) { const out = []; for (let i = 0; i < N; i++) if ((!s.r || C.reg[i] === s.r) && (!s.p || C.prov[i] === s.p)) out.push(i); return out; }
+const ALL = scope({r: "", p: ""});
+const IND = d => `<div class="none">Trajet indisponible : aucun guichet « ${esc(d.type)} » recensé dans la province, et le plus proche est à plus de ${K.unconfirmed_km} km. Le rattachement n'est pas confirmé par les sources.</div>`;
+const APPROX = `<div class="none">Tribunal absent du Géoportail 2022, présent dans la liste du ministère de la Justice (2025) : position approchée au centre de sa commune.</div>`;
+const cost = (d, i, P = S.P) => d.min[i] == null ? null : d.frais + P.nb_deplacements * (2 * d.km[i] * P.tarif_km + (2 * d.min[i] + P.attente_min) / 60 * P.valeur_heure);
+const ftime = (m, P = S.P) => P.nb_deplacements * (2 * m + P.attente_min);
+const isPrio = (d, i) => d.min[i] != null && d.min[i] > 60 && C.pv24[i] != null && C.pv24[i] >= D.pv_q3;
+function wmedian(vals, w) {
+  const o = vals.map((v, j) => [v, w[j]]).filter(a => a[0] != null).sort((a, b) => a[0] - b[0]);
+  const tot = o.reduce((s, a) => s + a[1], 0); let c = 0;
+  for (const [v, x] of o) { c += x; if (c >= tot / 2) return v; }
+  return null;
+}
+function wmean(vals, w) { let s = 0, t = 0; vals.forEach((v, j) => { if (v != null) { s += v * w[j]; t += w[j]; } }); return t ? s / t : null; }
+function kpis(idx, d) {
+  const ok = idx.filter(i => d.min[i] != null), pop = ok.map(i => C.pop[i]);
+  const popAll = idx.reduce((s, i) => s + C.pop[i], 0), popOk = pop.reduce((a, b) => a + b, 0);
+  const hab = ok.reduce((s, i) => s + (d.min[i] > 60 ? C.pop[i] : 0), 0);
+  return {n: idx.length, nOk: ok.length, popAll, popOk, hab, share: popOk ? 100 * hab / popOk : null,
+    med: wmedian(ok.map(i => d.min[i]), pop), cost: wmean(ok.map(i => cost(d, i)), pop), prio: ok.filter(i => isPrio(d, i)).length};
+}
+const cls = (v, bins) => v == null ? null : bins.filter(b => v >= b).length;
+const typesOf = d => d.types;
+const nbType = (d, i) => typesOf(d).reduce((s, t) => s + (C.nb_type[t] ? C.nb_type[t][i] : 0), 0);
+
+/* ---------- map: one SVG per view, paths projected once ---------- */
+const KX = Math.cos(30 * Math.PI / 180);
+const PX = (lon1000) => lon1000 * KX, PY = (lat1000) => -lat1000;
+const PATH = new Array(N), BOX = new Array(N), CEN = new Array(N);
+for (let i = 0; i < N; i++) {
+  const sh = C.shape[i];
+  if (C.lat[i] != null) CEN[i] = [PX(C.lon[i] * 1000), PY(C.lat[i] * 1000)];
+  if (!sh) { if (CEN[i]) BOX[i] = [CEN[i][0] - 30, CEN[i][1] - 30, CEN[i][0] + 30, CEN[i][1] + 30]; continue; }
+  let d = "", x0 = 1e12, y0 = 1e12, x1 = -1e12, y1 = -1e12;
+  for (const r of sh) {
+    for (let k = 0; k < r.length; k += 2) {
+      const x = Math.round(PX(r[k])), y = PY(r[k + 1]);
+      d += (k ? "L" : "M") + x + " " + y;
+      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+    }
+    d += "Z";
+  }
+  PATH[i] = d; BOX[i] = [x0, y0, x1, y1];
+  if (!CEN[i]) CEN[i] = [(x0 + x1) / 2, (y0 + y1) / 2];
+}
+let mapSeq = 0;
+function makeMap(host, onPick) {
+  const id = "m" + (++mapSeq);
+  host.insertAdjacentHTML("afterbegin", `<svg preserveAspectRatio="xMidYMid meet"><defs><pattern id="${id}h" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="hb" fill="none"/><line class="hl" x1="0" y1="0" x2="0" stroke="#14201C" stroke-opacity=".6"/></pattern></defs><g class="base"></g><g class="ov"></g></svg>`);
+  const svg = host.querySelector("svg"), base = svg.querySelector(".base"), ov = svg.querySelector(".ov");
+  let html = "";
+  for (let i = 0; i < N; i++) html += PATH[i] ? `<path class="c" data-i="${i}" d="${PATH[i]}"/>` : (CEN[i] ? `<circle class="c" data-i="${i}" cx="${CEN[i][0]}" cy="${CEN[i][1]}" r="40"/>` : "");
+  base.innerHTML = html;
+  const els = new Array(N); base.querySelectorAll(".c").forEach(e => els[+e.dataset.i] = e);
+  const M = {svg, els, tip: null, active: new Uint8Array(N), w: 1};
+  svg.addEventListener("mousemove", e => {
+    const t = e.target.closest(".c"), tip = document.getElementById("tip");
+    if (!t || !M.active[+t.dataset.i] || !M.tip) { tip.style.display = "none"; return; }
+    tip.innerHTML = M.tip(+t.dataset.i); tip.style.display = "block";
+    tip.style.left = Math.min(e.clientX + 14, innerWidth - 290) + "px"; tip.style.top = (e.clientY + 14) + "px";
+  });
+  svg.addEventListener("mouseleave", () => document.getElementById("tip").style.display = "none");
+  svg.addEventListener("click", e => { const t = e.target.closest(".c"); if (t && M.active[+t.dataset.i] && onPick) onPick(+t.dataset.i); });
+  M.draw = o => {
+    M.tip = o.tip; M.active.fill(0);
+    for (const i of o.scope) M.active[i] = 1;
+    const view = o.view && o.view.length ? o.view : o.scope;
+    let x0 = 1e12, y0 = 1e12, x1 = -1e12, y1 = -1e12;
+    for (const i of view) { const b = BOX[i]; if (!b) continue; if (b[0] < x0) x0 = b[0]; if (b[1] < y0) y0 = b[1]; if (b[2] > x1) x1 = b[2]; if (b[3] > y1) y1 = b[3]; }
+    const pad = Math.max(x1 - x0, y1 - y0) * 0.04 + 20; x0 -= pad; y0 -= pad; x1 += pad; y1 += pad;
+    svg.setAttribute("viewBox", `${x0} ${y0} ${x1 - x0} ${y1 - y0}`);
+    const w = Math.max(x1 - x0, (y1 - y0)); M.w = w;
+    const step = w / 120;
+    const pat = svg.querySelector("pattern"); pat.setAttribute("width", step); pat.setAttribute("height", step);
+    const ln = pat.querySelector(".hl"); ln.setAttribute("y2", step); ln.setAttribute("stroke-width", step * 0.22);
+    for (let i = 0; i < N; i++) {
+      const e = els[i]; if (!e) continue;
+      const on = M.active[i];
+      e.setAttribute("fill", on ? o.fill(i) : OUT);
+      e.classList.toggle("x", !on);
+      if (e.tagName === "circle") e.setAttribute("r", w / 220);
+    }
+    let s = "";
+    const shapeOf = (i, c) => PATH[i] ? `<path class="${c}" d="${PATH[i]}"/>` : (CEN[i] ? `<circle class="${c}" cx="${CEN[i][0]}" cy="${CEN[i][1]}" r="${w / 140}"/>` : "");
+    for (const i of o.hatch || []) s += PATH[i] ? `<path class="h" fill="url(#${id}h)" d="${PATH[i]}"/>` : "";
+    for (const i of o.valider || []) s += shapeOf(i, "v");
+    for (const i of o.rings || []) s += shapeOf(i, "ring");
+    for (const c of o.circles || []) s += `<circle class="${c.cls}" cx="${c.x}" cy="${c.y}" r="${c.r * w}" ${c.fill ? `fill="${c.fill}"` : ""}/>`;
+    for (const p of o.points || []) s += `<circle class="g" cx="${p[0]}" cy="${p[1]}" r="${w / 190}"/>`;
+    if (o.selected != null) s += shapeOf(o.selected, "sel");
+    ov.innerHTML = s;
+  };
+  return M;
+}
+
+/* ---------- shared filter bar ---------- */
+const fReg = document.getElementById("f-reg"), fProv = document.getElementById("f-prov"), fDem = document.getElementById("f-dem");
+fReg.innerHTML = `<option value="">Toutes les régions (${D.regions.length})</option>` + D.regions.map(r => `<option value="${r.code}">${esc(r.nom)}</option>`).join("");
+fDem.innerHTML = D.demarches.map(d => `<option value="${d.id}">${esc(d.nom)}</option>`).join("");
+fReg.onchange = () => { S.r = fReg.value; S.p = ""; if (S.c && !scope().includes(IDX[S.c])) S.c = ""; commit(); };
+fProv.onchange = () => { S.p = fProv.value; if (S.p) S.r = PROV[S.p].region; if (S.c && !scope().includes(IDX[S.c])) S.c = ""; commit(); };
+fDem.onchange = () => { S.d = fDem.value; commit(); };
+document.getElementById("reset").onclick = () => { const v = S.v; S = DEF(); S.v = v; commit(); };
+document.getElementById("keys").innerHTML = ["off", "calc", "hyp", "ind"].map(k => `<span>${dot(k)} ${LBL[k].toLowerCase()}</span>`).join("");
+document.querySelectorAll("#nav a").forEach(a => a.onclick = e => { e.preventDefault(); go(a.dataset.v); });
+function renderFilters(idx) {
+  fReg.value = S.r;
+  const provs = D.provinces.filter(p => !S.r || p.region === S.r).sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
+  fProv.innerHTML = `<option value="">Toutes (${provs.length})</option>` + provs.map(p => `<option value="${p.code}">${esc(p.nom)}</option>`).join("");
+  fProv.value = S.p; fDem.value = S.d;
+  const pop = idx.reduce((s, i) => s + C.pop[i], 0);
+  const name = S.p ? PROV[S.p].nom : S.r ? REG[S.r] : "Maroc";
+  document.getElementById("scope").innerHTML = `<b>${esc(name)}</b> · ${fmt(idx.length)} communes · ${big(pop)} hab.`;
+  document.getElementById("reset").style.visibility = (S.r || S.p || S.c || S.d !== D.demarches[0].id || S.m !== "temps" || S.sc !== "en_ligne" || JSON.stringify(S.P) !== JSON.stringify(P0)) ? "visible" : "hidden";
+}
+const scopeName = () => S.p ? "province " + PROV[S.p].nom : S.r ? "région " + REG[S.r] : "tout le Maroc";
+
+/* ---------- 1. Carte ---------- */
+let mapCarte = null;
+document.querySelectorAll("#metric button").forEach(b => b.onclick = () => { S.m = b.dataset.m; commit(); });
+document.querySelectorAll("[data-l]").forEach(c => c.onchange = () => { S.L[c.dataset.l] = c.checked; commit(); });
+function metricOf(d, i, m) {
+  if (d.min[i] == null) return null;
+  if (m === "cout") return cost(d, i);
+  if (m === "hab60") return d.min[i] > 60 ? C.pop[i] : 0;
+  return d.min[i];
+}
+function colorOf(v, m) {
+  if (v == null) return NA;
+  if (m === "hab60") return v === 0 ? "#F1F3EF" : COST[1 + cls(v, [5000, 20000])];
+  return COST[cls(v, m === "cout" ? K.cost_bins : K.time_bins)];
+}
+function legendHtml(m, idx, d) {
+  const t = {temps: ["Trajet aller jusqu'au guichet", ["moins de 30 min", "30 min à 1 h", "1 h à 2 h", "plus de 2 h"], COST],
+    cout: ["Coût d'accès par dossier", ["moins de 100 DH", "100 à 200 DH", "200 à 400 DH", "plus de 400 DH"], COST],
+    hab60: ["Habitants à plus de 1 h (aller)", ["aucun", "moins de 5 000", "5 000 à 20 000", "plus de 20 000"], ["#F1F3EF", COST[1], COST[2], COST[3]]]}[m];
+  let h = `<h4>${t[0]}${dot("hyp")}</h4>` + t[1].map((l, j) => `<div class="r"><i style="background:${t[2][j]};${j === 0 && m === "hab60" ? "border:1px solid #DCE1DA" : ""}"></i>${l}</div>`).join("");
+  if (idx.some(i => d.min[i] == null)) h += `<div class="r"><i style="background:${NA}"></i>trajet indisponible</div>`;
+  const extra = [];
+  if (S.L.prio) extra.push(`<div class="r"><i class="hatch"></i>commune prioritaire</div>`);
+  if (idx.some(i => C.valider[i])) extra.push(`<div class="r"><i class="dash"></i>appariement à valider</div>`);
+  if (S.L.gui) extra.push(`<div class="r"><i class="dotg"></i>${esc(d.type)} (Géoportail 2022)</div>`);
+  if (S.L.pop) extra.push(`<div class="r"><i style="border:1.5px solid var(--main);border-radius:50%;width:16px;height:16px;background:rgba(15,92,77,.12)"></i>population (cercle)</div>`);
+  if (S.L.pv) extra.push(`<div class="r" style="gap:4px">pauvreté 2024 : ${PVC.map((c, j) => `<i style="background:${c};width:12px;height:12px;border-radius:50%"></i>`).join("")}</div><div style="font-size:12px;color:var(--soft)">moins de 5 % · 5 à 10 · 10 à 20 · plus de 20 %</div>`);
+  if (S.r || S.p) extra.push(`<div class="r"><i style="background:${OUT}"></i>hors du filtre</div>`);
+  return h + (extra.length ? `<div class="sep"></div>` + extra.join("") : "");
+}
+function deltaHtml(a, b, kind) {
+  if (!(S.r || S.p) || a == null || b == null) return "";
+  const diff = a - b, txt = kind === "pct" ? fmt(Math.abs(diff), 0) + " pt" : kind === "min" ? dur(diff) : kind === "dh" ? dh(Math.abs(diff)) : "";
+  if (Math.abs(diff) < (kind === "pct" ? 0.5 : 1)) return `<span class="delta eq">comme le Maroc</span>`;
+  return `<span class="delta ${diff > 0 ? "up" : "down"}">${diff > 0 ? "+" : "−"} ${txt} vs Maroc</span>`;
+}
+function renderCarte(idx) {
+  const d = DEM[S.d], k = kpis(idx, d), kn = kpis(ALL, d);
+  document.getElementById("carte-q").innerHTML = `Où l'éloignement des guichets pèse-t-il le plus ?<small>${esc(d.nom)} · guichet : ${esc(d.type)} · ${scopeName()}</small>`;
+  document.getElementById("kpis").innerHTML = `
+    <div class="card kpi"><div class="lab">Habitants à plus de 1 h du guichet${dot("hyp")}</div><div class="val">${pct(k.share)}</div>
+      <div class="sub">${big(k.hab)} habitants · trajet aller simple</div>${deltaHtml(k.share, kn.share, "pct")}</div>
+    <div class="card kpi"><div class="lab">Temps médian jusqu'au guichet${dot("hyp")}</div><div class="val">${dur(k.med)}</div>
+      <div class="sub">aller simple, pondéré par la population</div>${deltaHtml(k.med, kn.med, "min")}</div>
+    <div class="card kpi"><div class="lab">Coût d'accès par dossier${dot("hyp")}</div><div class="val">${dh(k.cost)}</div>
+      <div class="sub">dont ${dh(d.frais)} de frais officiels${dot("off")}</div>${deltaHtml(k.cost, kn.cost, "dh")}</div>
+    <div class="card kpi accent"><div class="lab">Communes prioritaires${dot("hyp", "Hypothèse : le trajet est une valeur d'exemple ; le taux de pauvreté est officiel")}</div><div class="val">${fmt(k.prio)}</div>
+      <div class="sub">à plus de 1 h et pauvreté ≥ ${fmt(D.pv_q3, 1)} %</div>${(S.r || S.p) ? `<span class="delta eq">${fmt(kn.prio)} au Maroc</span>` : ""}</div>`;
+  const cov = k.popAll ? 100 * k.popOk / k.popAll : 0;
+  document.getElementById("coverage").innerHTML = `Couverture du calcul : <b>${fmt(k.nOk)} communes sur ${fmt(k.n)}</b> (${fmt(cov, cov < 100 && cov > 99 ? 1 : 0)} % de la population) · trajet jusqu'au guichet « ${esc(d.type)} » le plus proche recensé dans le Géoportail 2022${d.types.includes("tribunal") ? " et la liste du ministère de la Justice 2025" : ""} · seuil de 1 h sur l'aller simple${k.n - k.nOk ? ` · <span style="color:#6B7570">${fmt(k.n - k.nOk)} trajets indisponibles, exclus des chiffres et des classements</span>` : ""}`;
+  document.querySelectorAll("#metric button").forEach(b => b.classList.toggle("on", b.dataset.m === S.m));
+  document.querySelectorAll("[data-l]").forEach(c => c.checked = !!S.L[c.dataset.l]);
+  if (!mapCarte) mapCarte = makeMap(document.getElementById("map-carte"), i => { S.c = C.code[i] === S.c ? "" : C.code[i]; commit(); });
+  const vals = new Array(N);
+  for (const i of idx) vals[i] = metricOf(d, i, S.m);
+  const sel = S.c ? IDX[S.c] : null;
+  const circles = [];
+  if (S.L.pop) { const mx = Math.sqrt(Math.max(...idx.map(i => C.pop[i]))); for (const i of idx) if (CEN[i]) circles.push({cls: "popc", x: CEN[i][0], y: CEN[i][1], r: 0.035 * Math.sqrt(C.pop[i]) / mx}); }
+  if (S.L.pv) for (const i of idx) if (CEN[i] && C.pv24[i] != null) circles.push({cls: "pvd", x: CEN[i][0], y: CEN[i][1], r: 0.0042, fill: PVC[cls(C.pv24[i], [5, 10, 20])]});
+  const pts = [];
+  if (S.L.gui) { const b = [1e12, 1e12, -1e12, -1e12]; for (const i of idx) { const x = BOX[i]; if (x) { b[0] = Math.min(b[0], x[0]); b[1] = Math.min(b[1], x[1]); b[2] = Math.max(b[2], x[2]); b[3] = Math.max(b[3], x[3]); } }
+    for (const t of d.types) for (const [lo, la] of D.guichets[t] || []) { const x = PX(lo), y = PY(la); if (x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3]) pts.push([x, y]); } }
+  mapCarte.draw({scope: idx, fill: i => colorOf(vals[i], S.m), selected: sel, hatch: S.L.prio ? idx.filter(i => isPrio(d, i)) : [],
+    valider: idx.filter(i => C.valider[i]), circles, points: pts,
+    tip: i => `<b>${esc(C.nom[i])}</b> <small>${esc(PROV[C.prov[i]].nom)}</small><br>Trajet aller : ${dur(d.min[i])} · ${dh(cost(d, i))} par dossier<br>${fmt(C.pop[i])} hab. · pauvreté ${pct(C.pv24[i], 1)}${isPrio(d, i) ? "<br><b>Commune prioritaire</b>" : ""}${C.valider[i] ? "<br>Appariement à valider" : ""}`});
+  document.getElementById("legend").innerHTML = legendHtml(S.m, idx, d);
+  const noGeo = idx.filter(i => !CEN[i]).length;
+  document.getElementById("mnote").innerHTML = (noGeo ? `${noGeo} commune(s) sans coordonnées : absentes de la carte, présentes dans les listes et les fiches. ` : "") + (S.r || S.p ? "Zoom sur le filtre" : "Cliquez sur une commune");
+  // side panel: selected commune, then the farthest communes
+  const far = idx.filter(i => d.min[i] != null).sort((a, b) => d.min[b] - d.min[a]).slice(0, 10);
+  const row = (i, r) => `<button class="li${i === sel ? " on" : ""}" data-pick="${i}"><span class="rk">${r}</span><span class="nm"><b>${esc(C.nom[i])}</b><small>${esc(PROV[C.prov[i]].nom)}${isPrio(d, i) ? " · prioritaire" : ""}</small></span><span class="tm" style="background:${COST[cls(d.min[i], K.time_bins)]};${cls(d.min[i], K.time_bins) === 0 ? "color:#14201C" : ""}">${dur(d.min[i])}</span><span class="pv">${pct(C.pv24[i], 1)}</span></button>`;
+  let h = "";
+  if (sel != null && idx.includes(sel)) {
+    const i = sel, o = d.office[i] != null ? D.offices[d.office[i]] : null, none = nbType(d, i) === 0;
+    h += `<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div><h2>${esc(C.nom[i])}</h2><div class="meta">${esc(PROV[C.prov[i]].nom)} · ${esc(REG[C.reg[i]])} · code HCP ${C.code[i]}</div></div><button class="btn ghost" data-unsel aria-label="Désélectionner">✕</button></div>
+      <dl class="facts">
+        <dt>Guichet le plus proche</dt><dd style="max-width:210px;text-align:right">${o ? esc(o[0]) : d.ind[i] ? "non déterminé" : "—"}${dot(o ? "hyp" : "ind")}</dd>
+        <dt>Trajet aller</dt><dd>${dur(d.min[i])}${d.min[i] != null ? " · " + fmt(d.km[i]) + " km" : ""}${dot("hyp")}</dd>
+        <dt>Coût d'accès par dossier</dt><dd>${dh(cost(d, i))}${dot("hyp")}</dd>
+        <dt>Population 2024</dt><dd>${fmt(C.pop[i])}${dot("off")}</dd>
+        <dt>Pauvreté 2024</dt><dd>${pct(C.pv24[i], 1)}${dot(labKind(C.pvlab[i]))}</dd>
+      </dl>
+      ${d.ind[i] ? IND(d) : none ? `<div class="none">Aucun guichet « ${esc(d.type)} » recensé dans la commune dans la source 2022.</div>` : ""}${o && o[2] ? APPROX : ""}
+      <button class="btn primary wide" data-fiche>Ouvrir la fiche de la commune</button><div class="rule"></div>`;
+  }
+  h += `<h2 style="font-size:16px">Les ${far.length} communes les plus éloignées</h2><div class="meta">${esc(scopeName())} · cliquez pour voir le résumé</div>
+    <div class="lihead"><span>#</span><span>Commune</span><span>Trajet${dot("hyp")}</span><span style="justify-content:flex-end">Pauvreté${dot("off")}</span></div>` +
+    (far.length ? far.map((i, j) => row(i, j + 1)).join("") : `<div class="empty">Aucun trajet disponible dans ce périmètre.</div>`);
+  const side = document.getElementById("side"); side.innerHTML = h;
+  side.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => { S.c = C.code[+b.dataset.pick]; commit(); });
+  side.querySelector("[data-unsel]")?.addEventListener("click", () => { S.c = ""; commit(); });
+  side.querySelector("[data-fiche]")?.addEventListener("click", () => go("fiche"));
+}
+
+/* ---------- 2. Classement ---------- */
+function ranking(idx) {
+  const rows = D.demarches.map(d => {
+    const ok = idx.filter(i => d.min[i] != null), w = ok.map(i => C.pop[i]);
+    const c = wmean(ok.map(i => cost(d, i)), w), m = wmean(ok.map(i => d.min[i]), w);
+    const hab = ok.reduce((s, i) => s + (d.min[i] > 60 ? C.pop[i] : 0), 0);
+    const raw = (c || 0) * Math.max(hab, 1) * (d.en_ligne === "non" ? 1 : d.en_ligne === "partiel" ? 0.6 : 0.2);
+    return {id: d.id, nom: d.nom, type: d.type, en_ligne: d.en_ligne, frais: d.frais, cout: c, min: m, hab, raw};
+  });
+  const top = Math.max(...rows.map(r => r.raw)) || 1;
+  rows.sort((a, b) => b.raw - a.raw).forEach((r, j) => { r.rang = j + 1; r.score = Math.round(100 * r.raw / top); r.alert = r.en_ligne === "non" && r.score >= 50; });
+  return rows;
+}
+document.querySelectorAll("#s-classement th[data-k]").forEach(th => th.onclick = () => { const k = th.dataset.k; S.dir = S.sort === k ? -S.dir : (["nom", "type", "rang", "en_ligne"].includes(k) ? 1 : -1); S.sort = k; render(); });
+document.getElementById("cl-search").oninput = e => { S.q = e.target.value; render(); };
+document.getElementById("cl-csv").onclick = () => {
+  const rows = ranking(scope());
+  const lines = [["rang", "demarche", "guichet", "cout_acces_dh", "frais_officiels_dh", "trajet_moyen_aller_min", "en_ligne", "habitants_plus_1h", "priorite"].join(";")]
+    .concat(rows.map(r => [r.rang, r.nom, r.type, Math.round(r.cout), r.frais, Math.round(r.min), r.en_ligne, r.hab, r.score].join(";")));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\ufeff" + lines.join("\n")], {type: "text/csv;charset=utf-8"}));
+  a.download = "classement_demarches.csv"; a.click();
+};
+function renderClassement(idx) {
+  document.getElementById("cl-q").innerHTML = `Quelles démarches mettre en ligne en premier ?<small>${scopeName()} · moyennes pondérées par la population · ${D.demarches.length} démarches évaluées</small>`;
+  document.getElementById("cl-leg").innerHTML = `<span><i style="background:var(--main)"></i>frais officiels${dot("off")}</span><span><i style="background:var(--c2)"></i>coût caché : transport et temps perdu${dot("hyp")}</span>`;
+  const all = ranking(idx), q = S.q.trim().toLowerCase();
+  const maxC = Math.max(...all.map(r => r.cout || 0)) || 1;
+  const rows = all.filter(r => !q || (r.nom + " " + r.type).toLowerCase().includes(q));
+  const key = S.sort, dir = S.dir;
+  rows.sort((a, b) => { const x = a[key], y = b[key]; return (typeof x === "string" ? x.localeCompare(y, "fr") : (x ?? -1) - (y ?? -1)) * dir; });
+  document.querySelectorAll("#s-classement th[data-k]").forEach(th => { th.classList.toggle("asc", th.dataset.k === key && dir > 0); th.classList.toggle("desc", th.dataset.k === key && dir < 0); });
+  const lab = {non: "Non", partiel: "Partiel", oui: "Oui"};
+  document.getElementById("cl-body").innerHTML = rows.length ? rows.map(r => `<tr class="${r.alert ? "alert" : ""}${r.id === S.d ? " cur" : ""}">
+      <td class="rk num">${r.rang}</td>
+      <td><b>${esc(r.nom)}</b>${r.alert ? `<div class="al">Coûteuse et pas en ligne</div>` : ""}</td>
+      <td>${esc(r.type)}</td>
+      <td><div class="stack" title="Frais officiels ${dh(r.frais)} · coût caché ${dh(r.cout - r.frais)}" style="width:${Math.max(40, 220 * (r.cout || 0) / maxC)}px"><span class="f" style="width:${100 * r.frais / (r.cout || 1)}%"></span><span class="h" style="flex:1"></span></div>
+        <div class="stk"><b>${dh(r.cout)}</b><span>dont ${dh(r.frais)} de frais</span></div></td>
+      <td class="num"><b>${dur(r.min)}</b></td>
+      <td><span class="pill ${r.en_ligne}">${lab[r.en_ligne]}</span></td>
+      <td class="num"><b>${big(r.hab)}</b></td>
+      <td class="num"><span class="score"><i style="width:${r.score}%"></i></span><b>${r.score}</b></td>
+      <td><button class="btn${r.id === S.d ? " primary" : ""}" data-sim="${r.id}">Simuler</button></td></tr>`).join("")
+    : `<tr><td colspan="9" class="empty">Aucune démarche ne correspond à « ${esc(S.q)} ».</td></tr>`;
+  document.querySelectorAll("[data-sim]").forEach(b => b.onclick = () => go("simulateur", {d: b.dataset.sim}));
+  const s = document.getElementById("cl-search"); if (s.value !== S.q) s.value = S.q;
+  document.getElementById("cl-note").innerHTML = `Priorité = coût d'accès × habitants à plus de 1 h, réduite de 40 % si la démarche est en partie en ligne. Ligne surlignée : priorité d'au moins 50 et aucune option en ligne. Statut en ligne, coûts et temps${dot("hyp")} : exemples. Frais${dot("off")} : liste officielle 2016, à vérifier sur Idarati 2025. Le bouton « Simuler » garde la région et la province choisies.`;
+}
+
+/* ---------- 3. Simulateur ---------- */
+function simulate(idx, d, sc, P) {
+  const t = idx.filter(i => d.min[i] != null);
+  const before = new Map(), after = new Map(), dhB = new Map(), dhA = new Map();
+  for (const i of t) { before.set(i, ftime(d.min[i], P)); dhB.set(i, cost(d, i, P)); }
+  let served = t, delay = 0;
+  if (sc === "en_ligne") {
+    const u = P.taux_usage;
+    for (const i of t) { after.set(i, (1 - u) * before.get(i) + u * K.online); dhA.set(i, (1 - u) * dhB.get(i) + u * d.frais); }
+  } else {
+    const mob = sc === "guichet_mobile", n = Math.round(mob ? P.nb_guichets : P.nb_relais), ow = mob ? K.mobile : K.relay;
+    const cand = mob ? t.filter(i => isPrio(d, i)) : t;
+    served = cand.slice().sort((a, b) => mob ? d.min[b] - d.min[a] : d.min[b] * C.pop[b] - d.min[a] * C.pop[a]).slice(0, n);
+    const set = new Set(served);
+    for (const i of t) {
+      const m = set.has(i) ? Math.min(d.min[i], ow) : d.min[i], km = set.has(i) ? Math.min(d.km[i], ow / 60 * K.speed / K.detour) : d.km[i];
+      after.set(i, ftime(m, P)); dhA.set(i, d.frais + P.nb_deplacements * (2 * km * P.tarif_km + (2 * m + P.attente_min) / 60 * P.valeur_heure));
+    }
+    if (mob) delay = P.frequence_jours / 2;
+  }
+  const wT = t.reduce((s, i) => s + C.pop[i], 0) || 1;
+  let gh = 0, gd = 0;
+  for (const i of t) { const doss = P.dossiers_an * C.pop[i] / wT; gh += (before.get(i) - after.get(i)) / 60 * doss; gd += (dhB.get(i) - dhA.get(i)) * doss; }
+  const ws = served.map(i => C.pop[i]);
+  return {t, served, delay, before, after, gh, gd,
+    bMin: wmean(served.map(i => before.get(i)), ws), aMin: wmean(served.map(i => after.get(i)), ws),
+    bDh: wmean(served.map(i => dhB.get(i)), ws), aDh: wmean(served.map(i => dhA.get(i)), ws), pop: ws.reduce((a, b) => a + b, 0)};
+}
+let mapSim = null;
+const SL = {
+  taux_usage: ["Usagers qui passent en ligne", 0, 1, 0.05, v => fmt(100 * v) + " %"],
+  nb_guichets: ["Communes desservies par un guichet mobile", 1, 100, 1, v => fmt(v)],
+  frequence_jours: ["Un passage tous les …", 7, 90, 1, v => fmt(v) + " jours"],
+  nb_relais: ["Nombre de relais de proximité", 1, 200, 1, v => fmt(v)],
+  dossiers_an: ["Dossiers par an", 5000, 500000, 5000, v => fmt(v)],
+  nb_deplacements: ["Déplacements par dossier", 1, 4, 1, v => fmt(v)],
+  tarif_km: ["Coût du transport", 0.2, 2, 0.1, v => fmt(v, 1) + " DH/km"],
+  valeur_heure: ["Valeur d'une heure perdue", 0, 50, 1, v => fmt(v) + " DH"],
+  attente_min: ["Attente au guichet", 0, 180, 5, v => dur(v)]};
+const slider = (k, extra = "", cls = "") => { const [l, a, b, s, f] = SL[k]; return `<div class="slider ${cls}"><div class="lab"><span>${l}${dot("hyp", "Hypothèse modifiable")}</span><b id="v-${k}">${f(S.P[k])}</b></div><input type="range" min="${a}" max="${b}" step="${s}" value="${S.P[k]}" data-p="${k}" aria-label="${esc(l)}">${extra}</div>`; };
+let advOpen = false;
+function renderSimCtl() {
+  const sc = S.sc, el = document.getElementById("sim-ctl");
+  const main = sc === "en_ligne" ? slider("taux_usage") : sc === "guichet_mobile" ? slider("nb_guichets") + slider("frequence_jours", `<div class="hint">Moins de passages = plus d'attente avant de pouvoir déposer.</div>`) : slider("nb_relais");
+  el.innerHTML = `<h3 style="margin-top:0">Scénario</h3>
+    <div class="seg" id="sim-sc"><button data-sc="en_ligne">En ligne</button><button data-sc="guichet_mobile">Guichet mobile</button><button data-sc="relais">Relais*</button></div>
+    <div class="hint">${sc === "relais" ? "* Relais de proximité : simulation d'un service qui n'existe pas aujourd'hui." : sc === "guichet_mobile" ? "Le guichet mobile passe dans les communes prioritaires les plus éloignées." : "Une partie des usagers fait la démarche en ligne et ne se déplace plus."}</div>
+    ${main}
+    ${slider("dossiers_an", `<div class="note">Chiffre non publié : c'est lui qui fixe les gains annuels. À demander à l'ADD.</div>`, "key")}
+    <details class="adv" ${advOpen ? "open" : ""}><summary>Hypothèses avancées ▸<small>${fmt(S.P.nb_deplacements)} trajets · ${fmt(S.P.tarif_km, 1)} DH/km · ${fmt(S.P.valeur_heure)} DH/h · attente ${dur(S.P.attente_min)}</small></summary>
+      ${slider("nb_deplacements")}${slider("tarif_km")}${slider("valeur_heure")}${slider("attente_min")}</details>
+    <button class="btn wide" style="margin-top:12px" id="sim-reset">Réinitialiser les hypothèses</button>`;
+  el.querySelectorAll("#sim-sc button").forEach(b => { b.classList.toggle("on", b.dataset.sc === sc); b.onclick = () => { S.sc = b.dataset.sc; commit(); }; });
+  el.querySelector("details").ontoggle = e => advOpen = e.target.open;
+  el.querySelectorAll("input[type=range]").forEach(r => r.oninput = () => {
+    const k = r.dataset.p; S.P[k] = +r.value; document.getElementById("v-" + k).textContent = SL[k][4](S.P[k]);
+    const sum = el.querySelector("summary small"); sum.textContent = `${fmt(S.P.nb_deplacements)} trajets · ${fmt(S.P.tarif_km, 1)} DH/km · ${fmt(S.P.valeur_heure)} DH/h · attente ${dur(S.P.attente_min)}`;
+    history.replaceState(null, "", toHash()); renderSimOut(scope()); renderFilters(scope());
+  });
+  el.querySelector("#sim-reset").onclick = () => { S.P = Object.assign({}, P0); commit(); };
+}
+function renderSimOut(idx) {
+  const d = DEM[S.d], sc = S.sc, r = simulate(idx, d, sc, S.P);
+  const title = {en_ligne: "si cette démarche passe en ligne", guichet_mobile: "avec un guichet mobile", relais: "avec des relais de proximité"}[sc];
+  document.getElementById("sim-q").innerHTML = `Que gagne-t-on ${title} ?<small>${esc(d.nom)} · ${scopeName()}${sc !== "en_ligne" ? ` · ${fmt(r.served.length)} communes desservies` : ""}</small>`;
+  const gMin = r.bMin - r.aMin, gDh = r.bDh - r.aDh;
+  const scopeTxt = sc === "en_ligne" ? "en moyenne, tous usagers confondus" : "dans les communes desservies";
+  const wait = sc === "guichet_mobile" ? `<div class="card wait"><div class="ab" style="color:#7A4A06">Délai avant de pouvoir déposer${dot("hyp")}</div><div class="abv"><span class="n">jusqu'à ${fmt(S.P.frequence_jours)} j</span></div><div class="ab" style="font-weight:500">${fmt(r.delay)} jours en moyenne : le gain de trajet se paie en délai</div></div>` : "";
+  const out = document.getElementById("sim-out");
+  if (!r.served.length) {
+    out.innerHTML = `<div class="card empty">Aucune commune à desservir dans ce périmètre : ${sc === "guichet_mobile" ? "aucune commune prioritaire (plus de 1 h et parmi les plus pauvres)." : "aucun trajet disponible."}</div>`;
+    return;
+  }
+  out.innerHTML = `<div class="hero ${wait ? "four" : ""}">
+      <div class="card main"><div class="sub">Gain par dossier, ${scopeTxt}${dot("hyp")}</div><div class="big">− ${dur(gMin)}</div><div class="big2">− ${dh(gDh)}</div><div class="sub">soit − ${fmt(100 * gMin / (r.bMin || 1))} % du temps</div></div>
+      <div class="card"><div class="ab">Temps par dossier${dot("hyp")}</div><div class="abv"><span class="o">${dur(r.bMin)}</span><span class="n">${dur(r.aMin)}</span></div><div class="ab" style="font-weight:500">trajets aller-retour et attente</div></div>
+      <div class="card"><div class="ab">Coût par dossier${dot("hyp")}</div><div class="abv"><span class="o">${dh(r.bDh)}</span><span class="n">${dh(r.aDh)}</span></div><div class="ab" style="font-weight:500">frais, transport et temps perdu</div></div>
+      ${wait}</div>
+    <div class="year">
+      <div class="card"><div class="val">${big(r.gh)} h</div><div class="lab">gagnées par an${dot("hyp")}</div></div>
+      <div class="card"><div class="val">${big(r.gd)} DH</div><div class="lab">économisés par an${dot("hyp")}</div></div>
+      <div class="card"><div class="val">${big(r.pop)}</div><div class="lab">habitants concernés${dot("off", "Population officielle des communes concernées")}</div></div>
+    </div>
+    <div style="font-size:13px;color:var(--muted);margin-top:8px">Gains annuels calculés pour <b>${fmt(S.P.dossiers_an)} dossiers par an</b> (hypothèse), répartis selon la population.</div>
+    <div class="simmap">
+      <div class="card"><h3>Gain de temps par dossier, par commune${dot("hyp")}</h3><div class="mapbox" id="map-sim"></div>
+        <div class="glegend"><span><i style="background:#F1F3EF;border:1px solid #DCE1DA"></i>aucun gain</span><span><i style="background:${GAIN[0]}"></i>moins de 30 min</span><span><i style="background:${GAIN[1]}"></i>30 min à 1 h</span><span><i style="background:${GAIN[2]}"></i>1 h à 2 h</span><span><i style="background:${GAIN[3]}"></i>plus de 2 h</span>${sc !== "en_ligne" ? `<span><i style="border:2px solid var(--main);background:#fff"></i>commune desservie</span>` : ""}</div></div>
+      <div class="card"><h3>Les communes qui gagnent le plus</h3><ul class="toplist" id="sim-top"></ul></div>
+    </div>`;
+  const gain = new Map(r.t.map(i => [i, r.before.get(i) - r.after.get(i)]));
+  const host = document.getElementById("map-sim");
+  mapSim = makeMap(host, i => { S.c = C.code[i]; go("fiche"); });
+  mapSim.draw({scope: idx, fill: i => { const g = gain.get(i); return g == null ? NA : g < 0.5 ? "#F1F3EF" : GAIN[cls(g, [30, 60, 120])]; },
+    rings: sc === "en_ligne" ? [] : r.served, tip: i => `<b>${esc(C.nom[i])}</b> <small>${esc(PROV[C.prov[i]].nom)}</small><br>Gain par dossier : ${gain.has(i) ? "− " + dur(gain.get(i)) : "—"}<br>Cliquez pour ouvrir la fiche`});
+  const top = r.t.filter(i => gain.get(i) > 0.5).sort((a, b) => gain.get(b) - gain.get(a)).slice(0, 10);
+  document.getElementById("sim-top").innerHTML = top.length ? top.map(i => `<li><span>${esc(C.nom[i])} <small>${esc(PROV[C.prov[i]].nom)}</small></span><b>− ${dur(gain.get(i))}</b></li>`).join("") : `<li>Aucun gain dans ce périmètre.</li>`;
+}
+
+/* ---------- 4. Fiche commune ---------- */
+let mapFiche = null;
+const pick = document.getElementById("fi-pick");
+document.getElementById("fi-list").innerHTML = ALL.slice().sort((a, b) => C.nom[a].localeCompare(C.nom[b], "fr")).map(i => `<option value="${esc(C.nom[i])} — ${esc(PROV[C.prov[i]].nom)} (${C.code[i]})"></option>`).join("");
+pick.onchange = () => { const m = pick.value.match(/\((\d+)\)\s*$/); if (m && m[1] in IDX) { S.c = m[1]; commit(); } };
+pick.onfocus = () => pick.select();
+document.getElementById("fi-print").onclick = () => print();
+document.getElementById("fi-map").onclick = () => { const i = IDX[S.c]; go("carte", {r: C.reg[i], p: ""}); };
+document.getElementById("fi-sim").onclick = () => { const i = IDX[S.c]; go("simulateur", {sc: "guichet_mobile", r: C.reg[i], p: ""}); };
+function defaultCommune(idx, d) {
+  const far = idx.filter(i => isPrio(d, i)).sort((a, b) => d.min[b] - d.min[a]);
+  return far[0] ?? idx.filter(i => d.min[i] != null).sort((a, b) => d.min[b] - d.min[a])[0] ?? idx[0];
+}
+function renderFiche(idx) {
+  const d = DEM[S.d];
+  if (!S.c) { S.c = C.code[defaultCommune(idx.length ? idx : ALL, d)]; history.replaceState(null, "", toHash()); }
+  const i = IDX[S.c], pv = C.pv24[i], pvP = D.pv_prov[C.prov[i]], pvN = D.pv_nat;
+  pick.value = `${C.nom[i]} — ${PROV[C.prov[i]].nom} (${C.code[i]})`;
+  const provIdx = ALL.filter(j => C.prov[j] === C.prov[i]);
+  const ranked = provIdx.filter(j => C.pv24[j] != null).sort((a, b) => C.pv24[b] - C.pv24[a]), rank = ranked.indexOf(i) + 1;
+  const regOk = ALL.filter(j => C.reg[j] === C.reg[i] && d.min[j] != null), med = wmedian(regOk.map(j => d.min[j]), regOk.map(j => C.pop[j]));
+  const o = d.office[i] != null ? D.offices[d.office[i]] : null, c0 = cost(d, i), ecart = d.min[i] != null && med != null ? d.min[i] - med : null;
+  const evals = D.demarches.map(x => ({x, c: cost(x, i), m: x.min[i]})).filter(e => e.c != null).sort((a, b) => b.c - a.c);
+  const maxPv = Math.max(pv || 0, C.pv14[i] || 0, pvP || 0, pvN || 0, 1);
+  const bar = (lab, v, col) => `<div class="pb"><span>${lab}</span><span class="bar"><i style="width:${v == null ? 0 : 100 * v / maxPv}%;background:${col}"></i></span><b>${pct(v, 1)}</b></div>`;
+  const ratio = pv != null && pvN ? pv / pvN : null;
+  const noneType = nbType(d, i) === 0, noneAll = C.nb_public[i] === 0;
+  const pistes = [];
+  if (d.min[i] != null && d.min[i] > 60) pistes.push(`Inscrire la commune dans la tournée d'un <b>guichet mobile</b> (scénario à simuler).`);
+  if (evals.some(e => e.x.en_ligne !== "non")) pistes.push(`Orienter les habitants vers <b>Watiqa</b> pour les extraits d'état civil.`);
+  pistes.push(noneAll ? `Vérifier sur place les guichets : <b>aucun guichet recensé dans la source 2022</b> pour cette commune.` : `Vérifier sur place les guichets absents du fichier de 2022.`);
+  document.getElementById("a4").innerHTML = `
+    <div class="head"><div>
+        <div class="kick">FICHE COMMUNE · IDARA QRIBA</div>
+        <h1>${esc(C.nom[i])}</h1><div class="ar" dir="rtl" style="text-align:left">${esc(C.ar[i])}</div>
+        <div class="loc">${esc(PROV[C.prov[i]].nom)} · Région ${esc(REG[C.reg[i]])} · code HCP ${C.code[i]}</div>
+        ${C.valider[i] ? `<div class="none" style="margin-top:8px">Appariement du contour à valider${dot("hyp")}</div>` : ""}
+      </div>
+      <div class="minimap"><div class="mapbox" id="map-fiche"></div><small>${CEN[i] ? `${esc(C.nom[i])} dans sa province` : "Commune sans coordonnées : pas de carte"}</small></div></div>
+    <div class="facts3">
+      <div class="fact"><div class="lab">Population 2024${dot("off")}</div><div class="val">${fmt(C.pop[i])}</div><div class="lab">${C.men[i] != null ? fmt(C.men[i]) + " ménages" : "ménages : —"}</div></div>
+      <div class="fact"><div class="lab">Pauvreté 2024${dot(labKind(C.pvlab[i]))}</div><div class="val">${pct(pv, 1)}</div><div class="lab">${rank ? (rank === 1 ? `la plus pauvre des ${ranked.length} communes de la province` : `${rank}e sur ${ranked.length} communes de la province`) : "rang indisponible"}</div></div>
+      <div class="fact"><div class="lab">Douars${dot("off")}</div><div class="val">${C.dou[i] != null ? fmt(C.dou[i]) : "—"}</div><div class="lab">${C.disp[i] != null ? `dont ${fmt(100 * C.disp[i])} % dispersés${dot("calc")}` : "commune urbaine ou sans douar recensé"}</div></div>
+    </div>
+    <h2>Pauvreté : la commune comparée${dot("off")}</h2>
+    ${bar(esc(C.nom[i]) + " 2014", C.pv14[i], COST[2])}${bar(esc(C.nom[i]) + " 2024", pv, COST[1])}${bar("Province " + esc(PROV[C.prov[i]].nom), pvP, "#7E8B85")}${bar("Maroc", pvN, "#B9C2BC")}
+    ${ratio != null && ratio >= 1.5 ? `<div class="callout2">La pauvreté y est <b>${fmt(ratio, ratio < 10 ? 1 : 0)} fois</b> plus élevée que la moyenne nationale (${pct(pvN, 1)})${C.pv14[i] != null && C.pv14[i] > pv ? ", malgré une baisse depuis 2014" : ""}.</div>` : ""}
+    <h2>Accès au guichet : ${esc(d.nom)}${dot("hyp")}</h2>
+    ${d.ind[i] ? IND(d) : ""}${o && o[2] ? APPROX : ""}${noneType && !d.ind[i] ? `<div class="none">${noneAll ? "Aucun guichet recensé dans la source 2022 pour cette commune." : `Aucun guichet « ${esc(d.type)} » recensé dans la commune dans la source 2022.`} Le guichet indiqué est le plus proche hors de la commune.</div>` : ""}
+    <div class="facts3">
+      <div class="fact"><div class="lab">Guichet compétent le plus proche</div><div class="val s">${o ? esc(o[0]) : "Non déterminé"}</div><div class="lab">${esc(d.type)}${o && o[1] ? " · " + esc(o[1]) : ""}${d.km[i] != null ? " · " + fmt(d.km[i]) + " km" : ""}</div></div>
+      <div class="fact"><div class="lab">Trajet aller</div><div class="val">${dur(d.min[i])}</div><div class="lab">${ecart == null ? "médiane régionale indisponible" : `${ecart >= 0 ? "+ " : "− "}${dur(ecart)} par rapport à la médiane régionale (${dur(med)})`}</div></div>
+      <div class="fact"><div class="lab">Coût d'accès par dossier</div><div class="val">${dh(c0)}</div><div class="lab">dont ${dh(d.frais)} de frais${dot("off")} · ${fmt(S.P.nb_deplacements)} déplacements</div></div>
+    </div>
+    <h2>Les 3 démarches qui coûtent le plus aux habitants${dot("hyp")}</h2>
+    <table><thead><tr><th>Démarche</th><th>Guichet</th><th class="num">Trajet</th><th class="num">Coût d'accès</th><th class="num">Frais</th><th>En ligne</th></tr></thead>
+      <tbody>${evals.slice(0, 3).map(e => `<tr><td><b>${esc(e.x.nom)}</b></td><td>${esc(e.x.type)}</td><td class="num">${dur(e.m)}</td><td class="num"><b>${dh(e.c)}</b></td><td class="num">${dh(e.x.frais)}</td><td>${({non: "Non", partiel: "Partiel", oui: "Oui"})[e.x.en_ligne]}</td></tr>`).join("") || `<tr><td colspan="6" class="empty">Trajets indisponibles pour cette commune.</td></tr>`}</tbody></table>
+    <div style="font-size:12.5px;color:var(--muted);margin-top:4px">Parmi les ${D.demarches.length} démarches évaluées.</div>
+    <h2>Pistes</h2><ol>${pistes.map(p => `<li>${p}</li>`).join("")}</ol>
+    <div class="src">Sources : HCP, RGPH 2024 (population légale) ; HCP, cartographie de la pauvreté multidimensionnelle, mai 2025 ; HCP, population et ménages par douars, oct. 2025 ; data.gov.ma, démarches administratives 2016 et Géoportail des administrations 2022 ; contours © contributeurs OpenStreetMap (ODbL). Trajets et coûts : valeurs d'exemple, moteur de calcul non branché. Fiche générée le ${new Date().toLocaleDateString("fr-FR")}.</div>`;
+  if (CEN[i]) {
+    mapFiche = makeMap(document.getElementById("map-fiche"), null);
+    mapFiche.draw({scope: provIdx, view: provIdx, fill: j => j === i ? COST[2] : "#CDD5CF", selected: i, tip: j => `<b>${esc(C.nom[j])}</b>`});
+  }
+}
+
+/* ---------- Données et fiabilité ---------- */
+document.getElementById("open-src").onclick = () => { S.src = true; commit(); };
+document.getElementById("dim").onclick = () => { S.src = false; commit(); };
+addEventListener("keydown", e => { if (e.key === "Escape" && S.src) { S.src = false; commit(); } });
+function renderDrawer() {
+  const noGeo = ALL.filter(i => !CEN[i]).length, val = ALL.filter(i => C.valider[i]).length, noPub = ALL.filter(i => C.nb_public[i] === 0);
+  const limits = [];
+  if (noGeo) limits.push(`${noGeo} communes sans coordonnées`);
+  if (val) limits.push(`${val} appariements de noms à valider`);
+  limits.push(`types de guichets provisoires (mots-clés)`, `${fmt(noPub.length)} communes sans aucun guichet recensé dans la source 2022 (${big(noPub.reduce((s, i) => s + C.pop[i], 0))} habitants) : cela ne prouve pas qu'elles n'en ont pas`,
+    `tribunaux ajoutés depuis la liste du ministère de la Justice placés au centre de leur commune (position approchée) ; 6 juridictions non rattachées à une commune`, `trajets encore longs dans le grand Sud : distances réelles, mais modèle à vol d'oiseau`, `nombre de demandes par démarche non publié`);
+  const P = P0;
+  document.getElementById("drawer").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center"><h2>Données et fiabilité</h2><button class="btn" id="close-src" aria-label="Fermer">✕</button></div>
+    <p>Chaque chiffre porte une pastille. Survolez-la pour lire son statut.</p>
+    <div class="legendtags">
+      <span>${dot("off")} Officiel</span><span>Publié tel quel par une administration (HCP, data.gov.ma).</span>
+      <span>${dot("calc")} Calculé</span><span>Dérivé d'une source officielle (par exemple, la part de douars dispersés).</span>
+      <span>${dot("hyp")} Hypothèse</span><span>Valeur supposée ou d'exemple : trajets, coûts, gains, curseurs du simulateur.</span>
+      <span>${dot("ind")} Indisponible</span><span>Aucune donnée : la valeur est affichée en gris ou par un tiret.</span>
+    </div>
+    <div class="warn"><b>i</b><span>Le bandeau « Données d'exemple » rappelle que les temps, coûts et gains ne sont pas des résultats : ils viennent d'un modèle provisoire, en attendant le moteur de calcul.</span></div>
+    <h3>Méthodes et seuils</h3>
+    <ul>
+      <li><b>Trajet aller</b> : distance à vol d'oiseau jusqu'au guichet du bon type le plus proche (Géoportail 2022, complété pour les tribunaux par la liste du ministère de la Justice 2025), × ${fmt(K.detour, 2)} pour la route, à ${fmt(K.speed)} km/h, plus ${fmt(K.access)} min d'accès.</li>
+      <li><b>Trajet indisponible</b> (en gris) : aucun guichet du bon type dans la province et le plus proche à plus de ${K.unconfirmed_km} km à vol d'oiseau. Le rattachement n'étant pas confirmé, la commune est exclue des chiffres-clés et des classements.</li>
+      <li><b>Coût d'accès par dossier</b> = frais officiels + ${fmt(P.nb_deplacements)} déplacements × (transport aller-retour à ${fmt(P.tarif_km, 1)} DH/km + temps perdu à ${fmt(P.valeur_heure)} DH/h, attente de ${dur(P.attente_min)} comprise).</li>
+      <li><b>Seuils de la carte</b> : trajet de moins de 30 min, 30 min à 1 h, 1 h à 2 h, plus de 2 h ; coût de moins de 100, 100 à 200, 200 à 400, plus de 400 DH. Le seuil de 1 h porte sur l'aller simple.</li>
+      <li><b>Temps médian</b> : la moitié de la population est à moins de ce temps du guichet.</li>
+      <li><b>Commune prioritaire</b> : à plus de 1 h du guichet et parmi les 25 % de communes les plus pauvres (taux HCP 2024 d'au moins ${fmt(D.pv_q3, 1)} %).</li>
+      <li><b>Priorité d'une démarche</b> : coût d'accès × habitants à plus de 1 h, réduite si la démarche est déjà en partie en ligne.</li>
+      <li><b>Simulateur</b> : en ligne, ${fmt(K.online)} min par dossier pour les usagers qui basculent ; guichet mobile, ${fmt(K.mobile)} min d'aller le jour du passage ; relais, ${fmt(K.relay)} min.</li>
+    </ul>
+    <h3>Sources</h3>
+    <table><thead><tr><th>Source</th><th>Date</th><th>Niveau</th><th>Statut</th></tr></thead>
+      <tbody>${D.sources.map(s => `<tr><td>${esc(s.nom)}</td><td>${esc(s.date)}</td><td>${esc(s.niveau)}</td><td>${dot(labKind(s.etiquette))}${LBL[labKind(s.etiquette)]}</td></tr>`).join("")}</tbody></table>
+    <p style="font-size:13px">Pour les grandes villes découpées en arrondissements, le taux de pauvreté de la commune est une moyenne des arrondissements pondérée par la population (calculé).</p>
+    <h3>Limites connues</h3><ul>${limits.map(l => `<li>${l}</li>`).join("")}</ul>
+    <p style="font-size:12.5px">Maquette générée le ${esc(D.generated)} à partir des tables de <code>data/processed</code>.</p>`;
+  document.getElementById("close-src").onclick = () => { S.src = false; commit(); };
+}
+
+/* ---------- render ---------- */
+function render() {
+  const idx = scope();
+  document.querySelectorAll(".screen").forEach(e => e.classList.toggle("on", e.id === "s-" + S.v));
+  document.querySelectorAll("#nav a").forEach(a => { a.classList.toggle("on", a.dataset.v === S.v); a.href = "#" + a.dataset.v; });
+  document.body.classList.toggle("sources", S.src);
+  renderFilters(idx);
+  if (S.v === "carte") renderCarte(idx);
+  else if (S.v === "classement") renderClassement(idx);
+  else if (S.v === "simulateur") { renderSimCtl(); renderSimOut(idx); }
+  else renderFiche(idx);
+  if (S.src) renderDrawer();
+}
+S = fromHash();
+render();
+</script>
+</body>
+</html>
