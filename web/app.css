@@ -40,7 +40,8 @@ strong{font-weight:600}
 .accueil .marque{visibility:hidden}
 .barre-fin{display:flex;align-items:center;gap:1.25rem}
 .lien{min-height:2.75rem;padding:0 .25rem;font-weight:500;font-size:.9375rem;color:var(--vert);text-decoration:underline;text-decoration-color:var(--trait);text-underline-offset:.35em;text-decoration-thickness:1.5px}
-.vers-liste svg{display:none}
+:is(.vers-liste,.vers-tableau) svg{display:none}
+.vers-tableau{display:inline-flex;align-items:center}
 .lien:hover{text-decoration-color:currentColor}
 .bascule{display:flex;background:var(--brume);border-radius:99px;padding:.1875rem}
 .bascule button{min-height:2.375rem;padding:0 .9rem;border-radius:99px;font-size:.875rem;font-weight:450;color:var(--gris)}
@@ -196,10 +197,12 @@ dialog::backdrop{background:rgb(3 53 31/.5)}
   .porte-corps{margin:0;padding-inline:1rem;padding-bottom:9.5rem}
   h1{margin-top:-3.25rem}
   .barre{padding-inline:.875rem;gap:.5rem}
+  .accueil .marque,body:not(.accueil) .vers-tableau{display:none}
+  .barre-fin{margin-inline-start:auto}
   .barre-fin{gap:.75rem}
-  .vers-liste{display:grid;place-items:center;width:2.75rem;border-radius:50%;background:var(--brume);padding:0}
-  .vers-liste svg{display:block}
-  .vers-liste span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  :is(.vers-liste,.vers-tableau){display:grid;place-items:center;width:2.75rem;border-radius:50%;background:var(--brume);padding:0}
+  :is(.vers-liste,.vers-tableau) svg{display:block}
+  :is(.vers-liste,.vers-tableau) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .marque img{height:2rem}
   .bascule button{padding:0 .7rem;min-height:2.5rem}
   .composeur form{flex-wrap:wrap}

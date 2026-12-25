@@ -28,7 +28,7 @@ const UI = {
     hyp: (n, km, h) => `Estimation avec ${n} déplacement(s), ${km} DH/km et ${h} DH pour une heure. L'attente n'est pas comptée.`,
     poche: x => `Argent à sortir : ${x} DH. Le reste est la valeur de votre temps.`, autre: (nom, x) => `En ${nom} : ${x} DH.`,
     sansPieces: "Je ne sais pas : je n'ai pas trouvé de liste officielle.", enLigne: 'En ligne', ouvrir: 'Ouvrir le site',
-    source: (nom, d) => `Source : ${nom}, consultée le ${d}.`, voirSource: 'Voir la fiche officielle', voirListe: 'Voir les démarches',
+    source: (nom, d) => `Source : ${nom}, consultée le ${d}.`, voirSource: 'Voir la fiche officielle', voirListe: 'Voir les démarches', tableau: 'Tableau de bord', voirTableau: 'Voir cette commune sur le tableau de bord',
     exemples: ['Casier judiciaire à Imilchil', 'Acte de naissance à Tazarine', 'بغيت لاكارط فورزازات'],
   },
   ar: {
@@ -57,14 +57,14 @@ const UI = {
     hyp: (n, km, h) => `تقدير على حساب ${n} تنقل، ${iso(km + ' DH/km')} و ${iso(h + ' DH')} للساعة. الانتظار ما محسوبش.`,
     poche: x => `الفلوس اللي غادي تخرج: ${iso(x + ' DH')}. والباقي هو قيمة الوقت ديالك.`, autre: (nom, x) => `ب${nom}: ${iso(x + ' DH')}.`,
     sansPieces: 'ما عرفتش: ما لقيتش لائحة رسمية.', enLigne: 'فالأنترنت', ouvrir: 'حل الموقع',
-    source: (nom, d) => `المصدر: ${nom}، ${d}.`, voirSource: 'شوف الفيشة الرسمية', voirListe: 'شوف المساطر',
+    source: (nom, d) => `المصدر: ${nom}، ${d}.`, voirSource: 'شوف الفيشة الرسمية', voirListe: 'شوف المساطر', tableau: 'لوحة الأرقام', voirTableau: 'شوف هاد الجماعة فلوحة الأرقام (بالفرنسية)',
     exemples: ['بغيت لاكارط فورزازات', 'عقد الازدياد فتازارين', 'السجل العدلي فإملشيل'],
   },
 };
 
 const $ = id => document.getElementById(id);
 const corps = document.body, fil = $('fil'), composeur = $('composeur'), saisie = $('saisie'), envoi = $('envoyer'), mic = $('micro');
-let ctx = null, tour = 0, occupe = false, lecteur = null, demarches = null, surAccueil = true;
+let ctx = null, tour = 0, occupe = false, lecteur = null, demarches = null, surAccueil = true, tableau = null;
 let site = (navigator.language || '').toLowerCase().startsWith('ar') ? 'ar' : 'fr';
 let langueVocal = 'ar';
 
@@ -186,7 +186,8 @@ function fiche(r, l) {
       el('div', { class: 'colonne' }, lieu(r, l), pieces(r, l)),
       el('div', { class: 'colonne' }, cout(r, l), el('section', {}, el('h3', {}, t.quand), el('p', {}, r.delai[l]))),
       r.precision && el('p', { class: 'large petit' }, r.precision[l]),
-      el('div', { class: 'source large petit' }, el('p', {}, t.source(r.source.nom, jour)), lien(r.source.url, t.voirSource))));
+      el('div', { class: 'source large petit' }, el('p', {}, t.source(r.source.nom, jour)), lien(r.source.url, t.voirSource),
+        tableau && el('br'), tableau && lien(`${tableau}/fiche?${new URLSearchParams({ commune: r.commune.ville, demarche: r.demarche.id })}`, t.voirTableau))));
 }
 
 /* ---------- conversation ---------- */
@@ -314,13 +315,14 @@ function filtrer() {
   $('liste-corps').replaceChildren(...vus.map(d => el('li', {}, el('button', { type: 'button', onclick: () => prendre(d) }, d.nom[site]))));
   $('liste-vide').hidden = !demarches || vus.length > 0;
 }
+async function chargerListe() {
+  const r = await fetch('/demarches?toutes=true'); if (!r.ok) throw new Error(r.status);
+  demarches = await r.json();
+}
 async function ouvrirListe() {
   $('filtre').value = ''; $('liste').showModal();
   if (!demarches) {
-    try {
-      const r = await fetch('/demarches?toutes=true'); if (!r.ok) throw 0;
-      demarches = await r.json();
-    } catch { $('liste-corps').replaceChildren(el('li', { class: 'liste-vide' }, UI[site].panne)); return; }
+    try { await chargerListe(); } catch { $('liste-corps').replaceChildren(el('li', { class: 'liste-vide' }, UI[site].panne)); return; }
   }
   demarches.sort((a, b) => a.nom[site].localeCompare(b.nom[site], site));
   filtrer();
@@ -329,6 +331,21 @@ async function ouvrirListe() {
 function prendre(d) {
   $('liste').close();
   envoyer('1', d.nom[site], { demarche: null, commune: ctx ? ctx.commune : null, choix_demarche: [d.id], langue: site });
+}
+
+/* ---------- links with the dashboard ---------- */
+async function relier() {
+  try {
+    tableau = sites((await (await fetch('/liens')).json()).tableau_de_bord);
+    if (tableau) { $('tableau').href = tableau; $('tableau').hidden = false; }
+  } catch { /* the page works without the dashboard */ }
+  // Coming from the dashboard: /?commune=<code>&demarche=<id>
+  const p = new URLSearchParams(location.search), commune = p.get('commune'), id = p.get('demarche');
+  if (!/^\d{5,9}$/.test(commune || '') || !/^\w{2,40}$/.test(id || '')) return;
+  history.replaceState(null, '', '/'); // a reload starts again from the cover
+  await chargerListe().catch(() => {});
+  const d = (demarches || []).find(x => x.id === id);
+  if (d && surAccueil && !occupe) envoyer('1', d.nom[site], { demarche: null, commune, choix_demarche: [id], langue: site });
 }
 
 /* ---------- language of the page ---------- */
@@ -353,5 +370,5 @@ $('filtre').oninput = filtrer;
 $('recommencer').onclick = recommencer;
 $('formulaire').onsubmit = e => { e.preventDefault(); envoyer(saisie.value); };
 $('place-couverture').append(composeur);
-traduire(site); choisirVocal('ar');
+traduire(site); choisirVocal('ar'); relier();
 if (matchMedia('(hover:hover)').matches) saisie.focus();

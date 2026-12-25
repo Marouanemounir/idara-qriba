@@ -30,6 +30,8 @@ def _load_env():
 
 _load_env()
 BASE_URL = os.environ.get("API_BASE_URL", "").rstrip("/")
+# Public address of the assistant (chat page). The engine serves it, so its address is the default.
+SITE_URL = os.environ.get("SITE_URL", "").rstrip("/") or BASE_URL
 
 
 @st.cache_resource(show_spinner="Chargement des trajets du moteur de calcul…", ttl=900)

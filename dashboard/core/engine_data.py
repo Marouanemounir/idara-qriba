@@ -70,10 +70,10 @@ def load(base: str) -> dict:
                         "nb_deplacements": detail["hypotheses"]["nb_deplacements"]["valeur"],
                         "competent": detail["guichet"].get("competent", {}).get("fr", ""),
                         "motif": WHY.get(((rules.get(did) or {}).get("competence") or {}).get("regle"), "guichet compétent non localisé").format(type=label)})
-        geo = _get(base, "/carte", demarche=did, zone="regions")
+        geo = _get(base, "/carte", demarche=did, zone="toutes")
         # The engine's own cost is kept: it is computed on unrounded km and minutes.
         trips[did] = {f["properties"]["code"]: (f["properties"].get("minutes_aller"), f["properties"].get("km_aller"),
-                                                 f["properties"].get("guichet"), f["properties"].get("cout_dh"))
+                                                 f["properties"].get("guichet"), f["properties"].get("cout_dh"), f["properties"].get("a_confirmer"))
                       for f in geo["features"]}
     catalog.sort(key=lambda c: (ORDER.index(c["id"]) if c["id"] in ORDER else len(ORDER), c["nom"]))
     # Default transport: a seat in a shared taxi or coach; the private car is only a comparison.

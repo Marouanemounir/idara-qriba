@@ -39,7 +39,7 @@ with st.container(border=True):
                 text=[f"{ui.num(v)} DH" if v == v else "frais variables" for v in df.cout_moyen[::-1]], textposition="outside", cliponaxis=False,
                 hovertemplate="%{y}<br>Coût caché : %{x:.0f} DH<extra></extra>")
     fig.update_layout(barmode="stack", height=60 + 44 * len(df), margin=dict(l=0, r=60, t=10, b=0),
-                      paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font=dict(family="Inter, sans-serif", size=13, color=ui.INK),
+                      paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font=dict(family="Alexandria, sans-serif", size=13, color=ui.INK),
                       legend=dict(orientation="h", y=1.12, x=0), xaxis=dict(title="DH par dossier", gridcolor="#E4E8E2", zeroline=False),
                       yaxis=dict(automargin=True), bargap=0.35)
     st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})

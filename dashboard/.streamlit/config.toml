@@ -1,13 +1,19 @@
 [theme]
 base = "light"
-primaryColor = "#0F5C4D"
-backgroundColor = "#F6F7F4"
+primaryColor = "#054A2C"
+backgroundColor = "#F4F8F5"
 secondaryBackgroundColor = "#FFFFFF"
-textColor = "#14201C"
-borderColor = "#DCE1DA"
-font = "Inter, 'Segoe UI', sans-serif"
-headingFont = "'Space Grotesk', Inter, sans-serif"
+textColor = "#13261C"
+borderColor = "#C9D7CF"
+font = "Alexandria, 'Segoe UI', sans-serif"
+headingFont = "Alexandria, 'Segoe UI', sans-serif"
 baseRadius = "8px"
+
+# Same font as the site, served by the dashboard itself (no request to another site)
+[[theme.fontFaces]]
+family = "Alexandria"
+url = "app/static/alexandria.woff2"
+weight = "100 900"
 
 [client]
 toolbarMode = "minimal"
@@ -18,3 +24,4 @@ gatherUsageStats = false
 
 [server]
 headless = true
+enableStaticServing = true

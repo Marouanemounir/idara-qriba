@@ -7,9 +7,9 @@ import streamlit as st
 
 from core import api
 
-INK, MAIN, BG, LINE = "#14201C", "#0F5C4D", "#F6F7F4", "#DCE1DA"
+INK, MAIN, BG, LINE = "#13261C", "#054A2C", "#F4F8F5", "#C9D7CF"
 COST = ["#F3D9A4", "#E3A33B", "#C0601A", "#8E2F12"]
-GAIN = ["#E3EEEA", "#9CC7BA", "#4E9483", "#0F5C4D"]
+GAIN = ["#E9F1EC", "#9CC7BA", "#4E9483", "#054A2C"]
 NO_DATA = "#D9DDD6"
 TIME_LEGEND = ["moins de 30 min", "30 min à 1 h", "1 h à 2 h", "plus de 2 h"]
 COST_LEGEND = ["moins de 100 DH", "100 à 200 DH", "200 à 400 DH", "plus de 400 DH"]
@@ -91,61 +91,60 @@ def dot(etiquette: str, title: str | None = None) -> str:
 # ---------- blocks ----------
 CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
-html,body,.stMarkdown p,button,input,textarea,select{font-family:Inter,"Segoe UI",system-ui,sans-serif}
+html,body,.stMarkdown p,button,input,textarea,select{font-family:Alexandria,"Segoe UI",system-ui,sans-serif}
 .block-container{padding-top:3.4rem;padding-bottom:2rem;max-width:1600px}
 @media (min-width:1700px){html{font-size:17px}.block-container{max-width:1760px}}
-.iq-brand{font-family:'Space Grotesk',Inter,"Segoe UI",sans-serif;font-weight:700;font-size:1.45rem;color:#0F5C4D}
+.iq-brand{font-family:Alexandria,"Segoe UI",sans-serif;font-weight:700;font-size:1.45rem;color:#054A2C}
 .iq-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.iq-logo{height:46px;width:auto;display:block}
-.iq-tag{color:#46554F;font-size:.98rem;padding-left:16px;border-left:1px solid #DCE1DA}
-h1,h2,h3{font-family:'Space Grotesk',Inter,"Segoe UI",sans-serif!important;letter-spacing:-.01em}
+.iq-tag{color:#46584F;font-size:.98rem;padding-left:16px;border-left:1px solid #C9D7CF}
+h1,h2,h3{font-family:Alexandria,"Segoe UI",sans-serif!important;letter-spacing:-.01em}
 .lb{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:6px;vertical-align:1px;flex:none}
-.lb.officiel{background:#0F5C4D}.lb.calcule{background:#3D5A99}.lb.hypothese{background:#E3A33B}
+.lb.officiel{background:#054A2C}.lb.calcule{background:#3D5A99}.lb.hypothese{background:#E3A33B}
 .lb.indisponible{background:#A3ABA7}.lb.exemple{background:transparent;border:2px dashed #8E2F12;width:10px;height:10px}
-.iq-q{font-family:'Space Grotesk',Inter,"Segoe UI",sans-serif;font-size:1.55rem;font-weight:700;margin:0;line-height:1.2}
-.iq-sub{color:#46554F;font-size:.95rem;margin:.15rem 0 .8rem}
-.iq-card{background:#fff;border:1px solid #DCE1DA;border-radius:10px;padding:14px 18px;height:100%;min-height:128px}
-.iq-kpi .lab{font-size:.9rem;font-weight:600;color:#46554F;display:flex;align-items:center}
-.iq-kpi .val{font-family:'Space Grotesk',Inter,"Segoe UI",sans-serif;font-size:2.35rem;font-weight:700;line-height:1.12;margin-top:4px;font-variant-numeric:tabular-nums}
-.iq-kpi .val small{font:500 1rem Inter,sans-serif;color:#66746F}
-.iq-kpi .sub{font-size:.86rem;color:#46554F}
+.iq-q{font-family:Alexandria,"Segoe UI",sans-serif;font-size:1.55rem;font-weight:700;margin:0;line-height:1.2}
+.iq-sub{color:#46584F;font-size:.95rem;margin:.15rem 0 .8rem}
+.iq-card{background:#fff;border:1px solid #C9D7CF;border-radius:10px;padding:14px 18px;height:100%;min-height:128px}
+.iq-kpi .lab{font-size:.9rem;font-weight:600;color:#46584F;display:flex;align-items:center}
+.iq-kpi .val{font-family:Alexandria,"Segoe UI",sans-serif;font-size:2.35rem;font-weight:700;line-height:1.12;margin-top:4px;font-variant-numeric:tabular-nums}
+.iq-kpi .val small{font:500 1rem Alexandria,sans-serif;color:#66746F}
+.iq-kpi .sub{font-size:.86rem;color:#46584F}
 .iq-kpi.accent{background:#FFF8EC;border-color:#F0D39E}.iq-kpi.accent .val{color:#8E2F12}
-.iq-kpi.main{background:#0F5C4D;border-color:#0F5C4D;color:#fff}.iq-kpi.main .lab,.iq-kpi.main .sub{color:#fff}
+.iq-kpi.main{background:#054A2C;border-color:#054A2C;color:#fff}.iq-kpi.main .lab,.iq-kpi.main .sub{color:#fff}
 .iq-kpi.main .lb.exemple{border-color:#fff}
 .delta{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:6px;font-size:.82rem;font-weight:700}
-.delta.up{background:#F8E3DA;color:#8E2F12}.delta.down{background:#E3EEEA;color:#0F5C4D}
+.delta.up{background:#F8E3DA;color:#8E2F12}.delta.down{background:#E9F1EC;color:#054A2C}
 .iq-banner{display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:8px;border:2px dashed #8E2F12;background:#FFF7EE;color:#8E2F12;font-weight:600;font-size:.9rem}
-.iq-scope{display:flex;gap:8px;align-items:center;min-height:42px;padding:8px 14px;border-radius:8px;background:#E3EEEA;color:#0F5C4D;font-weight:600;flex-wrap:wrap;line-height:1.25}
-.iq-scope b{font-family:'Space Grotesk',Inter,"Segoe UI",sans-serif;font-size:1.05rem}
-.iq-keys{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:#46554F;align-items:center;justify-content:flex-end;margin:-4px 0 10px}
+.iq-scope{display:flex;gap:8px;align-items:center;min-height:42px;padding:8px 14px;border-radius:8px;background:#E9F1EC;color:#054A2C;font-weight:600;flex-wrap:wrap;line-height:1.25}
+.iq-scope b{font-family:Alexandria,"Segoe UI",sans-serif;font-size:1.05rem}
+.iq-keys{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:#46584F;align-items:center;justify-content:flex-end;margin:-4px 0 10px}
 .iq-keys span{display:flex;align-items:center;gap:5px}.iq-keys .lb{margin:0}
-.iq-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.86rem;color:#46554F;align-items:center;margin:.3rem 0}
+.iq-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.86rem;color:#46584F;align-items:center;margin:.3rem 0}
 .iq-legend i{display:inline-block;width:20px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.iq-legend .ring{background:transparent;border:2.5px solid #14201C}
+.iq-legend .ring{background:transparent;border:2.5px solid #13261C}
 .iq-list{display:flex;flex-direction:column}
 .iq-li{display:grid;grid-template-columns:24px 1fr auto 64px;gap:8px;align-items:center;min-height:44px;padding:3px 4px;border-bottom:1px solid #EEF0EC}
 .iq-li .rk{font-weight:700;color:#66746F;text-align:center}
 .iq-li b{display:block;font-size:.92rem;line-height:1.2}.iq-li small{color:#66746F;font-size:.78rem}
 .iq-li .tm{font-weight:700;padding:3px 8px;border-radius:6px;color:#fff;font-size:.84rem;white-space:nowrap}
-.iq-li .pv{text-align:right;font-size:.82rem;color:#46554F}
-.iq-lihead{display:grid;grid-template-columns:24px 1fr auto 64px;gap:8px;font-size:.75rem;font-weight:600;color:#66746F;padding:0 4px 4px;border-bottom:1px solid #DCE1DA}
+.iq-li .pv{text-align:right;font-size:.82rem;color:#46584F}
+.iq-lihead{display:grid;grid-template-columns:24px 1fr auto 64px;gap:8px;font-size:.75rem;font-weight:600;color:#66746F;padding:0 4px 4px;border-bottom:1px solid #C9D7CF}
 .iq-lihead span{display:flex;align-items:center}
 .iq-facts{display:grid;grid-template-columns:1fr auto;gap:8px 10px;margin:.4rem 0 .8rem}
-.iq-facts dt{color:#46554F;font-size:.9rem}.iq-facts dd{margin:0;text-align:right;font-weight:700;display:flex;align-items:center;justify-content:flex-end}
-.iq-note{font-size:.82rem;color:#46554F}
+.iq-facts dt{color:#46584F;font-size:.9rem}.iq-facts dd{margin:0;text-align:right;font-weight:700;display:flex;align-items:center;justify-content:flex-end}
+.iq-note{font-size:.82rem;color:#46584F}
 .iq-warn{padding:10px 12px;border-radius:8px;background:#FFF4E5;border:1px solid #F0CF9A;font-size:.86rem;color:#5C3A05}
-.iq-ab .o{font-family:'Space Grotesk',Inter,"Segoe UI",sans-serif;font-size:1.2rem;color:#66746F;text-decoration:line-through;margin-right:10px}
-.iq-ab .n{font-family:'Space Grotesk',Inter,"Segoe UI",sans-serif;font-size:1.7rem;font-weight:700;color:#0F5C4D}
+.iq-ab .o{font-family:Alexandria,"Segoe UI",sans-serif;font-size:1.2rem;color:#66746F;text-decoration:line-through;margin-right:10px}
+.iq-ab .n{font-family:Alexandria,"Segoe UI",sans-serif;font-size:1.7rem;font-weight:700;color:#054A2C}
 .iq-pb{display:grid;grid-template-columns:180px auto 1fr;align-items:center;gap:10px;margin:5px 0;font-size:.9rem}
 .iq-pb i{display:block;height:16px;border-radius:3px}
 .iq-callout{padding:10px 14px;border-radius:8px;background:#FDF3EE;border-left:4px solid #8E2F12;margin:.5rem 0}
-div[data-testid="stMetric"]{background:#fff;border:1px solid #DCE1DA;border-radius:10px;padding:10px 14px}
+div[data-testid="stMetric"]{background:#fff;border:1px solid #C9D7CF;border-radius:10px;padding:10px 14px}
 button[kind="primary"]{font-weight:600}
 div[data-testid="stSelectbox"] label p,div[data-testid="stSlider"] label p{font-weight:600}
 footer{visibility:hidden}
-.iq-section{font-family:'Space Grotesk',Inter,"Segoe UI",sans-serif;font-weight:700;font-size:1.05rem;margin:.6rem 0 .4rem;color:#14201C}
-.iq-section small{font:500 .85rem Inter,"Segoe UI",sans-serif;color:#66746F;margin-left:8px}
-.iq-miss{padding:10px 12px;border-radius:8px;background:#EEF0EC;color:#46554F;font-size:.88rem;margin:.3rem 0 .6rem}
+.iq-section{font-family:Alexandria,"Segoe UI",sans-serif;font-weight:700;font-size:1.05rem;margin:.6rem 0 .4rem;color:#13261C}
+.iq-section small{font:500 .85rem Alexandria,"Segoe UI",sans-serif;color:#66746F;margin-left:8px}
+.iq-miss{padding:10px 12px;border-radius:8px;background:#EEF0EC;color:#46584F;font-size:.88rem;margin:.3rem 0 .6rem}
 div[data-testid="stTextInput"] input{min-height:44px}
 .stButton button{min-height:44px}
 </style>

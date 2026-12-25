@@ -4,14 +4,18 @@ Tableau de bord pour les ministères, l'ADD et les communes : il mesure ce que c
 
 ## Lancer pour la démonstration
 
-Double-cliquez sur **`Lancer_Idara_Qriba.bat`**. Il démarre le moteur de calcul (dossier `idara-qriba` placé à côté de ce dépôt, ou celui indiqué par la variable `IDARA_ENGINE_DIR`), puis le tableau de bord, et ouvre http://localhost:8501. `Arreter_Idara_Qriba.bat` arrête les deux.
+Double-cliquez sur **`Lancer_Idara_Qriba.bat`**, à la racine du dépôt commun. Il démarre le moteur de calcul avec le site, puis le tableau de bord, et ouvre les deux. `Arreter_Idara_Qriba.bat` arrête les deux.
+
+Ce dossier vient du dépôt `idara-qriba-dashboard` de Hiba, importé avec son historique le 25/12/2026.
 
 **Hors connexion** :
-- Le moteur et le tableau de bord tournent en local : aucune connexion n'est nécessaire. Sans réseau, les polices Inter et Space Grotesk sont remplacées par Segoe UI.
+- Le moteur et le tableau de bord tournent en local : aucune connexion n'est nécessaire. La police Alexandria, la même que celle du site, est servie par l'application (`static/`).
 - Si le moteur ne démarre pas, le tableau de bord affiche les derniers résultats valides du moteur, sauvegardés dans `data/engine_snapshot/moteur.json`, avec un bandeau « résultats sauvegardés le … ». Il n'affiche jamais de valeurs d'exemple à leur place.
 - Dernier secours si Streamlit ne démarre pas : `docs/maquette/maquette.html`, qui s'ouvre dans n'importe quel navigateur.
 
 ## Lancer l'application (développement)
+
+Depuis ce dossier `dashboard/` :
 
 ```powershell
 .venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -52,7 +56,7 @@ Avec les hypothèses par défaut, le tableau de bord reprend le coût exact du m
 
 ## Moteur de calcul et données d'exemple
 
-Le tableau de bord se branche sur l'API du moteur de calcul (dépôt `idara-qriba`). Copiez `.env.example` en `.env` et renseignez son adresse :
+Le tableau de bord se branche sur l'API du moteur de calcul (à la racine de ce dépôt). Copiez `.env.example` en `.env` et renseignez son adresse :
 
 ```
 API_BASE_URL=http://127.0.0.1:8000
@@ -68,8 +72,8 @@ Quand une commune n'est pas calculée, l'infobulle de la carte, le panneau de la
 
 ### Ce qu'il faut côté moteur pour la vue nationale
 
-- **Activer les 12 régions** dans `config/app.yaml` (un fichier par région dans `config/regions/`). Les trajets routiers existent déjà pour 1 502 communes.
-- **Ressort des tribunaux** : le moteur l'applique désormais à tout le pays ; le casier judiciaire est calculé pour 1 381 communes sur 1 503.
+- **Fait** : le moteur donne les 1 503 communes par `/carte?zone=toutes`. Hors de Drâa-Tafilalet et de Fès-Meknès, chaque guichet porte la mention « à confirmer », affichée sur la carte et dans la fiche.
+- **Ressort des tribunaux** : le moteur l'applique désormais à tout le pays ; le casier judiciaire est calculé pour 1 382 communes sur 1 503.
 - Passeport (155 communes) et actes d'état civil (608) : la règle « guichet dans la commune » laisse beaucoup de communes en gris, faute de guichet recensé. C'est voulu (aucun repli sur un guichet non compétent), mais à dire au jury.
 
 Le dossier `mock/` contient une réponse d'exemple par endpoint du contrat initial :

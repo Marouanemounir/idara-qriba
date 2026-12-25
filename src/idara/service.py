@@ -44,7 +44,7 @@ def find_office(store: Store, code: str, sheet: dict, overview: bool = False) ->
     return {**office, "minutes": d["minutes"], "km": km, "source_point": d["source_point"]}
 
 
-def cost_for(store: Store, commune: str, demarche: str, trips=None, km_rate=None, hour_value=None, check_zone=True, transport=None) -> dict:
+def cost_for(store: Store, commune: str, demarche: str, trips=None, km_rate=None, hour_value=None, check_zone=True, transport=None, overview=None) -> dict:
     c = store.places.get(commune)
     if not c:
         raise NotFound("commune_inconnue")
@@ -63,7 +63,7 @@ def cost_for(store: Store, commune: str, demarche: str, trips=None, km_rate=None
         h["valeur_heure_dh"]["valeur"] if hour_value is None else hour_value,
         *((m["minimum_dh"], m["a_pied_km"]) if km_rate is None else ()),  # a rate typed by the user is applied as is
     )
-    o = find_office(store, commune, s, overview=not check_zone)
+    o = find_office(store, commune, s, overview=not check_zone if overview is None else overview)
     minutes, km = (o["minutes"], o["km"]) if o else (None, None)
     fee = s["frais"]["valeur"]
     res = compute(fee, km, minutes, a)
@@ -78,7 +78,7 @@ def cost_for(store: Store, commune: str, demarche: str, trips=None, km_rate=None
     own = c if c.get("parent") and local else None  # desk of the arrondissement itself
     districts = [a["nom_court"] for a in store.arrondissements.values() if a["parent"] == commune] if local else []
     return {
-        "commune": {**{k: c[k] for k in ("code", "nom_affiche", "nom_ar", "province", "region", "niveau")}, "arrondissements": districts},
+        "commune": {**{k: c[k] for k in ("code", "nom_affiche", "nom_ar", "province", "region", "niveau")}, "ville": city, "arrondissements": districts},
         "demarche": {"id": s["id"], **s["nom"], "court_ar": s["court"]["ar"]},
         "guichet": {
             "competent": s["guichet"], "type": kind,

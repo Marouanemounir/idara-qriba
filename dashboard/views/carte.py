@@ -44,8 +44,8 @@ frais = mock_engine.frais(demarche)
 
 k1, k2, k3, k4 = st.columns(4)
 with k1:
-    ui.kpi("Habitants à plus de 1 h du guichet", f"{ui.num(a['p60'])} %" if a["p60"] is not None else "—",
-           f"{ui.big(a['n60'])} habitants" if a["n60"] is not None else "aucune commune calculée", lab,
+    ui.kpi("Habitants à plus de 1 h", f"{ui.num(a['p60'])} %" if a["p60"] is not None else "—",
+           f"{ui.big(a['n60'])} habitants loin du guichet" if a["n60"] is not None else "aucune commune calculée", lab,
            d(a["p60"], b and b["p60"], "pts"))
 with k2:
     ui.kpi("Temps de trajet médian", ui.dur(a["med"]), "aller simple, pour l'habitant médian", lab, d(a["med"], b and b["med"], "min"))
@@ -65,10 +65,12 @@ with k4:
 cov = 100 * ok.population.sum() / df.population.sum() if len(df) else 0
 src = "moteur de calcul (trajet routier jusqu'au guichet compétent)" if not api.is_example() else "valeurs d'exemple"
 missing = len(df) - len(ok)
+unsure = int(ok.a_confirmer.notna().sum()) if "a_confirmer" in ok else 0
 st.markdown(f'<div class="iq-note">Couverture du calcul : <b>{ui.num(len(ok))} communes sur {ui.num(len(df))}</b> '
             f'({ui.num(cov, 1 if 99 < cov < 100 else 0)} % de la population) · {src} · seuil de 1 h sur l\'aller simple'
             + (f' · <span style="color:#6B7570">{ui.num(missing)} commune{"s" if missing > 1 else ""} en gris : trajet non calculé, '
                f'exclue{"s" if missing > 1 else ""} des chiffres</span>' if missing else "")
+            + (f' · {ui.num(unsure)} communes avec un guichet à confirmer (données ouvertes de 2022, non vérifiées hors Drâa-Tafilalet et Fès-Meknès)' if unsure else "")
             + '</div>', unsafe_allow_html=True)
 st.write("")
 left, right = st.columns([2.05, 1.15], gap="medium")
@@ -110,7 +112,8 @@ with left, st.container(border=True):
         if pd.notna(r.valeur):
             access = (f"Trajet aller : <b>{ui.dur(r.valeur)}</b>" + (f" · coût estimé : <b>{ui.num(cost)} DH</b>" if cost is not None and pd.notna(cost) else
                                                                     " · frais variables : pas de total" if frais is None else "")
-                      + (f"<br>Guichet : {html.escape(str(office))}" if isinstance(office, str) and office else ""))
+                      + (f"<br>Guichet : {html.escape(str(office))}" if isinstance(office, str) and office else "")
+                      + ("<br><span style='color:#8E2F12'>Guichet à confirmer</span>" if isinstance(getattr(r, "a_confirmer", None), str) else ""))
         else:
             access = f"<span style='color:#66746F'>Trajet non calculé : {html.escape(str(getattr(r, 'motif', None) or 'guichet non localisé'))}</span>"
         tips[r.code] = (f"<b>{html.escape(r.nom)}</b> <span style='color:#66746F'>{html.escape(r.province)}</span><br>{access}"
@@ -142,7 +145,7 @@ with left, st.container(border=True):
     if metric != "Pauvreté" and df.valeur.isna().any():
         extra += f'<span><i style="background:{ui.NO_DATA}"></i>trajet non calculé</span>'
     if markers is not None:
-        extra += f'<span><i style="background:#fff;border:2.5px solid #0F5C4D;border-radius:50%;width:12px"></i>guichet ({dem["type_guichet"]}, Géoportail 2022)</span>'
+        extra += f'<span><i style="background:#fff;border:2.5px solid #054A2C;border-radius:50%;width:12px"></i>guichet ({dem["type_guichet"]}, Géoportail 2022)</span>'
     if names:
         ui.legend(colors, names, extra + f'<span>{ui.dot(fill_label)}</span>')
     else:
@@ -178,7 +181,9 @@ with right, st.container(border=True):
         if not known:
             st.markdown(f'<div class="iq-miss"><b>Trajet non calculé</b> : {html.escape(str(r.get("motif") or "guichet compétent non localisé"))}. '
                         'La commune est exclue des chiffres-clés et des classements.</div>', unsafe_allow_html=True)
-        elif r.prioritaire:
+        elif isinstance(r.get("a_confirmer"), str):
+            st.markdown(f'<div class="iq-warn"><b>Guichet {html.escape(r.a_confirmer)}</b></div>', unsafe_allow_html=True)
+        if known and r.prioritaire:
             st.markdown('<div class="iq-callout">Commune <b>prioritaire</b> : à plus de 1 h du guichet et parmi les 25 % les plus pauvres.</div>',
                         unsafe_allow_html=True)
         b1, b2 = st.columns(2)

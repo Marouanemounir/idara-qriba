@@ -39,7 +39,7 @@ rank_txt = f"la plus pauvre des {len(prov)} communes de la province" if rank == 
 
 def fact(label, value, sub, etiquette, size="1.6rem"):
     return (f'<div class="iq-card"><div class="iq-note" style="display:flex;align-items:center">{label}{ui.dot(etiquette)}</div>'
-            f'<div style="font-family:Space Grotesk;font-size:{size};font-weight:700;line-height:1.25">{value}</div><div class="iq-note">{sub}</div></div>')
+            f'<div style="font-family:Alexandria;font-size:{size};font-weight:700;line-height:1.25">{value}</div><div class="iq-note">{sub}</div></div>')
 
 
 def bars():
@@ -70,6 +70,7 @@ if g:
               + fact("Trajet aller", ui.dur(g["temps_min"]), f'médiane de la région : {ui.dur(ec["mediane_region_min"])}' if ec else "", lab)
               + (fact("Écart à la médiane", f'{"+" if ec["valeur_min"] >= 0 else "−"} {ui.dur(abs(ec["valeur_min"]))}', "par trajet aller, par rapport à la région", lab) if ec else "")
               + "</div>"
+              + (f'<div class="iq-warn" style="margin-top:12px"><b>Guichet {html.escape(g["a_confirmer"])}</b></div>' if g.get("a_confirmer") else "")
               + (f'<div class="iq-callout" style="margin-top:12px">Coût estimé d\'un dossier : <b>{ui.num(g["cout_dh"])} DH</b>{ui.dot(lab)} '
                  f'en grand taxi partagé ou en car, contre {ui.num(g["cout_voiture_dh"])} DH{ui.dot("hypothese")} en voiture personnelle ou taxi entier. '
                  'Attente au guichet et attente du taxi non comptées.</div>' if g.get("cout_dh") is not None else
@@ -83,7 +84,7 @@ EN = {"non": "Non", "partiel": "Partiel", "oui": "Oui"}
 dem_rows = "".join(f"<tr><td><b>{html.escape(d['nom'])}</b></td><td>{html.escape(d['type_guichet'])}</td><td style='text-align:right;white-space:nowrap'>{ui.dur(d['temps_min'])}</td>"
                    f"<td style='text-align:right;white-space:nowrap'>{ui.num(d['cout_dh'])} DH</td><td style='text-align:right;white-space:nowrap'>{ui.num(mock_engine.frais(d['demarche_id']))} DH</td>"
                    f"<td>{EN[d['en_ligne']]}</td></tr>" for d in f["top3_demarches"])
-table = (f'<table style="width:100%;border-collapse:collapse;font-size:.9rem"><thead><tr style="text-align:left;color:#46554F">'
+table = (f'<table style="width:100%;border-collapse:collapse;font-size:.9rem"><thead><tr style="text-align:left;color:#46584F">'
          f'<th>Démarche</th><th>Guichet</th><th style="text-align:right">Trajet</th><th style="text-align:right;white-space:nowrap">Coût estimé</th>'
          f'<th style="text-align:right">Frais</th><th style="white-space:nowrap">En ligne</th></tr></thead><tbody>{dem_rows}</tbody></table>')
 pistes = "".join(f"<li>{html.escape(x)}</li>" for x in f["pistes"])
@@ -92,14 +93,14 @@ body = (f'<h3 style="font-size:1.1rem;margin:1rem 0 .4rem;display:flex;align-ite
         f'<h3 style="font-size:1.1rem;margin:1rem 0 .4rem;display:flex;align-items:center">Accès au guichet : {html.escape(dem_name)}{ui.dot(lab)}</h3>{access}'
         f'<h3 style="font-size:1.1rem;margin:1rem 0 .4rem;display:flex;align-items:center">Les 3 démarches qui coûtent le plus aux habitants{ui.dot(lab)}</h3>{table}'
         f'<h3 style="font-size:1.1rem;margin:1rem 0 .4rem">Pistes</h3><ol>{pistes}</ol>'
-        f'<div class="iq-note" style="border-top:1px solid #DCE1DA;padding-top:8px;margin-top:12px">Sources : {sources}. '
+        f'<div class="iq-note" style="border-top:1px solid #C9D7CF;padding-top:8px;margin-top:12px">Sources : {sources}. '
         f'{"Trajets et coûts : valeurs d&#39;exemple, moteur de calcul non branché." if api.is_example() else ""}</div>')
 
 with sheet, st.container(border=True):
     h1, h2 = st.columns([1.6, 1])
-    h1.markdown(f'<div style="font-size:.75rem;font-weight:700;color:#0F5C4D;letter-spacing:.04em">FICHE COMMUNE · IDARA QRIBA</div>'
-                f'<div style="font-family:Space Grotesk;font-size:2.2rem;font-weight:700;color:#0F5C4D;line-height:1.1">{html.escape(c["nom"])}</div>'
-                f'<div dir="rtl" style="text-align:left;font-size:1.4rem;color:#46554F">{html.escape(c["nom_ar"] or "")}</div>'
+    h1.markdown(f'<div style="font-size:.75rem;font-weight:700;color:#054A2C;letter-spacing:.04em">FICHE COMMUNE · IDARA QRIBA</div>'
+                f'<div style="font-family:Alexandria;font-size:2.2rem;font-weight:700;color:#054A2C;line-height:1.1">{html.escape(c["nom"])}</div>'
+                f'<div dir="rtl" style="text-align:left;font-size:1.4rem;color:#46584F">{html.escape(c["nom_ar"] or "")}</div>'
                 f'<div class="iq-note">Province {html.escape(c["province"])} · Région {html.escape(c["region"])} · code HCP {c["code"]}</div>',
                 unsafe_allow_html=True)
     with h2:
@@ -107,18 +108,21 @@ with sheet, st.container(border=True):
                                 height=170, width=300, line_width=0.8)
         if deck is not None:
             st.pydeck_chart(deck, height=170, key="map_fiche")
-    st.markdown('<div style="height:3px;background:#0F5C4D;margin:.3rem 0 .8rem"></div>' + facts + body, unsafe_allow_html=True)
+    st.markdown('<div style="height:3px;background:#054A2C;margin:.3rem 0 .8rem"></div>' + facts + body, unsafe_allow_html=True)
 
 with side:
     printable = (f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Fiche {html.escape(c["nom"])}</title>'
-                 f'{ui.CSS}<style>body{{font-family:Inter,sans-serif;color:#14201C;max-width:760px;margin:24px auto}}</style></head><body>'
+                 f'{ui.CSS}<style>body{{font-family:Alexandria,sans-serif;color:#13261C;max-width:760px;margin:24px auto}}</style></head><body>'
                  f'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">'
-                 f'<div style="font-size:.75rem;font-weight:700;color:#0F5C4D">FICHE COMMUNE</div>{ui.logo_img(34)}</div>'
-                 f'<h1 style="color:#0F5C4D;margin:0">{html.escape(c["nom"])}</h1><div dir="rtl" style="text-align:left">{html.escape(c["nom_ar"] or "")}</div>'
+                 f'<div style="font-size:.75rem;font-weight:700;color:#054A2C">FICHE COMMUNE</div>{ui.logo_img(34)}</div>'
+                 f'<h1 style="color:#054A2C;margin:0">{html.escape(c["nom"])}</h1><div dir="rtl" style="text-align:left">{html.escape(c["nom_ar"] or "")}</div>'
                  f'<p class="iq-note">Province {html.escape(c["province"])} · Région {html.escape(c["region"])} · code HCP {c["code"]}</p>'
                  f'{facts}{body}</body></html>')
     st.download_button("Télécharger la fiche (A4, à imprimer)", printable.encode("utf-8"), f"fiche_{c['code']}.html", "text/html",
                        type="primary", width="stretch")
+    if api.SITE_URL and g:
+        st.link_button("Pièces à apporter et trajet", f"{api.SITE_URL}/?commune={c['code']}&demarche={state.get('demarche')}", width="stretch",
+                       help="Ouvrir la réponse de l'assistant pour cette commune et cette démarche")
     if st.button("Voir sur la carte", width="stretch"):
         state.region, state.province = c["region_code"], "__all__"
         st.switch_page("views/carte.py")

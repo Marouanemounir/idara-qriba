@@ -1,6 +1,7 @@
 """Shared API: cost engine for the dashboard, dialogue for the chat channels."""
 import base64
 import binascii
+import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
@@ -92,8 +93,8 @@ def settings(tarif_km: float | None = Query(None, ge=0, le=50), valeur_heure: fl
 
 
 @app.get("/carte")
-def carte(demarche: str = Query(max_length=40), zone: Literal["regions", "national"] = "regions", s: dict = Depends(settings)):
-    """GeoJSON : une forme par commune (regions) ou par province (national, vue grossière)."""
+def carte(demarche: str = Query(max_length=40), zone: Literal["regions", "national", "toutes"] = "regions", s: dict = Depends(settings)):
+    """GeoJSON : une forme par commune (regions) ou par province (national, vue grossière). `toutes` : les 1 503 communes, sans formes."""
     return analysis.map(demarche, zone, **s)
 
 
@@ -133,6 +134,13 @@ def sources():
         "donnees": {"guichets": "Géoportail des services publics 2022 (data.gov.ma), complété par le décret 2.23.665 (9 tribunaux) et OpenStreetMap (14 guichets)", "population_pauvrete": "HCP, RGPH 2024", "trajets": "OSRM sur OpenStreetMap (© contributeurs OpenStreetMap, ODbL)"},
         "etiquettes": ["officiel", "calculé", "hypothèse", "indisponible"],
     }
+
+
+@app.get("/liens")
+def liens():
+    """Address of the dashboard, for the links of the chat page. Nothing is shown when it is not set."""
+    url = os.environ.get("DASHBOARD_URL", "").strip().rstrip("/")
+    return {"tableau_de_bord": url if url.startswith(("http://", "https://")) else None}
 
 
 @app.get("/sante")

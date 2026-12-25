@@ -140,12 +140,13 @@ def _engine_travel(demarche_id: str) -> pd.DataFrame:
     trips = ENGINE["trips"].get(demarche_id, {})
     out = ref.communes()[["code", "nom_fr", "province_code", "province", "region_code", "region", "lat", "lon", "population",
                           "pauvrete_taux_2024"]].copy()
-    got = [tuple(trips.get(c) or ()) + (None,) * 4 for c in out.code]
+    got = [tuple(trips.get(c) or ()) + (None,) * 5 for c in out.code]
     out["minutes"] = pd.to_numeric(pd.Series([g[0] for g in got], index=out.index), errors="coerce")
     out["km"] = pd.to_numeric(pd.Series([g[1] for g in got], index=out.index), errors="coerce")
     out.loc[out.minutes.isna(), "km"] = np.nan
     out["guichet_nom"] = [g[2] if g[0] is not None else None for g in got]
     out["cout_moteur"] = pd.to_numeric(pd.Series([g[3] if g[0] is not None else None for g in got], index=out.index), errors="coerce")
+    out["a_confirmer"] = [g[4] if g[0] is not None else None for g in got]
     out["guichet_commune_nom"] = None
     out["guichet_approx"] = False
     out["indisponible"] = out.minutes.isna()
@@ -271,6 +272,7 @@ def carte(region=None, province=None, demarche=None, metric="temps", params=None
                          "cout_voiture_dh": None if pd.isna(r.cout_voiture) else round(float(r.cout_voiture), 1),
                          "km": None if pd.isna(r.km) else round(float(r.km), 1),
                          "guichet": None if pd.isna(r.minutes) else r.guichet_nom,
+                         "a_confirmer": getattr(r, "a_confirmer", None) or None,
                          "motif": None if pd.notna(r.minutes) else why_missing(did, r)})
     geo = t.dropna(subset=["minutes"])
     far = geo.sort_values("minutes", ascending=False).head(1)
@@ -379,7 +381,7 @@ def fiche(code: str, demarche: str | None = None):
                        "temps_min": round(float(t.minutes), 1), "km": round(float(t.km), 1),
                        "cout_dh": _num1(own_cost),
                        "cout_voiture_dh": _num1(dossier_cost(frais(d["id"]), t.km, t.minutes, car_params(_params(None, d["id"])))),
-                       "guichet": t.guichet_nom, "guichet_commune": t.guichet_commune_nom})
+                       "guichet": t.guichet_nom, "guichet_commune": t.guichet_commune_nom, "a_confirmer": t.get("a_confirmer") or None})
     by_dem.sort(key=lambda r: (r["cout_dh"] is None, -(r["cout_dh"] or 0)))
     first = next((d for d in by_dem if d["demarche_id"] == did), None)
     reg = travel(did)
@@ -404,7 +406,7 @@ def fiche(code: str, demarche: str | None = None):
                          "national_2024": _num(nat.taux_pauvrete.iloc[0]) if len(nat) else None, "etiquette": "officiel"},
             "guichet_plus_proche": None if first is None else {"demarche_id": did, "type": first["type_guichet"], "nom": first["guichet"], "commune": first["guichet_commune"],
                                                                 "distance_km": first["km"], "temps_min": first["temps_min"], "etiquette": LABEL,
-                                                                "cout_dh": first["cout_dh"], "cout_voiture_dh": first["cout_voiture_dh"]},
+                                                                "a_confirmer": first["a_confirmer"], "cout_dh": first["cout_dh"], "cout_voiture_dh": first["cout_voiture_dh"]},
             "ecart_mediane": None if pd.isna(own.minutes) or med is None else {"valeur_min": round(float(own.minutes - med), 1), "mediane_region_min": round(med, 1), "etiquette": LABEL},
             "top3_demarches": [d for d in by_dem if d["cout_dh"] is not None][:3],
             "pistes": pistes,

@@ -2,7 +2,26 @@
 
 Le bon guichet, le trajet, le coût et les pièces d'une démarche, avant de partir.
 
-## Lancer
+## Tout lancer
+Double-cliquer sur **`Lancer_Idara_Qriba.bat`** : site et moteur sur http://127.0.0.1:8000, tableau de bord sur http://127.0.0.1:8501. `Arreter_Idara_Qriba.bat` arrête les deux.
+
+| Partie | Pour qui | Dossier |
+|---|---|---|
+| Site et bot | Habitants | `web/`, `src/idara/` |
+| Tableau de bord (Hiba) | Ministères, ADD, communes | `dashboard/`, voir [son README](dashboard/README.md) |
+| Moteur de calcul | Les deux | `src/idara/`, `data/` |
+
+Deux environnements Python séparés, car leurs bibliothèques demandent des versions différentes. Celui du tableau de bord :
+```powershell
+py -3.12 -m venv dashboard\.venv
+```
+```powershell
+dashboard\.venv\Scripts\python.exe -m pip install -r dashboard\requirements.txt
+```
+
+Liens entre les deux : `DASHBOARD_URL` (site vers tableau de bord, liens cachés si vide) et `SITE_URL` (tableau de bord vers site ; par défaut, l'adresse du moteur).
+
+## Lancer le site seul
 ```powershell
 .venv\Scripts\python.exe -m uvicorn idara.api:app --app-dir src --port 8000 --no-access-log
 ```
@@ -23,6 +42,7 @@ Les clés Groq et NVIDIA sont facultatives : copier `.env.example` en `.env`, pu
 | `/communes`, `/demarches`, `/sources` | Listes, sources et hypothèses |
 
 | `/carte?demarche=&zone=regions` | GeoJSON prêt à afficher. `zone=national` : une forme par province, vue grossière |
+| `/carte?demarche=&zone=toutes` | Les 1 503 communes, sans formes, utilisé par le tableau de bord. Seulement le guichet compétent : jamais de guichet de remplacement. `a_confirmer` est rempli hors des deux régions vérifiées |
 | `/classement?demarche=` | Communes les plus pénalisées. Options : `region` (8 ou 3), `critere` (`cout`, `minutes`), `limite` |
 | `/classement?par=demarche` | Démarches classées par coût d'accès, hors frais |
 | `/simuler?demarche=&scenario=` | Coût avant et après. Scénarios : `en_ligne`, `un_deplacement`, `guichet_local`. Options : `region`, `communes`, `demandes_pour_1000_hab` |

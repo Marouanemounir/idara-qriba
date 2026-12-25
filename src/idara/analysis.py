@@ -49,14 +49,15 @@ class Analysis:
             raise NotFound("demarche_inconnue", demarches=list(self.store.sheets))
         return self.store.sheets[demarche]
 
-    def _row(self, code: str, demarche: str, **s) -> dict:
-        r, c = cost_for(self.store, code, demarche, check_zone=False, **s), self.store.communes[code]
+    def _row(self, code: str, demarche: str, overview: bool = True, **s) -> dict:
+        r, c = cost_for(self.store, code, demarche, check_zone=False, overview=overview, **s), self.store.communes[code]
         loc = r["guichet"]["localise"]
         return {
             "code": code, "commune": c["nom_affiche"], "commune_ar": c["nom_ar"], "province": c["province"], "region": c["region"],
             "population": c["population"], "taux_pauvrete_2024": c["taux_pauvrete_2024"],
             "cout_dh": r["cout"]["total"]["valeur"], "minutes_aller": r["trajet"]["minutes_aller"]["valeur"], "km_aller": r["trajet"]["km_aller"]["valeur"],
             "guichet": loc["nom"] if loc else None, "etiquette_guichet": r["guichet"]["etiquette"], "etiquette": r["cout"]["total"]["etiquette"],
+            "a_confirmer": loc["a_confirmer"] if loc else None,
         }
 
     def _meta(self, demarche: str, km_rate, hour_value, transport=None) -> dict:
@@ -74,6 +75,8 @@ class Analysis:
         if zone == "regions":
             for code in self._codes(None):
                 feats.append({"type": "Feature", "id": code, "geometry": self.shapes["regions"].get(code), "properties": self._row(code, demarche, **s)})
+        elif zone == "toutes":  # every commune, only with its competent office; the dashboard has its own shapes
+            feats = [{"type": "Feature", "id": c, "geometry": None, "properties": self._row(c, demarche, overview=False, **s)} for c in self.store.communes]
         else:
             groups: dict[str, list[dict]] = {}
             for code, c in self.store.communes.items():
@@ -86,7 +89,7 @@ class Analysis:
                     "minutes_aller": wmean([(r["minutes_aller"], r["population"] or 0) for r in known]),
                     "communes": len(rows), "communes_calculees": len(known), "etiquette": CALCULE if known else INDISPONIBLE}})
         vals = sorted(f["properties"]["cout_dh"] for f in feats if f["properties"]["cout_dh"] is not None)
-        return {"type": "FeatureCollection", **self._meta(demarche, **s), "zone": zone, "niveau": "commune" if zone == "regions" else "province",
+        return {"type": "FeatureCollection", **self._meta(demarche, **s), "zone": zone, "niveau": "province" if zone == "national" else "commune",
                 "legende": {"min": vals[0] if vals else None, "mediane": round(median(vals), 2) if vals else None, "max": vals[-1] if vals else None,
                             "indisponibles": len(feats) - len(vals), "gris": "cout_dh = null : guichet non localisé, à afficher en gris et jamais comme 0"},
                 "attribution": "Limites : HCP/OSM ; trajets : © contributeurs OpenStreetMap (ODbL)", "features": feats}

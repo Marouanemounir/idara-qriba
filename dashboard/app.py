@@ -76,15 +76,17 @@ def sources_dialog():
 
 
 # ---------- header ----------
-h1, h2, h3 = st.columns([4.2, 3.4, 1.4], vertical_alignment="center")
+m = api.mode()
+h1, h2, h3, h4 = st.columns([4.2, 2.6, 1.5, 1.4] if m != "moteur" else [6.4, 0.1, 1.5, 1.4], vertical_alignment="center")  # the banner only needs room when shown
 h1.markdown(f'<div class="iq-head">{ui.logo_img(46)}'
             '<span class="iq-tag">Coût d\'accès aux démarches administratives</span></div>', unsafe_allow_html=True)
-m = api.mode()
 if m == "exemple":
     h2.markdown('<div class="iq-banner">Moteur non configuré : temps et coûts d\'exemple</div>', unsafe_allow_html=True)
 elif m == "sauvegarde":
     h2.markdown(f'<div class="iq-banner">Moteur injoignable : résultats sauvegardés le {html.escape(api.saved_on() or "?")}</div>',
                 unsafe_allow_html=True)
+if api.SITE_URL:
+    h4.link_button("Ouvrir l'assistant", api.SITE_URL, width="stretch", help="Le site pour les habitants : guichet, trajet, coût et pièces")
 if h3.button("Données et fiabilité", width="stretch"):
     sources_dialog()
 

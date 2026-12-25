@@ -64,10 +64,10 @@ def commune_map(fill: dict[str, str], tooltip: dict[str, str], outlined: set[str
     if markers:
         layers.append(pdk.Layer("ScatterplotLayer", id="markers", data=markers, get_position="[lon, lat]",
                                 get_radius=6, radius_units="'pixels'", get_fill_color=[255, 255, 255],
-                                get_line_color=hex_rgb("#0F5C4D"), stroked=True, line_width_min_pixels=2.5))
+                                get_line_color=hex_rgb("#054A2C"), stroked=True, line_width_min_pixels=2.5))
     return pdk.Deck(layers=layers, initial_view_state=fit_view(order, width, height), map_provider=None, map_style=None,
-                    tooltip={"html": "{tip}", "style": {"backgroundColor": "#FFFFFF", "color": INK, "border": "1px solid #DCE1DA",
-                                                         "borderRadius": "8px", "fontFamily": "Inter, sans-serif", "fontSize": "13px"}})
+                    tooltip={"html": "{tip}", "style": {"backgroundColor": "#FFFFFF", "color": INK, "border": "1px solid #C9D7CF",
+                                                         "borderRadius": "8px", "fontFamily": "Alexandria, sans-serif", "fontSize": "13px"}})
 
 
 def selected_code(event) -> str | None:

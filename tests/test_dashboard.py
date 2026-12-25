@@ -72,3 +72,26 @@ def test_assumptions_change_results():
     ("/carte?demarche=cnie&zone=x", 422), ("/simuler?demarche=cnie&tarif_km=-1", 422)])
 def test_errors(url, code):
     assert c.get(url).status_code == code
+
+
+def test_every_commune_with_its_competent_office_only():
+    """The dashboard covers the country: no replacement office, and what was not checked says so."""
+    m = get("/carte", zone="toutes", **D)
+    rows = {f["properties"]["code"]: f["properties"] for f in m["features"]}
+    assert len(rows) == 1503 and all(f["geometry"] is None for f in m["features"])
+    for code in list(rows)[::40]:
+        r = c.get("/cout", params={"commune": code, **D})
+        if r.status_code == 200:  # same answer as the bot, which never falls back to the nearest court
+            loc = r.json()["guichet"]["localise"]
+            assert rows[code]["guichet"] == (loc and loc["nom"]) and rows[code]["cout_dh"] == r.json()["cout"]["total"]["valeur"]
+    zone = {f["properties"]["code"] for f in get("/carte", **D)["features"]}
+    assert all(p["a_confirmer"] for k, p in rows.items() if p["guichet"] and k not in zone)
+
+
+def test_link_to_dashboard_only_when_set(monkeypatch):
+    monkeypatch.delenv("DASHBOARD_URL", raising=False)
+    assert get("/liens") == {"tableau_de_bord": None}
+    monkeypatch.setenv("DASHBOARD_URL", "javascript:alert(1)")
+    assert get("/liens") == {"tableau_de_bord": None}
+    monkeypatch.setenv("DASHBOARD_URL", "http://127.0.0.1:8501/")
+    assert get("/liens") == {"tableau_de_bord": "http://127.0.0.1:8501"}
