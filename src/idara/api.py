@@ -10,6 +10,7 @@ from fastapi import Depends, FastAPI, HTTPException, Query, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import voice
@@ -37,6 +38,7 @@ async def lifespan(_):
 app = FastAPI(title="Idara Qriba", lifespan=lifespan, description="Coût d'accès aux démarches administratives")
 app.add_middleware(GZipMiddleware, minimum_size=2000)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
+app.mount("/static", StaticFiles(directory=Path(ROOT) / "web"), name="static")
 WHY = {
     "commune_inconnue": "Je ne sais pas : commune inconnue.",
     "commune_ambigue": "Plusieurs communes portent ce nom : précisez le code.",

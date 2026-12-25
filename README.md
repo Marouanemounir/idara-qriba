@@ -43,6 +43,12 @@ Les clés Groq et NVIDIA sont facultatives : copier `.env.example` en `.env`, pu
 ## WhatsApp
 Application séparée (`src/idara/whatsapp.py`, port 8001), lancée par `lancer_whatsapp.py`. Guide : [docs/whatsapp.md](docs/whatsapp.md).
 
+## Site web (25/12/2026)
+Page de chat : `web/index.html`, `web/app.css`, `web/app.js`, servis par l'API (`/` et `/static`). En français ou en darija, sans dépendance à un autre site.
+- Logos et police : `web/assets/`, fabriqués par `pipeline/build_web_assets.py` à partir des deux logos à la racine. Police Alexandria (arabe et latin), licence libre OFL jointe.
+- La fiche affichée reprend le champ `resultat` de `/chat` : mêmes valeurs et mêmes étiquettes que le texte du bot.
+- « Toutes les démarches » envoie l'identifiant de la fiche, car certains titres officiels ne sont pas reconnus comme message.
+
 ## Vocal (chat web)
 Bouton « Parler » sur http://localhost:8000 : question orale en darija ou en français, réponse écrite et lue à voix haute (`src/idara/voice.py`).
 - Écoute : Voxtral (`voxtral-small-transcribe-3-1`, si `MISTRAL_API_KEY`) écrit la darija telle qu'elle est dite ; Whisper `large-v3` sur Groq (`GROQ_API_KEY` obligatoire) vérifie que quelqu'un parle et sert de secours. Voix : `edge-tts`, client gratuit non officiel des voix marocaines de Microsoft, pour la démo seulement.
