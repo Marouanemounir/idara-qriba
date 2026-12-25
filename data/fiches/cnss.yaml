@@ -21,7 +21,7 @@ mots_cles: [cnss, "securite sociale", "immatriculation salarie", daman, "damane"
 exclure: [remboursement, retraite, pension, amo, attestation, allocation, "تعويض", "تقاعد", "شهادة"]
 # « cnss » seul est vague : avec un autre mot que ceux-ci (maternité, maladie...), cette fiche ne répond pas
 mots_compatibles: [immatriculation, immatriculer, inscription, inscrire, declarer, salarie, employe, ouvrier, "تسجيل", "نتسجل", "نسجل", "اجير", "الاجير", "خدام", "خدامة", "الخدام"]
-exclure_message: {fr: "Pour la CNSS, je ne connais que l'immatriculation d'un salarié.", ar: "بالنسبة ل CNSS كنعرف غير تسجيل الأجير."}
+exclure_message: {fr: "Pour la CNSS, essayez par exemple « retraite CNSS », « allocations familiales » ou « remboursement des soins ».", ar: "بالنسبة ل CNSS، جرب مثلا « التقاعد CNSS »، « التعويضات العائلية » ولا « تعويض العلاج »."}
 source:
   nom: "Portail national Idarati (ministère de la Transition numérique)"
   url: "https://www.idarati.ma/idarati-procedures/procedures/procedure/3357d2c5-cdd1-478d-a135-12a515b17841"

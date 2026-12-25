@@ -27,5 +27,6 @@ def test_unknown_is_404_and_explicit():
 def test_other_routes():
     assert len(c.get("/communes").json()) == 319
     assert len(c.get("/fiche/Imilchil").json()["demarches"]) == len(c.get("/demarches").json()) == 28
+    assert len(c.get("/fiche/Imilchil?toutes=true").json()["demarches"]) == len(c.get("/demarches?toutes=true").json()) == 109
     assert "hypotheses" in c.get("/sources").json() and c.get("/sante").json()["ok"] and "Idara" in c.get("/").text
     assert c.post("/chat", json={"message": "x" * 501}).status_code == 422

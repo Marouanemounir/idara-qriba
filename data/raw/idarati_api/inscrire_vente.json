@@ -1,0 +1,120 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/09add6c1-3a45-4eda-8bf2-d9334f292e73",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/09add6c1-3a45-4eda-8bf2-d9334f292e73",
+ "telecharge_le": "2026-12-25T00:00:05+00:00",
+ "procedure": {
+  "id": "09add6c1-3a45-4eda-8bf2-d9334f292e73",
+  "locale": "ar",
+  "title": "طلب تقييد أو إيداع تفويت كلي",
+  "description": "طلب تقييد أو إيداع تفويت كلي",
+  "price": "تفويت كلي والمعاوضة والقسمة والإعتراف بحقوق عينية والإيجار:\n• وجيبة بحسب القيمة  % 1,5\n• وجيبة ثابتة عن كل عقار 100 درهم\nأدنى مايستوفى 500 درهم\nفي ما يخص عقود الإيجار تستوفى الوجيبة بحسب القيمة على أساس مجموع مبالغ الإيجار المتعلقة بجميع السنوات التي تستغرقها مدة العقد.",
+  "delay": "يومان ( تسليم شهادة الملكية)\n3 أيام ( تسليم النظير)",
+  "averageDelay": 3,
+  "receivingAdministrations": [
+   {
+    "id": "f529201c-2c7c-4283-8524-77b6f7ed1949",
+    "locale": "ar",
+    "title": "المصالح الخارجية للوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "f529201c-2c7c-4283-8524-77b6f7ed1949",
+    "locale": "ar",
+    "title": "المصالح الخارجية للوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "48636eaa-a9ac-4e35-9bd3-ea6b78702626",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "8f838af5-66fb-401d-8556-ce70e24096fb",
+   "locale": "ar",
+   "title": "الوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "e76532f9-af1b-44c3-87c6-054cb5243173",
+   "title": "طلب تقييد أو إيداع تفويت كلي يتضمن لزوما المرجع العقاري",
+   "procedureId": "09add6c1-3a45-4eda-8bf2-d9334f292e73",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "5469d430-0bb1-4518-aca1-7bd7c151e1ad",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "cdfbb010-dd31-4641-a76f-df576e666d62",
+   "title": "صورة شمسية لبطاقة التعريف بالهوية",
+   "procedureId": "09add6c1-3a45-4eda-8bf2-d9334f292e73",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "06c574f6-b06e-4910-9d26-ec86fbf095a8",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "4feb5725-69aa-49b9-b426-0dc12f3603c8",
+   "title": "عقد محرر وفقا للمقتضيات القانونية الجاري بها العمل",
+   "procedureId": "09add6c1-3a45-4eda-8bf2-d9334f292e73",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "dba9cdaf-dd27-4aea-b411-e081b3926489",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "a1e516d3-78c2-4f1b-98ce-70eac76bd593",
+   "title": "شهادة إدارية عند الإقتضاء تتبث خضوع العملية لقانون 25,90 أو عدم الخضوع له",
+   "procedureId": "09add6c1-3a45-4eda-8bf2-d9334f292e73",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "7bc1610a-e3c9-44a3-b9dc-9bf711a4a294",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  },
+  {
+   "id": "a4cf3d88-90eb-4214-979c-66263ac97710",
+   "title": "نظير الرسم العقاري عند الإقتضاء",
+   "procedureId": "09add6c1-3a45-4eda-8bf2-d9334f292e73",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "552519d8-3c7a-40ba-b00f-35d86566375b",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 4
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "يومان ( تسليم شهادة الملكية)\n3 أيام ( تسليم النظير)",
+   "durationInDays": 3
+  }
+ ]
+}

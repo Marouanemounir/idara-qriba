@@ -1,0 +1,237 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/93b978be-cb38-4d28-9c0c-544bcab6dd81",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/93b978be-cb38-4d28-9c0c-544bcab6dd81",
+ "telecharge_le": "2026-12-24T23:59:51+00:00",
+ "procedure": {
+  "id": "93b978be-cb38-4d28-9c0c-544bcab6dd81",
+  "locale": "ar",
+  "title": " الترخيص بالاحتلال المؤقت للملك العام بدون إقامة بناء",
+  "description": "منح  رخصة الاحتلال المؤقت للملك العام بدون إقامة بناء",
+  "price": "الرسم المستحق عن رخصة الاحتلال المؤقت للملك العام الجماعي بدون إقامة بناء حسب القيمة المحددة في القرار الجبائي بالنسلبة لكل رخصة",
+  "delay": "داخل أجل 30 يوما",
+  "averageDelay": 30,
+  "receivingAdministrations": [
+   {
+    "id": "379b604b-573d-45bc-ba6d-418827e078c0",
+    "locale": "ar",
+    "title": "الجماعة"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "379b604b-573d-45bc-ba6d-418827e078c0",
+    "locale": "ar",
+    "title": "الجماعة"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "90270e39-6ce3-4cb2-b655-6fd64e3ae173",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "925069a9-37d9-428c-9024-29c9b29e13c2",
+   "locale": "ar",
+   "title": "الجماعة",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "e759a991-f086-414c-a12c-0be528a3d7a6",
+   "title": "نسخة من البطاقة الوطنية للتعريف أو جواز السفر لطالب الترخيص أو للوكيل",
+   "procedureId": "93b978be-cb38-4d28-9c0c-544bcab6dd81",
+   "subThematicId": "61c0291a-e6d2-42b8-8cba-99bed88c9de9",
+   "correlationId": "bdfc9e8a-90e2-4749-8324-c5d5c510a8a5",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "295cb1bd-b210-4c95-a36c-19a10b266c76",
+   "title": "صور للموقع",
+   "procedureId": "93b978be-cb38-4d28-9c0c-544bcab6dd81",
+   "subThematicId": "61c0291a-e6d2-42b8-8cba-99bed88c9de9",
+   "correlationId": "8dc937ad-1cfa-4f31-aebf-93aba67a943b",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "5fdd0541-d2d3-4b0f-876d-22322eab9c10",
+   "title": "السجل التجاري (النموذج \"ج\") عند الإقتضاء",
+   "procedureId": "93b978be-cb38-4d28-9c0c-544bcab6dd81",
+   "subThematicId": "61c0291a-e6d2-42b8-8cba-99bed88c9de9",
+   "correlationId": "3c4a1e95-5554-4f36-9ac3-478c91d3bcd5",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "138e3cd6-2108-4976-a24d-696a2bb49f55",
+   "title": "نسخة من رخصة مزاولة العمل بالنسبة للأشخاص الذاتيين",
+   "procedureId": "93b978be-cb38-4d28-9c0c-544bcab6dd81",
+   "subThematicId": "61c0291a-e6d2-42b8-8cba-99bed88c9de9",
+   "correlationId": "5f2fc7de-21df-4c7a-8d57-2d46f2002dc8",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  },
+  {
+   "id": "5702a126-288a-4e4a-abbe-6ab1a2917585",
+   "title": "شهادة الاستقرار والصلابة، مسلمة من قبل مكتب دراسات معتمد",
+   "procedureId": "93b978be-cb38-4d28-9c0c-544bcab6dd81",
+   "subThematicId": "61c0291a-e6d2-42b8-8cba-99bed88c9de9",
+   "correlationId": "8269fe3b-8050-439b-a5b0-7f4774ba737e",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 4
+  },
+  {
+   "id": "f73fa3c4-15b5-44c9-a73c-89faf786271c",
+   "title": "الوصف التقني (البنية، الشكل، آلات التثبيت...) مسلمة من قبل مكتب دراسات معتمد",
+   "procedureId": "93b978be-cb38-4d28-9c0c-544bcab6dd81",
+   "subThematicId": "61c0291a-e6d2-42b8-8cba-99bed88c9de9",
+   "correlationId": "81a6db94-f8ef-41f8-8929-72ac1f1ddff3",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 5
+  },
+  {
+   "id": "09a1d082-98fd-4184-a8fc-9e71fcb2c547",
+   "title": "طلب موقع للحصول على الرخصة",
+   "procedureId": "93b978be-cb38-4d28-9c0c-544bcab6dd81",
+   "subThematicId": "61c0291a-e6d2-42b8-8cba-99bed88c9de9",
+   "correlationId": "72d56ee2-1e1e-41c1-8db8-642a6b2cb014",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 6
+  },
+  {
+   "id": "0c18012c-3e9d-46aa-8031-aab51141cc1b",
+   "title": "نسخة من القانون الأساسي بالنسبة للأشخاص المعنويين",
+   "procedureId": "93b978be-cb38-4d28-9c0c-544bcab6dd81",
+   "subThematicId": "61c0291a-e6d2-42b8-8cba-99bed88c9de9",
+   "correlationId": "347b5cbc-f86b-47bd-9255-ded60ebd30fd",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 7
+  },
+  {
+   "id": "b99708f3-dec8-482d-ba0e-aee69325356d",
+   "title": "موافقة ممثل الساكنة \"السانديك\"",
+   "procedureId": "93b978be-cb38-4d28-9c0c-544bcab6dd81",
+   "subThematicId": "61c0291a-e6d2-42b8-8cba-99bed88c9de9",
+   "correlationId": "cd1d311f-d242-4f87-bdaf-d24902b50282",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 8
+  },
+  {
+   "id": "85fdf22b-ee0a-4ada-99e2-b3ed2bcd6abd",
+   "title": "خريطة الموقع 2000/1",
+   "procedureId": "93b978be-cb38-4d28-9c0c-544bcab6dd81",
+   "subThematicId": "61c0291a-e6d2-42b8-8cba-99bed88c9de9",
+   "correlationId": "f206b4b8-e77a-4b24-8176-e1c98c0b6f3e",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 9
+  },
+  {
+   "id": "b57303b7-a826-4682-bd31-b689a385267a",
+   "title": "الوثيقة التي تثبت الصلاحيات المخولة للوكيل للتصرف باسم طالب الرخصة",
+   "procedureId": "93b978be-cb38-4d28-9c0c-544bcab6dd81",
+   "subThematicId": "61c0291a-e6d2-42b8-8cba-99bed88c9de9",
+   "correlationId": "a31cd27f-60a9-4fb5-810f-69e7fbf4caf7",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 10
+  },
+  {
+   "id": "ad780982-838a-4c6c-92d2-cc63fbeb4224",
+   "title": "في حالة تقديم عقد الكراء، يتعين على المعني إضافة موافقة ممثل الساكنة أوالمالك",
+   "procedureId": "93b978be-cb38-4d28-9c0c-544bcab6dd81",
+   "subThematicId": "61c0291a-e6d2-42b8-8cba-99bed88c9de9",
+   "correlationId": "6bdd547d-da63-4699-b9d0-18a7cf577122",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 11
+  },
+  {
+   "id": "74434ea2-0db4-4ce3-96da-f49dc94666e4",
+   "title": "شهادة التأمين السنوي لكل المخاطر",
+   "procedureId": "93b978be-cb38-4d28-9c0c-544bcab6dd81",
+   "subThematicId": "61c0291a-e6d2-42b8-8cba-99bed88c9de9",
+   "correlationId": "7cb20f69-d08d-4410-bc78-a15dbe3145da",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 12
+  },
+  {
+   "id": "bc1c3c43-2a28-4230-8152-f73809c5ceba",
+   "title": "صور (Montage)",
+   "procedureId": "93b978be-cb38-4d28-9c0c-544bcab6dd81",
+   "subThematicId": "61c0291a-e6d2-42b8-8cba-99bed88c9de9",
+   "correlationId": "60bb6e18-b66a-4f99-b28f-2baff3373e50",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 13
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "داخل أجل 30 يوما",
+   "durationInDays": 30
+  }
+ ]
+}

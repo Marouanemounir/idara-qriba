@@ -1,0 +1,138 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/bca937ac-750c-4fdc-a478-9c9768bbaf8d",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/bca937ac-750c-4fdc-a478-9c9768bbaf8d",
+ "telecharge_le": "2026-12-24T23:59:51+00:00",
+ "procedure": {
+  "id": "bca937ac-750c-4fdc-a478-9c9768bbaf8d",
+  "locale": "ar",
+  "title": "البطاقة الصحية  لمستخدمي المؤسسات والمقاولات في القطاع الغذائي ",
+  "description": " المراقبة الطبية لمستخدمي المؤسسات والمقاولات في القطاع الغذائي ",
+  "price": "البطاقة مؤدى عنها في بعض الجماعات : المبلغ يختلف من جماعة إلى أخرى ",
+  "delay": "15 يوما",
+  "averageDelay": 15,
+  "receivingAdministrations": [
+   {
+    "id": "eb12102a-8141-4225-a41e-58b0c352c7bf",
+    "locale": "ar",
+    "title": "المكتب الجماعي لحفظ الصحة"
+   },
+   {
+    "id": "29e2a193-c040-4489-8575-77e78c78cd33",
+    "locale": "ar",
+    "title": "مصاح وزارة الصحة"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "09b0a092-1d34-4408-954b-3241268f73d4",
+    "locale": "ar",
+    "title": "الجماعة ( المكتب الجماعي لحفظ الصحة) أو المصلحة المفوض لها في غيابه"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "015a099a-25d2-451b-bf06-e255145bb20f",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "925069a9-37d9-428c-9024-29c9b29e13c2",
+   "locale": "ar",
+   "title": "الجماعة",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "f8caa53f-a18a-49e0-b4e9-193715a3dfd6",
+   "title": "شهادة طبية تثبت ان الفحص السريري للمعني بالامر والتحاليل المخبرية وصورة الاشعة للرئتين تمكنه من ممارسة عمل مناولة في القطاع الغذائي",
+   "procedureId": "bca937ac-750c-4fdc-a478-9c9768bbaf8d",
+   "subThematicId": "11083771-04e1-4486-b032-0a95204fb10a",
+   "correlationId": "32445963-698f-4130-87f7-58492d17e7f3",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "0452c322-ef2f-4e72-89c8-76d51c5ca63a",
+   "title": "صورة الأشعة للرئتين",
+   "procedureId": "bca937ac-750c-4fdc-a478-9c9768bbaf8d",
+   "subThematicId": "11083771-04e1-4486-b032-0a95204fb10a",
+   "correlationId": "ca70405d-64dc-4447-9c04-fcc991365557",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "50330097-b47a-4f6a-b385-b0ecd1cc777c",
+   "title": "02 صور شمسية",
+   "procedureId": "bca937ac-750c-4fdc-a478-9c9768bbaf8d",
+   "subThematicId": "11083771-04e1-4486-b032-0a95204fb10a",
+   "correlationId": "744c4ba6-ced0-49eb-a027-2195ed7588f8",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "58d026a3-91a3-43e1-92af-cfc24eeb9b57",
+   "title": "التحاليل المخبرية الضرورية خاصة  coproculture et parasitologie des sels",
+   "procedureId": "bca937ac-750c-4fdc-a478-9c9768bbaf8d",
+   "subThematicId": "11083771-04e1-4486-b032-0a95204fb10a",
+   "correlationId": "77858e9e-7032-4cc8-bcf7-d54f12d41574",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  },
+  {
+   "id": "2610da20-8d36-4259-bd26-ead519910766",
+   "title": "نسخة من بطاقة التعريف الوطنية",
+   "procedureId": "bca937ac-750c-4fdc-a478-9c9768bbaf8d",
+   "subThematicId": "11083771-04e1-4486-b032-0a95204fb10a",
+   "correlationId": "70d1d2d0-8797-4394-8c71-f6a393b31c61",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 4
+  },
+  {
+   "id": "bc15ff64-ee1e-46d2-a96c-ff58a14d0f97",
+   "title": "كل فحص يتم طلبه من طرف الطبيب حسب ما تسدعيه كل حالة",
+   "procedureId": "bca937ac-750c-4fdc-a478-9c9768bbaf8d",
+   "subThematicId": "11083771-04e1-4486-b032-0a95204fb10a",
+   "correlationId": "512b7cf5-9a73-4a3b-8969-e39206de4462",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 5
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "15 يوما",
+   "durationInDays": 15
+  }
+ ]
+}

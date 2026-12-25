@@ -1,0 +1,91 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/d5e8aca4-c584-4c1c-adf9-d85e61faf9e6",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/d5e8aca4-c584-4c1c-adf9-d85e61faf9e6",
+ "telecharge_le": "2026-12-24T23:59:56+00:00",
+ "procedure": {
+  "id": "d5e8aca4-c584-4c1c-adf9-d85e61faf9e6",
+  "locale": "ar",
+  "title": "شهادة معاينة الضرر الصحي",
+  "description": "استكمال ملف رفع الدعوى الاستعجالية لرفع الضرر ",
+  "price": "الشهادة مؤدى عنها في بعض الجماعات : المبلغ يختلف من جماعة لأخرى ",
+  "delay": "15 يوما",
+  "averageDelay": 15,
+  "receivingAdministrations": [
+   {
+    "id": "4a28cfa3-c875-4ca2-bf21-7f4d40227a1a",
+    "locale": "ar",
+    "title": "السلطة المحلية في غياب المكتب الجماعي لحفظ الصحة"
+   },
+   {
+    "id": "9325ef85-6088-4231-b416-5d930cae8fc9",
+    "locale": "ar",
+    "title": "الجماعة (المكتب الجماعي لحفظ الصحة)"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "4a28cfa3-c875-4ca2-bf21-7f4d40227a1a",
+    "locale": "ar",
+    "title": "السلطة المحلية في غياب المكتب الجماعي لحفظ الصحة"
+   },
+   {
+    "id": "9325ef85-6088-4231-b416-5d930cae8fc9",
+    "locale": "ar",
+    "title": "الجماعة (المكتب الجماعي لحفظ الصحة)"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "015a099a-25d2-451b-bf06-e255145bb20f",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "925069a9-37d9-428c-9024-29c9b29e13c2",
+   "locale": "ar",
+   "title": "الجماعة",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "ebcff681-e602-4ec7-99e9-571c0c47febd",
+   "title": "نسخة من بطاقة التعريف الوطنية",
+   "procedureId": "d5e8aca4-c584-4c1c-adf9-d85e61faf9e6",
+   "subThematicId": "11083771-04e1-4486-b032-0a95204fb10a",
+   "correlationId": "8de0492e-4862-49ba-a8a9-6f906fe2fa44",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "1edc9fcd-c69a-4055-8ba0-afc3772be819",
+   "title": "طلب يعده الشخص المشتكي من وقوع الضرر",
+   "procedureId": "d5e8aca4-c584-4c1c-adf9-d85e61faf9e6",
+   "subThematicId": "11083771-04e1-4486-b032-0a95204fb10a",
+   "correlationId": "9f0a385e-f822-45b0-844e-5204d13086ef",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "15 يوما",
+   "durationInDays": 15
+  }
+ ]
+}

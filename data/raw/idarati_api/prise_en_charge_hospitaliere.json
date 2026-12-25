@@ -1,0 +1,94 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/4abce9c7-9b91-44aa-b31a-63e062f50503",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/4abce9c7-9b91-44aa-b31a-63e062f50503",
+ "telecharge_le": "2026-12-25T00:00:08+00:00",
+ "procedure": {
+  "id": "4abce9c7-9b91-44aa-b31a-63e062f50503",
+  "locale": "ar",
+  "title": "الاستفادة من تحمل مصاريف العلاجات الطبية الاستشفائية (Expertise)",
+  "description": "الغاية : التحمل المباشر لجزء من مصاريف العلاجات الطبية في حالة الاستشفاء و العمليات الجراحية واستشفاء النهار بالنسبة للحالات المقبولة بالمؤسسات الاستشفائية.\nيخضع هذا القرار لمقتضيات المرسوم رقم   2.22.386 بتحديد لائحة القرارات الإدارية التي تقتضي معالجة الطلبات المتعلقة بها تمديد الأجل القانوني المحدد لتسليمها، لإنجاز خبرة تقنية أو بحث عمومي.",
+  "price": "بالمجان ",
+  "delay": "4 أشهر ونصف",
+  "averageDelay": 135,
+  "receivingAdministrations": [
+   {
+    "id": "111b463e-f792-4052-bdf6-43c59aabfc41",
+    "locale": "ar",
+    "title": "المديريات الجهوية ووكالات الصندوق الوطني للضمان الاجتماعي"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "0530b265-bc7b-4199-84fa-72b73317bddf",
+    "locale": "ar",
+    "title": "الإدارة المركزية؛"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": "82e8d017-51fd-46b8-a0d9-6bd8b4d9993d",
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "87a96a4a-06ac-4bfa-b533-a26e4bb4fb33",
+  "hasComplementStep": true,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "1bbfa8e9-4de5-490e-8eeb-a81d911c20d7",
+   "locale": "ar",
+   "title": "الصندوق الوطني للضمان الاجتماعي",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "6ef316ed-b262-44e3-9c13-7ecb35081dc2",
+   "title": "طلب التحمل المطبوع مرجع (610.2.31)بعد تعبئته جيدا من قبل مقدم العلاجات الاستشفائية وختمه وتوقيعه من قبل الطبيب المعالج مع تحديد طبيعة الطلب وكذا تعريف المستفيد",
+   "procedureId": "4abce9c7-9b91-44aa-b31a-63e062f50503",
+   "subThematicId": "d5319eb1-c65f-4f2a-9928-4e23f2a071e7",
+   "correlationId": "0752b69b-4a1a-49e1-81b1-4f4f703044f2",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "778bf974-23ab-45d8-b9b6-f5c1301482fb",
+   "title": "طي سري يبين طبيعة المرض، معزز بتوقيع و خاتم الطبيب المعالج مع تحديد الإشارات الطبية  (المرفق مرجعه AX-9-005)",
+   "procedureId": "4abce9c7-9b91-44aa-b31a-63e062f50503",
+   "subThematicId": "d5319eb1-c65f-4f2a-9928-4e23f2a071e7",
+   "correlationId": "632f7867-1d75-454c-91f0-348a79581322",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "a0fe4411-7bbd-463c-b601-52d5792e6083",
+   "title": "الفحوصات التكميلية المبينة لنوعية العلاجات (المرفق مرجعه AX-9-011)",
+   "procedureId": "4abce9c7-9b91-44aa-b31a-63e062f50503",
+   "subThematicId": "d5319eb1-c65f-4f2a-9928-4e23f2a071e7",
+   "correlationId": "04e9bf94-61e8-41ec-826f-84c3a09f3b0c",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "4 أشهر ونصف",
+   "durationInDays": 135
+  }
+ ]
+}

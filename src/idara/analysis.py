@@ -99,9 +99,9 @@ class Analysis:
         return {**self._meta(demarche, **s), "critere": critere, "region": region, "communes": len(rows), "communes_classees": len(known),
                 "communes_indisponibles": len(rows) - len(known), "classement": [{"rang": i, **r} for i, r in enumerate(known[:limite], 1)]}
 
-    def rank_procedures(self, region, **s) -> dict:
+    def rank_procedures(self, region, every=False, **s) -> dict:
         codes, out = self._codes(region), []
-        for d, sheet in self.store.sheets.items():
+        for d, sheet in (self.store.sheets if every else self.store.main_sheets).items():
             known = [r for r in (self._row(c, d, **s) for c in codes) if r["cout_dh"] is not None]
             fee, m = sheet["frais"]["valeur"], wmean([(r["cout_dh"], r["population"] or 0) for r in known])
             out.append({"id": d, "nom": sheet["nom"], "cout_moyen_dh": m, "frais_dh": fee, "cout_acces_moyen_dh": None if m is None or fee is None else round(m - fee, 2),

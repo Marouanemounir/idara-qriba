@@ -1,0 +1,107 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/9c7e6fbd-2e82-4e65-9494-acb92b9825d2",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/9c7e6fbd-2e82-4e65-9494-acb92b9825d2",
+ "telecharge_le": "2026-12-25T00:00:02+00:00",
+ "procedure": {
+  "id": "9c7e6fbd-2e82-4e65-9494-acb92b9825d2",
+  "locale": "ar",
+  "title": "التصريح بالتعرض (داخل أو خارج الآجال)",
+  "description": "الحفاظ على الحقوق المدعى بها",
+  "price": " الرسوم القضائية وحقوق المرافعة في حالة عدم الحصول على المساعدة القضائية  وجيبة ثابتة 160 درهما\n إذا كانت العملية تتطلب الإنتقال إلى عين المكان  وجيبة ثابتة 500 درهم",
+  "delay": "يوم واحد",
+  "averageDelay": 1,
+  "receivingAdministrations": [
+   {
+    "id": "f529201c-2c7c-4283-8524-77b6f7ed1949",
+    "locale": "ar",
+    "title": "المصالح الخارجية للوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "f529201c-2c7c-4283-8524-77b6f7ed1949",
+    "locale": "ar",
+    "title": "المصالح الخارجية للوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "48636eaa-a9ac-4e35-9bd3-ea6b78702626",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "8f838af5-66fb-401d-8556-ce70e24096fb",
+   "locale": "ar",
+   "title": "الوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "a61e0ece-a258-4a33-b1fa-1bdea990c994",
+   "title": "تقرير الحضور يتضمن التصريح بالتعرض (داخل أو خارج الآجال) مع بيان المرجع العقاري",
+   "procedureId": "9c7e6fbd-2e82-4e65-9494-acb92b9825d2",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "bf4984da-a88a-4b86-8fc8-57f63f158cfa",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "ebfc0b89-26d1-41e9-acfb-a210e186fd2c",
+   "title": "صورة شمسية لبطاقة التعريف بالهوية",
+   "procedureId": "9c7e6fbd-2e82-4e65-9494-acb92b9825d2",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "98377ce8-a9f9-49b2-b95a-5d8a30ce0f6a",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "300c62cc-10c9-4db2-8294-64505f5baf1d",
+   "title": "وكالة عند الإقتضاء",
+   "procedureId": "9c7e6fbd-2e82-4e65-9494-acb92b9825d2",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "3084a40e-15d3-4f67-81aa-73af42fb9fbf",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "7d4cfc73-9dbe-45b8-a1ad-1d341bd58eeb",
+   "title": "الوثائق المؤيدة للتعرض وهي كل عقد محرر وفقا للمقتضيات القانونية الجاري بها العمل أو رسم يثبت تملك المتعرض للحق العيني موضوع التعرض كرسم الملكية، رسم حيازة، رسم استمرار، رسم أو عقد شراء...",
+   "procedureId": "9c7e6fbd-2e82-4e65-9494-acb92b9825d2",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "2b3ed2ce-aa61-42fb-ae1e-e7b31a0d4087",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "يوم واحد",
+   "durationInDays": 1
+  }
+ ]
+}

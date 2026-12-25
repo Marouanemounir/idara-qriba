@@ -67,7 +67,7 @@ def test_variable_fee_is_never_a_total(store, bot):
     assert spoken(bot.answer(code(store, "Taza"), "permis_renouvellement", "ar"))
 
 
-@pytest.mark.parametrize("text", ["permis de construire à Fès", "رخصة البناء ففاس", "شهادة السكنى فمراكش", "carte grise neuve à Fès"])
+@pytest.mark.parametrize("text", ["permis de chasse à Fès", "رخصة الصيد ففاس", "شهادة السكنى فمراكش", "carte grise neuve à Fès"])
 def test_no_full_sheet_means_no_full_answer(bot, text):
     r = bot.reply(text)  # titles of the official list may be proposed, never a cost
     assert r["type"] in ("question", "je_ne_sais_pas") and r["resultat"] is None and r["contexte"]["demarche"] is None and "DH" not in r["texte"]

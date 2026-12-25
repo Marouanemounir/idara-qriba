@@ -1,0 +1,94 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/179e4c26-dfb8-4585-b140-30a6a2fb7f78",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/179e4c26-dfb8-4585-b140-30a6a2fb7f78",
+ "telecharge_le": "2026-12-25T00:00:13+00:00",
+ "procedure": {
+  "id": "179e4c26-dfb8-4585-b140-30a6a2fb7f78",
+  "locale": "ar",
+  "title": "الحصول على نظير لبطاقة التسجيل",
+  "description": " الحصول على نسخة مطابقة لبطاقة التسجيل",
+  "price": "بالمجان",
+  "delay": "60 يوما ",
+  "averageDelay": 60,
+  "receivingAdministrations": [
+   {
+    "id": "111b463e-f792-4052-bdf6-43c59aabfc41",
+    "locale": "ar",
+    "title": "المديريات الجهوية ووكالات الصندوق الوطني للضمان الاجتماعي"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "111b463e-f792-4052-bdf6-43c59aabfc41",
+    "locale": "ar",
+    "title": "المديريات الجهوية ووكالات الصندوق الوطني للضمان الاجتماعي"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "87a96a4a-06ac-4bfa-b533-a26e4bb4fb33",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "1bbfa8e9-4de5-490e-8eeb-a81d911c20d7",
+   "locale": "ar",
+   "title": "الصندوق الوطني للضمان الاجتماعي",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "b16da354-9d48-4444-ac73-55f2cec9c91e",
+   "title": "طــلـب نسخة مطابقة لبطاقة التسجيل\n (325-1-13)",
+   "procedureId": "179e4c26-dfb8-4585-b140-30a6a2fb7f78",
+   "subThematicId": "de39aab7-abe2-44b3-a07a-5c3e027073e6",
+   "correlationId": "cb3c5c4a-9be1-4983-8c9e-e1485e2029f3",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "42b7d6db-1122-4041-9c23-6cbf33d3362b",
+   "title": "نسخة من أي وثيقة تحمل رقم التسجيل (عند توفرها)",
+   "procedureId": "179e4c26-dfb8-4585-b140-30a6a2fb7f78",
+   "subThematicId": "de39aab7-abe2-44b3-a07a-5c3e027073e6",
+   "correlationId": "33c1a734-1bba-42f3-9330-e5d4131d0915",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "b92bcf13-02c2-4024-b9f1-893ed49a6c76",
+   "title": "صورة التعريف",
+   "procedureId": "179e4c26-dfb8-4585-b140-30a6a2fb7f78",
+   "subThematicId": "de39aab7-abe2-44b3-a07a-5c3e027073e6",
+   "correlationId": "5a4ad073-597f-43a9-bb20-0b53740a69eb",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "60 يوما ",
+   "durationInDays": 60
+  }
+ ]
+}

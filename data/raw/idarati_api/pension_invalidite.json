@@ -1,0 +1,260 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/b2cf67f5-7b02-4889-b0b9-3429b4ac5010",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/b2cf67f5-7b02-4889-b0b9-3429b4ac5010",
+ "telecharge_le": "2026-12-25T00:00:09+00:00",
+ "procedure": {
+  "id": "b2cf67f5-7b02-4889-b0b9-3429b4ac5010",
+  "locale": "ar",
+  "title": "الاستفادة من معاش الزمانة (Expertise)",
+  "description": "الغاية : الاستفادة من معاش الزمانة.\nيخضع هذا القرار لمقتضيات المرسوم رقم   2.22.386 بتحديد لائحة القرارات الإدارية التي تقتضي معالجة الطلبات المتعلقة بها تمديد الأجل القانوني المحدد لتسليمها، لإنجاز خبرة تقنية أو بحث عمومي.",
+  "price": "بالمجان ",
+  "delay": "4 أشهر ونصف",
+  "averageDelay": 135,
+  "receivingAdministrations": [
+   {
+    "id": "111b463e-f792-4052-bdf6-43c59aabfc41",
+    "locale": "ar",
+    "title": "المديريات الجهوية ووكالات الصندوق الوطني للضمان الاجتماعي"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "0530b265-bc7b-4199-84fa-72b73317bddf",
+    "locale": "ar",
+    "title": "الإدارة المركزية؛"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": "82e8d017-51fd-46b8-a0d9-6bd8b4d9993d",
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "780e2a00-ce2f-46e5-883a-65a00bcc71f7",
+  "hasComplementStep": true,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "1bbfa8e9-4de5-490e-8eeb-a81d911c20d7",
+   "locale": "ar",
+   "title": "الصندوق الوطني للضمان الاجتماعي",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "819c2ff9-7177-4ed1-875f-7f79ee55aeb8",
+   "title": "طلب راتب الزمانة (314-1-04)",
+   "procedureId": "b2cf67f5-7b02-4889-b0b9-3429b4ac5010",
+   "subThematicId": "2eaf4c63-3fe9-403d-9445-bcba5b3efb4d",
+   "correlationId": "a9982d66-11b3-4e4c-913c-168df575a241",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "f87d3436-2304-4d2d-bb96-33fde1386066",
+   "title": "نسخة من بطاقة التسجيل بالصندوق الوطني للضمان الاجتماعي",
+   "procedureId": "b2cf67f5-7b02-4889-b0b9-3429b4ac5010",
+   "subThematicId": "2eaf4c63-3fe9-403d-9445-bcba5b3efb4d",
+   "correlationId": "233475e2-ea68-40f4-93fb-387d89758a89",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "8535e241-b121-46cb-9eef-23b01ad72108",
+   "title": "نسخة من البطاقة الوطنية للتعريف الإلكترونية (أو نسخة من بطاقة الإقامة أو شهادة التسجيل بالنسبة للأجانب)",
+   "procedureId": "b2cf67f5-7b02-4889-b0b9-3429b4ac5010",
+   "subThematicId": "2eaf4c63-3fe9-403d-9445-bcba5b3efb4d",
+   "correlationId": "855de107-7614-48fa-9a87-f5e0ef07d338",
+   "linkedProcedures": [
+    {
+     "id": "cb2a5a6a-4e41-49f2-868b-cd79e56afe17",
+     "locale": "ar",
+     "title": "بطاقة الإقامة للأجانب أو تجديدها",
+     "description": "تكوين ملف الحصول على بطاقة الإقامة أو تجديدها",
+     "price": "واجب التسجيل والتنبر100 درهم",
+     "delay": "30 يوما",
+     "averageDelay": 30,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "e324b293-c66a-4e3c-b62e-85d41d257f98",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "35aeb784-b5e0-41c7-bd72-b042802dffcd",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "f6f84cf0-9577-4584-9d94-219caec325ba",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    },
+    {
+     "id": "d7b44d32-0379-45ea-97fa-17933905d400",
+     "locale": "ar",
+     "title": "الحصول على البطاقة الوطنية للتعريف ( بالنسبة للمغاربة المقيمين بالخارج)",
+     "description": "الحصول على البطاقة الوطنية للتعريف",
+     "price": "75 درهما بالنسبة للرسوم القنصلية\n30 درهما بالنسبة لتعرفة على الخدمات (SEGMA)",
+     "delay": "60يوما",
+     "averageDelay": 60,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "d07c9231-446e-421e-9032-66539fcb6458",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "35aeb784-b5e0-41c7-bd72-b042802dffcd",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "af21c1e1-efe2-47fe-9833-106bb0c364b8",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    },
+    {
+     "id": "eb22a3f6-95fb-423f-8964-39c6bcedc13c",
+     "locale": "ar",
+     "title": "البطاقة الوطنية للتعريف الإلكترونية",
+     "description": "إثبات الهوية؛ قضاء المصالح الإدارية؛ إنجاز جواز السفر؛ الإدلاء بها لدى المؤسسات العمومية أو الخاصة عند الاقتضاء؛  ولوج بعض الخدمات عن بعد...",
+     "price": "واجبات التنبر: 75 درهم 50 درهما (بالنسبة للأطفال أقل من 12 سنة)",
+     "delay": "10 أيام بالنسبة للمواطنين المقيمين بالمغرب 30 يوما بالنسبة للمغاربة المقيمين بالخارج ",
+     "averageDelay": 30,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "d07c9231-446e-421e-9032-66539fcb6458",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "35aeb784-b5e0-41c7-bd72-b042802dffcd",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "c96fa715-c213-40ca-a7b8-1e2459c58a74",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    }
+   ],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "83849501-3d4d-4555-af05-b33e7d02405f",
+   "title": "نسخة من محضر الشرطة أو الدرك الملكي في حالة ما إذا كان العجز ناتجا عن حادث بالطريق العام",
+   "procedureId": "b2cf67f5-7b02-4889-b0b9-3429b4ac5010",
+   "subThematicId": "2eaf4c63-3fe9-403d-9445-bcba5b3efb4d",
+   "correlationId": "37eecb4b-ec11-40b0-8708-c589afa0a74a",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  },
+  {
+   "id": "d9d9d815-820b-49b9-9795-ef1d0953a7fc",
+   "title": "استمارة الحلول محل الضحية في الحقوق الخاصة بالعجز تحمل إمضاء و طابع المشغل",
+   "procedureId": "b2cf67f5-7b02-4889-b0b9-3429b4ac5010",
+   "subThematicId": "2eaf4c63-3fe9-403d-9445-bcba5b3efb4d",
+   "correlationId": "fcf37b86-046d-4ee5-a5cf-dc9076ecb645",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 4
+  },
+  {
+   "id": "74084684-4340-4f2f-9f6d-9532d22bfd62",
+   "title": "شهادة بنكية  شخصية أو نموذج شيك (إذا لم يتم الإدلاء  بها سابقا للصندوق الوطني للضمان الاجتماعي)",
+   "procedureId": "b2cf67f5-7b02-4889-b0b9-3429b4ac5010",
+   "subThematicId": "2eaf4c63-3fe9-403d-9445-bcba5b3efb4d",
+   "correlationId": "4cc12266-7f34-4b85-852d-b94dc771939f",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 5
+  },
+  {
+   "id": "0ff3b37d-2239-4efb-9429-4235d2d16e79",
+   "title": "شهادة الإقامة إذا كان أداء المعاش سيتم خارج المغرب بالنسبة للمقيمين خارج المغرب",
+   "procedureId": "b2cf67f5-7b02-4889-b0b9-3429b4ac5010",
+   "subThematicId": "2eaf4c63-3fe9-403d-9445-bcba5b3efb4d",
+   "correlationId": "e14682eb-fc6e-4ab1-b781-b288bfa9af10",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 6
+  },
+  {
+   "id": "0cb509f8-0659-45b7-9646-35b573c9d2ed",
+   "title": "شهادة عدد الأيام المصرح بها لدى أنظمة الاحتياط الاجتماعي الأخرى بالنسبة للطلبات المقدمة في إطار التنسيق بين أنظمة الاحتياط الاجتماعي المغربية",
+   "procedureId": "b2cf67f5-7b02-4889-b0b9-3429b4ac5010",
+   "subThematicId": "2eaf4c63-3fe9-403d-9445-bcba5b3efb4d",
+   "correlationId": "540a8ccb-ae14-4d7d-b2b1-5faef8536b13",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 7
+  },
+  {
+   "id": "4c125995-0e31-45a2-895a-6426b1382157",
+   "title": "وثيقة تعريف بنكية توضحIBAN  ورمز BIC إذا كان أداء المعاش سيتم خارج المغرب بالنسبة للمقيمين خارج المغرب",
+   "procedureId": "b2cf67f5-7b02-4889-b0b9-3429b4ac5010",
+   "subThematicId": "2eaf4c63-3fe9-403d-9445-bcba5b3efb4d",
+   "correlationId": "784fd42a-5eea-4939-b18e-3e3b1f601f5a",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 8
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "4 أشهر ونصف",
+   "durationInDays": 135
+  }
+ ]
+}

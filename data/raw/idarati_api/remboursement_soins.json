@@ -1,0 +1,81 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/b1e109e0-651f-4bb7-af43-7c3da6bfba50",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/b1e109e0-651f-4bb7-af43-7c3da6bfba50",
+ "telecharge_le": "2026-12-25T00:00:10+00:00",
+ "procedure": {
+  "id": "b1e109e0-651f-4bb7-af43-7c3da6bfba50",
+  "locale": "ar",
+  "title": "التعويض عن مصاريف العلاجات الطبية دون الموافقة المسبقة (Expertise)",
+  "description": "الغاية: الاستفادة من التعويض عن مصاريف العلاجات الطبية.\nيخضع هذا القرار لمقتضيات المرسوم رقم   2.22.386 بتحديد لائحة القرارات الإدارية التي تقتضي معالجة الطلبات المتعلقة بها تمديد الأجل القانوني المحدد لتسليمها، لإنجاز خبرة تقنية أو بحث عمومي.",
+  "price": "بالمجان ",
+  "delay": "4 أشهر ونصف",
+  "averageDelay": 135,
+  "receivingAdministrations": [
+   {
+    "id": "111b463e-f792-4052-bdf6-43c59aabfc41",
+    "locale": "ar",
+    "title": "المديريات الجهوية ووكالات الصندوق الوطني للضمان الاجتماعي"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "0530b265-bc7b-4199-84fa-72b73317bddf",
+    "locale": "ar",
+    "title": "الإدارة المركزية؛"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": "82e8d017-51fd-46b8-a0d9-6bd8b4d9993d",
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "87a96a4a-06ac-4bfa-b533-a26e4bb4fb33",
+  "hasComplementStep": true,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "1bbfa8e9-4de5-490e-8eeb-a81d911c20d7",
+   "locale": "ar",
+   "title": "الصندوق الوطني للضمان الاجتماعي",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "daef3e24-7ab7-43ab-a485-5d6b5191bc6d",
+   "title": "ورقة العلاجات (المطبوع مرجع 610.1.02 أو مرجع 610.1.03  حسب الحالة) مع الحرص على تعبئتها جيدا وتوقيعها وختمها من قبل جميع  متدخلي مهنيي الصحة",
+   "procedureId": "b1e109e0-651f-4bb7-af43-7c3da6bfba50",
+   "subThematicId": "d5319eb1-c65f-4f2a-9928-4e23f2a071e7",
+   "correlationId": "e11c7e5d-4d3e-4cb2-8951-c0f13a61dd65",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "9556c4fb-b7d1-4839-9cc2-461d8b21c1dc",
+   "title": "وثائق الإثبات المطلوبة حسب نوعية العلاجات ( المرفق مرجعه AX-9-012)",
+   "procedureId": "b1e109e0-651f-4bb7-af43-7c3da6bfba50",
+   "subThematicId": "d5319eb1-c65f-4f2a-9928-4e23f2a071e7",
+   "correlationId": "f464e866-eba0-41fc-a9c6-e4c82c5cb094",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "4 أشهر ونصف",
+   "durationInDays": 135
+  }
+ ]
+}

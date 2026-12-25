@@ -23,7 +23,7 @@ mots_cles: ["permis de conduire", "permis", "lpermi", "permi", "رخصة الس�
 variantes:
   - {mots: ["perdu", "perdue", "perte", "vole", "duplicata", "ضاع", "ضياع", "ضاعت", "تسرق"], vers: ["permis_perdu"]}
 exclure: [construire, construction, "البناء", "بناء", "نبني"]
-exclure_message: {fr: "Je n'ai pas encore de fiche pour le permis de construire.", ar: "ما عنديش فيشة ديال رخصة البناء."}
+exclure_message: {fr: "Si vous voulez construire, dites « permis de construire » et votre commune.", ar: "إلا بغيتي تبني، قول « رخصة البناء » والجماعة ديالك."}
 source:
   nom: "Portail national Idarati (ministère de la Transition numérique)"
   url: "https://www.idarati.ma/idarati-procedures/procedures/procedure/e043c7c8-9793-401e-bbcb-20d5c25ba96a"

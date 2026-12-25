@@ -1,0 +1,68 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/420019fd-a954-4bc3-af89-97528008adba",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/420019fd-a954-4bc3-af89-97528008adba",
+ "telecharge_le": "2026-12-24T23:59:55+00:00",
+ "procedure": {
+  "id": "420019fd-a954-4bc3-af89-97528008adba",
+  "locale": "ar",
+  "title": "تنقيح بيانات الرسم باللغة العربية المشوب بخطأ مادي، سبق الحصول على الإذن بالقبول في شأن طلبه من قبل وكيل الملك",
+  "description": "تحيين بيانات الرسوم",
+  "price": "بالمجان",
+  "delay": "يوم واحد",
+  "averageDelay": 1,
+  "receivingAdministrations": [
+   {
+    "id": "66230e7f-2daa-45f4-bb80-0106c6ea2f15",
+    "locale": "ar",
+    "title": "مكتب الحالة المدنية الماسك لرسم ولادة أو وفاة المعني بالأمر"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "66230e7f-2daa-45f4-bb80-0106c6ea2f15",
+    "locale": "ar",
+    "title": "مكتب الحالة المدنية الماسك لرسم ولادة أو وفاة المعني بالأمر"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "27f734c1-797d-400c-98bf-853bf6205b5c",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "925069a9-37d9-428c-9024-29c9b29e13c2",
+   "locale": "ar",
+   "title": "الجماعة",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "2037c49f-78e8-4df2-9e26-e6b4dc820a89",
+   "title": "إذن وكيل الملك وفي حالة رفضه حكم قضائي",
+   "procedureId": "420019fd-a954-4bc3-af89-97528008adba",
+   "subThematicId": "566a3c9d-5c20-4e25-bcef-e4f3f9354eaa",
+   "correlationId": "42bce92a-8f22-4bef-b6eb-748e9b9535a3",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "يوم واحد",
+   "durationInDays": 1
+  }
+ ]
+}

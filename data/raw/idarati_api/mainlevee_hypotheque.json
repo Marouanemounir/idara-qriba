@@ -1,0 +1,107 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/43c6f2cf-4876-4190-be9c-9f1aa610d6d8",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/43c6f2cf-4876-4190-be9c-9f1aa610d6d8",
+ "telecharge_le": "2026-12-25T00:00:05+00:00",
+ "procedure": {
+  "id": "43c6f2cf-4876-4190-be9c-9f1aa610d6d8",
+  "locale": "ar",
+  "title": "طلب تقييد أو إيداع رفع اليد عن الرهن",
+  "description": "التقييد أو الإيداع بالسجل العقاري",
+  "price": " 500 درهم",
+  "delay": "رفع اليد عن الرهن\nيومان ( تسليم شهادة الملكية)\n3 أيام ( تسليم النظير)",
+  "averageDelay": 3,
+  "receivingAdministrations": [
+   {
+    "id": "f529201c-2c7c-4283-8524-77b6f7ed1949",
+    "locale": "ar",
+    "title": "المصالح الخارجية للوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "f529201c-2c7c-4283-8524-77b6f7ed1949",
+    "locale": "ar",
+    "title": "المصالح الخارجية للوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "48636eaa-a9ac-4e35-9bd3-ea6b78702626",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "8f838af5-66fb-401d-8556-ce70e24096fb",
+   "locale": "ar",
+   "title": "الوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "7569c990-1297-4f7e-9bbf-82bd01cb252c",
+   "title": "طلب التقييد بالرسم العقاري أو الإيداع بمطلب التحفيظ لرفع اليد عن الرهن  يتضمن لزوما المرجع العقاري",
+   "procedureId": "43c6f2cf-4876-4190-be9c-9f1aa610d6d8",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "aa75c930-ddad-465b-a116-650776e4851a",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "e4b9f465-72e0-4b52-b7af-00eb15f52bee",
+   "title": "صورة شمسية لبطاقة التعريف بالهوية",
+   "procedureId": "43c6f2cf-4876-4190-be9c-9f1aa610d6d8",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "b76fd3e2-1aef-4595-9573-acaeb5a7a8c6",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "a8412d8b-e33c-41ba-9396-ae618e5309be",
+   "title": "عقد محرر وفقا للمقتضيات القانونية الجاري بها العمل",
+   "procedureId": "43c6f2cf-4876-4190-be9c-9f1aa610d6d8",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "96573b89-630f-4781-a6b2-c5d61366ec81",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "75fe1791-4f2b-42a1-8c56-b2e9576ec11a",
+   "title": "نظير الرسم العقاري عند الإقتضاء",
+   "procedureId": "43c6f2cf-4876-4190-be9c-9f1aa610d6d8",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "09f6d5e0-65ee-4901-84b1-17b2d95a142f",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "رفع اليد عن الرهن\nيومان ( تسليم شهادة الملكية)\n3 أيام ( تسليم النظير)",
+   "durationInDays": 3
+  }
+ ]
+}

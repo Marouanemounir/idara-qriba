@@ -1,0 +1,68 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/43e69882-e9e5-4164-a6a9-b9a939f39f8e",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/43e69882-e9e5-4164-a6a9-b9a939f39f8e",
+ "telecharge_le": "2026-12-24T23:59:52+00:00",
+ "procedure": {
+  "id": "43e69882-e9e5-4164-a6a9-b9a939f39f8e",
+  "locale": "ar",
+  "title": "تسجيل وفاة المفقود",
+  "description": "ترسيم واقعة الوفاة",
+  "price": "بالمجان",
+  "delay": "يوم واحد",
+  "averageDelay": 1,
+  "receivingAdministrations": [
+   {
+    "id": "2b4e4e77-b503-4685-90e5-5e775d95f32e",
+    "locale": "ar",
+    "title": "الجماعة -مكتب الحالة المدنية- التابع له آخر محل سكنى الهالك"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "43979210-a6e3-419d-81bc-0bcde5db2f03",
+    "locale": "ar",
+    "title": "الجماعة -مكتب الحالة المدنية-المضمن به رسم الوفاة"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "27f734c1-797d-400c-98bf-853bf6205b5c",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "925069a9-37d9-428c-9024-29c9b29e13c2",
+   "locale": "ar",
+   "title": "الجماعة",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "2d204f3e-4ab9-47bc-b54c-0bf1f0a8654d",
+   "title": "تصريح من ذويه أو من طرف النيابة العامة مدعم بقرار قضائي نهائي بالوفاة",
+   "procedureId": "43e69882-e9e5-4164-a6a9-b9a939f39f8e",
+   "subThematicId": "f72c76d9-41b2-4e18-955a-c62ccfcb8c93",
+   "correlationId": "7222a72a-94c0-4d8e-8860-705d1f5b3ecd",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "يوم واحد",
+   "durationInDays": 1
+  }
+ ]
+}

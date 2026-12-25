@@ -1,0 +1,81 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/7d05ceb8-be3b-46b1-b736-9563cee2f2d3",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/7d05ceb8-be3b-46b1-b736-9563cee2f2d3",
+ "telecharge_le": "2026-12-25T00:00:05+00:00",
+ "procedure": {
+  "id": "7d05ceb8-be3b-46b1-b736-9563cee2f2d3",
+  "locale": "ar",
+  "title": "طلب نسخ الوثائق المودعة بالسجلات العقارية (نسخ العقود والسندات والوثائق والتصاميم العقارية المودعة بالملفات العقارية) ",
+  "description": "لكل غاية مفيدة",
+  "price": "طلب نسخ الوثائق المودعة بالسجلات العقارية (نسخ العقود والسندات والوثائق والتصاميم العقارية المودعة بالملفات العقارية)\n• نسخ العقود أو غيرها من الوثائق \n- وجيبة تابثة عن كل صفحة (ولو لم تكتب بأكملها) 25 درهما\n• نسخة التصميم العقاري\n-   وجيبة تابثة 100 درهم\n ",
+  "delay": "على الفور",
+  "averageDelay": 0,
+  "receivingAdministrations": [
+   {
+    "id": "f529201c-2c7c-4283-8524-77b6f7ed1949",
+    "locale": "ar",
+    "title": "المصالح الخارجية للوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "f529201c-2c7c-4283-8524-77b6f7ed1949",
+    "locale": "ar",
+    "title": "المصالح الخارجية للوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "48636eaa-a9ac-4e35-9bd3-ea6b78702626",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "8f838af5-66fb-401d-8556-ce70e24096fb",
+   "locale": "ar",
+   "title": "الوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "acea5cf4-7625-4a5f-a216-6fbfee814388",
+   "title": "طلب نسخ الوثائق المودعة بالسجلات العقارية (نسخ العقود والسندات والوثائق والتصاميم العقارية المودعة بالملفات العقارية) يتضمن لزوما المرجع العقاري",
+   "procedureId": "7d05ceb8-be3b-46b1-b736-9563cee2f2d3",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "86b834b4-73a5-4c65-9aaf-566bccc9b0ac",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "9f8fa8c2-e9bb-4fae-aa5a-a25bacffda71",
+   "title": "صورة شمسية لبطاقة التعريف بالهوية",
+   "procedureId": "7d05ceb8-be3b-46b1-b736-9563cee2f2d3",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "2820ac4e-d229-4504-8037-8bad62541153",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "على الفور",
+   "durationInDays": 0
+  }
+ ]
+}

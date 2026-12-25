@@ -1,0 +1,159 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/3e31d45d-d621-4345-8937-e6737b10bcfd",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/3e31d45d-d621-4345-8937-e6737b10bcfd",
+ "telecharge_le": "2026-12-24T23:59:57+00:00",
+ "procedure": {
+  "id": "3e31d45d-d621-4345-8937-e6737b10bcfd",
+  "locale": "ar",
+  "title": "رخصة الهدم",
+  "description": " قرار إداري صادر عن رئيس مجلس الجماعة ، تتجلى الغاية منه أساسا في القيام بكل هدم كلي أو جزئي للبنايات المتواجدة داخل المناطق الخاضعة لرخصة البناء.",
+  "price": "الرسم على عمليات الهدم: مبلغ من خمسمائة (500) درهم إلى ألف (1000) درهم، يحدد في القرار الجبائي للجماعة المعنية ",
+  "delay": "شهر واحد (30 يوما).",
+  "averageDelay": 30,
+  "receivingAdministrations": [
+   {
+    "id": "61ec1214-3bb6-4bc4-b548-afe2a2e9d061",
+    "locale": "ar",
+    "title": "* الجماعة المعنية / مكتب الضبط/ الشباك الوحيد لرخص التعمير؛"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "379b604b-573d-45bc-ba6d-418827e078c0",
+    "locale": "ar",
+    "title": "الجماعة"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": "e9bbe518-424b-4b62-85c0-afbc6860d836",
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": "www.rokhas.ma",
+  "thematicId": "91a152e6-14a1-4870-b422-91bf0b1a0f6c",
+  "hasComplementStep": false,
+  "delayFix": 30,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "9259f7fc-74fc-4aa4-bcd8-74ab001ac22d",
+   "locale": "ar",
+   "title": "الجماعات الترابية - الربط بشبكات الماء و التطهير و الكهرباء",
+   "proceduresCount": null
+  },
+  "isSvaActive": true,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "82f78b0c-bb52-49bd-a78c-81c702054595",
+   "title": "صور فوتوغرافية للمبنى المزمع هدمه ، وعند الاقتضاء للمباني المجاورة له",
+   "procedureId": "3e31d45d-d621-4345-8937-e6737b10bcfd",
+   "subThematicId": "a92d0e90-e24b-4384-aca6-dfe10f8bb1ad",
+   "correlationId": "53e4d474-b3b9-42de-99ed-b39e19d7118a",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "4e1b0554-f429-4849-bfa9-0e109b0939a7",
+   "title": "مخطط مراحل الهدم وآجالها",
+   "procedureId": "3e31d45d-d621-4345-8937-e6737b10bcfd",
+   "subThematicId": "a92d0e90-e24b-4384-aca6-dfe10f8bb1ad",
+   "correlationId": "8837cff8-62c4-414c-8205-6efda147d95a",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "dfc29179-8e4a-4f6f-a5fb-694e84a324fe",
+   "title": "كل وثيقة تثبت الملكية أو تخول لصاحب الشأن حق القيام بالهدم المزمع إنجازه",
+   "procedureId": "3e31d45d-d621-4345-8937-e6737b10bcfd",
+   "subThematicId": "a92d0e90-e24b-4384-aca6-dfe10f8bb1ad",
+   "correlationId": "39530d53-69bd-4723-984e-123c147447b4",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "62b2827b-795d-4cfb-9136-f49aff7f23b2",
+   "title": "دراسة تقنية منجزة من طرف مهندس مختص يقدم فيها تشخيصا لوضعية المبنى، والأسلوب التقني  والتدابير الوقائية والإشهارية والتشويرية المقترح  اتباعها في عملية الهدم، ومراحل تنفيذه  وكيفية تأمين  سلامة واستقرار  المباني المجاورة ،  ما  لم يتعلق الأمر بمباني معدة ",
+   "procedureId": "3e31d45d-d621-4345-8937-e6737b10bcfd",
+   "subThematicId": "a92d0e90-e24b-4384-aca6-dfe10f8bb1ad",
+   "correlationId": "692499ab-9ae0-4689-8878-3ec3db56556e",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  },
+  {
+   "id": "3ead4a7a-1fbc-4aa1-8540-47eb4041bd17",
+   "title": "نسخة من العقد المبرم مع مقاولة متخصصة في أشغال الهدم",
+   "procedureId": "3e31d45d-d621-4345-8937-e6737b10bcfd",
+   "subThematicId": "a92d0e90-e24b-4384-aca6-dfe10f8bb1ad",
+   "correlationId": "8cab2797-8170-4815-b6b1-f5709e079229",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 4
+  },
+  {
+   "id": "5d0731d5-7e1a-40dd-b0eb-84745b2e3249",
+   "title": "طلب يحمل توقيع صاحب الشأن أو كل شخص تم انتدابه لهذا الغرض، وفق النموذج رقم 5 الملحق بالمرسوم رقم 2.18.577",
+   "procedureId": "3e31d45d-d621-4345-8937-e6737b10bcfd",
+   "subThematicId": "a92d0e90-e24b-4384-aca6-dfe10f8bb1ad",
+   "correlationId": "9996a29e-8c66-4d53-927f-19d7c3f38146",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 5
+  },
+  {
+   "id": "647e5b15-7e84-461c-a561-378ba5b6e49a",
+   "title": "نسخة من العقد المبرم مع المهندس المختص",
+   "procedureId": "3e31d45d-d621-4345-8937-e6737b10bcfd",
+   "subThematicId": "a92d0e90-e24b-4384-aca6-dfe10f8bb1ad",
+   "correlationId": "19e0e5dc-54b9-4e25-a839-c409b4fa8b2d",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 6
+  },
+  {
+   "id": "399d25f6-63c2-44f3-a006-c01c5e427f11",
+   "title": "شهادة إدارية مسلمة من طرف المصالح اللاممركزة للسلطة الحكومية المكلفة بالثقافة ، عند الاقتضاء، تثبت فيها أن البناية موضوع أشغال الهدم ليست موضوع تقييد أو ترتيب طبقا للقانون رقم 80-22 المتعلق بالمحافظة على المباني التاريخية والمناظر والكتابات المنقوشة والتح",
+   "procedureId": "3e31d45d-d621-4345-8937-e6737b10bcfd",
+   "subThematicId": "a92d0e90-e24b-4384-aca6-dfe10f8bb1ad",
+   "correlationId": "e711400f-d0ef-4021-8c66-97e54d928360",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 7
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": null,
+   "durationInDays": 30
+  }
+ ]
+}

@@ -37,7 +37,8 @@ Les clés Groq et NVIDIA sont facultatives : copier `.env.example` en `.env`, pu
 ## Où régler quoi
 - `config/hypotheses.yaml` : tarif au km, valeur de l'heure.
 - `config/app.yaml` : régions actives.
-- `data/fiches/` : une fiche par démarche, avec sa source et sa date.
+- `data/fiches/` : les 28 fiches les plus demandées, écrites à la main, avec leur source et leur date.
+- `config/fiches_officielles.yaml` : les 81 autres fiches complètes (voir plus bas).
 
 ## WhatsApp
 Application séparée (`src/idara/whatsapp.py`, port 8001), lancée par `lancer_whatsapp.py`. Guide : [docs/whatsapp.md](docs/whatsapp.md).
@@ -65,19 +66,28 @@ Pour confirmer un tribunal : mettre `sûr` dans la colonne `confiance` de `tribu
 14 guichets absents des données ouvertes (8 caïdats ou annexes, 6 postes de police) viennent d'OpenStreetMap : `data/corrections/guichets_osm.csv`. Gendarmeries et points sans nom sont exclus. Même colonne `confiance` que pour les tribunaux.
 
 ## Couverture nationale (version 2, 22/12/2026)
-- 28 démarches, 1 502 communes. Guichets vérifiés dans 319 communes (Drâa-Tafilalet, Fès-Meknès) ; ailleurs, chaque guichet porte « à confirmer ». `couverture_nationale: false` dans `config/app.yaml` revient aux deux régions. Le tableau de bord reste sur les deux régions vérifiées.
+- 109 fiches complètes (28 au départ), 1 502 communes. Guichets vérifiés dans 319 communes (Drâa-Tafilalet, Fès-Meknès) ; ailleurs, chaque guichet porte « à confirmer ». `couverture_nationale: false` dans `config/app.yaml` revient aux deux régions. Le tableau de bord reste sur les deux régions vérifiées.
 - Tribunal compétent : `data/corrections/ressort_national.csv`, 1 063 communes au nom exactement identique dans le décret 2.23.665 (la même méthode redonne les 319 communes validées sans écart), puis `pipeline/add_national_courts.py` après `build_distances.py`. 32 sièges sont placés au centre de leur commune. Sans correspondance exacte : « je ne sais pas ».
 - Frais variables (NARSA, urbanisme) : pas de total inventé, seulement le coût des déplacements.
 - Compréhension : règles locales, Groq, puis Mistral (`mistral-small-latest`) et NVIDIA en secours. Quand un secours comprend, le bot demande confirmation.
-- Sans fiche complète : certificat de résidence, permis de construire, mariage, RSU (voir le catalogue officiel ci-dessous).
+- Sans fiche complète : certificat de résidence, mariage, RSU (voir le catalogue officiel ci-dessous).
 
 ## Catalogue officiel (24/12/2026)
 Sans fiche complète, le bot cherche dans la liste officielle d'Idarati (2 533 démarches, 2 209 titres), propose 5 titres au plus, et la personne choisit. La réponse donne l'administration, les frais et le lieu de dépôt s'ils sont connus, et le lien. Pièces, délai, trajet et coût : « je ne sais pas ».
 - Titres, administrations et liens : liste publique du portail (`data/raw/idarati_liste/`). Frais et lieux : fichier ouvert du 28/10/2025 (ODbL). 74 démarches n'ont pas de frais dans nos données.
-- Les pièces ne sont pas copiées en masse : il faut d'abord l'accord du ministère ou de l'ADD.
 - Titres français : `catalogue_fr.csv` (traduction automatique, 2 137 titres, non relue) et `catalogue_fr_communes.csv` (72 titres écrits par un assistant IA, à relire). Le titre arabe officiel est toujours affiché avec.
 - Mots de tous les jours à ajouter : `config/alias_demarches.yaml`.
 - Recalculer : `build_catalogue.py` ; après une mise à jour du fichier ouvert, `translate_titles.py` d'abord.
+
+## Fiches complètes ajoutées (25/12/2026)
+81 démarches des habitants (CNSS, état civil, urbanisme, permis et véhicules, conservation foncière) ont maintenant les pièces, le guichet, les frais, le délai et le coût : 109 fiches complètes au total.
+- Source : fiches publiques d'Idarati, 81 seulement, avec l'accord d'un membre de l'ADD rapporté par l'équipe. Garder une trace écrite de cet accord.
+- `config/fiches_officielles.yaml` règle chaque fiche, `data/corrections/pieces_fr.csv` contient les 293 pièces en français (**traduites par un assistant IA, à relire**). Le texte arabe officiel est affiché aux questions en arabe.
+- Le portail coupe certains textes longs à 255 caractères : la traduction finit alors par « … ».
+- `nb_deplacements` est notre hypothèse : 1 si le dossier est seulement déposé ou réglé tout de suite, 2 s'il faut revenir.
+- Recalculer : `download_procedures.py`, `build_sheets.py`, puis `build_catalogue.py`. `build_sheets.py` s'arrête si une pièce n'est pas traduite ou si un montant n'est pas dans le texte officiel ; les tests vérifient aussi les délais et les numéros d'imprimés.
+- Le bot trouve ces fiches par le catalogue et par la ligne `aussi` (façons courantes de demander). Il liste encore les 28 principales, et seules celles-ci sont envoyées au modèle de langue.
+- API : `/demarches`, `/fiche/{commune}` et `/classement?par=demarche` gardent les 28 fiches ; `toutes=true` donne les 109. `/cout` et `/carte` acceptent toutes les fiches.
 
 ## Coût de transport (22/12/2026)
 - Par défaut : une place en grand taxi partagé ou en car, 0,5 DH/km, 6 DH au minimum, 0 DH à moins de 1 km (à pied). La réponse montre aussi l'argent à sortir, et le prix en voiture personnelle ou taxi entier (3 DH/km).

@@ -1,0 +1,698 @@
+# Fiches complètes ajoutées le 25/12/2026, à partir des fiches officielles Idarati (data/raw/idarati_api/<clé>.json).
+# Lu par pipeline/download_procedures.py et pipeline/build_sheets.py, qui fabrique data/processed/fiches_officielles.json.
+# Les pièces traduites sont dans data/corrections/pieces_fr.csv. Le bot trouve ces fiches par le catalogue, pas par des mots clés.
+# aussi : façons courantes de demander la démarche (écrites par nous), ajoutées à la recherche.
+# nb_deplacements est une HYPOTHÈSE : 1 si le dossier est seulement déposé ou réglé tout de suite, 2 s'il faut revenir chercher un document.
+groupes:
+  commune:
+    type_guichet: commune
+    guichet: {fr: "Commune", ar: "الجماعة"}
+    competence: {regle: meme_commune, etiquette: officiel, source: "Idarati : la commune"}
+    precision: {fr: "Je suppose que le lieu concerné se trouve dans la commune indiquée.", ar: "كنفترض أن البلاصة كاينة فهاد الجماعة."}
+  hygiene:
+    type_guichet: commune
+    guichet: {fr: "Commune : bureau communal d'hygiène", ar: "الجماعة: المكتب الجماعي لحفظ الصحة"}
+    competence: {regle: meme_commune, etiquette: officiel, source: "Idarati : bureau communal d'hygiène de la commune concernée"}
+    precision: {fr: "Certaines communes n'ont pas de bureau d'hygiène : appelez votre commune avant de partir.", ar: "شي جماعات ما عندهمش مكتب حفظ الصحة: سول الجماعة قبل ما تمشي."}
+  etat_civil:
+    type_guichet: commune
+    guichet: {fr: "Commune, bureau d'état civil", ar: "الجماعة، مكتب الحالة المدنية"}
+    competence: {regle: meme_commune, etiquette: officiel, source: "Idarati : bureau d'état civil concerné par l'acte"}
+  urbanisme:
+    type_guichet: commune
+    guichet: {fr: "Commune, guichet unique des autorisations d'urbanisme", ar: "الجماعة، الشباك الوحيد لرخص التعمير"}
+    competence: {regle: meme_commune, etiquette: officiel, source: "Idarati : guichet unique de la commune où se trouve le bien"}
+    precision: {fr: "Je suppose que le terrain ou la construction se trouve dans la commune indiquée.", ar: "كنفترض أن الأرض ولا البناية كاينة فهاد الجماعة."}
+  narsa:
+    type_guichet: immatriculation_permis
+    guichet: {fr: "Service provincial de la sécurité routière (NARSA)", ar: "المصلحة الإقليمية للسلامة الطرقية (نارسا)"}
+    competence: {regle: province, etiquette: hypothèse, source: "Idarati : services provinciaux de la sécurité routière. Je prends celui de votre province dans les données ; vérifiez qu'il traite votre dossier."}
+  foncier:
+    type_guichet: conservation_fonciere
+    guichet: {fr: "Service de la conservation foncière (ANCFCC) dont dépend le bien", ar: "المحافظة العقارية اللي تابع ليها الملك"}
+    competence: {regle: province, etiquette: hypothèse, source: "Idarati : services extérieurs de l'ANCFCC. Je prends celui de votre province le plus proche ; le découpage exact n'est pas dans mes données."}
+    precision: {fr: "Je suppose que le bien se trouve dans la province de la commune indiquée.", ar: "كنفترض أن الملك كاين فالإقليم ديال هاد الجماعة."}
+  cnss:
+    type_guichet: cnss
+    guichet: {fr: "Agence ou direction régionale de la CNSS", ar: "وكالة ولا مديرية جهوية ديال CNSS"}
+    competence: {regle: pays, etiquette: officiel, source: "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"}
+precisions:
+  acte: {fr: "Je suppose que l'acte de naissance ou de décès est enregistré dans la commune indiquée. Sinon, donnez-moi la commune où il est enregistré.", ar: "كنفترض أن رسم الولادة ولا الوفاة مسجل فهاد الجماعة. إلا لا، عطيني الجماعة فين مسجل."}
+  deces: {fr: "Je suppose que le décès a eu lieu dans la commune indiquée.", ar: "كنفترض أن الوفاة وقعات فهاد الجماعة."}
+  domicile: {fr: "Je suppose que la personne décédée habitait en dernier dans la commune indiquée.", ar: "كنفترض أن المتوفى كان ساكن فالأخير فهاد الجماعة."}
+  naissance: {fr: "Je suppose que l'enfant est né dans la commune indiquée.", ar: "كنفترض أن الولد تزاد فهاد الجماعة."}
+  mari: {fr: "Je suppose que l'acte de naissance du mari est enregistré dans la commune indiquée. Sinon, donnez-moi sa commune de naissance.", ar: "كنفترض أن رسم ولادة الزوج مسجل فهاد الجماعة. إلا لا، عطيني الجماعة فين تزاد."}
+  rokhas: {fr: "La fiche officielle cite le site www.rokhas.ma. Je suppose que le bien se trouve dans la commune indiquée.", ar: "الفيشة الرسمية كتذكر الموقع www.rokhas.ma. كنفترض أن الملك كاين فهاد الجماعة."}
+  examen: {fr: "L'auto-école et l'examen demandent d'autres déplacements, non comptés ici.", ar: "السياقة والامتحان كيطلبو تنقلات أخرى، ما محسوباش هنا."}
+
+fiches:
+  occupation_domaine_public:
+    id: 93b978be-cb38-4d28-9c0c-544bcab6dd81
+    groupe: commune
+    nom: {fr: "Autorisation d'occupation temporaire du domaine public sans construction", ar: "رخصة احتلال الملك العام بلا بناء"}
+    aussi: ["occuper le domaine public", "terrasse de café", "احتلال الملك العام"]
+    frais: {valeur: null, detail: "fixé par l'arrêté fiscal de la commune"}
+    delai: {fr: "30 jours", ar: "30 يوم"}
+    nb_deplacements: 2
+  carte_sanitaire:
+    id: bca937ac-750c-4fdc-a478-9c9768bbaf8d
+    groupe: hygiene
+    nom: {fr: "Carte sanitaire du personnel des établissements alimentaires", ar: "البطاقة الصحية للي خدامين فالماكلة"}
+    aussi: ["carte sanitaire", "carnet de santé restaurant", "البطاقة الصحية", "لاكارط سانيطير"]
+    frais: {valeur: null, detail: "payante dans certaines communes, le montant change"}
+    delai: {fr: "15 jours", ar: "15 يوم"}
+    nb_deplacements: 2
+  livret_famille_maj:
+    id: bfd52dfd-339b-427d-8896-49516557c79c
+    groupe: etat_civil
+    nom: {fr: "Mise à jour de la situation familiale ou civile dans le livret de famille", ar: "تحيين الدفتر العائلي"}
+    aussi: ["mettre à jour livret de famille", "ajouter un enfant au livret de famille", "تحيين الدفتر العائلي", "نزيد ولدي فالدفتر العائلي"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "1 jour", ar: "نهار"}
+    nb_deplacements: 2
+    precision: acte
+  deces_hopital:
+    id: 26a3373e-1c35-4537-8f4a-87edcf2f256b
+    groupe: etat_civil
+    nom: {fr: "Déclaration d'un décès survenu à l'hôpital, en prison ou dans un autre établissement", ar: "تسجيل وفاة وقعات فالسبيطار ولا فمؤسسة"}
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "immédiat si la famille se présente, sinon avant un mois", ar: "فالحين إلا جات العائلة، وإلا قبل شهر"}
+    nb_deplacements: 1
+    precision: deces
+  deces_etranger:
+    id: 19a06e71-87c9-43d4-807e-bfab47d2f354
+    groupe: etat_civil
+    nom: {fr: "Enregistrement du décès d'un Marocain mort à l'étranger", ar: "تسجيل وفاة مغربي مات فالخارج"}
+    aussi: ["décès à l'étranger", "mort à l'étranger", "الوفاة فالخارج", "مات فالخارج"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "immédiat", ar: "فالحين"}
+    nb_deplacements: 1
+    precision: domicile
+  deces_disparu:
+    id: 43e69882-e9e5-4164-a6a9-b9a939f39f8e
+    groupe: etat_civil
+    nom: {fr: "Enregistrement du décès d'une personne disparue", ar: "تسجيل وفاة المفقود"}
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "1 jour", ar: "نهار"}
+    nb_deplacements: 2
+    precision: domicile
+  naissance_pere_inconnu:
+    id: f937bf44-20e5-41f8-a530-88631b30b407
+    groupe: etat_civil
+    nom: {fr: "Déclaration de naissance d'un enfant de père inconnu", ar: "تسجيل ولادة طفل باه مجهول"}
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "immédiat", ar: "فالحين"}
+    nb_deplacements: 1
+    precision: naissance
+  naissance_etranger_jugement:
+    id: 1d8eb663-39db-434e-90ef-e0bd4bd896de
+    groupe: etat_civil
+    nom: {fr: "Enregistrement de la naissance d'un Marocain né à l'étranger sur jugement déclaratif", ar: "تسجيل ولادة مغربي تزاد فالخارج بحكم"}
+    aussi: ["naissance à l'étranger jugement"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "immédiat", ar: "فالحين"}
+    nb_deplacements: 1
+    precision: acte
+  naissance_enfant_abandonne:
+    id: cb01c993-d35a-429a-a15a-6e01c803a23f
+    groupe: etat_civil
+    nom: {fr: "Déclaration de naissance d'un enfant de parents inconnus ou abandonné", ar: "تسجيل ولادة طفل متخلى عليه"}
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "immédiat", ar: "فالحين"}
+    nb_deplacements: 1
+    precision: naissance
+  livret_remplace_carnet:
+    id: ef90c669-f08e-44fd-b8fb-92be5194e338
+    groupe: etat_civil
+    nom: {fr: "Remplacement de l'ancien carnet d'identité et d'état civil par le livret de famille", ar: "تبديل كناش الحالة المدنية بالدفتر العائلي"}
+    frais: {valeur: 50, detail: "timbre"}
+    delai: {fr: "immédiat", ar: "فالحين"}
+    nb_deplacements: 1
+    precision: mari
+  changer_prenom_etranger:
+    id: 582b48f0-2a83-45a1-b352-b48aa2a2e7e8
+    groupe: etat_civil
+    nom: {fr: "Changement du prénom étranger porté par un Marocain", ar: "تغيير السمية الأجنبية"}
+    aussi: ["changer prénom étranger", "نبدل السمية الشخصية الأجنبية"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "« immédiat » dans le texte officiel, mais 60 jours dans son calendrier", ar: "مكتوب فالحين، ولكن 60 يوم فالجدول الرسمي"}
+    nb_deplacements: 1
+    precision: acte
+  changer_nom:
+    id: adc1dbc6-9a88-4676-93a3-af2f9acf686c
+    groupe: etat_civil
+    nom: {fr: "Changement de nom de famille", ar: "تغيير السمية العائلية"}
+    aussi: ["changer de nom", "changer nom de famille", "changement de nom", "تغيير السمية", "نبدل السمية", "نبدل السمية العائلية", "تغيير الاسم العائلي", "nbeddel smiya"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "« immédiat » dans le texte officiel, mais 60 jours dans son calendrier", ar: "مكتوب فالحين، ولكن 60 يوم فالجدول الرسمي"}
+    nb_deplacements: 1
+    precision: acte
+  rectifier_erreur_substantielle:
+    id: e09fc427-9fa9-491f-a6d9-a8c113d4c822
+    groupe: etat_civil
+    nom: {fr: "Rectification d'une erreur substantielle dans un acte d'état civil après jugement", ar: "إصلاح غلط كبير فالحالة المدنية"}
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "immédiat, une fois le jugement obtenu", ar: "فالحين، من بعد الحكم"}
+    nb_deplacements: 1
+    precision: acte
+  rectifier_erreur_materielle:
+    id: 420019fd-a954-4bc3-af89-97528008adba
+    groupe: etat_civil
+    nom: {fr: "Rectification d'une erreur matérielle dans un acte d'état civil avec l'accord du procureur", ar: "إصلاح غلط مادي فالحالة المدنية"}
+    aussi: ["petite erreur acte d'état civil", "faute de frappe acte d'état civil"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "1 jour, une fois l'accord du procureur obtenu", ar: "نهار، من بعد إذن وكيل الملك"}
+    nb_deplacements: 2
+    precision: acte
+  regulariser_construction:
+    id: 3e8e72e9-a1f6-45af-8b43-4e505999ee3b
+    groupe: urbanisme
+    nom: {fr: "Permis de régularisation d'une construction irrégulière", ar: "رخصة تسوية البناء"}
+    aussi: ["régulariser une construction", "régularisation construction", "تسوية البناء", "تسوية البناء العشوائي"]
+    frais: {valeur: null, detail: "selon la surface et l'arrêté fiscal de la commune, 1 000 DH au minimum, plus les frais de l'agence urbaine"}
+    delai: {fr: "30 jours au plus", ar: "30 يوم على الأكثر"}
+    nb_deplacements: 2
+  inhumer_corps_etranger:
+    id: 317896d8-e339-4b36-a35e-2392c0ca876d
+    groupe: hygiene
+    nom: {fr: "Permis d'inhumer un corps ramené de l'étranger", ar: "رخصة دفن ميت جا من الخارج"}
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "le jour même", ar: "فنفس النهار"}
+    nb_deplacements: 1
+  constat_nuisance:
+    id: d5e8aca4-c584-4c1c-adf9-d85e61faf9e6
+    groupe: hygiene
+    nom: {fr: "Certificat de constat de nuisance sanitaire", ar: "شهادة معاينة الضرر الصحي"}
+    frais: {valeur: null, detail: "payant dans certaines communes, le montant change"}
+    delai: {fr: "15 jours", ar: "15 يوم"}
+    nb_deplacements: 2
+  exhumation:
+    id: e8875406-472f-4c6d-9fe7-8083f85dfa9a
+    groupe: hygiene
+    nom: {fr: "Autorisation d'exhumer un corps ou des restes", ar: "رخصة إخراج الميت من القبر"}
+    aussi: ["exhumer un corps", "exhumation"]
+    frais: {valeur: null, detail: "payant dans certaines communes, plus les frais de la société qui fait l'exhumation"}
+    delai: {fr: "le jour même", ar: "فنفس النهار"}
+    nb_deplacements: 1
+  transport_corps:
+    id: 07f4c685-42cf-451c-871c-cf98028361f2
+    groupe: hygiene
+    nom: {fr: "Autorisation de transporter un corps vers une autre commune de la même province", ar: "رخصة نقل الميت لجماعة أخرى"}
+    aussi: ["transporter un corps", "transport de corps", "transport du corps", "نقل الميت", "نقل الجثة"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "le jour même", ar: "فنفس النهار"}
+    nb_deplacements: 1
+  permis_demolir:
+    id: 3e31d45d-d621-4345-8937-e6737b10bcfd
+    groupe: urbanisme
+    nom: {fr: "Permis de démolir", ar: "رخصة الهدم"}
+    aussi: ["démolir une maison", "démolir une construction", "نهدم الدار", "رخصة الهدم"]
+    frais: {valeur: null, detail: "de 500 à 1 000 DH, selon l'arrêté fiscal de la commune"}
+    delai: {fr: "30 jours", ar: "30 يوم"}
+    nb_deplacements: 2
+    precision: rokhas
+  morcellement:
+    id: 309c44cb-aac8-40a2-96fb-2604759c0ea9
+    groupe: urbanisme
+    nom: {fr: "Autorisation de morcellement d'un immeuble (terrain)", ar: "رخصة تقسيم الأرض"}
+    aussi: ["morcellement", "diviser un terrain", "partager un terrain", "morceler un terrain", "تقسيم الأرض", "نقسم الأرض"]
+    frais: {valeur: null, detail: "fixé par la commune et l'agence urbaine"}
+    delai: {fr: "15 jours ouvrables d'étude, puis la décision, sans délai maximum fixé", ar: "15 يوم مفتوحة للدراسة، ومن بعد القرار بلا أجل محدد"}
+    nb_deplacements: 2
+    precision: rokhas
+  nom_lettres_latines:
+    id: cb470724-6584-40b5-99c0-93e1989f71e8
+    groupe: etat_civil
+    nom: {fr: "Ajout ou correction des noms et prénoms en lettres latines", ar: "زيادة ولا إصلاح السمية بالحروف اللاتينية"}
+    aussi: ["nom en français", "nom en lettres latines", "السمية بالفرنسية", "السمية باللاتينية"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "3 jours", ar: "3 أيام"}
+    nb_deplacements: 2
+    precision: acte
+  permis_conduire:
+    id: 2433c56b-4cce-45ec-883b-5f844f26abed
+    groupe: narsa
+    nom: {fr: "Obtention du permis de conduire", ar: "الحصول على رخصة السياقة"}
+    # Seule fiche de ce fichier avec des mots clés : « permis » tout seul propose aussi le premier permis
+    mots_cles: ["permis de conduire", "permis", "lpermi", "permi", "رخصة السياقة", "البيرمي", "بيرمي", "لبيرمي"]
+    variantes:
+      - {mots: ["perdu", "perdue", "perte", "vole", "duplicata", "ضاع", "ضياع", "ضاعت", "تسرق"], vers: [permis_perdu]}
+      - {mots: [expire, expiree, abime, renouveler, renouvellement, "تجديد", "نجدد", "سالا", "سالات", "تالف"], vers: [permis_renouvellement]}
+    frais: {valeur: null, detail: "250 DH pour la NARSA, plus les droits des impôts ; auto-école non comptée"}
+    delai: {fr: "60 jours", ar: "60 يوم"}
+    nb_deplacements: 2
+    precision: examen
+  permis_militaire:
+    id: 7fb87e23-f008-4434-a9ef-6b0509a95249
+    groupe: narsa
+    nom: {fr: "Échange du permis de conduire militaire contre un permis civil", ar: "تبديل رخصة السياقة العسكرية بالمدنية"}
+    aussi: ["échange permis militaire", "permis militaire", "البيرمي العسكري"]
+    frais: {valeur: null, detail: "250 DH pour la NARSA, plus les droits des impôts"}
+    delai: {fr: "60 jours", ar: "60 يوم"}
+    nb_deplacements: 2
+  permis_changement_identite:
+    id: 95d08b6d-156f-4da0-ad71-64d57bfe23e2
+    groupe: narsa
+    nom: {fr: "Renouvellement du permis de conduire après un changement d'identité", ar: "تجديد رخصة السياقة من بعد تبديل الهوية"}
+    frais: {valeur: null, detail: "100 DH pour la NARSA, plus les droits des impôts"}
+    delai: {fr: "60 jours", ar: "60 يوم"}
+    nb_deplacements: 2
+  permis_etranger_perdu:
+    id: cceb3bb6-b39a-463a-9f84-f28745d36f7b
+    groupe: narsa
+    nom: {fr: "Duplicata d'un permis étranger obtenu avec un permis marocain (perte, vol ou retrait)", ar: "نظير رخصة سياقة أجنبية ضاعت"}
+    frais: {valeur: null, detail: "100 DH pour la NARSA, plus les droits des impôts"}
+    delai: {fr: "60 jours", ar: "60 يوم"}
+    nb_deplacements: 2
+  permis_retenu_perdu:
+    id: 84e4ba89-ed39-4887-8eed-667aa0cebd9e
+    groupe: narsa
+    nom: {fr: "Duplicata d'un permis de conduire retenu puis perdu (article 228 du code de la route)", ar: "نظير رخصة سياقة ضاعت وهي محجوزة"}
+    frais: {valeur: 0, detail: "gratuit, sans compter l'amende à payer"}
+    delai: {fr: "60 jours", ar: "60 يوم"}
+    nb_deplacements: 2
+  vehicule_neuf:
+    id: 06b9433d-4ec3-4653-820a-8b4005fbba73
+    groupe: narsa
+    nom: {fr: "Immatriculation d'un véhicule à moteur neuf acquis au Maroc", ar: "تسجيل سيارة جديدة مشرية فالمغرب"}
+    aussi: ["immatriculer une voiture neuve", "voiture neuve", "carte grise voiture neuve", "première immatriculation voiture", "طوموبيل جديدة", "سيارة جديدة", "لاكارط كريز طوموبيل جديدة"]
+    frais: {valeur: null, detail: "300 DH pour la NARSA, plus les droits des impôts, selon le cas"}
+    delai: {fr: "60 jours", ar: "60 يوم"}
+    nb_deplacements: 2
+  infraction_designer_conducteur:
+    id: 4b8aa999-13e0-479b-8fb5-b4095ca948fd
+    groupe: narsa
+    nom: {fr: "Déclaration de l'auteur de l'infraction ou du responsable d'une infraction au code de la route", ar: "التصريح بشكون كان سايق فالمخالفة"}
+    aussi: ["désigner le conducteur", "ce n'est pas moi qui conduisais"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "30 jours", ar: "30 يوم"}
+    nb_deplacements: 1
+  infraction_reclamation:
+    id: a991f44d-82f8-4f36-827c-be714b2ddfd5
+    groupe: narsa
+    nom: {fr: "Réclamation concernant une infraction au code de la route", ar: "شكاية على مخالفة السير"}
+    aussi: ["contester une amende", "contester une contravention", "réclamation contravention", "réclamation amende radar", "شكاية مخالفة", "نشكي على المخالفة"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "30 jours", ar: "30 يوم"}
+    nb_deplacements: 1
+  requisition_immatriculation:
+    id: bddb2aee-1d78-4d99-9f1c-b20ca3a659ad
+    groupe: foncier
+    nom: {fr: "Dépôt de la demande de conservation foncière", ar: "إيداع مطلب التحفيظ"}
+    aussi: ["immatriculer un terrain", "immatriculation foncière", "réquisition d'immatriculation", "تحفيظ الأرض", "نحفظ الأرض", "مطلب التحفيظ", "تحفيظ"]
+    frais: {valeur: null, detail: "1 000 DH au minimum : 1 % de la valeur, plus des droits fixes et selon la surface"}
+    delai: {fr: "2 jours", ar: "يومين"}
+    nb_deplacements: 2
+  opposition_fonciere:
+    id: 9c7e6fbd-2e82-4e65-9494-acb92b9825d2
+    groupe: foncier
+    nom: {fr: "Déclaration d’opposition (dans ou hors délai)", ar: "التعرض على التحفيظ"}
+    aussi: ["opposition immatriculation terrain", "opposition foncière", "تعرض على التحفيظ"]
+    frais: {valeur: null, detail: "160 DH, ou 500 DH s'il faut aller sur place, plus les frais de justice sans aide judiciaire"}
+    delai: {fr: "1 jour", ar: "نهار"}
+    nb_deplacements: 2
+  certificat_inscription:
+    id: 8c15dafb-a063-4cd6-afdd-e8fe0f03eb8d
+    groupe: foncier
+    nom: {fr: "Certificat d’immatriculation", ar: "الشهادة الخاصة بالتقييد"}
+    frais: {valeur: 100, detail: ""}
+    delai: {fr: "1 jour pour un titre foncier, 2 jours pour une réquisition", ar: "نهار للرسم العقاري، يومين لمطلب التحفيظ"}
+    nb_deplacements: 2
+  certificat_inscriptions:
+    id: e9299641-5fdf-441e-9864-b9f4102e7900
+    groupe: foncier
+    nom: {fr: "Certificat relatif à une ou plusieurs immatriculations", ar: "شهادة على تقييد ولا بزاف"}
+    frais: {valeur: 100, detail: ""}
+    delai: {fr: "même jour pour un titre foncier, 2 jours pour une réquisition", ar: "نفس النهار للرسم العقاري، يومين لمطلب التحفيظ"}
+    nb_deplacements: 2
+  certificat_non_immatriculation:
+    id: cdea5baf-8e9f-480d-8293-f23a1d65aafb
+    groupe: foncier
+    nom: {fr: "Certificat de non-immatriculation au registre foncier", ar: "شهادة عدم التقييد فالسجل العقاري"}
+    aussi: ["certificat de non immatriculation", "terrain non immatriculé", "شهادة عدم التحفيظ"]
+    frais: {valeur: 100, detail: ""}
+    delai: {fr: "1 jour", ar: "نهار"}
+    nb_deplacements: 2
+  recherche_biens:
+    id: d0e4032f-20b0-4256-9e9e-c6f63de6cb6d
+    groupe: foncier
+    nom: {fr: "Demande de recherche de biens", ar: "البحث على الممتلكات"}
+    aussi: ["recherche de biens", "chercher les biens d'une personne"]
+    frais: {valeur: 50, detail: ""}
+    delai: {fr: "1 jour", ar: "نهار"}
+    nb_deplacements: 2
+  changer_nom_propriete:
+    id: aa7ccba3-53ef-4f9d-9b57-cc1c8c1fb845
+    groupe: foncier
+    nom: {fr: "Demande de changement de nom d’un immeuble immatriculé", ar: "تغيير سمية عقار محفظ"}
+    aussi: ["changer le nom d'une propriété"]
+    frais: {valeur: 350, detail: "250 DH de publicité et 100 DH de droit fixe"}
+    delai: {fr: "20 jours", ar: "20 يوم"}
+    nb_deplacements: 2
+  inscrire_succession:
+    id: 2ce48d60-a119-441d-9788-2100f24d9a40
+    groupe: foncier
+    nom: {fr: "Demande d’immatriculation ou de dépôt de succession", ar: "تقييد الإراثة فالرسم العقاري"}
+    aussi: ["inscrire une succession", "inscrire un héritage", "héritage titre foncier", "تسجيل الإراثة", "تقييد الإراثة", "الإراثة فالمحافظة"]
+    frais: {valeur: 100, detail: "par bien"}
+    delai: {fr: "2 jours pour le certificat de propriété, 3 jours pour le duplicata", ar: "يومين لشهادة الملكية، 3 أيام للنظير"}
+    nb_deplacements: 2
+  inscrire_hypotheque:
+    id: ee8a3be6-64ca-4036-ab6a-8e5f276f8e73
+    groupe: foncier
+    nom: {fr: "Demande d’immatriculation ou de dépôt d’hypothèque", ar: "تقييد الرهن"}
+    aussi: ["inscrire une hypothèque", "hypothèque", "تقييد الرهن", "الرهن"]
+    frais: {valeur: null, detail: "0,5 % à 1,5 % selon le montant, plus 100 DH par bien"}
+    delai: {fr: "2 jours pour le certificat de propriété, 3 jours pour le duplicata", ar: "يومين لشهادة الملكية، 3 أيام للنظير"}
+    nb_deplacements: 2
+  mainlevee_hypotheque:
+    id: 43c6f2cf-4876-4190-be9c-9f1aa610d6d8
+    groupe: foncier
+    nom: {fr: "Demande d’immatriculation ou de dépôt de mainlevée d’hypothèque", ar: "رفع اليد على الرهن"}
+    aussi: ["lever une hypothèque", "levée hypothèque", "نحيد الرهن", "رفع الرهن"]
+    frais: {valeur: 500, detail: ""}
+    delai: {fr: "2 jours pour le certificat de propriété, 3 jours pour le duplicata", ar: "يومين لشهادة الملكية، 3 أيام للنظير"}
+    nb_deplacements: 2
+  inscrire_vente:
+    id: 09add6c1-3a45-4eda-8bf2-d9334f292e73
+    groupe: foncier
+    nom: {fr: "Demande d'inscription ou de dépôt de cession totale", ar: "تقييد البيع فالرسم العقاري"}
+    aussi: ["inscrire une vente", "inscrire un achat", "enregistrer vente maison conservation foncière", "تقييد البيع", "تسجيل البيع فالمحافظة"]
+    frais: {valeur: null, detail: "1,5 % de la valeur, plus 100 DH par bien, 500 DH au minimum"}
+    delai: {fr: "2 jours pour le certificat de propriété, 3 jours pour le duplicata", ar: "يومين لشهادة الملكية، 3 أيام للنظير"}
+    nb_deplacements: 2
+  situation_immeuble:
+    id: 90101eae-6900-417e-abbf-f874bd938f2c
+    groupe: foncier
+    nom: {fr: "Demande de certificat attestant la situation matérielle et juridique de l’immeuble", ar: "شهادة الوضعية ديال العقار"}
+    aussi: ["situation juridique d'un bien"]
+    frais: {valeur: 100, detail: ""}
+    delai: {fr: "1 jour pour un titre foncier, 2 jours pour une réquisition", ar: "نهار للرسم العقاري، يومين لمطلب التحفيظ"}
+    nb_deplacements: 2
+  copies_documents_fonciers:
+    id: 7d05ceb8-be3b-46b1-b736-9563cee2f2d3
+    groupe: foncier
+    nom: {fr: "Demande de copies des documents déposés aux registres fonciers", ar: "نسخ الوثائق من السجل العقاري"}
+    frais: {valeur: null, detail: "25 DH par page, 100 DH par plan"}
+    delai: {fr: "immédiat", ar: "فالحين"}
+    nb_deplacements: 1
+  copies_plans:
+    id: 3a3c27b1-165c-497b-8d66-7e306810492a
+    groupe: foncier
+    nom: {fr: "Demande de copies des documents techniques", ar: "نسخ التصاميم العقارية"}
+    aussi: ["copie du plan cadastral", "plan cadastral", "plan foncier", "التصميم العقاري"]
+    frais: {valeur: null, detail: "plan foncier 100 DH, calcul de contenance 15 DH, carte de repérage 50 DH"}
+    delai: {fr: "1 jour", ar: "نهار"}
+    nb_deplacements: 2
+  copie_certificat_immatriculation:
+    id: fca7c7fe-e959-4f73-ad83-b30b071f4d68
+    groupe: foncier
+    nom: {fr: "Demande de copie du certificat d’immatriculation", ar: "نسخة من شهادة التقييد الخاصة"}
+    aussi: ["certificat spécial d'inscription perdu"]
+    frais: {valeur: null, detail: "perte, vol ou destruction totale : 350 DH ; certificat abîmé : 200 DH"}
+    delai: {fr: "2 jours si le certificat est abîmé, 45 jours s'il est perdu", ar: "يومين إلا تقطعات، 45 يوم إلا ضاعت"}
+    nb_deplacements: 2
+  cnss_corriger_nom:
+    id: 8efc811d-62a2-461d-8d30-ff9c771cf419
+    groupe: cnss
+    nom: {fr: "Correction des données de l'assuré (correction du nom de famille ou du prénom)", ar: "إصلاح السمية ف CNSS"}
+    aussi: ["corriger mon nom cnss", "erreur nom cnss", "نصلح السمية ف cnss"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "60 jours", ar: "60 يوم"}
+    nb_deplacements: 1
+  cnss_corriger_naissance:
+    id: a406f7ce-7190-48f0-b1c5-93bbe09805f2
+    groupe: cnss
+    nom: {fr: "Correction de la date de naissance", ar: "إصلاح تاريخ الازدياد ف CNSS"}
+    aussi: ["corriger date de naissance cnss", "نصلح تاريخ الازدياد ف cnss"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "60 jours", ar: "60 يوم"}
+    nb_deplacements: 1
+  allocations_familiales:
+    id: ae0cdd57-6228-408e-8048-1fa1c0ce065b
+    groupe: cnss
+    nom: {fr: "Bénéficier des allocations familiales pour l'assuré(e)", ar: "التعويضات العائلية"}
+    aussi: ["allocations familiales", "allocations familiales cnss", "allocation familiale", "التعويضات العائلية", "تعويضات الولاد", "تعويضات العائلة"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "4 mois et demi", ar: "4 شهور ونص"}
+    nb_deplacements: 1
+  allocations_veuf:
+    id: c5b30350-e367-4b57-aaaf-3226d3291d42
+    groupe: cnss
+    nom: {fr: "Bénéfice des allocations familiales pour le veuf(ve) sans pension de retraite", ar: "التعويضات العائلية للأرمل ولا الأرملة"}
+    aussi: ["allocations familiales veuve", "allocations familiales veuf", "التعويضات العائلية أرملة"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "4 mois et demi", ar: "4 شهور ونص"}
+    nb_deplacements: 1
+  allocations_divorce:
+    id: c5968c06-6f9d-48b4-a87f-ed4e423e79c4
+    groupe: cnss
+    nom: {fr: "Bénéficier des allocations familiales pour le divorcé(e)", ar: "التعويضات العائلية للمطلقة"}
+    aussi: ["allocations familiales divorcée", "allocations familiales divorce", "التعويضات العائلية مطلقة"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "4 mois et demi", ar: "4 شهور ونص"}
+    nb_deplacements: 1
+  retraite_anticipee:
+    id: d50fdd5a-a639-450b-9731-24e76b04b7c3
+    groupe: cnss
+    nom: {fr: "Retraite anticipée à partir de 55 ans (CNSS)", ar: "التقاعد المبكر من 55 عام"}
+    aussi: ["retraite anticipée cnss", "retraite à 55 ans", "تقاعد مبكر"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "3 mois et demi", ar: "3 شهور ونص"}
+    nb_deplacements: 1
+  prise_en_charge_hospitaliere:
+    id: 4abce9c7-9b91-44aa-b31a-63e062f50503
+    groupe: cnss
+    nom: {fr: "Prise en charge des soins à l'hôpital (CNSS)", ar: "التكفل بمصاريف السبيطار"}
+    aussi: ["prise en charge hôpital", "prise en charge cnss", "prise en charge opération", "التكفل بالسبيطار", "بريز اون شارج"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "4 mois et demi", ar: "4 شهور ونص"}
+    nb_deplacements: 1
+  retraite_cnss:
+    id: fcb49373-c94a-4662-87d4-1d2cd187aa75
+    groupe: cnss
+    nom: {fr: "Pension de vieillesse (retraite CNSS)", ar: "راتب الشيخوخة، التقاعد"}
+    aussi: ["retraite cnss", "pension cnss", "demande de retraite cnss", "pension de vieillesse", "pension de retraite cnss", "التقاعد cnss", "تقاعد الضمان الاجتماعي", "لاروتريت cnss"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "3 mois et demi", ar: "3 شهور ونص"}
+    nb_deplacements: 1
+  pension_invalidite:
+    id: b2cf67f5-7b02-4889-b0b9-3429b4ac5010
+    groupe: cnss
+    nom: {fr: "Pension d'invalidité (CNSS)", ar: "راتب الزمانة، العجز"}
+    aussi: ["pension d'invalidité cnss", "pension invalidité", "invalidité cnss", "معاش الزمانة", "راتب العجز"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "4 mois et demi", ar: "4 شهور ونص"}
+    nb_deplacements: 1
+  pension_reversion_conjoint:
+    id: dac43dae-1481-461d-953f-cb87cafec25b
+    groupe: cnss
+    nom: {fr: "Pension de réversion et allocation décès pour le veuf ou la veuve (CNSS)", ar: "راتب المتوفى عنهم للأرمل ولا الأرملة"}
+    aussi: ["pension veuve", "pension de veuve cnss", "pension de réversion cnss", "réversion cnss", "تقاعد الأرملة", "معاش الأرملة"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "4 mois et demi", ar: "4 شهور ونص"}
+    nb_deplacements: 1
+  cnss_assurance_volontaire:
+    id: 52a4f4f1-1bf0-4ffc-b41f-7c668f4e7438
+    groupe: cnss
+    nom: {fr: "Assurance volontaire (CNSS)", ar: "التأمين الاختياري"}
+    aussi: ["assurance volontaire cnss", "assurance facultative", "assurance volontaire"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "60 jours", ar: "60 يوم"}
+    nb_deplacements: 1
+  maladie_longue_duree:
+    id: 7505ff49-bd6f-4cc1-a403-91e45bdc9f6e
+    groupe: cnss
+    nom: {fr: "Déclaration d'une maladie chronique, longue ou coûteuse (CNSS)", ar: "ملف المرض المزمن"}
+    aussi: ["maladie chronique", "maladie longue durée", "ald", "déclarer une maladie chronique", "مرض مزمن", "مرض مكلف"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "4 mois et demi", ar: "4 شهور ونص"}
+    nb_deplacements: 1
+  cnss_situation_familiale:
+    id: e51f3a41-20d9-4593-8e0e-4ffbbf7fe308
+    groupe: cnss
+    nom: {fr: "Déclaration de situation familiale de l'assuré (CNSS)", ar: "التصريح بوضعية العائلة"}
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "60 jours", ar: "60 يوم"}
+    nb_deplacements: 1
+  remboursement_soins_accord:
+    id: 22f0c26b-d686-4d6b-a408-1496d67fe46e
+    groupe: cnss
+    nom: {fr: "Remboursement des soins avec accord préalable (CNSS)", ar: "تعويض العلاج اللي خاصو موافقة قبلية"}
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "4 mois et demi", ar: "4 شهور ونص"}
+    nb_deplacements: 1
+  remboursement_soins:
+    id: b1e109e0-651f-4bb7-af43-7c3da6bfba50
+    groupe: cnss
+    nom: {fr: "Remboursement des soins sans accord préalable (CNSS)", ar: "تعويض مصاريف العلاج"}
+    aussi: ["remboursement cnss", "remboursement des soins", "remboursement médicaments", "rembourser les médicaments", "remboursement frais médicaux", "feuille de soins", "dossier maladie", "تعويض الدوا", "تعويض العلاج", "تعويض المرض", "ملف المرض"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "4 mois et demi", ar: "4 شهور ونص"}
+    nb_deplacements: 1
+  remboursement_dentaire:
+    id: 2f8d8954-e7dc-4de8-a666-1aed16b88891
+    groupe: cnss
+    nom: {fr: "Remboursement des soins dentaires sans accord préalable (CNSS)", ar: "تعويض علاج السنان"}
+    aussi: ["remboursement dentiste", "remboursement dentaire", "remboursement soins dentaires", "rembourser les frais dentaires", "تعويض السنان", "تعويض طبيب السنان"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "4 mois et demi", ar: "4 شهور ونص"}
+    nb_deplacements: 1
+  cnss_rib:
+    id: c060e11e-7c74-4396-a782-782f3f92354d
+    groupe: cnss
+    nom: {fr: "Domiciliation bancaire de l'assuré (CNSS)", ar: "تسجيل الحساب البنكي ف CNSS"}
+    aussi: ["changer rib cnss", "rib cnss", "donner mon rib", "changer compte bancaire cnss", "نبدل الحساب البنكي cnss"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "60 jours", ar: "60 يوم"}
+    nb_deplacements: 1
+  attestation_allocations:
+    id: cb09ac24-f721-4c63-80d0-8840b3757d75
+    groupe: cnss
+    nom: {fr: "Attestation d'allocations familiales (CNSS)", ar: "شهادة الاستفادة من التعويضات العائلية"}
+    aussi: ["attestation allocations familiales"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "60 jours", ar: "60 يوم"}
+    nb_deplacements: 2
+  attestation_couverture:
+    id: 594dbe8b-916f-483c-a62d-28c2ba08b5f2
+    groupe: cnss
+    nom: {fr: "Attestation de couverture santé (CNSS)", ar: "شهادة الاستفادة من التغطية الصحية"}
+    aussi: ["attestation amo", "attestation de couverture médicale", "attestation couverture santé", "شهادة التغطية الصحية"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "60 jours", ar: "60 يوم"}
+    nb_deplacements: 2
+  attestation_pension:
+    id: 3b982ce4-ec29-48ba-a7a2-b0faa270cfc6
+    groupe: cnss
+    nom: {fr: "Attestation de bénéfice d'une pension (CNSS)", ar: "شهادة الاستفادة من المعاش"}
+    aussi: ["attestation de pension cnss"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "60 jours", ar: "60 يوم"}
+    nb_deplacements: 2
+  attestation_immatriculation:
+    id: 2a7e7917-1576-429e-9bcc-75045031948d
+    groupe: cnss
+    nom: {fr: "Attestation d'immatriculation à la CNSS", ar: "شهادة التسجيل ف CNSS"}
+    aussi: ["attestation d'immatriculation cnss", "attestation cnss", "شهادة التسجيل cnss"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "60 jours", ar: "60 يوم"}
+    nb_deplacements: 2
+  attestation_salaires:
+    id: 7e5670be-3ad3-46dc-acd9-17cbafb33c09
+    groupe: cnss
+    nom: {fr: "Attestation de déclaration de salaires et de jours déclarés (CNSS)", ar: "شهادة التصريح بالأجور"}
+    aussi: ["attestation de salaire cnss", "attestation déclaration de salaire", "شهادة التصريح بالأجور", "شهادة الأجور cnss"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "60 jours", ar: "60 يوم"}
+    nb_deplacements: 2
+  attestation_jours:
+    id: 791e3b11-e8df-42bb-8479-f43caffb1afb
+    groupe: cnss
+    nom: {fr: "Attestation du nombre de jours déclarés (CNSS)", ar: "شهادة عدد الأيام المصرح بها"}
+    aussi: ["attestation nombre de jours cnss", "jours déclarés cnss", "شهادة الأيام المصرح بها"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "60 jours", ar: "60 يوم"}
+    nb_deplacements: 2
+  attestation_non_pension:
+    id: 4ee6d183-047b-4bc5-be7b-4239b0420a67
+    groupe: cnss
+    nom: {fr: "Attestation de non-bénéfice d'une pension (CNSS)", ar: "شهادة عدم الاستفادة من المعاش"}
+    aussi: ["attestation de non pension cnss", "attestation non bénéfice pension"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "60 jours", ar: "60 يوم"}
+    nb_deplacements: 2
+  carte_cnss_duplicata:
+    id: 179e4c26-dfb8-4585-b140-30a6a2fb7f78
+    groupe: cnss
+    nom: {fr: "Duplicata de la carte CNSS", ar: "نظير بطاقة CNSS"}
+    aussi: ["carte cnss perdue", "duplicata carte cnss", "perdu carte cnss", "perte carte cnss", "ضاعت لاكارط cnss", "ضاعت ليا لاكارط cnss", "بطاقة الضمان الاجتماعي ضاعت"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "60 jours", ar: "60 يوم"}
+    nb_deplacements: 2
+  employeur_domestique:
+    id: abab76ec-61de-466e-a824-8fdf6673a138
+    groupe: cnss
+    nom: {fr: "Immatriculation de l'employeur domestique à la CNSS", ar: "تسجيل المشغل المنزلي ف CNSS"}
+    aussi: ["déclarer femme de ménage", "déclarer employée de maison", "employeur domestique", "نصرح بالخدامة"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "60 jours", ar: "60 يوم"}
+    nb_deplacements: 1
+  travailleur_domestique:
+    id: 3496884d-2dc0-4971-a387-88d4001a1030
+    groupe: cnss
+    nom: {fr: "Immatriculation des travailleurs domestiques à la CNSS", ar: "تسجيل عامل منزلي ف CNSS"}
+    aussi: ["femme de ménage cnss", "employée de maison cnss", "travailleur domestique", "عاملة منزلية", "خدامة cnss"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "60 jours", ar: "60 يوم"}
+    nb_deplacements: 1
+  independant_cnss:
+    id: 46ec1edf-22ef-46de-b449-b6a9ef9b7a89
+    groupe: cnss
+    nom: {fr: "Immatriculation des indépendants et non-salariés à la CNSS", ar: "تسجيل المهنيين المستقلين ف CNSS"}
+    aussi: ["indépendant cnss", "travailleur indépendant cnss", "travailleur non salarié cnss", "المهنيين المستقلين"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "60 jours", ar: "60 يوم"}
+    nb_deplacements: 1
+  cnss_maj_famille:
+    id: 305fefb6-56b6-4dc4-b6c2-9a9dc3c5ab41
+    groupe: cnss
+    nom: {fr: "Mise à jour de la situation familiale de l'assuré (CNSS)", ar: "تحيين وضعية العائلة ف CNSS"}
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "60 jours", ar: "60 يوم"}
+    nb_deplacements: 1
+  cnss_adresse:
+    id: 505bb982-2743-47ec-a1b7-b00022293409
+    groupe: cnss
+    nom: {fr: "Correction des données de l'assuré en cas de changement d'adresse ou de nationalité", ar: "تغيير العنوان ولا الجنسية ف CNSS"}
+    aussi: ["changer adresse cnss", "نبدل العنوان cnss"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "60 jours", ar: "60 يوم"}
+    nb_deplacements: 1
+  cnss_cin:
+    id: 950257ff-33cf-4262-b954-e3b077940685
+    groupe: cnss
+    nom: {fr: "Correction des données de l'assuré pour modification ou ajout du numéro de la carte nationale d'identité", ar: "إصلاح رقم البطاقة الوطنية ف CNSS"}
+    aussi: ["corriger numéro carte nationale cnss", "changer cin cnss"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "60 jours", ar: "60 يوم"}
+    nb_deplacements: 1
+  conge_naissance:
+    id: 19c85bb0-2c45-4fd2-9458-715579b22bc7
+    groupe: cnss
+    nom: {fr: "Indemnité de congé de naissance", ar: "التعويض على عطلة الازدياد"}
+    aussi: ["congé de naissance", "congé paternité", "congé de paternité", "عطلة الازدياد", "3 jours naissance"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "60 jours", ar: "60 يوم"}
+    nb_deplacements: 1
+  arret_maladie:
+    id: ed0b15ac-ae04-4b4b-a427-44b75b92a0d9
+    groupe: cnss
+    nom: {fr: "Demande d'indemnités journalières pour maladie ou accident", ar: "التعويضات اليومية على المرض ولا الحادثة"}
+    aussi: ["arrêt maladie", "arrêt de travail", "indemnités journalières maladie", "indemnité maladie", "شهادة طبية cnss", "تعويض اليومي على المرض"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "60 jours", ar: "60 يوم"}
+    nb_deplacements: 1
+  arret_maladie_prolongation:
+    id: fde47fea-7ad7-45a4-9174-85a10b8d79c3
+    groupe: cnss
+    nom: {fr: "Demande d'indemnités journalières suite à la prolongation de l'arrêt de travail pour maladie ou accident", ar: "تمديد التعويضات على المرض"}
+    aussi: ["prolongation arrêt maladie", "prolonger arrêt maladie", "تمديد الشهادة الطبية"]
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "60 jours", ar: "60 يوم"}
+    nb_deplacements: 1
+  indemnite_accouchement:
+    id: 3631d7c6-ae32-4f85-ad1a-21dd20c5f8ad
+    groupe: cnss
+    nom: {fr: "Indemnités journalières d'accouchement (congé de maternité)", ar: "التعويضات اليومية على الولادة"}
+    frais: {valeur: 0, detail: "gratuit"}
+    delai: {fr: "60 jours", ar: "60 يوم"}
+    nb_deplacements: 1
+  permis_construire:
+    id: a7efb3a8-1ef0-4e36-a0b2-cc1bc1482127
+    groupe: urbanisme
+    nom: {fr: "Permis de construire", ar: "رخصة البناء"}
+    aussi: ["construire une maison", "permis pour construire", "نبني دار", "بناء دار", "rokhsat lbni", "rokhsat lbina2"]
+    frais: {valeur: null, detail: "20 à 30 DH/m² couvert pour une maison, 10 à 20 DH/m² pour un immeuble, plus d'autres frais ; taux fixé par la commune"}
+    delai: {fr: "petit projet : étude immédiate ; grand projet : 15 jours ouvrables ; décision sans délai maximum fixé", ar: "مشروع صغير: الدراسة فالحين، كبير: 15 يوم مفتوحة، والقرار بلا أجل محدد"}
+    nb_deplacements: 2

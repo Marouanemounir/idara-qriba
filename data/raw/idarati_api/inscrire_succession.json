@@ -1,0 +1,133 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/2ce48d60-a119-441d-9788-2100f24d9a40",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/2ce48d60-a119-441d-9788-2100f24d9a40",
+ "telecharge_le": "2026-12-25T00:00:04+00:00",
+ "procedure": {
+  "id": "2ce48d60-a119-441d-9788-2100f24d9a40",
+  "locale": "ar",
+  "title": "طلب تقييد أو إيداع إراثة  ",
+  "description": "تقييد أو إيداع إراثة",
+  "price": "- عن كل عقار 100 درهم",
+  "delay": "يومان ( تسليم شهادة الملكية)\n3 أيام ( تسليم النظير)",
+  "averageDelay": 3,
+  "receivingAdministrations": [
+   {
+    "id": "f529201c-2c7c-4283-8524-77b6f7ed1949",
+    "locale": "ar",
+    "title": "المصالح الخارجية للوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "f529201c-2c7c-4283-8524-77b6f7ed1949",
+    "locale": "ar",
+    "title": "المصالح الخارجية للوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "48636eaa-a9ac-4e35-9bd3-ea6b78702626",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "8f838af5-66fb-401d-8556-ce70e24096fb",
+   "locale": "ar",
+   "title": "الوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "cefea916-9e7a-4033-be5c-f4ab085872a1",
+   "title": "• طلب تقييد مؤرخ وموقع من طرف المعني متضمنا الأسماء الكاملة للورثة وأصحاب الحقوق المدنية",
+   "procedureId": "2ce48d60-a119-441d-9788-2100f24d9a40",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "fd512e2a-c5db-4121-afff-965457929f7f",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "555ef3f3-5560-4cc6-baba-6863fa4c660c",
+   "title": "• رسم إراثة مرفق عند الإقتضاء برسوم الوصايا والتنزيل",
+   "procedureId": "2ce48d60-a119-441d-9788-2100f24d9a40",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "73cf9c72-cbe7-4a08-8765-d5db82bafa8a",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "32b5db12-130c-44db-aee5-23c30de45c20",
+   "title": "• نسخة من البطاقة الوطنية للتعريف أو عقود الإزدياد لكل وارث",
+   "procedureId": "2ce48d60-a119-441d-9788-2100f24d9a40",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "0c71db88-a21f-4c04-a71a-d8754cc07f32",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "28e55702-aabd-48e5-a2ed-35f349f5e08e",
+   "title": "• شهادة الوفاة",
+   "procedureId": "2ce48d60-a119-441d-9788-2100f24d9a40",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "0f37dbed-44c2-417c-a710-335686af1e56",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  },
+  {
+   "id": "49adb847-7d1b-4047-8f80-98fb6d0baa72",
+   "title": "نظير الرسم العقاري عند الإقتضاء",
+   "procedureId": "2ce48d60-a119-441d-9788-2100f24d9a40",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "66f0a2d0-338c-4124-867e-f694e24e83bd",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 4
+  },
+  {
+   "id": "98c99eb3-dad7-4291-9b64-32633ec15fb2",
+   "title": "بالنسبة للأجانب :\n• إشهاد رسمي \n• شهادة الوفاة \n• شهادة العرف مسلمة من طرف السفارة أو القنصلية المعنية \n• نسخ من بطاقة التعريف للورثة أو عقود الإزدياد لكل وارث \n• نظير الرسم العقاري عند الإقتضاء",
+   "procedureId": "2ce48d60-a119-441d-9788-2100f24d9a40",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "06b373ba-dcfc-421b-9b38-81225cbac625",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 5
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "يومان ( تسليم شهادة الملكية)\n3 أيام ( تسليم النظير)",
+   "durationInDays": 3
+  }
+ ]
+}

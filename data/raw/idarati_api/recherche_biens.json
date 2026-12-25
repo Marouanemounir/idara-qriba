@@ -1,0 +1,94 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/d0e4032f-20b0-4256-9e9e-c6f63de6cb6d",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/d0e4032f-20b0-4256-9e9e-c6f63de6cb6d",
+ "telecharge_le": "2026-12-25T00:00:04+00:00",
+ "procedure": {
+  "id": "d0e4032f-20b0-4256-9e9e-c6f63de6cb6d",
+  "locale": "ar",
+  "title": "طلب البحث عن الممتلكات",
+  "description": "لكل غاية مفيدة",
+  "price": " 50  درهما  ",
+  "delay": " يوم واحد",
+  "averageDelay": 1,
+  "receivingAdministrations": [
+   {
+    "id": "f529201c-2c7c-4283-8524-77b6f7ed1949",
+    "locale": "ar",
+    "title": "المصالح الخارجية للوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "f529201c-2c7c-4283-8524-77b6f7ed1949",
+    "locale": "ar",
+    "title": "المصالح الخارجية للوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "48636eaa-a9ac-4e35-9bd3-ea6b78702626",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "8f838af5-66fb-401d-8556-ce70e24096fb",
+   "locale": "ar",
+   "title": "الوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "d79cf050-90c5-44d6-9a59-69916e07daf5",
+   "title": "طلب البحث عن الممتلكات",
+   "procedureId": "d0e4032f-20b0-4256-9e9e-c6f63de6cb6d",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "2450db03-e71d-4a93-9740-6cdba49326ce",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "6d22cacb-b9f9-4f92-8481-fdfd455989ec",
+   "title": "رقم بطاقة التعريف بالهوية",
+   "procedureId": "d0e4032f-20b0-4256-9e9e-c6f63de6cb6d",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "43601301-05b3-425e-b003-622f1274b3e8",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "010e87ff-9827-4ce2-86a5-971859563a31",
+   "title": "أمر قضائي عند الإقتضاء",
+   "procedureId": "d0e4032f-20b0-4256-9e9e-c6f63de6cb6d",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "f4f73b9b-4396-4c19-949f-343f97ce6e0d",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": " يوم واحد",
+   "durationInDays": 1
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/e51f3a41-20d9-4593-8e0e-4ffbbf7fe308",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/e51f3a41-20d9-4593-8e0e-4ffbbf7fe308",
+ "telecharge_le": "2026-12-25T00:00:10+00:00",
+ "procedure": {
+  "id": "e51f3a41-20d9-4593-8e0e-4ffbbf7fe308",
+  "locale": "ar",
+  "title": "التصريح بوضعية العائلة للمؤمن له",
+  "description": "الغاية :التصريح بوضعية العائلة للمؤمن له",
+  "price": "بالمجان",
+  "delay": "60 يوما ",
+  "averageDelay": 60,
+  "receivingAdministrations": [
+   {
+    "id": "111b463e-f792-4052-bdf6-43c59aabfc41",
+    "locale": "ar",
+    "title": "المديريات الجهوية ووكالات الصندوق الوطني للضمان الاجتماعي"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "111b463e-f792-4052-bdf6-43c59aabfc41",
+    "locale": "ar",
+    "title": "المديريات الجهوية ووكالات الصندوق الوطني للضمان الاجتماعي"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "87a96a4a-06ac-4bfa-b533-a26e4bb4fb33",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "1bbfa8e9-4de5-490e-8eeb-a81d911c20d7",
+   "locale": "ar",
+   "title": "الصندوق الوطني للضمان الاجتماعي",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "da31e91d-7bfe-4864-9fa7-f79b42ad2076",
+   "title": "طلب التصريح بوضعية العائلة ( 310-1-40)",
+   "procedureId": "e51f3a41-20d9-4593-8e0e-4ffbbf7fe308",
+   "subThematicId": "bd3016c8-1746-47b5-ae22-0e158ef20316",
+   "correlationId": "a6e404a3-6a8f-4661-80ed-cb21b3305798",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "498b6631-4c70-4c26-bc20-f0e23b9dea5b",
+   "title": "المرفقات حسب التصريح ( النموذج AX-4-009)",
+   "procedureId": "e51f3a41-20d9-4593-8e0e-4ffbbf7fe308",
+   "subThematicId": "bd3016c8-1746-47b5-ae22-0e158ef20316",
+   "correlationId": "b12837e1-a2dc-4339-916e-a304f64be50f",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "60 يوما ",
+   "durationInDays": 60
+  }
+ ]
+}

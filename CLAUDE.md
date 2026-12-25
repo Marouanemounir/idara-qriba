@@ -44,7 +44,7 @@ Régions détaillées : Drâa-Tafilalet et Fès-Meknès (319 communes, guichets 
 ## Stack retenue
 - Python 3.12, FastAPI, pandas, parquet. Trajets OSRM précalculés (`data/processed/distances.parquet`), pas de Docker pour la démo.
 - Compréhension : règles locales d'abord, puis Groq (`openai/gpt-oss-120b`), puis Mistral et NVIDIA en secours (le bot demande alors confirmation). PAS de Claude. Le modèle ne fait que classer : il n'écrit jamais la réponse.
-- Pas de base vectorielle : liste fermée de fiches YAML (`data/fiches/`).
+- Pas de base vectorielle : 28 fiches YAML principales (`data/fiches/`), 81 fiches fabriquées depuis Idarati (`config/fiches_officielles.yaml`, `pipeline/build_sheets.py`), et le catalogue officiel de 2 533 démarches pour le reste (réponse partielle, sans les pièces).
 - Canal de démo : Telegram (`lancer_telegram.py`, texte et vocal) ; secours : chat web, puis WhatsApp par 360dialog (texte seul, 25 envois). WhatsApp Meta est codé, mais le compte est bloqué (erreur 131031).
 - Vocal : Voxtral (Mistral) écrit, Whisper large-v3 (Groq) vérifie qu'on parle et sert de secours. Voix : clone Mistral d'une personne qui a donné son accord (`data/voix_reference/`, jamais dans git), secours `edge-tts`. MoulSot écarté car trop lent.
 

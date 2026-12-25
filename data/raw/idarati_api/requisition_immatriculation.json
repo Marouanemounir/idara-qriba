@@ -1,0 +1,133 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/bddb2aee-1d78-4d99-9f1c-b20ca3a659ad",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/bddb2aee-1d78-4d99-9f1c-b20ca3a659ad",
+ "telecharge_le": "2026-12-25T00:00:02+00:00",
+ "procedure": {
+  "id": "bddb2aee-1d78-4d99-9f1c-b20ca3a659ad",
+  "locale": "ar",
+  "title": "إيداع مطلب التحفيظ ",
+  "description": "التحفيظ",
+  "price": "إيداع مطلب التحفيظ\nوجيبة الإشهار  500 درهم\nوجيبة بحسب القيمة  % 1\nوجيبة بحسب المساحة :\n-  العقارات الحضرية (عن كل آر أو جزء آر) 50 درهما\n-  العقارات القروية (عن كل هكتارأوجزء هكتار) 50 درهما\nوجيبة إعداد نظير الرسم العقاري (عن كل نظير) 200 درهم\nوجيبة ثابتة 100 درهم\nأدنى مايستوفى  1000 درهم",
+  "delay": "يومان ",
+  "averageDelay": 2,
+  "receivingAdministrations": [
+   {
+    "id": "f529201c-2c7c-4283-8524-77b6f7ed1949",
+    "locale": "ar",
+    "title": "المصالح الخارجية للوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "f529201c-2c7c-4283-8524-77b6f7ed1949",
+    "locale": "ar",
+    "title": "المصالح الخارجية للوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "48636eaa-a9ac-4e35-9bd3-ea6b78702626",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "8f838af5-66fb-401d-8556-ce70e24096fb",
+   "locale": "ar",
+   "title": "الوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "80a1338f-d8d0-41e7-af07-16629f67dedf",
+   "title": "مطبوع طلب التحفيظ موقع عليه من طرف طالب التحفيظ أو من ينوب عنه بوكالة صحيحة \n(يسلم المطبوع مجانا من طرف مصالمحافظة العقارية)",
+   "procedureId": "bddb2aee-1d78-4d99-9f1c-b20ca3a659ad",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "de706e47-a6eb-4450-9cc8-cc8e415d0312",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "55d1a528-3ac3-4535-8ec1-ad4635813aef",
+   "title": "صورة شمسية لبطاقة التعريف بالهوية",
+   "procedureId": "bddb2aee-1d78-4d99-9f1c-b20ca3a659ad",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "0165c4ea-8bd5-4419-83f8-c3d6a8546a3c",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "423af9f8-59a6-4845-ba16-2622f0a7a2e6",
+   "title": "أصول أو نسخ رسمية للرسوم والعقود والوثائق التي من شأنها أن تعرف\nبحق الملكية وبالحقوق العينية المترتبة على الملك",
+   "procedureId": "bddb2aee-1d78-4d99-9f1c-b20ca3a659ad",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "078a411b-65d5-41d1-afb6-ad25c56ba7fa",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "b758b8ff-e887-4dcc-8cb5-43b95bf3eed9",
+   "title": "شهادة إدارية عند الإقتضاء تتبث خضوع العملية لقانون 25,90 أو عدم الخضوع له",
+   "procedureId": "bddb2aee-1d78-4d99-9f1c-b20ca3a659ad",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "ad1d03f2-f240-4562-bd1f-7022d992a603",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  },
+  {
+   "id": "b17a5b9b-43d2-47cc-ac45-8a428235e822",
+   "title": "وكالة عند الإقتضاء",
+   "procedureId": "bddb2aee-1d78-4d99-9f1c-b20ca3a659ad",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "ccee04d2-eca1-4d23-8e67-c25fd9b7e85d",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 4
+  },
+  {
+   "id": "d503df51-8e8b-4d29-8a3c-1faa5a3ce89c",
+   "title": "تعيين قبلي لموقع العقار\n(يتم بالمجان لدى مصلحة المسح العقاري حسب تصريحات طالب التحفيظ)",
+   "procedureId": "bddb2aee-1d78-4d99-9f1c-b20ca3a659ad",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "78886947-ab62-47f2-9c78-180d285ed415",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 5
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "يومان ",
+   "durationInDays": 2
+  }
+ ]
+}

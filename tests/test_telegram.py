@@ -77,8 +77,8 @@ def test_start_and_unknown_request(chat):
 
 
 def test_official_list_is_proposed_then_chosen(chat):
-    assert "liste officielle" in said(chat("permis de construire à Zagora"))["text"]
-    assert "a7efb3a8-1ef0-4e36-a0b2-cc1bc1482127" in said(chat("1"))["text"]
+    assert "liste officielle" in said(chat("auto-entrepreneur à Zagora"))["text"]
+    assert "المقاول الذاتي" in said(chat("1"))["text"]
 
 
 def test_silence_and_failures_keep_a_clear_answer(chat, monkeypatch):

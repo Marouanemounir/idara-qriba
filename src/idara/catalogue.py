@@ -45,7 +45,7 @@ def stem(w: str) -> str:
         w = re.sub(r"^(?:[وف]?(?:بال|كال|لل|ال)|و(?=[\u0621-\u064a]{4}))", "", w) if len(w) > 4 else w
         return re.sub(r"(?:ات|ه|ي)$", "", w) if len(w) > 4 else w
     w = re.sub(r"(?:s|x)$", "", w) if len(w) > 3 else w
-    return re.sub(r"e$", "", w) if len(w) > 4 else w
+    return re.sub(r"e$", "", w) if len(w) > 4 and w != "retraite" else w  # not "retrait"
 
 
 def tokens(s: str) -> list[str]:
@@ -63,8 +63,9 @@ class Catalogue:
     @cached_property
     def entries(self) -> list[dict]:
         full = {s["brut"]: s["id"] for s in self.store.sheets.values() if s.get("brut")}
+        usual = {s["brut"]: s.get("aussi", []) for s in self.store.sheets.values() if s.get("brut")}
         more = load_yaml(self.store.root / "config/alias_demarches.yaml")
-        return [{**e, "mots": e["mots"] + more.get(e["ar"], []), "fiche": full.get(e["brut"])} for e in self.data["demarches"]]
+        return [{**e, "mots": e["mots"] + more.get(e["ar"], []) + usual.get(e["brut"], []), "aussi": usual.get(e["brut"], []), "fiche": full.get(e["brut"])} for e in self.data["demarches"]]
 
     @cached_property
     def by_id(self) -> dict[str, tuple[dict, dict]]:
@@ -116,9 +117,24 @@ class Catalogue:
             tight = max((len(words & h) / len(words | h) for h in ix["heads"][n] if h), default=0)
             if tight_only and tight < 0.6:
                 continue
-            out.append(((0.6 * s + 0.4 * tight) * (0.6 if ix["special"][n] - words and not special_asked else 1), -n))
+            full = 1.1 if self.entries[n]["fiche"] else 1  # a full sheet first when two titles are equally close
+            out.append(((0.6 * s + 0.4 * tight) * full * (0.6 if ix["special"][n] - words and not special_asked else 1), -n))
         out.sort(reverse=True)
         return [self.entries[-n] for s, n in out[:limit] if s >= out[0][0] * 0.7]
+
+    def exact(self, text: str) -> dict | None:
+        """The one title (or usual name) made of exactly these words, if it has a full sheet."""
+        words, cnss = {*tokens(text)}, {stem("cnss")}
+        same = lambda e, h: h == words or (h | cnss == words and e["fiche"] and self.store.sheets[e["fiche"]]["type_guichet"] == "cnss")
+        hits = [e for e, heads in zip(self.entries, self.index["heads"]) if any(same(e, h) for h in heads if h)]
+        if len(hits) > 1:  # our own wording says which one is the ordinary case
+            hits = [e for e in hits if any(same(e, {*tokens(a)}) for a in e["aussi"])]
+        return hits[0] if len(hits) == 1 and hits[0]["fiche"] else None
+
+    @cached_property
+    def usual(self) -> dict[frozenset, str]:
+        """Our own wordings of the sheets that have no keywords -> sheet."""
+        return {frozenset(tokens(w)): s["id"] for s in self.store.sheets.values() for w in s.get("aussi", [])}
 
     @staticmethod
     def label(e: dict, lang: str) -> str:

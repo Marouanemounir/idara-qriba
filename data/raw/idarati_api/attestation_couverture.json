@@ -1,0 +1,68 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/594dbe8b-916f-483c-a62d-28c2ba08b5f2",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/594dbe8b-916f-483c-a62d-28c2ba08b5f2",
+ "telecharge_le": "2026-12-25T00:00:11+00:00",
+ "procedure": {
+  "id": "594dbe8b-916f-483c-a62d-28c2ba08b5f2",
+  "locale": "ar",
+  "title": "الحصول على شـهـادة الاسـتـفـادة مـن الـتـغـطـيـة الـصـحـيـة",
+  "description": "الحصول على شـهـادة الاسـتـفـادة مـن الـتـغـطـيـة الـصـحـيـة",
+  "price": "بالمجان",
+  "delay": "60 يوما ",
+  "averageDelay": 60,
+  "receivingAdministrations": [
+   {
+    "id": "111b463e-f792-4052-bdf6-43c59aabfc41",
+    "locale": "ar",
+    "title": "المديريات الجهوية ووكالات الصندوق الوطني للضمان الاجتماعي"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "111b463e-f792-4052-bdf6-43c59aabfc41",
+    "locale": "ar",
+    "title": "المديريات الجهوية ووكالات الصندوق الوطني للضمان الاجتماعي"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "87a96a4a-06ac-4bfa-b533-a26e4bb4fb33",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "1bbfa8e9-4de5-490e-8eeb-a81d911c20d7",
+   "locale": "ar",
+   "title": "الصندوق الوطني للضمان الاجتماعي",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "5439008b-4e1c-4a70-b685-f2219c8acf77",
+   "title": "طلب الشهادة (مطبوع مرجع  310-1-34)",
+   "procedureId": "594dbe8b-916f-483c-a62d-28c2ba08b5f2",
+   "subThematicId": "bd3016c8-1746-47b5-ae22-0e158ef20316",
+   "correlationId": "dd65bd28-0885-44e4-94f6-09afa55fa770",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "60 يوما ",
+   "durationInDays": 60
+  }
+ ]
+}

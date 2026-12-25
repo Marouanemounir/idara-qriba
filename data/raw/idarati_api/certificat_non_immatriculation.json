@@ -1,0 +1,107 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/cdea5baf-8e9f-480d-8293-f23a1d65aafb",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/cdea5baf-8e9f-480d-8293-f23a1d65aafb",
+ "telecharge_le": "2026-12-25T00:00:03+00:00",
+ "procedure": {
+  "id": "cdea5baf-8e9f-480d-8293-f23a1d65aafb",
+  "locale": "ar",
+  "title": "شهادة عدم التقييد بالسجل العقاري",
+  "description": "لكل غاية مفيدة",
+  "price": " 100  درهم  ",
+  "delay": "يوم واحد",
+  "averageDelay": 1,
+  "receivingAdministrations": [
+   {
+    "id": "f529201c-2c7c-4283-8524-77b6f7ed1949",
+    "locale": "ar",
+    "title": "المصالح الخارجية للوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "f529201c-2c7c-4283-8524-77b6f7ed1949",
+    "locale": "ar",
+    "title": "المصالح الخارجية للوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "48636eaa-a9ac-4e35-9bd3-ea6b78702626",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "8f838af5-66fb-401d-8556-ce70e24096fb",
+   "locale": "ar",
+   "title": "الوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "e7d47907-300d-4aa9-90a6-952c9ac3a280",
+   "title": "طلب شهادة عدم التقييد بالسجل العقاري",
+   "procedureId": "cdea5baf-8e9f-480d-8293-f23a1d65aafb",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "d66d814b-8e24-4ebe-b389-cd3f3ba83c1e",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "e2868d6c-9368-4474-8659-c97a5df9f917",
+   "title": "رقم بطاقة التعريف بالهوية",
+   "procedureId": "cdea5baf-8e9f-480d-8293-f23a1d65aafb",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "5c703cfe-9df0-4570-a23b-e52d31bc041d",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "300af33b-93dd-4e65-a1a1-31c08a470248",
+   "title": "شهادة عدم أداء الضريبة",
+   "procedureId": "cdea5baf-8e9f-480d-8293-f23a1d65aafb",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "29c13250-f165-4a29-a5d9-7eceec39f146",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "a740e839-e362-4551-ad07-628dfc1914bc",
+   "title": "التصريح بالشرف",
+   "procedureId": "cdea5baf-8e9f-480d-8293-f23a1d65aafb",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "27e6a7ad-1c13-4cd4-ad0a-9059b1a2234f",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "يوم واحد",
+   "durationInDays": 1
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/ee8a3be6-64ca-4036-ab6a-8e5f276f8e73",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/ee8a3be6-64ca-4036-ab6a-8e5f276f8e73",
+ "telecharge_le": "2026-12-25T00:00:04+00:00",
+ "procedure": {
+  "id": "ee8a3be6-64ca-4036-ab6a-8e5f276f8e73",
+  "locale": "ar",
+  "title": "طلب تقييد أو إيداع الرهن",
+  "description": "التقييد أو الإيداع بالسجل العقاري",
+  "price": "• وجيبة بحسب القيمة :\n-  إلى غاية 000 250 درهم : % 0,5 \n-  من 001 250 درهم إلى غاية 000 000 5 درهم  : % 1,5\n- ما زاد عن 000 000 5 درهم : % 0,5  \n• وجيبة ثابتة (عن كل عقار) 100 درهم",
+  "delay": "- يومان ( تسليم شهادة الملكية)\n- 3 أيام ( تسليم النظير)",
+  "averageDelay": 3,
+  "receivingAdministrations": [
+   {
+    "id": "f529201c-2c7c-4283-8524-77b6f7ed1949",
+    "locale": "ar",
+    "title": "المصالح الخارجية للوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "f529201c-2c7c-4283-8524-77b6f7ed1949",
+    "locale": "ar",
+    "title": "المصالح الخارجية للوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "48636eaa-a9ac-4e35-9bd3-ea6b78702626",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "8f838af5-66fb-401d-8556-ce70e24096fb",
+   "locale": "ar",
+   "title": "الوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "db6acafc-cb18-403a-a895-768e02e45f5b",
+   "title": "طلب تقييد أو إيداع الرهن مؤرخ وموقع من طرف المعني يتضمن لزوما المرجع العقاري عند الإقتضاء",
+   "procedureId": "ee8a3be6-64ca-4036-ab6a-8e5f276f8e73",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "eda6bc04-55a1-4fe7-bd07-8801889b7ac5",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "33712242-c841-49be-a325-98aacbaa0851",
+   "title": "عقد رهن محرر وفقا للمقتضيات القانونية الجاري بها العمل",
+   "procedureId": "ee8a3be6-64ca-4036-ab6a-8e5f276f8e73",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "ea6a9fbc-5e61-45fa-b013-0f4ab00902b4",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "20621ad9-4e31-4195-86b3-27ff686e5014",
+   "title": "صورة شمسية لبطاقة التعريف بالهوية",
+   "procedureId": "ee8a3be6-64ca-4036-ab6a-8e5f276f8e73",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "6eb3d8b7-1cda-4986-a260-97cfb90b5e6c",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "af901b2d-94e7-4341-90e6-da891099092c",
+   "title": "نظير الرسم العقاري عند الإقتضاء",
+   "procedureId": "ee8a3be6-64ca-4036-ab6a-8e5f276f8e73",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "59c343c9-f605-4f0a-a8c5-1a4a64d7898e",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "- يومان ( تسليم شهادة الملكية)\n- 3 أيام ( تسليم النظير)",
+   "durationInDays": 3
+  }
+ ]
+}

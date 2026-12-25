@@ -1,7 +1,7 @@
 """Stateless dialogue. The client keeps the small context; the server stores and logs nothing."""
 import re
 
-from .catalogue import Catalogue
+from .catalogue import Catalogue, tokens
 from .data import Store
 from .llm import understand as llm_understand
 from .service import NotFound, cost_for
@@ -9,7 +9,7 @@ from .understand import Matcher, key, language, norm
 
 T = {
     "fr": {
-        "aide": "Bonjour, je suis Idara Qriba. Dites-moi votre commune et votre démarche, par exemple « passeport à Rissani ». Je connais : {liste}.\nJe ne garde aucun message. N'envoyez ni nom ni numéro de carte.\nPour les autres démarches, je cherche dans la liste officielle ({total} titres) : administration et lien, sans les pièces.",
+        "aide": "Bonjour, je suis Idara Qriba. Dites-moi votre commune et votre démarche, par exemple « passeport à Rissani ». J'ai {n} fiches complètes. Les plus demandées : {liste}.\nJe ne garde aucun message. N'envoyez ni nom ni numéro de carte.\nPour les autres démarches, je cherche dans la liste officielle ({total} titres) : administration et lien, sans les pièces.",
         "inconnu": "Je ne sais pas. Je n'ai pas de fiche vérifiée pour cette demande, et je préfère ne pas inventer.\nJe connais : {liste}.",
         "commune": "{demarche} : dans quelle commune êtes-vous ?",
         "commune_inconnue": "Je ne reconnais pas cette commune. Pouvez-vous réécrire son nom ?",
@@ -19,12 +19,13 @@ T = {
         "confirmer": "Vous voulez dire {commune} ({province}) ?",
         "hors_zone": "Je ne sais pas pour {commune} : je n'ai pas de trajet calculé pour cette commune.",
         "catalogue": "Je n'ai pas de fiche complète pour cette demande. Voici ce que j'ai trouvé dans la liste officielle. Laquelle voulez-vous ?",
+        "trouve": "J'ai trouvé ces démarches dans la liste officielle. Laquelle voulez-vous ?",
         "organisme": "Cette démarche existe dans plusieurs administrations. Laquelle ?",
         "aucune": "D'accord. Essayez avec d'autres mots, ou cherchez sur le portail officiel : https://www.idarati.ma",
         "non": "D'accord. Quel est le nom de votre commune ?",
     },
     "ar": {
-        "aide": "السلام، أنا إدارة قريبة. قول ليا الجماعة ديالك والوثيقة اللي بغيتي، مثلا « الباسبور فالريصاني ». كنعرف: {liste}.\nما كنسجل حتى رسالة. ما تصيفطش السمية ولا رقم البطاقة.\nبالنسبة للمساطر الأخرى، كنقلب فاللائحة الرسمية ({total} عنوان): الإدارة والرابط، بلا الوثائق.",
+        "aide": "السلام، أنا إدارة قريبة. قول ليا الجماعة ديالك والوثيقة اللي بغيتي، مثلا « الباسبور فالريصاني ». عندي {n} فيشة كاملة. اللي كيتطلبو بزاف: {liste}.\nما كنسجل حتى رسالة. ما تصيفطش السمية ولا رقم البطاقة.\nبالنسبة للمساطر الأخرى، كنقلب فاللائحة الرسمية ({total} عنوان): الإدارة والرابط، بلا الوثائق.",
         "inconnu": "ما عرفتش. ما عنديش فيشة مؤكدة لهاد الطلب، وما بغيتش نخترع ليك.\nكنعرف: {liste}.",
         "commune": "{demarche}: فأينا جماعة ساكن؟",
         "commune_inconnue": "ما عرفتش هاد الجماعة. عاود كتب ليا سميتها عفاك.",
@@ -34,6 +35,7 @@ T = {
         "confirmer": "واش قصدك {commune} ({province})؟",
         "hors_zone": "ما عرفتش بالنسبة ل {commune}: ما عنديش الطريق محسوبة لهاد الجماعة.",
         "catalogue": "ما عنديش فيشة كاملة لهاد الطلب. هادشي اللي لقيت فاللائحة الرسمية. أينا وحدة بغيتي؟",
+        "trouve": "لقيت هاد المساطر فاللائحة الرسمية. أينا وحدة بغيتي؟",
         "organisme": "هاد المسطرة كاينة فبزاف ديال الإدارات. أينا وحدة؟",
         "aucune": "واخا. جرب بكلمات أخرى، ولا قلب فالبوابة الرسمية: https://www.idarati.ma",
         "non": "واخا. شنو سمية الجماعة ديالك؟",
@@ -44,6 +46,7 @@ NONE_LABEL = {"fr": "Aucune de ces démarches", "ar": "حتى وحدة"}
 ORAL = {
     "choix": {"fr": "Je n'ai pas de fiche complète. J'ai trouvé des démarches proches dans la liste officielle. Répondez avec le numéro.",
               "ar": "ما عنديش فيشة كاملة. لقيت مساطر قريبة فاللائحة الرسمية. جاوبني بالرقم."},
+    "trouve": {"fr": "J'ai trouvé des démarches proches. Répondez avec le numéro.", "ar": "لقيت مساطر قريبة. جاوبني بالرقم."},
     "partielle": {"fr": "J'ai écrit l'administration et le lien officiel. Je ne connais pas encore les pièces ni le coût total.",
                   "ar": "كتبت ليك الإدارة والرابط الرسمي. الوثائق والتكلفة مازال ما عرفتهمش."},
 }
@@ -188,10 +191,10 @@ class Bot:
         self.store, self.m, self.llm, self.cat = store, Matcher(store), llm, Catalogue(store)
 
     def _list(self, lang):
-        return ("، " if lang == "ar" else ", ").join(s["nom"][lang] for s in (x if "court" not in x else {"nom": x["court"]} for x in self.store.sheets.values()))
+        return ("، " if lang == "ar" else ", ").join(s["nom"][lang] for s in (x if "court" not in x else {"nom": x["court"]} for x in self.store.main_sheets.values()))
 
     def _say(self, lang, tpl, kind, ctx, options=None, result=None, **kw):
-        text = T[lang][tpl].format(liste=self._list(lang), total=num(len(self.cat.entries)), regions=", ".join(self.store.regions.values()), **kw)
+        text = T[lang][tpl].format(liste=self._list(lang), total=num(len(self.cat.entries)), n=len(self.store.sheets), regions=", ".join(self.store.regions.values()), **kw)
         return {"type": kind, "texte": text, "langue": lang, "contexte": ctx, "options": [o["libelle"] for o in options or []], "resultat": result}
 
     def _name(self, code, lang):
@@ -219,11 +222,12 @@ class Bot:
     def _choose_official(self, ids, commune, lang, key="choix_catalogue"):
         """Titles (or administrations) of the official list: the user always chooses, nothing is guessed."""
         label = self._official_label(lang, key)
-        r = self._say(lang, "catalogue" if key == "choix_catalogue" else "organisme", "question",
+        full = key == "choix_catalogue" and any(self.cat.by_id[i][0]["fiche"] for i in ids)
+        r = self._say(lang, "organisme" if key != "choix_catalogue" else "trouve" if full else "catalogue", "question",
                       {"demarche": None, "commune": commune, key: ids, "langue": lang}, [{"libelle": label(i)} for i in ids])
         r["options"].append(NONE_LABEL[lang])
         r["texte"] += "".join(f"\n{i}. {o}" for i, o in enumerate(r["options"], 1))
-        return {**r, "oral": ORAL["choix"][lang]} if key == "choix_catalogue" else r
+        return {**r, "oral": ORAL["trouve" if full else "choix"][lang]} if key == "choix_catalogue" else r
 
     def _official_label(self, lang, key):
         if key == "choix_organisme":
@@ -231,6 +235,8 @@ class Bot:
         return lambda i: self.cat.label(self.cat.by_id[i][0], lang)
 
     def _search_official(self, text, commune, lang) -> dict | None:
+        if e := self.cat.exact(text):
+            return self.answer(commune, e["fiche"], lang)
         found = self.cat.search(text)
         return self._choose_official([e["id"] for e in found], commune, lang) if found else None
 
@@ -302,7 +308,9 @@ class Bot:
         if not words or words <= {norm(g) for g in GREET}:
             return self._say(lang, "aide", "aide", {"demarche": None, "commune": code, "langue": lang})
 
-        # 2. Local rules
+        # 2. Local rules. A known wording first: « سيارة جديدة » also contains the name of a commune
+        if known := self.cat.usual.get(frozenset(tokens(text))):
+            return self.answer(code, known, lang)
         pids, rest = self.m.procedures(text)
         blocked = [p for p in pids if self.m.excluded(p, text)]
         if blocked:
@@ -316,14 +324,18 @@ class Bot:
 
         # "permis de chasse" is not one of our "permis" sheets: an official title says it better
         if pids and unexplained:
-            better = self.cat.search(self.m.communes(norm(text))[2] if exact else text, tight_only=True)  # without the commune
+            asked = self.m.communes(norm(text))[2] if exact else text  # without the commune
+            where = codes[0] if exact and len(codes) == 1 else code
+            if (e := self.cat.exact(asked)) and pids != [e["fiche"]]:
+                return self.answer(where, e["fiche"], lang)
+            better = self.cat.search(asked, tight_only=True)
             if better and not any(e["fiche"] in pids for e in better):
-                return self._choose_official([e["id"] for e in better], codes[0] if exact and len(codes) == 1 else code, lang)
+                return self._choose_official([e["id"] for e in better], where, lang)
 
         # 3. LLM only when no procedure was recognised and something remains to understand
         waiting_commune, guess = bool(pid) and not code, False
         if not pids and unexplained and (exact or not waiting_commune):
-            d = self.llm(text, self.store.sheets)
+            d = self.llm(text, self.store.main_sheets)
             if d and d["demarche"] != "inconnue" and not self.m.excluded(d["demarche"], text):
                 pids, guess = [d["demarche"]], not d.get("sur", True)
                 unexplained = []

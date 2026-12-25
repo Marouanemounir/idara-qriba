@@ -1,0 +1,94 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/aa7ccba3-53ef-4f9d-9b57-cc1c8c1fb845",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/aa7ccba3-53ef-4f9d-9b57-cc1c8c1fb845",
+ "telecharge_le": "2026-12-25T00:00:04+00:00",
+ "procedure": {
+  "id": "aa7ccba3-53ef-4f9d-9b57-cc1c8c1fb845",
+  "locale": "ar",
+  "title": "طلب تغيير اسم عقار محفظ",
+  "description": "التقييد بالسجل العقاري",
+  "price": "• وجيبة الإشهار 250  درهم\n• وجيبة تابثة 100 درهم",
+  "delay": " \n20 يوما ( تسليم شهادة الملكية)\n20 يوما ( تسليم النظير)\n\n\n",
+  "averageDelay": 20,
+  "receivingAdministrations": [
+   {
+    "id": "f529201c-2c7c-4283-8524-77b6f7ed1949",
+    "locale": "ar",
+    "title": "المصالح الخارجية للوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "f529201c-2c7c-4283-8524-77b6f7ed1949",
+    "locale": "ar",
+    "title": "المصالح الخارجية للوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "48636eaa-a9ac-4e35-9bd3-ea6b78702626",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "8f838af5-66fb-401d-8556-ce70e24096fb",
+   "locale": "ar",
+   "title": "الوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "efc94c2f-f108-4217-b0ae-56028d727fc5",
+   "title": "طلب تغيير اسم عقار محفظ يتضمن لزوما المرجع العقاري",
+   "procedureId": "aa7ccba3-53ef-4f9d-9b57-cc1c8c1fb845",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "5f2d295d-b4ae-4462-85d6-a6c243d3f052",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "c1f11628-f66e-444b-b20b-6e89114c93d0",
+   "title": "صورة شمسية لبطاقة التعريف بالهوية",
+   "procedureId": "aa7ccba3-53ef-4f9d-9b57-cc1c8c1fb845",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "839f68de-6581-4108-8adc-ad1ce4b92569",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "fb80131d-b928-4984-9b20-fbee6e2935ef",
+   "title": "نظير الرسم العقاري عند الإقتضاء",
+   "procedureId": "aa7ccba3-53ef-4f9d-9b57-cc1c8c1fb845",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "25b2c785-aeac-4290-bc2e-d7e3c9fc4eeb",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": " \n20 يوما ( تسليم شهادة الملكية)\n20 يوما ( تسليم النظير)\n\n\n",
+   "durationInDays": 20
+  }
+ ]
+}

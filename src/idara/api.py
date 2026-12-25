@@ -76,11 +76,11 @@ def cout(commune: str = Query(max_length=80), demarche: str = Query(max_length=4
 
 
 @app.get("/fiche/{commune}")
-def fiche(commune: str):
+def fiche(commune: str, toutes: bool = Query(False, description="Toutes les fiches complètes, pas seulement les plus demandées")):
     code = resolve(commune)
     c = store.communes[code]
     return {"commune": c, "sources": {"population": "RGPH 2024 (HCP)", "taux_pauvrete_2024": "HCP 2024"},
-            "demarches": [cost_for(store, code, s) for s in store.sheets] if c["couverte"] else [], "couverte": c["couverte"], "guichets_verifies": c["en_zone"]}
+            "demarches": [cost_for(store, code, s) for s in (store.sheets if toutes else store.main_sheets)] if c["couverte"] else [], "couverte": c["couverte"], "guichets_verifies": c["en_zone"]}
 
 
 def settings(tarif_km: float | None = Query(None, ge=0, le=50), valeur_heure: float | None = Query(None, ge=0, le=1000),
@@ -97,10 +97,10 @@ def carte(demarche: str = Query(max_length=40), zone: Literal["regions", "nation
 
 @app.get("/classement")
 def classement(par: Literal["commune", "demarche"] = "commune", demarche: str | None = Query(None, max_length=40), region: str | None = Query(None, max_length=2),
-               critere: Literal["cout", "minutes"] = "cout", limite: int = Query(20, ge=1, le=400), s: dict = Depends(settings)):
+               critere: Literal["cout", "minutes"] = "cout", limite: int = Query(20, ge=1, le=400), toutes: bool = False, s: dict = Depends(settings)):
     """Communes les plus pénalisées pour une démarche, ou démarches les plus coûteuses d'accès."""
     if par == "demarche":
-        return analysis.rank_procedures(region, **s)
+        return analysis.rank_procedures(region, toutes, **s)
     return analysis.rank_communes(demarche, region, critere, limite, **s)
 
 
@@ -119,8 +119,8 @@ def communes():
 
 
 @app.get("/demarches")
-def demarches():
-    return [{"id": s["id"], "nom": s["nom"], "pieces_disponibles": bool(s.get("pieces")), "source": s["source"]} for s in store.sheets.values()]
+def demarches(toutes: bool = False):
+    return [{"id": s["id"], "nom": s["nom"], "pieces_disponibles": bool(s.get("pieces")), "source": s["source"]} for s in (store.sheets if toutes else store.main_sheets).values()]
 
 
 @app.get("/sources")

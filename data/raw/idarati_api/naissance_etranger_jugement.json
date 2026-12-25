@@ -1,0 +1,68 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/1d8eb663-39db-434e-90ef-e0bd4bd896de",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/1d8eb663-39db-434e-90ef-e0bd4bd896de",
+ "telecharge_le": "2026-12-24T23:59:53+00:00",
+ "procedure": {
+  "id": "1d8eb663-39db-434e-90ef-e0bd4bd896de",
+  "locale": "ar",
+  "title": "تسجيل ولادة المغاربة المولودين خارج المغرب والمسجلين بسجلات الحالة المدنية الأجنبية،  بناء على حكم تصريحي بالولادة",
+  "description": "تسجيل ولادة المغاربة المولودين خارج المغرب والمسجلين بسجلات الحالة المدنية الأجنبية،  بناء على حكم تصريحي بالولادة",
+  "price": "بالمجان",
+  "delay": "على الفور",
+  "averageDelay": 1,
+  "receivingAdministrations": [
+   {
+    "id": "a57cda56-25a2-477c-a4bb-b4ab4b271cb2",
+    "locale": "ar",
+    "title": "الجماعة التابع لها مكتب الحالة المدنية الماسك لرسم ولادة أو وفاة المعني بالأمر"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "a57cda56-25a2-477c-a4bb-b4ab4b271cb2",
+    "locale": "ar",
+    "title": "الجماعة التابع لها مكتب الحالة المدنية الماسك لرسم ولادة أو وفاة المعني بالأمر"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "27f734c1-797d-400c-98bf-853bf6205b5c",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "925069a9-37d9-428c-9024-29c9b29e13c2",
+   "locale": "ar",
+   "title": "الجماعة",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "35f0f316-3366-43ca-bcb7-fbab9155de84",
+   "title": "حكم قضائي يقضي بنقل الولادة من سجلات بلد الاقامة الى السجلات المغربية داخل المملكة",
+   "procedureId": "1d8eb663-39db-434e-90ef-e0bd4bd896de",
+   "subThematicId": "566a3c9d-5c20-4e25-bcef-e4f3f9354eaa",
+   "correlationId": "c5d7ab4a-a5a2-4bf2-9130-5fd5094b9db0",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "على الفور",
+   "durationInDays": 1
+  }
+ ]
+}

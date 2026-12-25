@@ -6,6 +6,8 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import yaml
+
 BASE = "https://procedures.idarati.ma/esapi/informational/v2/procedures"
 OUT = Path(__file__).resolve().parents[1] / "data" / "raw" / "idarati_api"
 IDS = {
@@ -40,9 +42,12 @@ IDS = {
     "permis_renouvellement": "e043c7c8-9793-401e-bbcb-20d5c25ba96a",
 }
 
+MORE = Path(__file__).resolve().parents[1] / "config/fiches_officielles.yaml"
+IDS |= {k: v["id"] for k, v in yaml.safe_load(MORE.read_text(encoding="utf-8"))["fiches"].items() if k not in IDS}
+
 
 def fetch(url: str) -> object:
-    req = urllib.request.Request(url, headers={"Content-Language": "ar", "Accept": "application/json", "User-Agent": "Mozilla/5.0"})
+    req = urllib.request.Request(url, headers={"Content-Language": "ar", "Accept": "application/json", "User-Agent": "idara-qriba (projet open data)"})
     with urllib.request.urlopen(req, timeout=40) as resp:
         return json.load(resp)
 
@@ -68,5 +73,5 @@ def one(item: tuple[str, str]) -> str:
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    with ThreadPoolExecutor(4) as pool:
+    with ThreadPoolExecutor(2) as pool:
         print("\n".join(pool.map(one, IDS.items())))

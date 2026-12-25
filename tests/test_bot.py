@@ -34,9 +34,9 @@ def test_says_i_dont_know(bot, text):
 
 def test_old_context_is_not_reused_for_another_request(bot):
     ctx = bot.reply("casier judiciaire Zagora")["contexte"]
-    for text in ("et le permis de construire à Fès ?", "et le permis de construire ?"):  # proposed from the official list, never the old sheet
+    for text in ("et le permis de chasse à Fès ?", "et le permis de chasse ?"):  # proposed from the official list, never the old sheet
         r = bot.reply(text, ctx)
-        assert r["contexte"]["demarche"] is None and r["resultat"] is None and "Permis de construire" in r["options"]
+        assert r["contexte"]["demarche"] is None and r["resultat"] is None and "Licence de chasse annuelle (permis de chasse)" in r["options"]
     assert bot.reply("passeport à Xyzabcd", ctx)["type"] == "je_ne_sais_pas"
 
 

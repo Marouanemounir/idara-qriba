@@ -1,0 +1,146 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/fca7c7fe-e959-4f73-ad83-b30b071f4d68",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/fca7c7fe-e959-4f73-ad83-b30b071f4d68",
+ "telecharge_le": "2026-12-25T00:00:06+00:00",
+ "procedure": {
+  "id": "fca7c7fe-e959-4f73-ad83-b30b071f4d68",
+  "locale": "ar",
+  "title": "طلب نسخة من شهادة التقييد الخاصة",
+  "description": "تسلم نسخة من شهادة التقييد الخاصة",
+  "price": "- حالة الضياع أو السرقة أو التلف الكلي لشهادة التقييد الخاصة\nوجيبة الإشهار 250 درهم وجيبة تابثة 100 درهم\n- في حالة التلاشي أو التلف الجزئي لشهادة التقييد الخاصة\nوجيبة تابثة 200 درهم ",
+  "delay": "- في حالة التلاشي  يومان.\n- في حالة الضياع 45 يوما.",
+  "averageDelay": 45,
+  "receivingAdministrations": [
+   {
+    "id": "f529201c-2c7c-4283-8524-77b6f7ed1949",
+    "locale": "ar",
+    "title": "المصالح الخارجية للوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "f529201c-2c7c-4283-8524-77b6f7ed1949",
+    "locale": "ar",
+    "title": "المصالح الخارجية للوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "48636eaa-a9ac-4e35-9bd3-ea6b78702626",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "8f838af5-66fb-401d-8556-ce70e24096fb",
+   "locale": "ar",
+   "title": "الوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "6942e011-9c44-43b7-82cf-c6d2471d2f8e",
+   "title": "1 طلب نسخة من شهادة التقييد الخاصة يتضمن لزوما المرجع العقاري",
+   "procedureId": "fca7c7fe-e959-4f73-ad83-b30b071f4d68",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "b89a5130-fd0d-46d1-af5c-0844f295784b",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "6705911b-250e-4431-bf0e-caa9f6d622dc",
+   "title": "2 صورة شمسية لبطاقة التعريف بالهوية",
+   "procedureId": "fca7c7fe-e959-4f73-ad83-b30b071f4d68",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "8bbf3d90-b58f-4652-a794-27f6043267fd",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "48a95317-7f72-4559-a46e-b7538b7299c1",
+   "title": "3 وكالة خاصة عند الإقتضاء",
+   "procedureId": "fca7c7fe-e959-4f73-ad83-b30b071f4d68",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "f6824156-4cc0-4ce5-bd8f-a5e25b5d704b",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "c26cbc7b-e2d2-4176-9c2b-bbeea00f6163",
+   "title": "4 التصريح بالضياع أو السرقة لدى السلطات المختصة عند الإقتضاء",
+   "procedureId": "fca7c7fe-e959-4f73-ad83-b30b071f4d68",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "ff0436be-cb62-4ffe-98c0-cb4dcd0baaa3",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  },
+  {
+   "id": "5a71a4c1-c573-4064-ab0c-b76e76c953be",
+   "title": "5 جريدة وطنية",
+   "procedureId": "fca7c7fe-e959-4f73-ad83-b30b071f4d68",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "4126c794-b755-406b-b63f-ef399103d3a7",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 4
+  },
+  {
+   "id": "fd12c343-aa92-458f-b7a1-a0159de587bf",
+   "title": "6  نسخة شهادة التقييد الخاصة المتلاشية عند الإقتضاء",
+   "procedureId": "fca7c7fe-e959-4f73-ad83-b30b071f4d68",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "61da95cb-7904-452c-8c88-78ab89fcf603",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 5
+  },
+  {
+   "id": "04c41c58-b157-40fa-b2ec-ad600e396445",
+   "title": "ملاحظة:\nفي حالة الضياع أو السرقة ترفق الوثائق:      1 و2 و3 و4 و 5\nفي حالة التلاشي ترفق الوثائق: 1 و2 و3 و6",
+   "procedureId": "fca7c7fe-e959-4f73-ad83-b30b071f4d68",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "ccd3a660-d296-4078-b0e4-fa71c6684bd5",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 6
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "- في حالة التلاشي  يومان.\n- في حالة الضياع 45 يوما.",
+   "durationInDays": 45
+  }
+ ]
+}

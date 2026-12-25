@@ -1,0 +1,107 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/19a06e71-87c9-43d4-807e-bfab47d2f354",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/19a06e71-87c9-43d4-807e-bfab47d2f354",
+ "telecharge_le": "2026-12-24T23:59:52+00:00",
+ "procedure": {
+  "id": "19a06e71-87c9-43d4-807e-bfab47d2f354",
+  "locale": "ar",
+  "title": "تسجيل الوفيات المتعلقة بالمغاربة المتوفين خارج المغرب، بعد النظر في الطلبات الرامية إلى التسجيل المذكور من لدن المحكمة المختصة، أو المحكمة الابتدائية لمحل سكنى طالب التسجيل في حالة عدم وجودها ",
+  "description": "تسجيل الوفيات المتعلقة بالمغاربة المتوفين خارج المغرب، بعد النظر في الطلبات الرامية إلى التسجيل المذكور من لدن المحكمة المختصة، أو المحكمة الابتدائية لمحل سكنى طالب التسجيل في حالة عدم وجودها.",
+  "price": "بالمجان",
+  "delay": "على الفور",
+  "averageDelay": 1,
+  "receivingAdministrations": [
+   {
+    "id": "2b4e4e77-b503-4685-90e5-5e775d95f32e",
+    "locale": "ar",
+    "title": "الجماعة -مكتب الحالة المدنية- التابع له آخر محل سكنى الهالك"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "2b4e4e77-b503-4685-90e5-5e775d95f32e",
+    "locale": "ar",
+    "title": "الجماعة -مكتب الحالة المدنية- التابع له آخر محل سكنى الهالك"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "27f734c1-797d-400c-98bf-853bf6205b5c",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "925069a9-37d9-428c-9024-29c9b29e13c2",
+   "locale": "ar",
+   "title": "الجماعة",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "3f0cee40-8ed3-480d-9a55-3c55a7aa58d9",
+   "title": "حكم تصريحي بالوفاة",
+   "procedureId": "19a06e71-87c9-43d4-807e-bfab47d2f354",
+   "subThematicId": "cee48187-5e5a-4e7d-a72a-502e2ebf0fb7",
+   "correlationId": "7b71793b-95df-4d0b-99b7-92b2329c57e4",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "bc76df0c-bd2d-4f38-a622-2281ac243a30",
+   "title": "الدفتر العائلي محين أو نسخة منه أو نسخة من رسم ولادة الهالك",
+   "procedureId": "19a06e71-87c9-43d4-807e-bfab47d2f354",
+   "subThematicId": "cee48187-5e5a-4e7d-a72a-502e2ebf0fb7",
+   "correlationId": "447a1473-3dc0-4d35-957c-517b38c9a325",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "72691776-ad54-4026-adcb-c9dfc8c0d4f1",
+   "title": "نسخة من رسم ولادة الزوجة",
+   "procedureId": "19a06e71-87c9-43d4-807e-bfab47d2f354",
+   "subThematicId": "cee48187-5e5a-4e7d-a72a-502e2ebf0fb7",
+   "correlationId": "a44bf197-2071-4b42-9a0a-44dadc5d90ac",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "0cb3cec7-efb5-4bfe-9a20-c4b14f71721a",
+   "title": "نسخة من عقد الزواج  أو تبوث الزوجية أو الحكم بتبوث الزوجية أو التقارر",
+   "procedureId": "19a06e71-87c9-43d4-807e-bfab47d2f354",
+   "subThematicId": "cee48187-5e5a-4e7d-a72a-502e2ebf0fb7",
+   "correlationId": "06bd2af5-9814-4997-92bf-55a9bab28c75",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "على الفور",
+   "durationInDays": 1
+  }
+ ]
+}

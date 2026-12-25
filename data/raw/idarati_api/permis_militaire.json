@@ -1,0 +1,260 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/7fb87e23-f008-4434-a9ef-6b0509a95249",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/7fb87e23-f008-4434-a9ef-6b0509a95249",
+ "telecharge_le": "2026-12-24T23:59:59+00:00",
+ "procedure": {
+  "id": "7fb87e23-f008-4434-a9ef-6b0509a95249",
+  "locale": "ar",
+  "title": "الحصول على رخصة السياقة بالنسبة للعسكرين",
+  "description": "الحصول على رخصة السياقة بالنسبة للعسكريين",
+  "price": "وصل أداء الواجبات المنصوص عليها في القوانين والأنظمة الجاري بها العمل:\nالرسوم المفروضة لفائدة إدارة الضرائب + 250 درهم لفائدة الوكالة الوطنية للسلامة الطرقية",
+  "delay": "60 يوما",
+  "averageDelay": 60,
+  "receivingAdministrations": [
+   {
+    "id": "35855d5a-7aa4-4b9e-acc7-9811acf87665",
+    "locale": "ar",
+    "title": "المصالح الإقليمية للسلامة الطرقية"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "35855d5a-7aa4-4b9e-acc7-9811acf87665",
+    "locale": "ar",
+    "title": "المصالح الإقليمية للسلامة الطرقية"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "f3df9503-d376-4eee-be44-0d2efc9e9007",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "b577f06f-504c-4e5d-9274-ed2bc2cf1a7c",
+   "locale": "ar",
+   "title": "الوكالة الوطنية للسلامة الطرقية",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "6e7b16d5-4315-4e6e-9490-8b7a0cea1865",
+   "title": "المطبوع الخاص المسمى ''طلب استبدال إجازة السياقة العسكرية برخصة السياقة المدنية''، معبأ بشكل صحيح وموقع عليه من قبل صاحب الطلب.",
+   "procedureId": "7fb87e23-f008-4434-a9ef-6b0509a95249",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "6a07ace2-b9f4-4358-af66-cff4bfbde85e",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "03730cf1-da70-4851-a5c4-8b61eeffaab3",
+   "title": "نسخة من بطاقة التعريف الوطنية الإلكترونية سارية الصلاحية أو جواز السفر البيومتري المغربي ساري الصلاحية",
+   "procedureId": "7fb87e23-f008-4434-a9ef-6b0509a95249",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "38af2474-ec18-4f8c-a31e-9f8c052639a1",
+   "linkedProcedures": [
+    {
+     "id": "580ffdaa-2206-4650-8cde-ec5d47888789",
+     "locale": "ar",
+     "title": " الحصول على جواز السفر البيومتري بالنسبة للأشخاص الراشدين بالمغرب",
+     "description": "تقدم وزارة الداخلية خدمة الحصول على جواز السفر البيومتري لكل مواطن مغربي راشد مقيم بالمغرب أو بالخارج يتقدم بطلب لهذا الغرض ولم يكن موضوع إجراء قضائي يحرمه من الحصول على هذه الوثيقة. ولا يمكن لطالب جواز السفر البيومتري سحب جوازه الجديد إلا بعد إلغاء جوازه القديم في حالة التجديد",
+     "price": "واجبات التمبر: 500 درهم",
+     "delay": " 15 يوما    ",
+     "averageDelay": 15,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "da07d580-7fb7-4fd8-b953-a5ba7e7a219b",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "35aeb784-b5e0-41c7-bd72-b042802dffcd",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "ece82675-d92d-4330-abb1-2dc904963327",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    },
+    {
+     "id": "67087a01-b184-4fd4-9a9c-908102bbf7bf",
+     "locale": "ar",
+     "title": " الحصول على جواز السفر البيومتري بالنسبة للأشخاص الراشدين الخاضعين للوصاية بالمغرب",
+     "description": "تقدم وزارة الداخلية خدمة الحصول على جواز السفر البيومتري بالنسبة للمغاربة الراشدين الخاضعين للوصاية بالمغرب سواء كانوا مقيمين بالمغرب أو بالخارج بناء على طلب من النائب الشرعي، وذلك شرط ألا يكون المتقدم بالطلب موضوع إجراء قضائي يحرمه من الحصول على هذه الوثيقة. ولا يمكن لطالب جواز السفر البيومتري سحب جوازه الجديد إلا بعد إلغاء جوازه القديم في حالة التجديد",
+     "price": "واجبات التمبر: 500 درهم ",
+     "delay": "15 يوما",
+     "averageDelay": 15,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "da07d580-7fb7-4fd8-b953-a5ba7e7a219b",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "35aeb784-b5e0-41c7-bd72-b042802dffcd",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "ece82675-d92d-4330-abb1-2dc904963327",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    },
+    {
+     "id": "eb22a3f6-95fb-423f-8964-39c6bcedc13c",
+     "locale": "ar",
+     "title": "البطاقة الوطنية للتعريف الإلكترونية",
+     "description": "إثبات الهوية؛ قضاء المصالح الإدارية؛ إنجاز جواز السفر؛ الإدلاء بها لدى المؤسسات العمومية أو الخاصة عند الاقتضاء؛  ولوج بعض الخدمات عن بعد...",
+     "price": "واجبات التنبر: 75 درهم 50 درهما (بالنسبة للأطفال أقل من 12 سنة)",
+     "delay": "10 أيام بالنسبة للمواطنين المقيمين بالمغرب 30 يوما بالنسبة للمغاربة المقيمين بالخارج ",
+     "averageDelay": 30,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "d07c9231-446e-421e-9032-66539fcb6458",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "35aeb784-b5e0-41c7-bd72-b042802dffcd",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "c96fa715-c213-40ca-a7b8-1e2459c58a74",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    }
+   ],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "2b7bfcd2-98b1-41e8-a6ab-19e621a83325",
+   "title": "شهادة إقامة تحمل عنوانا يدخل ضمن النفوذ الترابي للمصلحة الإقليمية/العمالاتية للسلامة الطرقية التي تم إيداع الطلب لديها، مسلمة منذ أقل من ثلاثة أشهر من قبل مصالح الأمن الوطني أو الدرك الملكي أو السلطات الإدارية المحلية، في حالة ما إذا كان عنوان الإقامة الم",
+   "procedureId": "7fb87e23-f008-4434-a9ef-6b0509a95249",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "a3bd0fa1-9163-45ce-ae61-716fb16037b4",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "7bd5c4e8-9a33-436d-9e7b-621c45802ce1",
+   "title": "شهادة طبية لا يتعدى تاريخ تسليمها ثلاثة أشهر مسلمة من طرف طبيب معترف به تثبت الأهلية البدنية والذهنية لصاحب الطلب",
+   "procedureId": "7fb87e23-f008-4434-a9ef-6b0509a95249",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "9df374be-8e8e-4a87-af73-78851a964ae0",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  },
+  {
+   "id": "996c27a4-037d-498c-a249-72cbb7477654",
+   "title": "وصل أداء الوجبات المنصوص عليها في القوانين والأنظمة الجاري بها العمل",
+   "procedureId": "7fb87e23-f008-4434-a9ef-6b0509a95249",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "e1e9cf17-d6e2-4dec-aa7a-9044022a85d7",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 4
+  },
+  {
+   "id": "b682c9f0-7380-4bd7-a431-3a9a63dddf6b",
+   "title": "صورة فوتوغرافية للتعريف بالألوان حديثة وأمامية وذات خلفية زرقاء من حجم 45 X35ملم",
+   "procedureId": "7fb87e23-f008-4434-a9ef-6b0509a95249",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "aa5a60b3-6b4d-45c8-8730-b5905e79f9df",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 5
+  },
+  {
+   "id": "1be8e676-e890-49fc-845c-d63010a304f1",
+   "title": "شهادة إدارية للموافقة على التبديل مسلمة من قبل السلطات العسكرية المختصة",
+   "procedureId": "7fb87e23-f008-4434-a9ef-6b0509a95249",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "6d256250-dabc-49e9-bc77-2e4a9fce935a",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 6
+  },
+  {
+   "id": "1ad7a5e4-1739-4891-b61d-5bb9554a214e",
+   "title": "شهادة الحضور بالهيئة مسلمة من طرف السلطة العسكرية",
+   "procedureId": "7fb87e23-f008-4434-a9ef-6b0509a95249",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "195d3b3b-22f4-4321-80d1-f44da54d3e1e",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 7
+  },
+  {
+   "id": "6c893332-8962-43ae-a4c2-12703c6358b3",
+   "title": "نسخة من شهادة السياقة العسكرية  مسلمة ومؤشر عليها من طرف السلطة العسكرية المختصة،",
+   "procedureId": "7fb87e23-f008-4434-a9ef-6b0509a95249",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "f57248c6-c0e2-41c9-9e4e-60c1827b350f",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 8
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "60 يوما",
+   "durationInDays": 60
+  }
+ ]
+}

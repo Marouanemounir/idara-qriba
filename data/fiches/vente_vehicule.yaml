@@ -22,7 +22,7 @@ pieces:
   - "Dossier en retard : reçu de l'amende (article 118 de la loi 52-05)"
 mots_cles: ["changement de proprietaire", "transfert de propriete vehicule", "mutation vehicule", "mutation voiture", "vente voiture", "vente vehicule", "achat voiture", "نقل ملكية السيارة", "نقل ملكية مركبة", "نقل الملكية ديال الطوموبيل", "بيع السيارة", "بيع الطوموبيل", "carte grise", "lacarte grise", "لاكارط كريز", "لاكارت كريز", "البطاقة الرمادية", "الورقة الرمادية"]
 exclure: ["perdu", "perdue", "perte", "vole", "duplicata", "ضاع", "ضياع", "ضاعت", neuve, neuf, "جديدة"]
-exclure_message: {fr: "Je connais le changement de propriétaire, pas le duplicata ni la première immatriculation.", ar: "كنعرف غير نقل الملكية، ماشي النظير ولا التسجيل ديال سيارة جديدة."}
+exclure_message: {fr: "Je connais le changement de propriétaire, pas le duplicata. Pour une voiture neuve, dites « voiture neuve ».", ar: "كنعرف غير نقل الملكية، ماشي النظير. إلا كانت جديدة، قول « سيارة جديدة »."}
 source:
   nom: "Portail national Idarati (ministère de la Transition numérique)"
   url: "https://www.idarati.ma/idarati-procedures/procedures/procedure/dad0e046-d2c4-4721-8329-2e9a292ee584"

@@ -1,0 +1,120 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/06b9433d-4ec3-4653-820a-8b4005fbba73",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/06b9433d-4ec3-4653-820a-8b4005fbba73",
+ "telecharge_le": "2026-12-25T00:00:01+00:00",
+ "procedure": {
+  "id": "06b9433d-4ec3-4653-820a-8b4005fbba73",
+  "locale": "ar",
+  "title": "تسجيل مركبة ذات محرك جديدة تم اقتناؤها ‏بالمغرب  ",
+  "description": "الحصول على نظير شهادة تسجيل المركبة في حالة ضياعها أو سرقتها",
+  "price": "يتم احتساب المبلغ حسب الحالات الواجبات المفروضة لفائدة ‏إدارة الضرائب + الرسوم المفروضة لفائدة ‏الوكالة الوطنية للسلامة ‏الطرقية (300 درهم)  وذلك حسب الحالات المنصوص ‏عليها  بالمادة 252 من المدونة العامة للضرائب وبالمادة 2 من المرسوم ‏رقم 2.19.971  ",
+  "delay": "‏60 يوما",
+  "averageDelay": 60,
+  "receivingAdministrations": [
+   {
+    "id": "35855d5a-7aa4-4b9e-acc7-9811acf87665",
+    "locale": "ar",
+    "title": "المصالح الإقليمية للسلامة الطرقية"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "cac2739e-5d45-4140-a5e6-d2328c1d0c1e",
+    "locale": "ar",
+    "title": "الوكالة الوطنية للسلامة الطرقية"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "f3df9503-d376-4eee-be44-0d2efc9e9007",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "b577f06f-504c-4e5d-9274-ed2bc2cf1a7c",
+   "locale": "ar",
+   "title": "الوكالة الوطنية للسلامة الطرقية",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "49b404e7-cbee-42ab-8a0c-0eb3a03ace28",
+   "title": "طلب محرر على مطبوع خاص ‏يسمى نموذج‎ I ‎أو‎ IIمعبأ وموقع ‏عليه من طرف صاحب الطلب ‏والبائع صاحب الامتياز وعند ‏الاقتضاء من طرف مؤسسة تمويل ‏شراء المركبة ‏",
+   "procedureId": "06b9433d-4ec3-4653-820a-8b4005fbba73",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "6f0a7c61-0e83-4752-99e0-97c227fb3614",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "00c4f9db-960f-4872-9d46-0b6b966d4e9e",
+   "title": "الوثائق التي تثبت مكان إقامة صاحب ‏الطلب (انظر الملحق رقم)‏",
+   "procedureId": "06b9433d-4ec3-4653-820a-8b4005fbba73",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "3b1d2814-7cfb-43e7-a059-250ed909937f",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "e7403c61-a287-4187-a272-69e70e3e4220",
+   "title": "الوثائق التي تثبت الاستعمال المهني ‏للمركبة حسب الحالات‏(انظر الملحق رقم)‏",
+   "procedureId": "06b9433d-4ec3-4653-820a-8b4005fbba73",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "84e9fd58-e88e-4e4e-8dcc-a8c33575283f",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "a06bcd17-45ee-4e3d-ac81-926c0ba785ed",
+   "title": "وصل أداء الواجبات المنصوص عليها ‏في القوانين والأنظمة الجاري بها ‏العمل ‏",
+   "procedureId": "06b9433d-4ec3-4653-820a-8b4005fbba73",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "77356ba9-2709-4498-802a-a4f518f57bc8",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  },
+  {
+   "id": "441c1287-8743-47f0-95bf-d3ba3a16374c",
+   "title": "تصريح بالضياع أو بالسرقة ‏",
+   "procedureId": "06b9433d-4ec3-4653-820a-8b4005fbba73",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "71fc22ed-9d8c-480c-b3df-3bc162628661",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 4
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "‏60 يوما",
+   "durationInDays": 60
+  }
+ ]
+}

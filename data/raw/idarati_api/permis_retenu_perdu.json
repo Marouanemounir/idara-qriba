@@ -1,0 +1,81 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/84e4ba89-ed39-4887-8eed-667aa0cebd9e",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/84e4ba89-ed39-4887-8eed-667aa0cebd9e",
+ "telecharge_le": "2026-12-24T23:59:59+00:00",
+ "procedure": {
+  "id": "84e4ba89-ed39-4887-8eed-667aa0cebd9e",
+  "locale": "ar",
+  "title": "الحصول على نظير رخصة السياقة في حالة ضياع رخصة السياقة المحتفظ بها في الحالة المنصوص عليها في المادة 228 من قانون 52.05 المتعلق بمدونة السير على الطرق كما وقع تغييره وتتميمه",
+  "description": "الحصول على نظير رخصة السياقة في حالة ضياع رخصة السياقة المحتفظ بها",
+  "price": "مجانا",
+  "delay": "60 يوم",
+  "averageDelay": 60,
+  "receivingAdministrations": [
+   {
+    "id": "35855d5a-7aa4-4b9e-acc7-9811acf87665",
+    "locale": "ar",
+    "title": "المصالح الإقليمية للسلامة الطرقية"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "35855d5a-7aa4-4b9e-acc7-9811acf87665",
+    "locale": "ar",
+    "title": "المصالح الإقليمية للسلامة الطرقية"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "f3df9503-d376-4eee-be44-0d2efc9e9007",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "b577f06f-504c-4e5d-9274-ed2bc2cf1a7c",
+   "locale": "ar",
+   "title": "الوكالة الوطنية للسلامة الطرقية",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "db5e8352-a6dc-4825-8c7e-631d61e93cbf",
+   "title": "شهادة ضياع رخصة السياقة",
+   "procedureId": "84e4ba89-ed39-4887-8eed-667aa0cebd9e",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "52da4f16-df9a-4ac7-8461-3113aab49aa1",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "1e6ef62f-76ee-4e05-b9ce-0c005306e38f",
+   "title": "وصل أداء الغرامة التصالحية والجزافية",
+   "procedureId": "84e4ba89-ed39-4887-8eed-667aa0cebd9e",
+   "subThematicId": "4d4acba4-428b-4cd1-9940-b1479d68dca2",
+   "correlationId": "e2fd1976-c29b-4e4f-b61c-0b1701c4e19b",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "60 يوم",
+   "durationInDays": 60
+  }
+ ]
+}

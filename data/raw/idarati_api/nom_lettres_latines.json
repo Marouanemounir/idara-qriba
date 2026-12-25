@@ -1,0 +1,107 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/cb470724-6584-40b5-99c0-93e1989f71e8",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/cb470724-6584-40b5-99c0-93e1989f71e8",
+ "telecharge_le": "2026-12-24T23:59:58+00:00",
+ "procedure": {
+  "id": "cb470724-6584-40b5-99c0-93e1989f71e8",
+  "locale": "ar",
+  "title": "مباشرة إصلاح أو إدخال الأسماء الشخصية والعائلية بالأحرف اللاتينية",
+  "description": "مباشرة إصلاح أو إدخال الأسماء الشخصية والعائلية بالأحرف اللاتينية",
+  "price": "بالمجان",
+  "delay": "ثلاتة أيام",
+  "averageDelay": 3,
+  "receivingAdministrations": [
+   {
+    "id": "66230e7f-2daa-45f4-bb80-0106c6ea2f15",
+    "locale": "ar",
+    "title": "مكتب الحالة المدنية الماسك لرسم ولادة أو وفاة المعني بالأمر"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "66230e7f-2daa-45f4-bb80-0106c6ea2f15",
+    "locale": "ar",
+    "title": "مكتب الحالة المدنية الماسك لرسم ولادة أو وفاة المعني بالأمر"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "27f734c1-797d-400c-98bf-853bf6205b5c",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "9259f7fc-74fc-4aa4-bcd8-74ab001ac22d",
+   "locale": "ar",
+   "title": "الجماعات الترابية - الربط بشبكات الماء و التطهير و الكهرباء",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "6cbbdf67-2bcc-4d41-b64a-c4bcc89275f5",
+   "title": "الدفتر العائلي أو كناش التعريف والحالة المدنية عند الإقتضاء",
+   "procedureId": "cb470724-6584-40b5-99c0-93e1989f71e8",
+   "subThematicId": "566a3c9d-5c20-4e25-bcef-e4f3f9354eaa",
+   "correlationId": "967689c5-4291-40a0-8a10-db20be5dc8c4",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "c24b177c-6df7-4bbe-9bac-b6084b2a501e",
+   "title": "نسخة من رسم الولادة أو الوفاة أو مراجعهما",
+   "procedureId": "cb470724-6584-40b5-99c0-93e1989f71e8",
+   "subThematicId": "566a3c9d-5c20-4e25-bcef-e4f3f9354eaa",
+   "correlationId": "f8850cee-de10-431e-a136-cf8ba4eaa0c4",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "504e1b1f-0349-4f3e-ae9a-e1f403cb2b22",
+   "title": "السند الدي سيتم بموجبه  الإدخال أو الإصلاح",
+   "procedureId": "cb470724-6584-40b5-99c0-93e1989f71e8",
+   "subThematicId": "566a3c9d-5c20-4e25-bcef-e4f3f9354eaa",
+   "correlationId": "780b9c98-4d91-408b-adae-8195946d84ae",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "bf892196-c4cd-4987-8beb-5fd790eebc46",
+   "title": "رسالة إدارة الدفاع الوطني في حالة القيام بهذا العمل لفائدة المستشهدين",
+   "procedureId": "cb470724-6584-40b5-99c0-93e1989f71e8",
+   "subThematicId": "566a3c9d-5c20-4e25-bcef-e4f3f9354eaa",
+   "correlationId": "780b9c98-4d91-408b-adae-8195946d84ae",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "ثلاتة أيام",
+   "durationInDays": 3
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/e9299641-5fdf-441e-9864-b9f4102e7900",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/e9299641-5fdf-441e-9864-b9f4102e7900",
+ "telecharge_le": "2026-12-25T00:00:03+00:00",
+ "procedure": {
+  "id": "e9299641-5fdf-441e-9864-b9f4102e7900",
+  "locale": "ar",
+  "title": "شهادة تتعلق بتقييد أو تقييدات معينة",
+  "description": "سحب شهادة تتعلق بتقييد أو تقييدات معينة",
+  "price": "100 درهم",
+  "delay": "في نفس اليوم بالنسبة للشهادة العقارية الخاصة بالرسم العقاري \nيومان بالنسبة للشهادة العقارية الخاصة بمطلب التحفيظ",
+  "averageDelay": 2,
+  "receivingAdministrations": [
+   {
+    "id": "f529201c-2c7c-4283-8524-77b6f7ed1949",
+    "locale": "ar",
+    "title": "المصالح الخارجية للوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "f529201c-2c7c-4283-8524-77b6f7ed1949",
+    "locale": "ar",
+    "title": "المصالح الخارجية للوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "48636eaa-a9ac-4e35-9bd3-ea6b78702626",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "8f838af5-66fb-401d-8556-ce70e24096fb",
+   "locale": "ar",
+   "title": "الوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "279d26d2-3aaa-4ed5-a394-a9cdad9d71cf",
+   "title": "طلب شهادة تتعلق بتقييد أو تقييدات معينة يتضمن لزوما المرجع العقاري",
+   "procedureId": "e9299641-5fdf-441e-9864-b9f4102e7900",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "e5ac22a8-6cde-496c-90bd-1ebe10d3e371",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "2187716f-7ee8-4da4-a8d9-4a0d3a7a9f3f",
+   "title": "رقم بطاقة التعريف بالهوية",
+   "procedureId": "e9299641-5fdf-441e-9864-b9f4102e7900",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "dd29fa94-6aac-42c7-9b15-e7eef7188575",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "في نفس اليوم بالنسبة للشهادة العقارية الخاصة بالرسم العقاري \nيومان بالنسبة للشهادة العقارية الخاصة بمطلب التحفيظ",
+   "durationInDays": 2
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/e8875406-472f-4c6d-9fe7-8083f85dfa9a",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/e8875406-472f-4c6d-9fe7-8083f85dfa9a",
+ "telecharge_le": "2026-12-24T23:59:56+00:00",
+ "procedure": {
+  "id": "e8875406-472f-4c6d-9fe7-8083f85dfa9a",
+  "locale": "ar",
+  "title": "الإذن بإخراج جثة أو بقابا جثة من القبر",
+  "description": "بناءا على طلب قضائي أو بهدف نقل الجثة وإعادة دفنها ",
+  "price": "الشهادة مؤدى عنها في بعض الجماعات : المبلغ يختلف من جماعة لأخرى مصاريف الشركة الموكل لها باستخراج الجثة أوالرفات ",
+  "delay": "في يومه ",
+  "averageDelay": 1,
+  "receivingAdministrations": [
+   {
+    "id": "b68af067-ec62-44d8-86d0-64ef35ea5d2d",
+    "locale": "ar",
+    "title": "الجماعة ( المكتب الجماعي لحفظ الصحة أو المصالح الجماعية المفوض لها في حالة عدم وجوده)"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "379b604b-573d-45bc-ba6d-418827e078c0",
+    "locale": "ar",
+    "title": "الجماعة"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "27f734c1-797d-400c-98bf-853bf6205b5c",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "925069a9-37d9-428c-9024-29c9b29e13c2",
+   "locale": "ar",
+   "title": "الجماعة",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "8107b31f-1c8c-41ef-aa23-2bbb3ff6ffd8",
+   "title": "طلب يوضح أسباب استخراج الجثة /الرفات",
+   "procedureId": "e8875406-472f-4c6d-9fe7-8083f85dfa9a",
+   "subThematicId": "6a9952be-49e4-402f-847b-c64a0b71a82f",
+   "correlationId": "36387923-40f5-45bd-8647-0cf8a913113e",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "b6825791-e0dc-40cd-9cc3-6f0cb8820917",
+   "title": "وثيقة تثبت هوية الهالك(ة)",
+   "procedureId": "e8875406-472f-4c6d-9fe7-8083f85dfa9a",
+   "subThematicId": "6a9952be-49e4-402f-847b-c64a0b71a82f",
+   "correlationId": "522c5670-277a-4ebd-98c6-dcd4c41f62c4",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "2f62a807-ae88-49f5-9ff9-89b7df2f06a5",
+   "title": "وثيقة تثبت هوية صاحب الطلب  وقرابته بالهالك (ة) وعنوان الاتصال و رقم هاتفي",
+   "procedureId": "e8875406-472f-4c6d-9fe7-8083f85dfa9a",
+   "subThematicId": "6a9952be-49e4-402f-847b-c64a0b71a82f",
+   "correlationId": "32200465-c87f-4415-9164-9bb740ebafc0",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "5a7a11dc-3c45-4a4b-a574-a2737991f373",
+   "title": "شهادة معاينة الوفاة",
+   "procedureId": "e8875406-472f-4c6d-9fe7-8083f85dfa9a",
+   "subThematicId": "6a9952be-49e4-402f-847b-c64a0b71a82f",
+   "correlationId": "6c3d5817-cc5c-4a28-aae0-0f765c9df91d",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "في يومه ",
+   "durationInDays": 1
+  }
+ ]
+}

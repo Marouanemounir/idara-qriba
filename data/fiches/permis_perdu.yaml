@@ -24,7 +24,7 @@ mots_cles: ["permis de conduire", "permis", "lpermi", "permi", "رخصة الس�
 variantes:
   - {mots: [expire, expiree, abime, renouveler, renouvellement, "تجديد", "نجدد", "سالا", "سالات", "تالف"], vers: [permis_renouvellement]}
 exclure: [construire, construction, "البناء", "بناء", "نبني"]
-exclure_message: {fr: "Je n'ai pas encore de fiche pour le permis de construire.", ar: "ما عنديش فيشة ديال رخصة البناء."}
+exclure_message: {fr: "Si vous voulez construire, dites « permis de construire » et votre commune.", ar: "إلا بغيتي تبني، قول « رخصة البناء » والجماعة ديالك."}
 source:
   nom: "Portail national Idarati (ministère de la Transition numérique)"
   url: "https://www.idarati.ma/idarati-procedures/procedures/procedure/31e7e316-4f36-4f60-a68a-8e2295dcb5c5"

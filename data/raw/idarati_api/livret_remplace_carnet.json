@@ -1,0 +1,143 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/ef90c669-f08e-44fd-b8fb-92be5194e338",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/ef90c669-f08e-44fd-b8fb-92be5194e338",
+ "telecharge_le": "2026-12-24T23:59:54+00:00",
+ "procedure": {
+  "id": "ef90c669-f08e-44fd-b8fb-92be5194e338",
+  "locale": "ar",
+  "title": "تعويض كناش التعريف والحالة المدنية بالدفتر العائلي",
+  "description": "تعويض كناش التعريف والحالة المدنية بالدفتر العائلي",
+  "price": "واجبات التمبرخمسون درهما ",
+  "delay": "في الحين",
+  "averageDelay": 3,
+  "receivingAdministrations": [
+   {
+    "id": "d4b5199d-e3bd-4046-ae9c-f0da474224ad",
+    "locale": "ar",
+    "title": "مكتب الحالة المدنية لمقر السكنى بالنسبة للمغربي المولود بالخارج والذى استقر نهائيا بالمغرب"
+   },
+   {
+    "id": "315f995b-7a4d-4307-a589-53d08c3c2142",
+    "locale": "ar",
+    "title": "مكتب الحالة المدنية الماسك لرسم ولادة الزوج مباشرة أو من خلال مكتب الحالة المدنية لمحل السكنى"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "d4b5199d-e3bd-4046-ae9c-f0da474224ad",
+    "locale": "ar",
+    "title": "مكتب الحالة المدنية لمقر السكنى بالنسبة للمغربي المولود بالخارج والذى استقر نهائيا بالمغرب"
+   },
+   {
+    "id": "315f995b-7a4d-4307-a589-53d08c3c2142",
+    "locale": "ar",
+    "title": "مكتب الحالة المدنية الماسك لرسم ولادة الزوج مباشرة أو من خلال مكتب الحالة المدنية لمحل السكنى"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "27f734c1-797d-400c-98bf-853bf6205b5c",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "925069a9-37d9-428c-9024-29c9b29e13c2",
+   "locale": "ar",
+   "title": "الجماعة",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "c758afa7-6685-48d9-9bf6-4d9201bc5004",
+   "title": "نسخة من رسم ولادة كل واحد من الأبناء في حالة استبدال كناش التعريف و الحالة المدنية بالدفتر العائلي؛",
+   "procedureId": "ef90c669-f08e-44fd-b8fb-92be5194e338",
+   "subThematicId": "566a3c9d-5c20-4e25-bcef-e4f3f9354eaa",
+   "correlationId": "01178c99-a201-44ed-a06b-efa92e798a35",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "3621add7-c051-4786-b8f6-83808a733206",
+   "title": "نسخة من عقد الزواج أو تبوث الزوجية أو الحكم بتبوث الزوجية أو التقارر أو نسخة من عقد الزواج المدني",
+   "procedureId": "ef90c669-f08e-44fd-b8fb-92be5194e338",
+   "subThematicId": "566a3c9d-5c20-4e25-bcef-e4f3f9354eaa",
+   "correlationId": "28c095c4-50fd-44fd-bc36-b75700cab65e",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "fd068c08-3e16-4f8e-bef1-9b4b9fb6990a",
+   "title": "طلب تعويض كناش التعريف بالدفتر العائلي ؛",
+   "procedureId": "ef90c669-f08e-44fd-b8fb-92be5194e338",
+   "subThematicId": "566a3c9d-5c20-4e25-bcef-e4f3f9354eaa",
+   "correlationId": "b78c52f8-b6d2-444f-897d-ad4f44ab1c69",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "249ddac4-9bec-4238-b1c5-9c23f280a318",
+   "title": "نسخة من البطاقة الوطنية للتعريف للزوج والزوجة في حالة تعويض كناش التعريف و الحالة المدنية بالدفتر العائلي؛",
+   "procedureId": "ef90c669-f08e-44fd-b8fb-92be5194e338",
+   "subThematicId": "566a3c9d-5c20-4e25-bcef-e4f3f9354eaa",
+   "correlationId": "05e473e4-a782-4152-9b76-9174a439ab9d",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  },
+  {
+   "id": "cf362862-653b-4ec1-98a8-a92499e09a3b",
+   "title": "نسخة كاملة من رسم ولادة الزوج والزوجة في حالة تعويض كناش التعريف و الحالة المدنية بالدفتر العائلي؛",
+   "procedureId": "ef90c669-f08e-44fd-b8fb-92be5194e338",
+   "subThematicId": "566a3c9d-5c20-4e25-bcef-e4f3f9354eaa",
+   "correlationId": "25fc76d1-5c54-4b10-9a2e-dc1d71ab804c",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 4
+  },
+  {
+   "id": "4036adc0-89c0-40a7-aea0-eb1f84029af6",
+   "title": "شهادة الضياع مسلمة من طرف السلطة المختصة أو تقديم الدفتر المتلاشي؛",
+   "procedureId": "ef90c669-f08e-44fd-b8fb-92be5194e338",
+   "subThematicId": "566a3c9d-5c20-4e25-bcef-e4f3f9354eaa",
+   "correlationId": "7ea5f37a-3743-45b7-a09d-881ac82b27f1",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 5
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "في الحين",
+   "durationInDays": 3
+  }
+ ]
+}

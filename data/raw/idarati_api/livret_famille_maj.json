@@ -1,0 +1,81 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/bfd52dfd-339b-427d-8896-49516557c79c",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/bfd52dfd-339b-427d-8896-49516557c79c",
+ "telecharge_le": "2026-12-24T23:59:52+00:00",
+ "procedure": {
+  "id": "bfd52dfd-339b-427d-8896-49516557c79c",
+  "locale": "ar",
+  "title": "تحيين الحالة العائلية أو المدنية بالدفتر العائلي لصاحبه أو لأحد أفراد أسرته وفق ما هو مضمن بالسجلات",
+  "description": "تحيين الحالة العائلية أو المدنية بالدفتر العائلي لصاحبه أو لأحد أفراد أسرته وفق ما هو مضمن بالسجلات",
+  "price": "بالمجان",
+  "delay": "1",
+  "averageDelay": 1,
+  "receivingAdministrations": [
+   {
+    "id": "66230e7f-2daa-45f4-bb80-0106c6ea2f15",
+    "locale": "ar",
+    "title": "مكتب الحالة المدنية الماسك لرسم ولادة أو وفاة المعني بالأمر"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "66230e7f-2daa-45f4-bb80-0106c6ea2f15",
+    "locale": "ar",
+    "title": "مكتب الحالة المدنية الماسك لرسم ولادة أو وفاة المعني بالأمر"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "27f734c1-797d-400c-98bf-853bf6205b5c",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "925069a9-37d9-428c-9024-29c9b29e13c2",
+   "locale": "ar",
+   "title": "الجماعة",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "d68b4787-3f27-4ab9-b54e-3582a8b11d28",
+   "title": "الدفتر العائلي",
+   "procedureId": "bfd52dfd-339b-427d-8896-49516557c79c",
+   "subThematicId": "566a3c9d-5c20-4e25-bcef-e4f3f9354eaa",
+   "correlationId": "e0c21b9b-dba7-4a58-8a28-142ae7c25d9b",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "7cde1f50-45a6-4c11-bcc1-d660628ac5ea",
+   "title": "السند القانوني الذي بموجبه يتم التحيين",
+   "procedureId": "bfd52dfd-339b-427d-8896-49516557c79c",
+   "subThematicId": "566a3c9d-5c20-4e25-bcef-e4f3f9354eaa",
+   "correlationId": "8c293ff1-102c-4368-bb3f-c39364f1f0bb",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "1",
+   "durationInDays": 1
+  }
+ ]
+}

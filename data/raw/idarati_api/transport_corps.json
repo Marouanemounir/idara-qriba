@@ -1,0 +1,146 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/07f4c685-42cf-451c-871c-cf98028361f2",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/07f4c685-42cf-451c-871c-cf98028361f2",
+ "telecharge_le": "2026-12-24T23:59:56+00:00",
+ "procedure": {
+  "id": "07f4c685-42cf-451c-871c-cf98028361f2",
+  "locale": "ar",
+  "title": "الإذن بنقل جثة من جماعة إلى أخرى داخل نفس العمالة أو الإقليم",
+  "description": " نقل الجثة من المكان الذي وقعت فيه الوفاة إلى مكان الدفن النهائي داخل نفس العمالة أو الإقليم",
+  "price": "بالمجان",
+  "delay": "في يومه",
+  "averageDelay": 1,
+  "receivingAdministrations": [
+   {
+    "id": "b68af067-ec62-44d8-86d0-64ef35ea5d2d",
+    "locale": "ar",
+    "title": "الجماعة ( المكتب الجماعي لحفظ الصحة أو المصالح الجماعية المفوض لها في حالة عدم وجوده)"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "b68af067-ec62-44d8-86d0-64ef35ea5d2d",
+    "locale": "ar",
+    "title": "الجماعة ( المكتب الجماعي لحفظ الصحة أو المصالح الجماعية المفوض لها في حالة عدم وجوده)"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "27f734c1-797d-400c-98bf-853bf6205b5c",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "925069a9-37d9-428c-9024-29c9b29e13c2",
+   "locale": "ar",
+   "title": "الجماعة",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "e1f79b92-954c-4705-ac21-0348faedb2f7",
+   "title": "اذن بالدفن مسلم من النيابة العامة في حالة وجود مانع طبي-شرعي للدفن ( الوفيات  غيرالعادية )",
+   "procedureId": "07f4c685-42cf-451c-871c-cf98028361f2",
+   "subThematicId": "6a9952be-49e4-402f-847b-c64a0b71a82f",
+   "correlationId": "1fde02bb-6ea4-4dbc-81eb-f04e415dc26b",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "87ef7dd8-b9c6-49d6-9d66-47f8e2758185",
+   "title": "شهادة عدم العدوى",
+   "procedureId": "07f4c685-42cf-451c-871c-cf98028361f2",
+   "subThematicId": "6a9952be-49e4-402f-847b-c64a0b71a82f",
+   "correlationId": "8077add4-6468-4030-9383-72d48fe881ca",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "0d217ae4-06dd-4df0-b263-5c06de62b4ae",
+   "title": "وثيقة تسليم الجثة",
+   "procedureId": "07f4c685-42cf-451c-871c-cf98028361f2",
+   "subThematicId": "6a9952be-49e4-402f-847b-c64a0b71a82f",
+   "correlationId": "ba489672-516c-4223-bf65-bb2463fa2a95",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "c91f1176-a208-4c22-a59d-7b6f27b10e88",
+   "title": "شهادة معاينة الوفاة",
+   "procedureId": "07f4c685-42cf-451c-871c-cf98028361f2",
+   "subThematicId": "6a9952be-49e4-402f-847b-c64a0b71a82f",
+   "correlationId": "6e067fc0-01fb-47ed-9c20-f271d03d1ee3",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  },
+  {
+   "id": "84a05c26-a0a9-4934-aff9-8e5fd68e5817",
+   "title": "طلب نقل الجثة",
+   "procedureId": "07f4c685-42cf-451c-871c-cf98028361f2",
+   "subThematicId": "6a9952be-49e4-402f-847b-c64a0b71a82f",
+   "correlationId": "fe35d16c-30d4-46f5-87dc-b9992488f575",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 4
+  },
+  {
+   "id": "d7a90e88-7b6a-4d85-bb95-a5fccc1fcc51",
+   "title": "وثيقة تثبت هوية المصرح",
+   "procedureId": "07f4c685-42cf-451c-871c-cf98028361f2",
+   "subThematicId": "6a9952be-49e4-402f-847b-c64a0b71a82f",
+   "correlationId": "a7fcea7c-b35b-4d91-a8ac-40213056fbaf",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 5
+  },
+  {
+   "id": "85ac7e0d-a354-46e1-9e7c-e4d086d42a2a",
+   "title": "وثيقة للتعريف خاصة بالهالك (ة)  وفي حال انعدامها إشهاد بهوية الهالك (ة)  وإذا تعلق الأمر بأجنبي، الإدلاء بوثيقة تثبت هوية الممثل القانوني. وترخيص من طرف المصالح القنصلية لبلد الانتماء للهالك (ة)  أو وكيل الملك",
+   "procedureId": "07f4c685-42cf-451c-871c-cf98028361f2",
+   "subThematicId": "6a9952be-49e4-402f-847b-c64a0b71a82f",
+   "correlationId": "a2e14cb5-58e7-4c8f-b9c1-fbd1589ec7d4",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 6
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "في يومه",
+   "durationInDays": 1
+  }
+ ]
+}

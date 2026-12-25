@@ -1,0 +1,309 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/3496884d-2dc0-4971-a387-88d4001a1030",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/3496884d-2dc0-4971-a387-88d4001a1030",
+ "telecharge_le": "2026-12-25T00:00:13+00:00",
+ "procedure": {
+  "id": "3496884d-2dc0-4971-a387-88d4001a1030",
+  "locale": "ar",
+  "title": "تسجيل العمال المنزليين بالصندوق الوطني للضمان الاجتماعي",
+  "description": "التسجيل في الصندوق الوطني للضمان الاجتماعي  و الإستفادة من التعويضات التي يوفرها",
+  "price": "بالمجان",
+  "delay": "60 يوما",
+  "averageDelay": 60,
+  "receivingAdministrations": [
+   {
+    "id": "111b463e-f792-4052-bdf6-43c59aabfc41",
+    "locale": "ar",
+    "title": "المديريات الجهوية ووكالات الصندوق الوطني للضمان الاجتماعي"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "111b463e-f792-4052-bdf6-43c59aabfc41",
+    "locale": "ar",
+    "title": "المديريات الجهوية ووكالات الصندوق الوطني للضمان الاجتماعي"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "780e2a00-ce2f-46e5-883a-65a00bcc71f7",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "1bbfa8e9-4de5-490e-8eeb-a81d911c20d7",
+   "locale": "ar",
+   "title": "الصندوق الوطني للضمان الاجتماعي",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "8bb77964-c8af-4c37-a301-c438828f5518",
+   "title": "طلب تسجيل العامل المنزلي (12-1-321)",
+   "procedureId": "3496884d-2dc0-4971-a387-88d4001a1030",
+   "subThematicId": "4590cf7f-7854-4903-a4ca-9dbf7dc92436",
+   "correlationId": "ca234cc6-a4b4-4611-9bf5-9046c92af042",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "836ee882-7832-47c9-802f-e7d84a094c47",
+   "title": "صورة للتعريف",
+   "procedureId": "3496884d-2dc0-4971-a387-88d4001a1030",
+   "subThematicId": "4590cf7f-7854-4903-a4ca-9dbf7dc92436",
+   "correlationId": "034a115b-82f2-4760-9771-4b968a1fd409",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "f45b837d-f925-45a9-a00f-14e8d6242afa",
+   "title": "نسخة من البطاقة الوطنية للتعريف الإلكترونية أو سند الإقامة بالنسبة للأجانب (بطاقة الإقامة أو بطاقة التسجيل) أو نسخة من عقد الازدياد",
+   "procedureId": "3496884d-2dc0-4971-a387-88d4001a1030",
+   "subThematicId": "4590cf7f-7854-4903-a4ca-9dbf7dc92436",
+   "correlationId": "893a2de4-0cfb-44d9-9810-dccc01ee5277",
+   "linkedProcedures": [
+    {
+     "id": "cb2a5a6a-4e41-49f2-868b-cd79e56afe17",
+     "locale": "ar",
+     "title": "بطاقة الإقامة للأجانب أو تجديدها",
+     "description": "تكوين ملف الحصول على بطاقة الإقامة أو تجديدها",
+     "price": "واجب التسجيل والتنبر100 درهم",
+     "delay": "30 يوما",
+     "averageDelay": 30,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "e324b293-c66a-4e3c-b62e-85d41d257f98",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "35aeb784-b5e0-41c7-bd72-b042802dffcd",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "f6f84cf0-9577-4584-9d94-219caec325ba",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    },
+    {
+     "id": "d7b44d32-0379-45ea-97fa-17933905d400",
+     "locale": "ar",
+     "title": "الحصول على البطاقة الوطنية للتعريف ( بالنسبة للمغاربة المقيمين بالخارج)",
+     "description": "الحصول على البطاقة الوطنية للتعريف",
+     "price": "75 درهما بالنسبة للرسوم القنصلية\n30 درهما بالنسبة لتعرفة على الخدمات (SEGMA)",
+     "delay": "60يوما",
+     "averageDelay": 60,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "d07c9231-446e-421e-9032-66539fcb6458",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "35aeb784-b5e0-41c7-bd72-b042802dffcd",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "af21c1e1-efe2-47fe-9833-106bb0c364b8",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    },
+    {
+     "id": "eb22a3f6-95fb-423f-8964-39c6bcedc13c",
+     "locale": "ar",
+     "title": "البطاقة الوطنية للتعريف الإلكترونية",
+     "description": "إثبات الهوية؛ قضاء المصالح الإدارية؛ إنجاز جواز السفر؛ الإدلاء بها لدى المؤسسات العمومية أو الخاصة عند الاقتضاء؛  ولوج بعض الخدمات عن بعد...",
+     "price": "واجبات التنبر: 75 درهم 50 درهما (بالنسبة للأطفال أقل من 12 سنة)",
+     "delay": "10 أيام بالنسبة للمواطنين المقيمين بالمغرب 30 يوما بالنسبة للمغاربة المقيمين بالخارج ",
+     "averageDelay": 30,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "d07c9231-446e-421e-9032-66539fcb6458",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "35aeb784-b5e0-41c7-bd72-b042802dffcd",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "c96fa715-c213-40ca-a7b8-1e2459c58a74",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    }
+   ],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "9696b143-b381-4059-9b2a-5881004f7912",
+   "title": "شهادة شخصية للتعريف البنكي",
+   "procedureId": "3496884d-2dc0-4971-a387-88d4001a1030",
+   "subThematicId": "4590cf7f-7854-4903-a4ca-9dbf7dc92436",
+   "correlationId": "57e642b7-d9d7-4ec3-954b-0894b731a178",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  },
+  {
+   "id": "86a52dd5-1be5-4e2c-a378-47dacd08a52d",
+   "title": "نسخة من عقد العمل المودع لدى مفتشية الشغل",
+   "procedureId": "3496884d-2dc0-4971-a387-88d4001a1030",
+   "subThematicId": "4590cf7f-7854-4903-a4ca-9dbf7dc92436",
+   "correlationId": "3e78f744-57a9-420e-8d43-d62dce9c1d99",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 4
+  },
+  {
+   "id": "949d13bb-8fb6-49d2-a978-58445a6bba02",
+   "title": "نسخة من البطاقة الوطنية للتعريف الإلكترونية أو سند الإقامة بالنسبة للأجانب (بطاقة الإقامة أو بطاقة التسجيل) للوصي (بالنسبة للعاملات أوالعمال المنزليين دون سن 18 سنة)",
+   "procedureId": "3496884d-2dc0-4971-a387-88d4001a1030",
+   "subThematicId": "4590cf7f-7854-4903-a4ca-9dbf7dc92436",
+   "correlationId": "1120e5dd-4dec-4543-bd90-3ff216a588c7",
+   "linkedProcedures": [
+    {
+     "id": "cb2a5a6a-4e41-49f2-868b-cd79e56afe17",
+     "locale": "ar",
+     "title": "بطاقة الإقامة للأجانب أو تجديدها",
+     "description": "تكوين ملف الحصول على بطاقة الإقامة أو تجديدها",
+     "price": "واجب التسجيل والتنبر100 درهم",
+     "delay": "30 يوما",
+     "averageDelay": 30,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "e324b293-c66a-4e3c-b62e-85d41d257f98",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "35aeb784-b5e0-41c7-bd72-b042802dffcd",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "f6f84cf0-9577-4584-9d94-219caec325ba",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    },
+    {
+     "id": "d7b44d32-0379-45ea-97fa-17933905d400",
+     "locale": "ar",
+     "title": "الحصول على البطاقة الوطنية للتعريف ( بالنسبة للمغاربة المقيمين بالخارج)",
+     "description": "الحصول على البطاقة الوطنية للتعريف",
+     "price": "75 درهما بالنسبة للرسوم القنصلية\n30 درهما بالنسبة لتعرفة على الخدمات (SEGMA)",
+     "delay": "60يوما",
+     "averageDelay": 60,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "d07c9231-446e-421e-9032-66539fcb6458",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "35aeb784-b5e0-41c7-bd72-b042802dffcd",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "af21c1e1-efe2-47fe-9833-106bb0c364b8",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    },
+    {
+     "id": "eb22a3f6-95fb-423f-8964-39c6bcedc13c",
+     "locale": "ar",
+     "title": "البطاقة الوطنية للتعريف الإلكترونية",
+     "description": "إثبات الهوية؛ قضاء المصالح الإدارية؛ إنجاز جواز السفر؛ الإدلاء بها لدى المؤسسات العمومية أو الخاصة عند الاقتضاء؛  ولوج بعض الخدمات عن بعد...",
+     "price": "واجبات التنبر: 75 درهم 50 درهما (بالنسبة للأطفال أقل من 12 سنة)",
+     "delay": "10 أيام بالنسبة للمواطنين المقيمين بالمغرب 30 يوما بالنسبة للمغاربة المقيمين بالخارج ",
+     "averageDelay": 30,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "d07c9231-446e-421e-9032-66539fcb6458",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "35aeb784-b5e0-41c7-bd72-b042802dffcd",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "c96fa715-c213-40ca-a7b8-1e2459c58a74",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    }
+   ],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 5
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "60 يوما",
+   "durationInDays": 60
+  }
+ ]
+}

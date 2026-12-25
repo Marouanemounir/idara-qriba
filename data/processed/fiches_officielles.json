@@ -1,0 +1,4413 @@
+[
+ {
+  "id": "occupation_domaine_public",
+  "complementaire": true,
+  "nom": {
+   "fr": "Autorisation d'occupation temporaire du domaine public sans construction",
+   "ar": "رخصة احتلال الملك العام بلا بناء"
+  },
+  "court": {
+   "fr": "Autorisation d'occupation temporaire du domaine public sans construction",
+   "ar": "رخصة احتلال الملك العام بلا بناء"
+  },
+  "brut": "occupation_domaine_public",
+  "type_guichet": "commune",
+  "guichet": {
+   "fr": "Commune",
+   "ar": "الجماعة"
+  },
+  "competence": {
+   "regle": "meme_commune",
+   "etiquette": "officiel",
+   "source": "Idarati : la commune"
+  },
+  "precision": {
+   "fr": "Je suppose que le lieu concerné se trouve dans la commune indiquée.",
+   "ar": "كنفترض أن البلاصة كاينة فهاد الجماعة."
+  },
+  "frais": {
+   "valeur": null,
+   "etiquette": "officiel",
+   "detail": "fixé par l'arrêté fiscal de la commune"
+  },
+  "delai": {
+   "fr": "30 jours",
+   "ar": "30 يوم"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Copie de la CNIE ou du passeport du demandeur ou de son mandataire",
+   "Photos du site",
+   "Registre de commerce (modèle J), si nécessaire",
+   "Personne physique : copie de l'autorisation d'exercer",
+   "Attestation de stabilité et de solidité, d'un bureau d'études agréé",
+   "Descriptif technique (structure, forme, fixations...), d'un bureau d'études agréé",
+   "Demande d'autorisation signée",
+   "Personne morale : copie des statuts",
+   "Accord du représentant des habitants (syndic)",
+   "Plan de situation au 1/2000",
+   "Document prouvant les pouvoirs du mandataire",
+   "Si vous donnez un contrat de location : accord du représentant des habitants ou du propriétaire",
+   "Attestation d'assurance annuelle tous risques",
+   "Photomontage"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "occuper le domaine public",
+   "terrasse de café",
+   "احتلال الملك العام"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/93b978be-cb38-4d28-9c0c-544bcab6dd81",
+   "consulte_le": "2026-12-24"
+  }
+ },
+ {
+  "id": "carte_sanitaire",
+  "complementaire": true,
+  "nom": {
+   "fr": "Carte sanitaire du personnel des établissements alimentaires",
+   "ar": "البطاقة الصحية للي خدامين فالماكلة"
+  },
+  "court": {
+   "fr": "Carte sanitaire du personnel des établissements alimentaires",
+   "ar": "البطاقة الصحية للي خدامين فالماكلة"
+  },
+  "brut": "carte_sanitaire",
+  "type_guichet": "commune",
+  "guichet": {
+   "fr": "Commune : bureau communal d'hygiène",
+   "ar": "الجماعة: المكتب الجماعي لحفظ الصحة"
+  },
+  "competence": {
+   "regle": "meme_commune",
+   "etiquette": "officiel",
+   "source": "Idarati : bureau communal d'hygiène de la commune concernée"
+  },
+  "precision": {
+   "fr": "Certaines communes n'ont pas de bureau d'hygiène : appelez votre commune avant de partir.",
+   "ar": "شي جماعات ما عندهمش مكتب حفظ الصحة: سول الجماعة قبل ما تمشي."
+  },
+  "frais": {
+   "valeur": null,
+   "etiquette": "officiel",
+   "detail": "payante dans certaines communes, le montant change"
+  },
+  "delai": {
+   "fr": "15 jours",
+   "ar": "15 يوم"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Certificat médical : l'examen, les analyses et la radio des poumons permettent de travailler au contact des aliments",
+   "Radiographie des poumons",
+   "2 photos d'identité",
+   "Analyses nécessaires, surtout coproculture et parasitologie des selles",
+   "Copie de la CNIE",
+   "Tout examen demandé par le médecin selon le cas"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "carte sanitaire",
+   "carnet de santé restaurant",
+   "البطاقة الصحية",
+   "لاكارط سانيطير"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/bca937ac-750c-4fdc-a478-9c9768bbaf8d",
+   "consulte_le": "2026-12-24"
+  }
+ },
+ {
+  "id": "livret_famille_maj",
+  "complementaire": true,
+  "nom": {
+   "fr": "Mise à jour de la situation familiale ou civile dans le livret de famille",
+   "ar": "تحيين الدفتر العائلي"
+  },
+  "court": {
+   "fr": "Mise à jour de la situation familiale ou civile dans le livret de famille",
+   "ar": "تحيين الدفتر العائلي"
+  },
+  "brut": "livret_famille_maj",
+  "type_guichet": "commune",
+  "guichet": {
+   "fr": "Commune, bureau d'état civil",
+   "ar": "الجماعة، مكتب الحالة المدنية"
+  },
+  "competence": {
+   "regle": "meme_commune",
+   "etiquette": "officiel",
+   "source": "Idarati : bureau d'état civil concerné par l'acte"
+  },
+  "precision": {
+   "fr": "Je suppose que l'acte de naissance ou de décès est enregistré dans la commune indiquée. Sinon, donnez-moi la commune où il est enregistré.",
+   "ar": "كنفترض أن رسم الولادة ولا الوفاة مسجل فهاد الجماعة. إلا لا، عطيني الجماعة فين مسجل."
+  },
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "1 jour",
+   "ar": "نهار"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Livret de famille",
+   "Document légal qui justifie la mise à jour"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "mettre à jour livret de famille",
+   "ajouter un enfant au livret de famille",
+   "تحيين الدفتر العائلي",
+   "نزيد ولدي فالدفتر العائلي"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/bfd52dfd-339b-427d-8896-49516557c79c",
+   "consulte_le": "2026-12-24"
+  }
+ },
+ {
+  "id": "deces_hopital",
+  "complementaire": true,
+  "nom": {
+   "fr": "Déclaration d'un décès survenu à l'hôpital, en prison ou dans un autre établissement",
+   "ar": "تسجيل وفاة وقعات فالسبيطار ولا فمؤسسة"
+  },
+  "court": {
+   "fr": "Déclaration d'un décès survenu à l'hôpital, en prison ou dans un autre établissement",
+   "ar": "تسجيل وفاة وقعات فالسبيطار ولا فمؤسسة"
+  },
+  "brut": "deces_hopital",
+  "type_guichet": "commune",
+  "guichet": {
+   "fr": "Commune, bureau d'état civil",
+   "ar": "الجماعة، مكتب الحالة المدنية"
+  },
+  "competence": {
+   "regle": "meme_commune",
+   "etiquette": "officiel",
+   "source": "Idarati : bureau d'état civil concerné par l'acte"
+  },
+  "precision": {
+   "fr": "Je suppose que le décès a eu lieu dans la commune indiquée.",
+   "ar": "كنفترض أن الوفاة وقعات فهاد الجماعة."
+  },
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "immédiat si la famille se présente, sinon avant un mois",
+   "ar": "فالحين إلا جات العائلة، وإلا قبل شهر"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Déclaration du directeur, de l'administrateur ou de leur représentant dans l'établissement (hôpital, prison ou autre)"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/26a3373e-1c35-4537-8f4a-87edcf2f256b",
+   "consulte_le": "2026-12-24"
+  }
+ },
+ {
+  "id": "deces_etranger",
+  "complementaire": true,
+  "nom": {
+   "fr": "Enregistrement du décès d'un Marocain mort à l'étranger",
+   "ar": "تسجيل وفاة مغربي مات فالخارج"
+  },
+  "court": {
+   "fr": "Enregistrement du décès d'un Marocain mort à l'étranger",
+   "ar": "تسجيل وفاة مغربي مات فالخارج"
+  },
+  "brut": "deces_etranger",
+  "type_guichet": "commune",
+  "guichet": {
+   "fr": "Commune, bureau d'état civil",
+   "ar": "الجماعة، مكتب الحالة المدنية"
+  },
+  "competence": {
+   "regle": "meme_commune",
+   "etiquette": "officiel",
+   "source": "Idarati : bureau d'état civil concerné par l'acte"
+  },
+  "precision": {
+   "fr": "Je suppose que la personne décédée habitait en dernier dans la commune indiquée.",
+   "ar": "كنفترض أن المتوفى كان ساكن فالأخير فهاد الجماعة."
+  },
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "immédiat",
+   "ar": "فالحين"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Jugement déclaratif de décès",
+   "Livret de famille à jour ou sa copie, ou copie de l'acte de naissance du défunt",
+   "Copie de l'acte de naissance de l'épouse",
+   "Copie de l'acte de mariage, ou preuve, jugement ou reconnaissance mutuelle du mariage"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "décès à l'étranger",
+   "mort à l'étranger",
+   "الوفاة فالخارج",
+   "مات فالخارج"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/19a06e71-87c9-43d4-807e-bfab47d2f354",
+   "consulte_le": "2026-12-24"
+  }
+ },
+ {
+  "id": "deces_disparu",
+  "complementaire": true,
+  "nom": {
+   "fr": "Enregistrement du décès d'une personne disparue",
+   "ar": "تسجيل وفاة المفقود"
+  },
+  "court": {
+   "fr": "Enregistrement du décès d'une personne disparue",
+   "ar": "تسجيل وفاة المفقود"
+  },
+  "brut": "deces_disparu",
+  "type_guichet": "commune",
+  "guichet": {
+   "fr": "Commune, bureau d'état civil",
+   "ar": "الجماعة، مكتب الحالة المدنية"
+  },
+  "competence": {
+   "regle": "meme_commune",
+   "etiquette": "officiel",
+   "source": "Idarati : bureau d'état civil concerné par l'acte"
+  },
+  "precision": {
+   "fr": "Je suppose que la personne décédée habitait en dernier dans la commune indiquée.",
+   "ar": "كنفترض أن المتوفى كان ساكن فالأخير فهاد الجماعة."
+  },
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "1 jour",
+   "ar": "نهار"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Déclaration des proches ou du parquet, avec une décision de justice définitive de décès"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/43e69882-e9e5-4164-a6a9-b9a939f39f8e",
+   "consulte_le": "2026-12-24"
+  }
+ },
+ {
+  "id": "naissance_pere_inconnu",
+  "complementaire": true,
+  "nom": {
+   "fr": "Déclaration de naissance d'un enfant de père inconnu",
+   "ar": "تسجيل ولادة طفل باه مجهول"
+  },
+  "court": {
+   "fr": "Déclaration de naissance d'un enfant de père inconnu",
+   "ar": "تسجيل ولادة طفل باه مجهول"
+  },
+  "brut": "naissance_pere_inconnu",
+  "type_guichet": "commune",
+  "guichet": {
+   "fr": "Commune, bureau d'état civil",
+   "ar": "الجماعة، مكتب الحالة المدنية"
+  },
+  "competence": {
+   "regle": "meme_commune",
+   "etiquette": "officiel",
+   "source": "Idarati : bureau d'état civil concerné par l'acte"
+  },
+  "precision": {
+   "fr": "Je suppose que l'enfant est né dans la commune indiquée.",
+   "ar": "كنفترض أن الولد تزاد فهاد الجماعة."
+  },
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "immédiat",
+   "ar": "فالحين"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Extrait d'acte de naissance de la mère, ou sa CNIE",
+   "Certificat du médecin accoucheur ou de la sage-femme, ou attestation administrative de l'autorité locale"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/f937bf44-20e5-41f8-a530-88631b30b407",
+   "consulte_le": "2026-12-24"
+  }
+ },
+ {
+  "id": "naissance_etranger_jugement",
+  "complementaire": true,
+  "nom": {
+   "fr": "Enregistrement de la naissance d'un Marocain né à l'étranger sur jugement déclaratif",
+   "ar": "تسجيل ولادة مغربي تزاد فالخارج بحكم"
+  },
+  "court": {
+   "fr": "Enregistrement de la naissance d'un Marocain né à l'étranger sur jugement déclaratif",
+   "ar": "تسجيل ولادة مغربي تزاد فالخارج بحكم"
+  },
+  "brut": "naissance_etranger_jugement",
+  "type_guichet": "commune",
+  "guichet": {
+   "fr": "Commune, bureau d'état civil",
+   "ar": "الجماعة، مكتب الحالة المدنية"
+  },
+  "competence": {
+   "regle": "meme_commune",
+   "etiquette": "officiel",
+   "source": "Idarati : bureau d'état civil concerné par l'acte"
+  },
+  "precision": {
+   "fr": "Je suppose que l'acte de naissance ou de décès est enregistré dans la commune indiquée. Sinon, donnez-moi la commune où il est enregistré.",
+   "ar": "كنفترض أن رسم الولادة ولا الوفاة مسجل فهاد الجماعة. إلا لا، عطيني الجماعة فين مسجل."
+  },
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "immédiat",
+   "ar": "فالحين"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Jugement ordonnant de transférer la naissance des registres du pays de résidence vers les registres marocains"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "naissance à l'étranger jugement"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/1d8eb663-39db-434e-90ef-e0bd4bd896de",
+   "consulte_le": "2026-12-24"
+  }
+ },
+ {
+  "id": "naissance_enfant_abandonne",
+  "complementaire": true,
+  "nom": {
+   "fr": "Déclaration de naissance d'un enfant de parents inconnus ou abandonné",
+   "ar": "تسجيل ولادة طفل متخلى عليه"
+  },
+  "court": {
+   "fr": "Déclaration de naissance d'un enfant de parents inconnus ou abandonné",
+   "ar": "تسجيل ولادة طفل متخلى عليه"
+  },
+  "brut": "naissance_enfant_abandonne",
+  "type_guichet": "commune",
+  "guichet": {
+   "fr": "Commune, bureau d'état civil",
+   "ar": "الجماعة، مكتب الحالة المدنية"
+  },
+  "competence": {
+   "regle": "meme_commune",
+   "etiquette": "officiel",
+   "source": "Idarati : bureau d'état civil concerné par l'acte"
+  },
+  "precision": {
+   "fr": "Je suppose que l'enfant est né dans la commune indiquée.",
+   "ar": "كنفترض أن الولد تزاد فهاد الجماعة."
+  },
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "immédiat",
+   "ar": "فالحين"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Certificat médical indiquant l'âge approximatif du nouveau-né",
+   "Procès-verbal établi par l'autorité compétente"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/cb01c993-d35a-429a-a15a-6e01c803a23f",
+   "consulte_le": "2026-12-24"
+  }
+ },
+ {
+  "id": "livret_remplace_carnet",
+  "complementaire": true,
+  "nom": {
+   "fr": "Remplacement de l'ancien carnet d'identité et d'état civil par le livret de famille",
+   "ar": "تبديل كناش الحالة المدنية بالدفتر العائلي"
+  },
+  "court": {
+   "fr": "Remplacement de l'ancien carnet d'identité et d'état civil par le livret de famille",
+   "ar": "تبديل كناش الحالة المدنية بالدفتر العائلي"
+  },
+  "brut": "livret_remplace_carnet",
+  "type_guichet": "commune",
+  "guichet": {
+   "fr": "Commune, bureau d'état civil",
+   "ar": "الجماعة، مكتب الحالة المدنية"
+  },
+  "competence": {
+   "regle": "meme_commune",
+   "etiquette": "officiel",
+   "source": "Idarati : bureau d'état civil concerné par l'acte"
+  },
+  "precision": {
+   "fr": "Je suppose que l'acte de naissance du mari est enregistré dans la commune indiquée. Sinon, donnez-moi sa commune de naissance.",
+   "ar": "كنفترض أن رسم ولادة الزوج مسجل فهاد الجماعة. إلا لا، عطيني الجماعة فين تزاد."
+  },
+  "frais": {
+   "valeur": 50,
+   "etiquette": "officiel",
+   "detail": "timbre"
+  },
+  "delai": {
+   "fr": "immédiat",
+   "ar": "فالحين"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Copie de l'acte de naissance de chaque enfant",
+   "Copie de l'acte de mariage (ou du mariage civil), ou preuve, jugement ou reconnaissance mutuelle du mariage",
+   "Demande de remplacement du carnet d'identité par le livret de famille",
+   "Copie de la CNIE du mari et de la femme",
+   "Copie intégrale de l'acte de naissance du mari et de la femme",
+   "Certificat de perte de l'autorité compétente, ou l'ancien carnet abîmé"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/ef90c669-f08e-44fd-b8fb-92be5194e338",
+   "consulte_le": "2026-12-24"
+  }
+ },
+ {
+  "id": "changer_prenom_etranger",
+  "complementaire": true,
+  "nom": {
+   "fr": "Changement du prénom étranger porté par un Marocain",
+   "ar": "تغيير السمية الأجنبية"
+  },
+  "court": {
+   "fr": "Changement du prénom étranger porté par un Marocain",
+   "ar": "تغيير السمية الأجنبية"
+  },
+  "brut": "changer_prenom_etranger",
+  "type_guichet": "commune",
+  "guichet": {
+   "fr": "Commune, bureau d'état civil",
+   "ar": "الجماعة، مكتب الحالة المدنية"
+  },
+  "competence": {
+   "regle": "meme_commune",
+   "etiquette": "officiel",
+   "source": "Idarati : bureau d'état civil concerné par l'acte"
+  },
+  "precision": {
+   "fr": "Je suppose que l'acte de naissance ou de décès est enregistré dans la commune indiquée. Sinon, donnez-moi la commune où il est enregistré.",
+   "ar": "كنفترض أن رسم الولادة ولا الوفاة مسجل فهاد الجماعة. إلا لا، عطيني الجماعة فين مسجل."
+  },
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "« immédiat » dans le texte officiel, mais 60 jours dans son calendrier",
+   "ar": "مكتوب فالحين، ولكن 60 يوم فالجدول الرسمي"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Copie du décret de changement du prénom étranger"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "changer prénom étranger",
+   "نبدل السمية الشخصية الأجنبية"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/582b48f0-2a83-45a1-b352-b48aa2a2e7e8",
+   "consulte_le": "2026-12-24"
+  }
+ },
+ {
+  "id": "changer_nom",
+  "complementaire": true,
+  "nom": {
+   "fr": "Changement de nom de famille",
+   "ar": "تغيير السمية العائلية"
+  },
+  "court": {
+   "fr": "Changement de nom de famille",
+   "ar": "تغيير السمية العائلية"
+  },
+  "brut": "changer_nom",
+  "type_guichet": "commune",
+  "guichet": {
+   "fr": "Commune, bureau d'état civil",
+   "ar": "الجماعة، مكتب الحالة المدنية"
+  },
+  "competence": {
+   "regle": "meme_commune",
+   "etiquette": "officiel",
+   "source": "Idarati : bureau d'état civil concerné par l'acte"
+  },
+  "precision": {
+   "fr": "Je suppose que l'acte de naissance ou de décès est enregistré dans la commune indiquée. Sinon, donnez-moi la commune où il est enregistré.",
+   "ar": "كنفترض أن رسم الولادة ولا الوفاة مسجل فهاد الجماعة. إلا لا، عطيني الجماعة فين مسجل."
+  },
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "« immédiat » dans le texte officiel, mais 60 jours dans son calendrier",
+   "ar": "مكتوب فالحين، ولكن 60 يوم فالجدول الرسمي"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Copie de la lettre envoyée à l'intéressé par le secrétariat de la Haute commission de l'état civil"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "changer de nom",
+   "changer nom de famille",
+   "changement de nom",
+   "تغيير السمية",
+   "نبدل السمية",
+   "نبدل السمية العائلية",
+   "تغيير الاسم العائلي",
+   "nbeddel smiya"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/adc1dbc6-9a88-4676-93a3-af2f9acf686c",
+   "consulte_le": "2026-12-24"
+  }
+ },
+ {
+  "id": "rectifier_erreur_substantielle",
+  "complementaire": true,
+  "nom": {
+   "fr": "Rectification d'une erreur substantielle dans un acte d'état civil après jugement",
+   "ar": "إصلاح غلط كبير فالحالة المدنية"
+  },
+  "court": {
+   "fr": "Rectification d'une erreur substantielle dans un acte d'état civil après jugement",
+   "ar": "إصلاح غلط كبير فالحالة المدنية"
+  },
+  "brut": "rectifier_erreur_substantielle",
+  "type_guichet": "commune",
+  "guichet": {
+   "fr": "Commune, bureau d'état civil",
+   "ar": "الجماعة، مكتب الحالة المدنية"
+  },
+  "competence": {
+   "regle": "meme_commune",
+   "etiquette": "officiel",
+   "source": "Idarati : bureau d'état civil concerné par l'acte"
+  },
+  "precision": {
+   "fr": "Je suppose que l'acte de naissance ou de décès est enregistré dans la commune indiquée. Sinon, donnez-moi la commune où il est enregistré.",
+   "ar": "كنفترض أن رسم الولادة ولا الوفاة مسجل فهاد الجماعة. إلا لا، عطيني الجماعة فين مسجل."
+  },
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "immédiat, une fois le jugement obtenu",
+   "ar": "فالحين، من بعد الحكم"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Jugement"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/e09fc427-9fa9-491f-a6d9-a8c113d4c822",
+   "consulte_le": "2026-12-24"
+  }
+ },
+ {
+  "id": "rectifier_erreur_materielle",
+  "complementaire": true,
+  "nom": {
+   "fr": "Rectification d'une erreur matérielle dans un acte d'état civil avec l'accord du procureur",
+   "ar": "إصلاح غلط مادي فالحالة المدنية"
+  },
+  "court": {
+   "fr": "Rectification d'une erreur matérielle dans un acte d'état civil avec l'accord du procureur",
+   "ar": "إصلاح غلط مادي فالحالة المدنية"
+  },
+  "brut": "rectifier_erreur_materielle",
+  "type_guichet": "commune",
+  "guichet": {
+   "fr": "Commune, bureau d'état civil",
+   "ar": "الجماعة، مكتب الحالة المدنية"
+  },
+  "competence": {
+   "regle": "meme_commune",
+   "etiquette": "officiel",
+   "source": "Idarati : bureau d'état civil concerné par l'acte"
+  },
+  "precision": {
+   "fr": "Je suppose que l'acte de naissance ou de décès est enregistré dans la commune indiquée. Sinon, donnez-moi la commune où il est enregistré.",
+   "ar": "كنفترض أن رسم الولادة ولا الوفاة مسجل فهاد الجماعة. إلا لا، عطيني الجماعة فين مسجل."
+  },
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "1 jour, une fois l'accord du procureur obtenu",
+   "ar": "نهار، من بعد إذن وكيل الملك"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Autorisation du procureur du Roi ; en cas de refus, un jugement"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "petite erreur acte d'état civil",
+   "faute de frappe acte d'état civil"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/420019fd-a954-4bc3-af89-97528008adba",
+   "consulte_le": "2026-12-24"
+  }
+ },
+ {
+  "id": "regulariser_construction",
+  "complementaire": true,
+  "nom": {
+   "fr": "Permis de régularisation d'une construction irrégulière",
+   "ar": "رخصة تسوية البناء"
+  },
+  "court": {
+   "fr": "Permis de régularisation d'une construction irrégulière",
+   "ar": "رخصة تسوية البناء"
+  },
+  "brut": "regulariser_construction",
+  "type_guichet": "commune",
+  "guichet": {
+   "fr": "Commune, guichet unique des autorisations d'urbanisme",
+   "ar": "الجماعة، الشباك الوحيد لرخص التعمير"
+  },
+  "competence": {
+   "regle": "meme_commune",
+   "etiquette": "officiel",
+   "source": "Idarati : guichet unique de la commune où se trouve le bien"
+  },
+  "precision": {
+   "fr": "Je suppose que le terrain ou la construction se trouve dans la commune indiquée.",
+   "ar": "كنفترض أن الأرض ولا البناية كاينة فهاد الجماعة."
+  },
+  "frais": {
+   "valeur": null,
+   "etiquette": "officiel",
+   "detail": "selon la surface et l'arrêté fiscal de la commune, 1 000 DH au minimum, plus les frais de l'agence urbaine"
+  },
+  "delai": {
+   "fr": "30 jours au plus",
+   "ar": "30 يوم على الأكثر"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Tout document prouvant la propriété ou le droit de faire la régularisation",
+   "Plan de tous les niveaux, sous-sols, terrasses et toitures, au 1/100 au moins ; le plan du rez-de-chaussée montre la limite de la rue, les limites du terrain, la hauteur du trottoir et la surface des cours…",
+   "Demande signée par l'intéressé ou son représentant, selon le modèle n° 5 du décret n° 2.18.577",
+   "Plan de l'ANCFCC avec les limites du terrain s'il est immatriculé, sinon plan topographique",
+   "Copies du reçu de paiement des services rendus",
+   "Fiche de renseignements signée par l'intéressé",
+   "Plan autorisé et ancien permis de construire ou de lotir, si la construction existante est autorisée ; sinon, un plan de constat de l'existant",
+   "Attestation d'un ingénieur spécialisé : la construction respecte la sécurité, la solidité, la stabilité et la prévention des incendies"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "régulariser une construction",
+   "régularisation construction",
+   "تسوية البناء",
+   "تسوية البناء العشوائي"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/3e8e72e9-a1f6-45af-8b43-4e505999ee3b",
+   "consulte_le": "2026-12-24"
+  }
+ },
+ {
+  "id": "inhumer_corps_etranger",
+  "complementaire": true,
+  "nom": {
+   "fr": "Permis d'inhumer un corps ramené de l'étranger",
+   "ar": "رخصة دفن ميت جا من الخارج"
+  },
+  "court": {
+   "fr": "Permis d'inhumer un corps ramené de l'étranger",
+   "ar": "رخصة دفن ميت جا من الخارج"
+  },
+  "brut": "inhumer_corps_etranger",
+  "type_guichet": "commune",
+  "guichet": {
+   "fr": "Commune : bureau communal d'hygiène",
+   "ar": "الجماعة: المكتب الجماعي لحفظ الصحة"
+  },
+  "competence": {
+   "regle": "meme_commune",
+   "etiquette": "officiel",
+   "source": "Idarati : bureau communal d'hygiène de la commune concernée"
+  },
+  "precision": {
+   "fr": "Certaines communes n'ont pas de bureau d'hygiène : appelez votre commune avant de partir.",
+   "ar": "شي جماعات ما عندهمش مكتب حفظ الصحة: سول الجماعة قبل ما تمشي."
+  },
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "le jour même",
+   "ar": "فنفس النهار"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Autorisation de transport du corps, délivrée par les affaires consulaires du Royaume",
+   "Certificat de non-contagion",
+   "Certificat de constatation de décès",
+   "Procès-verbal de mise en bière",
+   "Laissez-passer",
+   "Identité du défunt"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/317896d8-e339-4b36-a35e-2392c0ca876d",
+   "consulte_le": "2026-12-24"
+  }
+ },
+ {
+  "id": "constat_nuisance",
+  "complementaire": true,
+  "nom": {
+   "fr": "Certificat de constat de nuisance sanitaire",
+   "ar": "شهادة معاينة الضرر الصحي"
+  },
+  "court": {
+   "fr": "Certificat de constat de nuisance sanitaire",
+   "ar": "شهادة معاينة الضرر الصحي"
+  },
+  "brut": "constat_nuisance",
+  "type_guichet": "commune",
+  "guichet": {
+   "fr": "Commune : bureau communal d'hygiène",
+   "ar": "الجماعة: المكتب الجماعي لحفظ الصحة"
+  },
+  "competence": {
+   "regle": "meme_commune",
+   "etiquette": "officiel",
+   "source": "Idarati : bureau communal d'hygiène de la commune concernée"
+  },
+  "precision": {
+   "fr": "Certaines communes n'ont pas de bureau d'hygiène : appelez votre commune avant de partir.",
+   "ar": "شي جماعات ما عندهمش مكتب حفظ الصحة: سول الجماعة قبل ما تمشي."
+  },
+  "frais": {
+   "valeur": null,
+   "etiquette": "officiel",
+   "detail": "payant dans certaines communes, le montant change"
+  },
+  "delai": {
+   "fr": "15 jours",
+   "ar": "15 يوم"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Copie de la CNIE",
+   "Demande de la personne qui se plaint du dommage"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/d5e8aca4-c584-4c1c-adf9-d85e61faf9e6",
+   "consulte_le": "2026-12-24"
+  }
+ },
+ {
+  "id": "exhumation",
+  "complementaire": true,
+  "nom": {
+   "fr": "Autorisation d'exhumer un corps ou des restes",
+   "ar": "رخصة إخراج الميت من القبر"
+  },
+  "court": {
+   "fr": "Autorisation d'exhumer un corps ou des restes",
+   "ar": "رخصة إخراج الميت من القبر"
+  },
+  "brut": "exhumation",
+  "type_guichet": "commune",
+  "guichet": {
+   "fr": "Commune : bureau communal d'hygiène",
+   "ar": "الجماعة: المكتب الجماعي لحفظ الصحة"
+  },
+  "competence": {
+   "regle": "meme_commune",
+   "etiquette": "officiel",
+   "source": "Idarati : bureau communal d'hygiène de la commune concernée"
+  },
+  "precision": {
+   "fr": "Certaines communes n'ont pas de bureau d'hygiène : appelez votre commune avant de partir.",
+   "ar": "شي جماعات ما عندهمش مكتب حفظ الصحة: سول الجماعة قبل ما تمشي."
+  },
+  "frais": {
+   "valeur": null,
+   "etiquette": "officiel",
+   "detail": "payant dans certaines communes, plus les frais de la société qui fait l'exhumation"
+  },
+  "delai": {
+   "fr": "le jour même",
+   "ar": "فنفس النهار"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Demande expliquant les raisons de l'exhumation",
+   "Pièce d'identité du défunt",
+   "Pièce prouvant l'identité du demandeur, son lien avec le défunt, son adresse et son téléphone",
+   "Certificat de constatation de décès"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "exhumer un corps",
+   "exhumation"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/e8875406-472f-4c6d-9fe7-8083f85dfa9a",
+   "consulte_le": "2026-12-24"
+  }
+ },
+ {
+  "id": "transport_corps",
+  "complementaire": true,
+  "nom": {
+   "fr": "Autorisation de transporter un corps vers une autre commune de la même province",
+   "ar": "رخصة نقل الميت لجماعة أخرى"
+  },
+  "court": {
+   "fr": "Autorisation de transporter un corps vers une autre commune de la même province",
+   "ar": "رخصة نقل الميت لجماعة أخرى"
+  },
+  "brut": "transport_corps",
+  "type_guichet": "commune",
+  "guichet": {
+   "fr": "Commune : bureau communal d'hygiène",
+   "ar": "الجماعة: المكتب الجماعي لحفظ الصحة"
+  },
+  "competence": {
+   "regle": "meme_commune",
+   "etiquette": "officiel",
+   "source": "Idarati : bureau communal d'hygiène de la commune concernée"
+  },
+  "precision": {
+   "fr": "Certaines communes n'ont pas de bureau d'hygiène : appelez votre commune avant de partir.",
+   "ar": "شي جماعات ما عندهمش مكتب حفظ الصحة: سول الجماعة قبل ما تمشي."
+  },
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "le jour même",
+   "ar": "فنفس النهار"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Mort anormale ou obstacle médico-légal : autorisation d'inhumer du parquet",
+   "Certificat de non-contagion",
+   "Document de remise du corps",
+   "Certificat de constatation de décès",
+   "Demande de transport du corps",
+   "Pièce d'identité du déclarant",
+   "Pièce d'identité du défunt, ou attestation d'identité ; pour un étranger : pièce du représentant légal et autorisation du consulat de son pays ou du procureur du Roi"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "transporter un corps",
+   "transport de corps",
+   "transport du corps",
+   "نقل الميت",
+   "نقل الجثة"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/07f4c685-42cf-451c-871c-cf98028361f2",
+   "consulte_le": "2026-12-24"
+  }
+ },
+ {
+  "id": "permis_demolir",
+  "complementaire": true,
+  "nom": {
+   "fr": "Permis de démolir",
+   "ar": "رخصة الهدم"
+  },
+  "court": {
+   "fr": "Permis de démolir",
+   "ar": "رخصة الهدم"
+  },
+  "brut": "permis_demolir",
+  "type_guichet": "commune",
+  "guichet": {
+   "fr": "Commune, guichet unique des autorisations d'urbanisme",
+   "ar": "الجماعة، الشباك الوحيد لرخص التعمير"
+  },
+  "competence": {
+   "regle": "meme_commune",
+   "etiquette": "officiel",
+   "source": "Idarati : guichet unique de la commune où se trouve le bien"
+  },
+  "precision": {
+   "fr": "La fiche officielle cite le site www.rokhas.ma. Je suppose que le bien se trouve dans la commune indiquée.",
+   "ar": "الفيشة الرسمية كتذكر الموقع www.rokhas.ma. كنفترض أن الملك كاين فهاد الجماعة."
+  },
+  "frais": {
+   "valeur": null,
+   "etiquette": "officiel",
+   "detail": "de 500 à 1 000 DH, selon l'arrêté fiscal de la commune"
+  },
+  "delai": {
+   "fr": "30 jours",
+   "ar": "30 يوم"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Photos du bâtiment à démolir et, si nécessaire, des bâtiments voisins",
+   "Plan des étapes de la démolition et de leurs délais",
+   "Tout document prouvant la propriété ou le droit de démolir",
+   "Étude d'un ingénieur spécialisé : état du bâtiment, technique, mesures de prévention et de signalisation, étapes, protection des bâtiments voisins, sauf pour certains bâtiments…",
+   "Copie du contrat avec une entreprise spécialisée en démolition",
+   "Demande signée par l'intéressé ou son représentant, selon le modèle n° 5 du décret n° 2.18.577",
+   "Copie du contrat avec l'ingénieur spécialisé",
+   "Si nécessaire, attestation des services de la Culture : le bâtiment n'est ni inscrit ni classé (loi 22-80 sur les monuments historiques)…"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "démolir une maison",
+   "démolir une construction",
+   "نهدم الدار",
+   "رخصة الهدم"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/3e31d45d-d621-4345-8937-e6737b10bcfd",
+   "consulte_le": "2026-12-24"
+  }
+ },
+ {
+  "id": "morcellement",
+  "complementaire": true,
+  "nom": {
+   "fr": "Autorisation de morcellement d'un immeuble (terrain)",
+   "ar": "رخصة تقسيم الأرض"
+  },
+  "court": {
+   "fr": "Autorisation de morcellement d'un immeuble (terrain)",
+   "ar": "رخصة تقسيم الأرض"
+  },
+  "brut": "morcellement",
+  "type_guichet": "commune",
+  "guichet": {
+   "fr": "Commune, guichet unique des autorisations d'urbanisme",
+   "ar": "الجماعة، الشباك الوحيد لرخص التعمير"
+  },
+  "competence": {
+   "regle": "meme_commune",
+   "etiquette": "officiel",
+   "source": "Idarati : guichet unique de la commune où se trouve le bien"
+  },
+  "precision": {
+   "fr": "La fiche officielle cite le site www.rokhas.ma. Je suppose que le bien se trouve dans la commune indiquée.",
+   "ar": "الفيشة الرسمية كتذكر الموقع www.rokhas.ma. كنفترض أن الملك كاين فهاد الجماعة."
+  },
+  "frais": {
+   "valeur": null,
+   "etiquette": "officiel",
+   "detail": "fixé par la commune et l'agence urbaine"
+  },
+  "delai": {
+   "fr": "15 jours ouvrables d'étude, puis la décision, sans délai maximum fixé",
+   "ar": "15 يوم مفتوحة للدراسة، ومن بعد القرار بلا أجل محدد"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Copie du contrat avec l'ingénieur géomètre-topographe",
+   "Certificat de l'ANCFCC : nature et contenu du bien, nom du propriétaire, droits et charges, part de chaque copropriétaire en cas d'indivision…",
+   "Demande signée par l'intéressé, le géomètre-topographe ou un représentant, selon le modèle n° 5 du décret n° 2.18.577",
+   "Plan général montrant les constructions existantes, si nécessaire",
+   "Plan exact du projet de morcellement au 1/500 ou 1/1000, sauf vente en indivision",
+   "Terrain immatriculé : plan de l'ANCFCC avec les limites du terrain à morceler",
+   "Plan de situation par un géomètre-topographe au 1/2000 ou 1/5000, avec les voies d'accès, leurs noms et des repères"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "morcellement",
+   "diviser un terrain",
+   "partager un terrain",
+   "morceler un terrain",
+   "تقسيم الأرض",
+   "نقسم الأرض"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/309c44cb-aac8-40a2-96fb-2604759c0ea9",
+   "consulte_le": "2026-12-24"
+  }
+ },
+ {
+  "id": "nom_lettres_latines",
+  "complementaire": true,
+  "nom": {
+   "fr": "Ajout ou correction des noms et prénoms en lettres latines",
+   "ar": "زيادة ولا إصلاح السمية بالحروف اللاتينية"
+  },
+  "court": {
+   "fr": "Ajout ou correction des noms et prénoms en lettres latines",
+   "ar": "زيادة ولا إصلاح السمية بالحروف اللاتينية"
+  },
+  "brut": "nom_lettres_latines",
+  "type_guichet": "commune",
+  "guichet": {
+   "fr": "Commune, bureau d'état civil",
+   "ar": "الجماعة، مكتب الحالة المدنية"
+  },
+  "competence": {
+   "regle": "meme_commune",
+   "etiquette": "officiel",
+   "source": "Idarati : bureau d'état civil concerné par l'acte"
+  },
+  "precision": {
+   "fr": "Je suppose que l'acte de naissance ou de décès est enregistré dans la commune indiquée. Sinon, donnez-moi la commune où il est enregistré.",
+   "ar": "كنفترض أن رسم الولادة ولا الوفاة مسجل فهاد الجماعة. إلا لا، عطيني الجماعة فين مسجل."
+  },
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "3 jours",
+   "ar": "3 أيام"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Livret de famille, ou carnet d'identité et d'état civil, si nécessaire",
+   "Copie ou références de l'acte de naissance ou de décès",
+   "Document qui justifie l'ajout ou la correction",
+   "Pour un martyr : lettre de l'Administration de la Défense nationale"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "nom en français",
+   "nom en lettres latines",
+   "السمية بالفرنسية",
+   "السمية باللاتينية"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/cb470724-6584-40b5-99c0-93e1989f71e8",
+   "consulte_le": "2026-12-24"
+  }
+ },
+ {
+  "id": "permis_conduire",
+  "complementaire": true,
+  "nom": {
+   "fr": "Obtention du permis de conduire",
+   "ar": "الحصول على رخصة السياقة"
+  },
+  "court": {
+   "fr": "Obtention du permis de conduire",
+   "ar": "الحصول على رخصة السياقة"
+  },
+  "brut": "permis_conduire",
+  "type_guichet": "immatriculation_permis",
+  "guichet": {
+   "fr": "Service provincial de la sécurité routière (NARSA)",
+   "ar": "المصلحة الإقليمية للسلامة الطرقية (نارسا)"
+  },
+  "competence": {
+   "regle": "province",
+   "etiquette": "hypothèse",
+   "source": "Idarati : services provinciaux de la sécurité routière. Je prends celui de votre province dans les données ; vérifiez qu'il traite votre dossier."
+  },
+  "precision": {
+   "fr": "L'auto-école et l'examen demandent d'autres déplacements, non comptés ici.",
+   "ar": "السياقة والامتحان كيطلبو تنقلات أخرى، ما محسوباش هنا."
+  },
+  "frais": {
+   "valeur": null,
+   "etiquette": "officiel",
+   "detail": "250 DH pour la NARSA, plus les droits des impôts ; auto-école non comptée"
+  },
+  "delai": {
+   "fr": "60 jours",
+   "ar": "60 يوم"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Imprimé « demande de passage de l'examen du permis de conduire », rempli et signé",
+   "Preuve d'identité et de résidence :",
+   "Marocain : copie de la CNIE ou du passeport biométrique valide ; étranger : copie du titre de séjour valide, ou reçu de la demande avec certificat de résidence…",
+   "Marocain résidant à l'étranger ou militaire en service : certificat de résidence de moins de 3 mois, dans le ressort du service des permis…",
+   "Nouvelle catégorie : copie du permis ; l'original est remis au service après la réussite à l'examen",
+   "Reçu de paiement des droits",
+   "Certificat médical de moins de 3 mois, d'un médecin agréé, pour la catégorie demandée",
+   "Contrat de formation entre le candidat et l'auto-école (modèle de l'arrêté n° 1673.18 du 31 mai 2018)",
+   "Attestation de fin de formation pour la catégorie demandée, d'une auto-école autorisée",
+   "Photo d'identité récente en couleur, de face, fond bleu, 35x45 mm",
+   "Permis probatoire annulé par perte des points : attestation de la formation obligatoire à la sécurité routière",
+   "Permis annulé par perte des points : copie du reçu de remise du permis à la NARSA"
+  ],
+  "mots_cles": [
+   "permis de conduire",
+   "permis",
+   "lpermi",
+   "permi",
+   "رخصة السياقة",
+   "البيرمي",
+   "بيرمي",
+   "لبيرمي"
+  ],
+  "variantes": [
+   {
+    "mots": [
+     "perdu",
+     "perdue",
+     "perte",
+     "vole",
+     "duplicata",
+     "ضاع",
+     "ضياع",
+     "ضاعت",
+     "تسرق"
+    ],
+    "vers": [
+     "permis_perdu"
+    ]
+   },
+   {
+    "mots": [
+     "expire",
+     "expiree",
+     "abime",
+     "renouveler",
+     "renouvellement",
+     "تجديد",
+     "نجدد",
+     "سالا",
+     "سالات",
+     "تالف"
+    ],
+    "vers": [
+     "permis_renouvellement"
+    ]
+   }
+  ],
+  "aussi": [],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/2433c56b-4cce-45ec-883b-5f844f26abed",
+   "consulte_le": "2026-12-24"
+  }
+ },
+ {
+  "id": "permis_militaire",
+  "complementaire": true,
+  "nom": {
+   "fr": "Échange du permis de conduire militaire contre un permis civil",
+   "ar": "تبديل رخصة السياقة العسكرية بالمدنية"
+  },
+  "court": {
+   "fr": "Échange du permis de conduire militaire contre un permis civil",
+   "ar": "تبديل رخصة السياقة العسكرية بالمدنية"
+  },
+  "brut": "permis_militaire",
+  "type_guichet": "immatriculation_permis",
+  "guichet": {
+   "fr": "Service provincial de la sécurité routière (NARSA)",
+   "ar": "المصلحة الإقليمية للسلامة الطرقية (نارسا)"
+  },
+  "competence": {
+   "regle": "province",
+   "etiquette": "hypothèse",
+   "source": "Idarati : services provinciaux de la sécurité routière. Je prends celui de votre province dans les données ; vérifiez qu'il traite votre dossier."
+  },
+  "precision": null,
+  "frais": {
+   "valeur": null,
+   "etiquette": "officiel",
+   "detail": "250 DH pour la NARSA, plus les droits des impôts"
+  },
+  "delai": {
+   "fr": "60 jours",
+   "ar": "60 يوم"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Imprimé « demande d'échange du permis militaire contre un permis civil », rempli et signé",
+   "Copie de la CNIE ou du passeport biométrique marocain valide",
+   "Si l'adresse de résidence diffère de celle de la CNIE : certificat de résidence de moins de 3 mois, dans le ressort du service…",
+   "Certificat médical de moins de 3 mois, d'un médecin agréé",
+   "Reçu de paiement des droits",
+   "Photo d'identité récente en couleur, de face, fond bleu, 35x45 mm",
+   "Attestation d'accord pour l'échange, des autorités militaires compétentes",
+   "Attestation de présence au corps, de l'autorité militaire",
+   "Copie du permis militaire, délivrée et visée par l'autorité militaire compétente"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "échange permis militaire",
+   "permis militaire",
+   "البيرمي العسكري"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/7fb87e23-f008-4434-a9ef-6b0509a95249",
+   "consulte_le": "2026-12-24"
+  }
+ },
+ {
+  "id": "permis_changement_identite",
+  "complementaire": true,
+  "nom": {
+   "fr": "Renouvellement du permis de conduire après un changement d'identité",
+   "ar": "تجديد رخصة السياقة من بعد تبديل الهوية"
+  },
+  "court": {
+   "fr": "Renouvellement du permis de conduire après un changement d'identité",
+   "ar": "تجديد رخصة السياقة من بعد تبديل الهوية"
+  },
+  "brut": "permis_changement_identite",
+  "type_guichet": "immatriculation_permis",
+  "guichet": {
+   "fr": "Service provincial de la sécurité routière (NARSA)",
+   "ar": "المصلحة الإقليمية للسلامة الطرقية (نارسا)"
+  },
+  "competence": {
+   "regle": "province",
+   "etiquette": "hypothèse",
+   "source": "Idarati : services provinciaux de la sécurité routière. Je prends celui de votre province dans les données ; vérifiez qu'il traite votre dossier."
+  },
+  "precision": null,
+  "frais": {
+   "valeur": null,
+   "etiquette": "officiel",
+   "detail": "100 DH pour la NARSA, plus les droits des impôts"
+  },
+  "delai": {
+   "fr": "60 jours",
+   "ar": "60 يوم"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Imprimé « demande de renouvellement ou de duplicata du permis », rempli et signé",
+   "Reçu de paiement des droits",
+   "Certificat médical de moins de 3 mois, d'un médecin agréé",
+   "Photo d'identité récente en couleur, de face, fond bleu, 35x45 mm",
+   "Dossier déposé en retard : reçu de l'amende administrative (article 118 de la loi 52.05)",
+   "Décision administrative ou jugement de changement d'identité, avec le reçu de renouvellement de la CNIE ou la nouvelle CNIE",
+   "Permis de conduire original"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/95d08b6d-156f-4da0-ad71-64d57bfe23e2",
+   "consulte_le": "2026-12-24"
+  }
+ },
+ {
+  "id": "permis_etranger_perdu",
+  "complementaire": true,
+  "nom": {
+   "fr": "Duplicata d'un permis étranger obtenu avec un permis marocain (perte, vol ou retrait)",
+   "ar": "نظير رخصة سياقة أجنبية ضاعت"
+  },
+  "court": {
+   "fr": "Duplicata d'un permis étranger obtenu avec un permis marocain (perte, vol ou retrait)",
+   "ar": "نظير رخصة سياقة أجنبية ضاعت"
+  },
+  "brut": "permis_etranger_perdu",
+  "type_guichet": "immatriculation_permis",
+  "guichet": {
+   "fr": "Service provincial de la sécurité routière (NARSA)",
+   "ar": "المصلحة الإقليمية للسلامة الطرقية (نارسا)"
+  },
+  "competence": {
+   "regle": "province",
+   "etiquette": "hypothèse",
+   "source": "Idarati : services provinciaux de la sécurité routière. Je prends celui de votre province dans les données ; vérifiez qu'il traite votre dossier."
+  },
+  "precision": null,
+  "frais": {
+   "valeur": null,
+   "etiquette": "officiel",
+   "detail": "100 DH pour la NARSA, plus les droits des impôts"
+  },
+  "delai": {
+   "fr": "60 jours",
+   "ar": "60 يوم"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Imprimé « demande de renouvellement ou de duplicata du permis », rempli et signé",
+   "Preuve d'identité et de résidence :",
+   "Marocain : copie de la CNIE ou du passeport biométrique valide ; étranger : copie du titre de séjour valide, ou reçu de la demande avec certificat de résidence…",
+   "Marocain résidant à l'étranger ou militaire en service : certificat de résidence de moins de 3 mois, dans le ressort du service des permis…",
+   "Reçu de paiement des droits",
+   "Certificat médical de moins de 3 mois, d'un médecin agréé",
+   "Photo d'identité récente en couleur, de face, fond bleu, 35x45 mm",
+   "Déclaration de perte ou de vol (police, gendarmerie, consulat ou autorités étrangères si la perte a eu lieu à l'étranger), ou attestation des autorités étrangères…"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/cceb3bb6-b39a-463a-9f84-f28745d36f7b",
+   "consulte_le": "2026-12-24"
+  }
+ },
+ {
+  "id": "permis_retenu_perdu",
+  "complementaire": true,
+  "nom": {
+   "fr": "Duplicata d'un permis de conduire retenu puis perdu (article 228 du code de la route)",
+   "ar": "نظير رخصة سياقة ضاعت وهي محجوزة"
+  },
+  "court": {
+   "fr": "Duplicata d'un permis de conduire retenu puis perdu (article 228 du code de la route)",
+   "ar": "نظير رخصة سياقة ضاعت وهي محجوزة"
+  },
+  "brut": "permis_retenu_perdu",
+  "type_guichet": "immatriculation_permis",
+  "guichet": {
+   "fr": "Service provincial de la sécurité routière (NARSA)",
+   "ar": "المصلحة الإقليمية للسلامة الطرقية (نارسا)"
+  },
+  "competence": {
+   "regle": "province",
+   "etiquette": "hypothèse",
+   "source": "Idarati : services provinciaux de la sécurité routière. Je prends celui de votre province dans les données ; vérifiez qu'il traite votre dossier."
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit, sans compter l'amende à payer"
+  },
+  "delai": {
+   "fr": "60 jours",
+   "ar": "60 يوم"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Certificat de perte du permis de conduire",
+   "Reçu de paiement de l'amende transactionnelle et forfaitaire"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/84e4ba89-ed39-4887-8eed-667aa0cebd9e",
+   "consulte_le": "2026-12-24"
+  }
+ },
+ {
+  "id": "vehicule_neuf",
+  "complementaire": true,
+  "nom": {
+   "fr": "Immatriculation d'un véhicule à moteur neuf acquis au Maroc",
+   "ar": "تسجيل سيارة جديدة مشرية فالمغرب"
+  },
+  "court": {
+   "fr": "Immatriculation d'un véhicule à moteur neuf acquis au Maroc",
+   "ar": "تسجيل سيارة جديدة مشرية فالمغرب"
+  },
+  "brut": "vehicule_neuf",
+  "type_guichet": "immatriculation_permis",
+  "guichet": {
+   "fr": "Service provincial de la sécurité routière (NARSA)",
+   "ar": "المصلحة الإقليمية للسلامة الطرقية (نارسا)"
+  },
+  "competence": {
+   "regle": "province",
+   "etiquette": "hypothèse",
+   "source": "Idarati : services provinciaux de la sécurité routière. Je prends celui de votre province dans les données ; vérifiez qu'il traite votre dossier."
+  },
+  "precision": null,
+  "frais": {
+   "valeur": null,
+   "etiquette": "officiel",
+   "detail": "300 DH pour la NARSA, plus les droits des impôts, selon le cas"
+  },
+  "delai": {
+   "fr": "60 jours",
+   "ar": "60 يوم"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Demande sur imprimé I ou II, remplie et signée par le demandeur, le vendeur concessionnaire et, si nécessaire, l'organisme de crédit",
+   "Justificatifs de résidence du demandeur (voir l'annexe de la fiche officielle)",
+   "Justificatifs de l'usage professionnel du véhicule, selon le cas (voir l'annexe de la fiche officielle)",
+   "Reçu de paiement des droits",
+   "Déclaration de perte ou de vol"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "immatriculer une voiture neuve",
+   "voiture neuve",
+   "carte grise voiture neuve",
+   "première immatriculation voiture",
+   "طوموبيل جديدة",
+   "سيارة جديدة",
+   "لاكارط كريز طوموبيل جديدة"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/06b9433d-4ec3-4653-820a-8b4005fbba73",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "infraction_designer_conducteur",
+  "complementaire": true,
+  "nom": {
+   "fr": "Déclaration de l'auteur de l'infraction ou du responsable d'une infraction au code de la route",
+   "ar": "التصريح بشكون كان سايق فالمخالفة"
+  },
+  "court": {
+   "fr": "Déclaration de l'auteur de l'infraction ou du responsable d'une infraction au code de la route",
+   "ar": "التصريح بشكون كان سايق فالمخالفة"
+  },
+  "brut": "infraction_designer_conducteur",
+  "type_guichet": "immatriculation_permis",
+  "guichet": {
+   "fr": "Service provincial de la sécurité routière (NARSA)",
+   "ar": "المصلحة الإقليمية للسلامة الطرقية (نارسا)"
+  },
+  "competence": {
+   "regle": "province",
+   "etiquette": "hypothèse",
+   "source": "Idarati : services provinciaux de la sécurité routière. Je prends celui de votre province dans les données ; vérifiez qu'il traite votre dossier."
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "30 jours",
+   "ar": "30 يوم"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Réclamation remplie et signée par la personne qui a reçu l'avis d'infraction",
+   "Copie de la CNIE",
+   "Copie du permis de conduire",
+   "Si nécessaire, tout document montrant que vous n'avez pas commis l'infraction"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "désigner le conducteur",
+   "ce n'est pas moi qui conduisais"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/4b8aa999-13e0-479b-8fb5-b4095ca948fd",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "infraction_reclamation",
+  "complementaire": true,
+  "nom": {
+   "fr": "Réclamation concernant une infraction au code de la route",
+   "ar": "شكاية على مخالفة السير"
+  },
+  "court": {
+   "fr": "Réclamation concernant une infraction au code de la route",
+   "ar": "شكاية على مخالفة السير"
+  },
+  "brut": "infraction_reclamation",
+  "type_guichet": "immatriculation_permis",
+  "guichet": {
+   "fr": "Service provincial de la sécurité routière (NARSA)",
+   "ar": "المصلحة الإقليمية للسلامة الطرقية (نارسا)"
+  },
+  "competence": {
+   "regle": "province",
+   "etiquette": "hypothèse",
+   "source": "Idarati : services provinciaux de la sécurité routière. Je prends celui de votre province dans les données ; vérifiez qu'il traite votre dossier."
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "30 jours",
+   "ar": "30 يوم"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Déclaration remplie et signée par la personne qui a reçu l'avis d'infraction",
+   "Copie de la CNIE",
+   "Si nécessaire, tout document montrant que vous n'avez pas commis l'infraction"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "contester une amende",
+   "contester une contravention",
+   "réclamation contravention",
+   "réclamation amende radar",
+   "شكاية مخالفة",
+   "نشكي على المخالفة"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/a991f44d-82f8-4f36-827c-be714b2ddfd5",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "requisition_immatriculation",
+  "complementaire": true,
+  "nom": {
+   "fr": "Dépôt de la demande de conservation foncière",
+   "ar": "إيداع مطلب التحفيظ"
+  },
+  "court": {
+   "fr": "Dépôt de la demande de conservation foncière",
+   "ar": "إيداع مطلب التحفيظ"
+  },
+  "brut": "requisition_immatriculation",
+  "type_guichet": "conservation_fonciere",
+  "guichet": {
+   "fr": "Service de la conservation foncière (ANCFCC) dont dépend le bien",
+   "ar": "المحافظة العقارية اللي تابع ليها الملك"
+  },
+  "competence": {
+   "regle": "province",
+   "etiquette": "hypothèse",
+   "source": "Idarati : services extérieurs de l'ANCFCC. Je prends celui de votre province le plus proche ; le découpage exact n'est pas dans mes données."
+  },
+  "precision": {
+   "fr": "Je suppose que le bien se trouve dans la province de la commune indiquée.",
+   "ar": "كنفترض أن الملك كاين فالإقليم ديال هاد الجماعة."
+  },
+  "frais": {
+   "valeur": null,
+   "etiquette": "officiel",
+   "detail": "1 000 DH au minimum : 1 % de la valeur, plus des droits fixes et selon la surface"
+  },
+  "delai": {
+   "fr": "2 jours",
+   "ar": "يومين"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Imprimé de réquisition d'immatriculation signé par le demandeur ou son mandataire (imprimé gratuit à la conservation foncière)",
+   "Photocopie de la pièce d'identité",
+   "Originaux ou copies officielles des actes et documents prouvant la propriété et les droits réels",
+   "Si nécessaire, attestation administrative : l'opération est soumise ou non à la loi 25-90",
+   "Procuration, si nécessaire",
+   "Repérage préalable du bien (gratuit au service du cadastre, selon vos indications)"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "immatriculer un terrain",
+   "immatriculation foncière",
+   "réquisition d'immatriculation",
+   "تحفيظ الأرض",
+   "نحفظ الأرض",
+   "مطلب التحفيظ",
+   "تحفيظ"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/bddb2aee-1d78-4d99-9f1c-b20ca3a659ad",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "opposition_fonciere",
+  "complementaire": true,
+  "nom": {
+   "fr": "Déclaration d’opposition (dans ou hors délai)",
+   "ar": "التعرض على التحفيظ"
+  },
+  "court": {
+   "fr": "Déclaration d’opposition (dans ou hors délai)",
+   "ar": "التعرض على التحفيظ"
+  },
+  "brut": "opposition_fonciere",
+  "type_guichet": "conservation_fonciere",
+  "guichet": {
+   "fr": "Service de la conservation foncière (ANCFCC) dont dépend le bien",
+   "ar": "المحافظة العقارية اللي تابع ليها الملك"
+  },
+  "competence": {
+   "regle": "province",
+   "etiquette": "hypothèse",
+   "source": "Idarati : services extérieurs de l'ANCFCC. Je prends celui de votre province le plus proche ; le découpage exact n'est pas dans mes données."
+  },
+  "precision": {
+   "fr": "Je suppose que le bien se trouve dans la province de la commune indiquée.",
+   "ar": "كنفترض أن الملك كاين فالإقليم ديال هاد الجماعة."
+  },
+  "frais": {
+   "valeur": null,
+   "etiquette": "officiel",
+   "detail": "160 DH, ou 500 DH s'il faut aller sur place, plus les frais de justice sans aide judiciaire"
+  },
+  "delai": {
+   "fr": "1 jour",
+   "ar": "نهار"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Procès-verbal de comparution avec la déclaration d'opposition (dans ou hors délai) et la référence foncière",
+   "Photocopie de la pièce d'identité",
+   "Procuration, si nécessaire",
+   "Documents à l'appui de l'opposition : tout acte légal ou titre prouvant votre droit (propriété, possession, achat...)"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "opposition immatriculation terrain",
+   "opposition foncière",
+   "تعرض على التحفيظ"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/9c7e6fbd-2e82-4e65-9494-acb92b9825d2",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "certificat_inscription",
+  "complementaire": true,
+  "nom": {
+   "fr": "Certificat d’immatriculation",
+   "ar": "الشهادة الخاصة بالتقييد"
+  },
+  "court": {
+   "fr": "Certificat d’immatriculation",
+   "ar": "الشهادة الخاصة بالتقييد"
+  },
+  "brut": "certificat_inscription",
+  "type_guichet": "conservation_fonciere",
+  "guichet": {
+   "fr": "Service de la conservation foncière (ANCFCC) dont dépend le bien",
+   "ar": "المحافظة العقارية اللي تابع ليها الملك"
+  },
+  "competence": {
+   "regle": "province",
+   "etiquette": "hypothèse",
+   "source": "Idarati : services extérieurs de l'ANCFCC. Je prends celui de votre province le plus proche ; le découpage exact n'est pas dans mes données."
+  },
+  "precision": {
+   "fr": "Je suppose que le bien se trouve dans la province de la commune indiquée.",
+   "ar": "كنفترض أن الملك كاين فالإقليم ديال هاد الجماعة."
+  },
+  "frais": {
+   "valeur": 100,
+   "etiquette": "officiel",
+   "detail": ""
+  },
+  "delai": {
+   "fr": "1 jour pour un titre foncier, 2 jours pour une réquisition",
+   "ar": "نهار للرسم العقاري، يومين لمطلب التحفيظ"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Demande de certificat spécial d'inscription, avec la référence foncière",
+   "Numéro de la pièce d'identité"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/8c15dafb-a063-4cd6-afdd-e8fe0f03eb8d",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "certificat_inscriptions",
+  "complementaire": true,
+  "nom": {
+   "fr": "Certificat relatif à une ou plusieurs immatriculations",
+   "ar": "شهادة على تقييد ولا بزاف"
+  },
+  "court": {
+   "fr": "Certificat relatif à une ou plusieurs immatriculations",
+   "ar": "شهادة على تقييد ولا بزاف"
+  },
+  "brut": "certificat_inscriptions",
+  "type_guichet": "conservation_fonciere",
+  "guichet": {
+   "fr": "Service de la conservation foncière (ANCFCC) dont dépend le bien",
+   "ar": "المحافظة العقارية اللي تابع ليها الملك"
+  },
+  "competence": {
+   "regle": "province",
+   "etiquette": "hypothèse",
+   "source": "Idarati : services extérieurs de l'ANCFCC. Je prends celui de votre province le plus proche ; le découpage exact n'est pas dans mes données."
+  },
+  "precision": {
+   "fr": "Je suppose que le bien se trouve dans la province de la commune indiquée.",
+   "ar": "كنفترض أن الملك كاين فالإقليم ديال هاد الجماعة."
+  },
+  "frais": {
+   "valeur": 100,
+   "etiquette": "officiel",
+   "detail": ""
+  },
+  "delai": {
+   "fr": "même jour pour un titre foncier, 2 jours pour une réquisition",
+   "ar": "نفس النهار للرسم العقاري، يومين لمطلب التحفيظ"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Demande de certificat sur une ou plusieurs inscriptions, avec la référence foncière",
+   "Numéro de la pièce d'identité"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/e9299641-5fdf-441e-9864-b9f4102e7900",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "certificat_non_immatriculation",
+  "complementaire": true,
+  "nom": {
+   "fr": "Certificat de non-immatriculation au registre foncier",
+   "ar": "شهادة عدم التقييد فالسجل العقاري"
+  },
+  "court": {
+   "fr": "Certificat de non-immatriculation au registre foncier",
+   "ar": "شهادة عدم التقييد فالسجل العقاري"
+  },
+  "brut": "certificat_non_immatriculation",
+  "type_guichet": "conservation_fonciere",
+  "guichet": {
+   "fr": "Service de la conservation foncière (ANCFCC) dont dépend le bien",
+   "ar": "المحافظة العقارية اللي تابع ليها الملك"
+  },
+  "competence": {
+   "regle": "province",
+   "etiquette": "hypothèse",
+   "source": "Idarati : services extérieurs de l'ANCFCC. Je prends celui de votre province le plus proche ; le découpage exact n'est pas dans mes données."
+  },
+  "precision": {
+   "fr": "Je suppose que le bien se trouve dans la province de la commune indiquée.",
+   "ar": "كنفترض أن الملك كاين فالإقليم ديال هاد الجماعة."
+  },
+  "frais": {
+   "valeur": 100,
+   "etiquette": "officiel",
+   "detail": ""
+  },
+  "delai": {
+   "fr": "1 jour",
+   "ar": "نهار"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Demande de certificat de non-inscription au registre foncier",
+   "Numéro de la pièce d'identité",
+   "Attestation de non-imposition",
+   "Déclaration sur l'honneur"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "certificat de non immatriculation",
+   "terrain non immatriculé",
+   "شهادة عدم التحفيظ"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/cdea5baf-8e9f-480d-8293-f23a1d65aafb",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "recherche_biens",
+  "complementaire": true,
+  "nom": {
+   "fr": "Demande de recherche de biens",
+   "ar": "البحث على الممتلكات"
+  },
+  "court": {
+   "fr": "Demande de recherche de biens",
+   "ar": "البحث على الممتلكات"
+  },
+  "brut": "recherche_biens",
+  "type_guichet": "conservation_fonciere",
+  "guichet": {
+   "fr": "Service de la conservation foncière (ANCFCC) dont dépend le bien",
+   "ar": "المحافظة العقارية اللي تابع ليها الملك"
+  },
+  "competence": {
+   "regle": "province",
+   "etiquette": "hypothèse",
+   "source": "Idarati : services extérieurs de l'ANCFCC. Je prends celui de votre province le plus proche ; le découpage exact n'est pas dans mes données."
+  },
+  "precision": {
+   "fr": "Je suppose que le bien se trouve dans la province de la commune indiquée.",
+   "ar": "كنفترض أن الملك كاين فالإقليم ديال هاد الجماعة."
+  },
+  "frais": {
+   "valeur": 50,
+   "etiquette": "officiel",
+   "detail": ""
+  },
+  "delai": {
+   "fr": "1 jour",
+   "ar": "نهار"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Demande de recherche de biens",
+   "Numéro de la pièce d'identité",
+   "Ordonnance judiciaire, si nécessaire"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "recherche de biens",
+   "chercher les biens d'une personne"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/d0e4032f-20b0-4256-9e9e-c6f63de6cb6d",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "changer_nom_propriete",
+  "complementaire": true,
+  "nom": {
+   "fr": "Demande de changement de nom d’un immeuble immatriculé",
+   "ar": "تغيير سمية عقار محفظ"
+  },
+  "court": {
+   "fr": "Demande de changement de nom d’un immeuble immatriculé",
+   "ar": "تغيير سمية عقار محفظ"
+  },
+  "brut": "changer_nom_propriete",
+  "type_guichet": "conservation_fonciere",
+  "guichet": {
+   "fr": "Service de la conservation foncière (ANCFCC) dont dépend le bien",
+   "ar": "المحافظة العقارية اللي تابع ليها الملك"
+  },
+  "competence": {
+   "regle": "province",
+   "etiquette": "hypothèse",
+   "source": "Idarati : services extérieurs de l'ANCFCC. Je prends celui de votre province le plus proche ; le découpage exact n'est pas dans mes données."
+  },
+  "precision": {
+   "fr": "Je suppose que le bien se trouve dans la province de la commune indiquée.",
+   "ar": "كنفترض أن الملك كاين فالإقليم ديال هاد الجماعة."
+  },
+  "frais": {
+   "valeur": 350,
+   "etiquette": "officiel",
+   "detail": "250 DH de publicité et 100 DH de droit fixe"
+  },
+  "delai": {
+   "fr": "20 jours",
+   "ar": "20 يوم"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Demande de changement de nom d'un bien immatriculé, avec la référence foncière",
+   "Photocopie de la pièce d'identité",
+   "Duplicata du titre foncier, si nécessaire"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "changer le nom d'une propriété"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/aa7ccba3-53ef-4f9d-9b57-cc1c8c1fb845",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "inscrire_succession",
+  "complementaire": true,
+  "nom": {
+   "fr": "Demande d’immatriculation ou de dépôt de succession",
+   "ar": "تقييد الإراثة فالرسم العقاري"
+  },
+  "court": {
+   "fr": "Demande d’immatriculation ou de dépôt de succession",
+   "ar": "تقييد الإراثة فالرسم العقاري"
+  },
+  "brut": "inscrire_succession",
+  "type_guichet": "conservation_fonciere",
+  "guichet": {
+   "fr": "Service de la conservation foncière (ANCFCC) dont dépend le bien",
+   "ar": "المحافظة العقارية اللي تابع ليها الملك"
+  },
+  "competence": {
+   "regle": "province",
+   "etiquette": "hypothèse",
+   "source": "Idarati : services extérieurs de l'ANCFCC. Je prends celui de votre province le plus proche ; le découpage exact n'est pas dans mes données."
+  },
+  "precision": {
+   "fr": "Je suppose que le bien se trouve dans la province de la commune indiquée.",
+   "ar": "كنفترض أن الملك كاين فالإقليم ديال هاد الجماعة."
+  },
+  "frais": {
+   "valeur": 100,
+   "etiquette": "officiel",
+   "detail": "par bien"
+  },
+  "delai": {
+   "fr": "2 jours pour le certificat de propriété, 3 jours pour le duplicata",
+   "ar": "يومين لشهادة الملكية، 3 أيام للنظير"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Demande d'inscription datée et signée, avec les noms complets des héritiers et leur état civil",
+   "Acte d'hérédité, avec les actes de testament et de legs (tanzil) si nécessaire",
+   "Copie de la CNIE ou acte de naissance de chaque héritier",
+   "Acte de décès",
+   "Duplicata du titre foncier, si nécessaire",
+   "Étrangers : acte de notoriété, acte de décès, certificat de coutume de l'ambassade ou du consulat, pièce d'identité ou acte de naissance de chaque héritier, duplicata du titre foncier si nécessaire"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "inscrire une succession",
+   "inscrire un héritage",
+   "héritage titre foncier",
+   "تسجيل الإراثة",
+   "تقييد الإراثة",
+   "الإراثة فالمحافظة"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/2ce48d60-a119-441d-9788-2100f24d9a40",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "inscrire_hypotheque",
+  "complementaire": true,
+  "nom": {
+   "fr": "Demande d’immatriculation ou de dépôt d’hypothèque",
+   "ar": "تقييد الرهن"
+  },
+  "court": {
+   "fr": "Demande d’immatriculation ou de dépôt d’hypothèque",
+   "ar": "تقييد الرهن"
+  },
+  "brut": "inscrire_hypotheque",
+  "type_guichet": "conservation_fonciere",
+  "guichet": {
+   "fr": "Service de la conservation foncière (ANCFCC) dont dépend le bien",
+   "ar": "المحافظة العقارية اللي تابع ليها الملك"
+  },
+  "competence": {
+   "regle": "province",
+   "etiquette": "hypothèse",
+   "source": "Idarati : services extérieurs de l'ANCFCC. Je prends celui de votre province le plus proche ; le découpage exact n'est pas dans mes données."
+  },
+  "precision": {
+   "fr": "Je suppose que le bien se trouve dans la province de la commune indiquée.",
+   "ar": "كنفترض أن الملك كاين فالإقليم ديال هاد الجماعة."
+  },
+  "frais": {
+   "valeur": null,
+   "etiquette": "officiel",
+   "detail": "0,5 % à 1,5 % selon le montant, plus 100 DH par bien"
+  },
+  "delai": {
+   "fr": "2 jours pour le certificat de propriété, 3 jours pour le duplicata",
+   "ar": "يومين لشهادة الملكية، 3 أيام للنظير"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Demande d'inscription ou de dépôt de l'hypothèque, datée et signée, avec la référence foncière si nécessaire",
+   "Acte d'hypothèque conforme à la loi",
+   "Photocopie de la pièce d'identité",
+   "Duplicata du titre foncier, si nécessaire"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "inscrire une hypothèque",
+   "hypothèque",
+   "تقييد الرهن",
+   "الرهن"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/ee8a3be6-64ca-4036-ab6a-8e5f276f8e73",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "mainlevee_hypotheque",
+  "complementaire": true,
+  "nom": {
+   "fr": "Demande d’immatriculation ou de dépôt de mainlevée d’hypothèque",
+   "ar": "رفع اليد على الرهن"
+  },
+  "court": {
+   "fr": "Demande d’immatriculation ou de dépôt de mainlevée d’hypothèque",
+   "ar": "رفع اليد على الرهن"
+  },
+  "brut": "mainlevee_hypotheque",
+  "type_guichet": "conservation_fonciere",
+  "guichet": {
+   "fr": "Service de la conservation foncière (ANCFCC) dont dépend le bien",
+   "ar": "المحافظة العقارية اللي تابع ليها الملك"
+  },
+  "competence": {
+   "regle": "province",
+   "etiquette": "hypothèse",
+   "source": "Idarati : services extérieurs de l'ANCFCC. Je prends celui de votre province le plus proche ; le découpage exact n'est pas dans mes données."
+  },
+  "precision": {
+   "fr": "Je suppose que le bien se trouve dans la province de la commune indiquée.",
+   "ar": "كنفترض أن الملك كاين فالإقليم ديال هاد الجماعة."
+  },
+  "frais": {
+   "valeur": 500,
+   "etiquette": "officiel",
+   "detail": ""
+  },
+  "delai": {
+   "fr": "2 jours pour le certificat de propriété, 3 jours pour le duplicata",
+   "ar": "يومين لشهادة الملكية، 3 أيام للنظير"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Demande d'inscription ou de dépôt de la mainlevée d'hypothèque, avec la référence foncière",
+   "Photocopie de la pièce d'identité",
+   "Acte conforme à la loi",
+   "Duplicata du titre foncier, si nécessaire"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "lever une hypothèque",
+   "levée hypothèque",
+   "نحيد الرهن",
+   "رفع الرهن"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/43c6f2cf-4876-4190-be9c-9f1aa610d6d8",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "inscrire_vente",
+  "complementaire": true,
+  "nom": {
+   "fr": "Demande d'inscription ou de dépôt de cession totale",
+   "ar": "تقييد البيع فالرسم العقاري"
+  },
+  "court": {
+   "fr": "Demande d'inscription ou de dépôt de cession totale",
+   "ar": "تقييد البيع فالرسم العقاري"
+  },
+  "brut": "inscrire_vente",
+  "type_guichet": "conservation_fonciere",
+  "guichet": {
+   "fr": "Service de la conservation foncière (ANCFCC) dont dépend le bien",
+   "ar": "المحافظة العقارية اللي تابع ليها الملك"
+  },
+  "competence": {
+   "regle": "province",
+   "etiquette": "hypothèse",
+   "source": "Idarati : services extérieurs de l'ANCFCC. Je prends celui de votre province le plus proche ; le découpage exact n'est pas dans mes données."
+  },
+  "precision": {
+   "fr": "Je suppose que le bien se trouve dans la province de la commune indiquée.",
+   "ar": "كنفترض أن الملك كاين فالإقليم ديال هاد الجماعة."
+  },
+  "frais": {
+   "valeur": null,
+   "etiquette": "officiel",
+   "detail": "1,5 % de la valeur, plus 100 DH par bien, 500 DH au minimum"
+  },
+  "delai": {
+   "fr": "2 jours pour le certificat de propriété, 3 jours pour le duplicata",
+   "ar": "يومين لشهادة الملكية، 3 أيام للنظير"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Demande d'inscription ou de dépôt de la cession totale, avec la référence foncière",
+   "Photocopie de la pièce d'identité",
+   "Acte conforme à la loi",
+   "Si nécessaire, attestation administrative : l'opération est soumise ou non à la loi 25-90",
+   "Duplicata du titre foncier, si nécessaire"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "inscrire une vente",
+   "inscrire un achat",
+   "enregistrer vente maison conservation foncière",
+   "تقييد البيع",
+   "تسجيل البيع فالمحافظة"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/09add6c1-3a45-4eda-8bf2-d9334f292e73",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "situation_immeuble",
+  "complementaire": true,
+  "nom": {
+   "fr": "Demande de certificat attestant la situation matérielle et juridique de l’immeuble",
+   "ar": "شهادة الوضعية ديال العقار"
+  },
+  "court": {
+   "fr": "Demande de certificat attestant la situation matérielle et juridique de l’immeuble",
+   "ar": "شهادة الوضعية ديال العقار"
+  },
+  "brut": "situation_immeuble",
+  "type_guichet": "conservation_fonciere",
+  "guichet": {
+   "fr": "Service de la conservation foncière (ANCFCC) dont dépend le bien",
+   "ar": "المحافظة العقارية اللي تابع ليها الملك"
+  },
+  "competence": {
+   "regle": "province",
+   "etiquette": "hypothèse",
+   "source": "Idarati : services extérieurs de l'ANCFCC. Je prends celui de votre province le plus proche ; le découpage exact n'est pas dans mes données."
+  },
+  "precision": {
+   "fr": "Je suppose que le bien se trouve dans la province de la commune indiquée.",
+   "ar": "كنفترض أن الملك كاين فالإقليم ديال هاد الجماعة."
+  },
+  "frais": {
+   "valeur": 100,
+   "etiquette": "officiel",
+   "detail": ""
+  },
+  "delai": {
+   "fr": "1 jour pour un titre foncier, 2 jours pour une réquisition",
+   "ar": "نهار للرسم العقاري، يومين لمطلب التحفيظ"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Demande de certificat sur la situation matérielle et juridique du bien, avec la référence foncière",
+   "Numéro de la pièce d'identité"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "situation juridique d'un bien"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/90101eae-6900-417e-abbf-f874bd938f2c",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "copies_documents_fonciers",
+  "complementaire": true,
+  "nom": {
+   "fr": "Demande de copies des documents déposés aux registres fonciers",
+   "ar": "نسخ الوثائق من السجل العقاري"
+  },
+  "court": {
+   "fr": "Demande de copies des documents déposés aux registres fonciers",
+   "ar": "نسخ الوثائق من السجل العقاري"
+  },
+  "brut": "copies_documents_fonciers",
+  "type_guichet": "conservation_fonciere",
+  "guichet": {
+   "fr": "Service de la conservation foncière (ANCFCC) dont dépend le bien",
+   "ar": "المحافظة العقارية اللي تابع ليها الملك"
+  },
+  "competence": {
+   "regle": "province",
+   "etiquette": "hypothèse",
+   "source": "Idarati : services extérieurs de l'ANCFCC. Je prends celui de votre province le plus proche ; le découpage exact n'est pas dans mes données."
+  },
+  "precision": {
+   "fr": "Je suppose que le bien se trouve dans la province de la commune indiquée.",
+   "ar": "كنفترض أن الملك كاين فالإقليم ديال هاد الجماعة."
+  },
+  "frais": {
+   "valeur": null,
+   "etiquette": "officiel",
+   "detail": "25 DH par page, 100 DH par plan"
+  },
+  "delai": {
+   "fr": "immédiat",
+   "ar": "فالحين"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Demande de copies des documents déposés aux registres fonciers (contrats, titres, plans), avec la référence foncière",
+   "Photocopie de la pièce d'identité"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/7d05ceb8-be3b-46b1-b736-9563cee2f2d3",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "copies_plans",
+  "complementaire": true,
+  "nom": {
+   "fr": "Demande de copies des documents techniques",
+   "ar": "نسخ التصاميم العقارية"
+  },
+  "court": {
+   "fr": "Demande de copies des documents techniques",
+   "ar": "نسخ التصاميم العقارية"
+  },
+  "brut": "copies_plans",
+  "type_guichet": "conservation_fonciere",
+  "guichet": {
+   "fr": "Service de la conservation foncière (ANCFCC) dont dépend le bien",
+   "ar": "المحافظة العقارية اللي تابع ليها الملك"
+  },
+  "competence": {
+   "regle": "province",
+   "etiquette": "hypothèse",
+   "source": "Idarati : services extérieurs de l'ANCFCC. Je prends celui de votre province le plus proche ; le découpage exact n'est pas dans mes données."
+  },
+  "precision": {
+   "fr": "Je suppose que le bien se trouve dans la province de la commune indiquée.",
+   "ar": "كنفترض أن الملك كاين فالإقليم ديال هاد الجماعة."
+  },
+  "frais": {
+   "valeur": null,
+   "etiquette": "officiel",
+   "detail": "plan foncier 100 DH, calcul de contenance 15 DH, carte de repérage 50 DH"
+  },
+  "delai": {
+   "fr": "1 jour",
+   "ar": "نهار"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Formulaire de demande de copies des documents du cadastre (calculs de contenance, plans), avec la référence foncière"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "copie du plan cadastral",
+   "plan cadastral",
+   "plan foncier",
+   "التصميم العقاري"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/3a3c27b1-165c-497b-8d66-7e306810492a",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "copie_certificat_immatriculation",
+  "complementaire": true,
+  "nom": {
+   "fr": "Demande de copie du certificat d’immatriculation",
+   "ar": "نسخة من شهادة التقييد الخاصة"
+  },
+  "court": {
+   "fr": "Demande de copie du certificat d’immatriculation",
+   "ar": "نسخة من شهادة التقييد الخاصة"
+  },
+  "brut": "copie_certificat_immatriculation",
+  "type_guichet": "conservation_fonciere",
+  "guichet": {
+   "fr": "Service de la conservation foncière (ANCFCC) dont dépend le bien",
+   "ar": "المحافظة العقارية اللي تابع ليها الملك"
+  },
+  "competence": {
+   "regle": "province",
+   "etiquette": "hypothèse",
+   "source": "Idarati : services extérieurs de l'ANCFCC. Je prends celui de votre province le plus proche ; le découpage exact n'est pas dans mes données."
+  },
+  "precision": {
+   "fr": "Je suppose que le bien se trouve dans la province de la commune indiquée.",
+   "ar": "كنفترض أن الملك كاين فالإقليم ديال هاد الجماعة."
+  },
+  "frais": {
+   "valeur": null,
+   "etiquette": "officiel",
+   "detail": "perte, vol ou destruction totale : 350 DH ; certificat abîmé : 200 DH"
+  },
+  "delai": {
+   "fr": "2 jours si le certificat est abîmé, 45 jours s'il est perdu",
+   "ar": "يومين إلا تقطعات، 45 يوم إلا ضاعت"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "1. Demande de copie du certificat spécial d'inscription, avec la référence foncière",
+   "2. Photocopie de la pièce d'identité",
+   "3. Procuration spéciale, si nécessaire",
+   "4. Déclaration de perte ou de vol auprès des autorités, si nécessaire",
+   "5. Un journal national",
+   "6. L'ancien certificat abîmé, si nécessaire",
+   "À noter : perte ou vol, documents 1, 2, 3, 4 et 5 ; certificat abîmé, documents 1, 2, 3 et 6"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "certificat spécial d'inscription perdu"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/fca7c7fe-e959-4f73-ad83-b30b071f4d68",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "cnss_corriger_nom",
+  "complementaire": true,
+  "nom": {
+   "fr": "Correction des données de l'assuré (correction du nom de famille ou du prénom)",
+   "ar": "إصلاح السمية ف CNSS"
+  },
+  "court": {
+   "fr": "Correction des données de l'assuré (correction du nom de famille ou du prénom)",
+   "ar": "إصلاح السمية ف CNSS"
+  },
+  "brut": "cnss_corriger_nom",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "60 jours",
+   "ar": "60 يوم"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Demande de correction des données de l'assuré (321-3-10)",
+   "Copie intégrale de l'acte de naissance",
+   "Copie de la carte d'immatriculation CNSS",
+   "Photo d'identité",
+   "Copie de la CNIE ; étranger : titre de séjour"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "corriger mon nom cnss",
+   "erreur nom cnss",
+   "نصلح السمية ف cnss"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/8efc811d-62a2-461d-8d30-ff9c771cf419",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "cnss_corriger_naissance",
+  "complementaire": true,
+  "nom": {
+   "fr": "Correction de la date de naissance",
+   "ar": "إصلاح تاريخ الازدياد ف CNSS"
+  },
+  "court": {
+   "fr": "Correction de la date de naissance",
+   "ar": "إصلاح تاريخ الازدياد ف CNSS"
+  },
+  "brut": "cnss_corriger_naissance",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "60 jours",
+   "ar": "60 يوم"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Demande de correction de la date de naissance (321-1-08)",
+   "Copie de la CNIE ; étranger : titre de séjour",
+   "Copie intégrale de l'acte de naissance",
+   "Copie de la carte CNSS ou de tout document portant le numéro d'immatriculation"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "corriger date de naissance cnss",
+   "نصلح تاريخ الازدياد ف cnss"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/a406f7ce-7190-48f0-b1c5-93bbe09805f2",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "allocations_familiales",
+  "complementaire": true,
+  "nom": {
+   "fr": "Bénéficier des allocations familiales pour l'assuré(e)",
+   "ar": "التعويضات العائلية"
+  },
+  "court": {
+   "fr": "Bénéficier des allocations familiales pour l'assuré(e)",
+   "ar": "التعويضات العائلية"
+  },
+  "brut": "allocations_familiales",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "4 mois et demi",
+   "ar": "4 شهور ونص"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Demande d'allocations familiales (311-1-14)",
+   "Copie de la CNIE (étranger : titre de séjour), si la CNSS ne l'a pas déjà",
+   "Copie de la CNIE du conjoint (étranger : titre de séjour), si la CNSS ne l'a pas déjà",
+   "Copie de l'acte de mariage, si la CNSS ne l'a pas déjà, ou reconnaissance de filiation ou jugement de paternité",
+   "Attestation bancaire à votre nom ou spécimen de chèque, si la CNSS ne l'a pas déjà",
+   "Copie de l'acte de naissance de chaque enfant",
+   "Enfant de plus de 12 ans et de moins de 21 ans : certificat de scolarité",
+   "Enfant de plus de 12 ans et de moins de 18 ans : attestation de formation",
+   "Copie de l'acte d'adoption",
+   "Enfant à besoins spécifiques : dossier « preuve de la situation » (310-1-41), pour chaque enfant",
+   "Enfant à besoins spécifiques : attestation du revenu global imposable du demandeur, des autorités compétentes",
+   "Déclaration sur l'honneur (310-1-42) : le demandeur n'a pas un revenu suffisant pour les besoins de l'enfant à besoins spécifiques",
+   "Attestation du revenu global imposable de l'enfant à besoins spécifiques"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "allocations familiales",
+   "allocations familiales cnss",
+   "allocation familiale",
+   "التعويضات العائلية",
+   "تعويضات الولاد",
+   "تعويضات العائلة"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/ae0cdd57-6228-408e-8048-1fa1c0ce065b",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "allocations_veuf",
+  "complementaire": true,
+  "nom": {
+   "fr": "Bénéfice des allocations familiales pour le veuf(ve) sans pension de retraite",
+   "ar": "التعويضات العائلية للأرمل ولا الأرملة"
+  },
+  "court": {
+   "fr": "Bénéfice des allocations familiales pour le veuf(ve) sans pension de retraite",
+   "ar": "التعويضات العائلية للأرمل ولا الأرملة"
+  },
+  "brut": "allocations_veuf",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "4 mois et demi",
+   "ar": "4 شهور ونص"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Demande d'allocations familiales (311-1-14)",
+   "Copie de la CNIE du veuf ou de la veuve (étranger : titre de séjour), si la CNSS ne l'a pas déjà",
+   "Copie de la CNIE du conjoint décédé (étranger : titre de séjour)",
+   "Copie de l'acte de mariage, si le mariage n'a pas été déclaré à la CNSS",
+   "Acte de décès du conjoint, si le décès n'a pas été déclaré à la CNSS",
+   "Attestation bancaire à votre nom ou spécimen de chèque, si la CNSS ne l'a pas déjà",
+   "Copie de l'acte de naissance de chaque enfant",
+   "Enfant de plus de 12 ans et de moins de 21 ans : certificat de scolarité",
+   "Enfant de plus de 12 ans et de moins de 18 ans : attestation de formation",
+   "Copie de l'acte d'adoption",
+   "Enfant à besoins spécifiques : dossier « preuve de la situation de handicap » (310-1-41), pour chaque enfant",
+   "Attestation du revenu global imposable du demandeur, des autorités compétentes",
+   "Déclaration sur l'honneur (310-1-42) : le demandeur n'a pas un revenu suffisant pour les besoins de l'enfant à besoins spécifiques",
+   "Attestation du revenu global imposable de l'enfant à besoins spécifiques"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "allocations familiales veuve",
+   "allocations familiales veuf",
+   "التعويضات العائلية أرملة"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/c5b30350-e367-4b57-aaaf-3226d3291d42",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "allocations_divorce",
+  "complementaire": true,
+  "nom": {
+   "fr": "Bénéficier des allocations familiales pour le divorcé(e)",
+   "ar": "التعويضات العائلية للمطلقة"
+  },
+  "court": {
+   "fr": "Bénéficier des allocations familiales pour le divorcé(e)",
+   "ar": "التعويضات العائلية للمطلقة"
+  },
+  "brut": "allocations_divorce",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "4 mois et demi",
+   "ar": "4 شهور ونص"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Demande d'allocations familiales (311-1-14)",
+   "Copie de la CNIE de la femme divorcée (étrangère : titre de séjour), si la CNSS ne l'a pas déjà",
+   "Copie de l'acte de mariage, si la CNSS ne l'a pas déjà",
+   "Copie de l'acte de divorce, ou attestation du juge notarial : le père a quitté le foyer et la mère a la charge de l'enfant",
+   "Attestation bancaire à votre nom ou spécimen de chèque, si la CNSS ne l'a pas déjà",
+   "Copie de l'acte de naissance de chaque enfant",
+   "Enfant de plus de 12 ans et de moins de 21 ans : certificat de scolarité",
+   "Enfant de plus de 12 ans et de moins de 18 ans : attestation de formation",
+   "Copie de l'acte d'adoption",
+   "Enfant à besoins spécifiques : dossier « preuve de la situation » (310-1-41), pour chaque enfant",
+   "Enfant à besoins spécifiques : attestation du revenu global imposable du demandeur, des autorités compétentes",
+   "Déclaration sur l'honneur (310-1-42) : le demandeur n'a pas un revenu suffisant pour les besoins de l'enfant à besoins spécifiques",
+   "Attestation du revenu global imposable de l'enfant à besoins spécifiques"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "allocations familiales divorcée",
+   "allocations familiales divorce",
+   "التعويضات العائلية مطلقة"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/c5968c06-6f9d-48b4-a87f-ed4e423e79c4",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "retraite_anticipee",
+  "complementaire": true,
+  "nom": {
+   "fr": "Retraite anticipée à partir de 55 ans (CNSS)",
+   "ar": "التقاعد المبكر من 55 عام"
+  },
+  "court": {
+   "fr": "Retraite anticipée à partir de 55 ans (CNSS)",
+   "ar": "التقاعد المبكر من 55 عام"
+  },
+  "brut": "retraite_anticipee",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "3 mois et demi",
+   "ar": "3 شهور ونص"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Demande de retraite anticipée (315-1-07)",
+   "Copie de la CNIE ; étranger : titre de séjour",
+   "Copie du bordereau de paiement des cotisations, cacheté par la banque",
+   "Attestation bancaire au nom du demandeur ou spécimen de chèque"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "retraite anticipée cnss",
+   "retraite à 55 ans",
+   "تقاعد مبكر"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/d50fdd5a-a639-450b-9731-24e76b04b7c3",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "prise_en_charge_hospitaliere",
+  "complementaire": true,
+  "nom": {
+   "fr": "Prise en charge des soins à l'hôpital (CNSS)",
+   "ar": "التكفل بمصاريف السبيطار"
+  },
+  "court": {
+   "fr": "Prise en charge des soins à l'hôpital (CNSS)",
+   "ar": "التكفل بمصاريف السبيطار"
+  },
+  "brut": "prise_en_charge_hospitaliere",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "4 mois et demi",
+   "ar": "4 شهور ونص"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Demande de prise en charge (610.2.31), remplie par l'établissement de soins, cachetée et signée par le médecin traitant, avec la nature de la demande et l'identité du bénéficiaire",
+   "Pli confidentiel sur la nature de la maladie, signé et cacheté par le médecin traitant (annexe AX-9-005)",
+   "Examens complémentaires selon le type de soins (annexe AX-9-011)"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "prise en charge hôpital",
+   "prise en charge cnss",
+   "prise en charge opération",
+   "التكفل بالسبيطار",
+   "بريز اون شارج"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/4abce9c7-9b91-44aa-b31a-63e062f50503",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "retraite_cnss",
+  "complementaire": true,
+  "nom": {
+   "fr": "Pension de vieillesse (retraite CNSS)",
+   "ar": "راتب الشيخوخة، التقاعد"
+  },
+  "court": {
+   "fr": "Pension de vieillesse (retraite CNSS)",
+   "ar": "راتب الشيخوخة، التقاعد"
+  },
+  "brut": "retraite_cnss",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "3 mois et demi",
+   "ar": "3 شهور ونص"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Demande de pension de vieillesse (315-1-04)",
+   "Copie de la CNIE ; étranger : titre de séjour",
+   "Attestation bancaire au nom du demandeur ou spécimen de chèque, si la CNSS ne l'a pas déjà"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "retraite cnss",
+   "pension cnss",
+   "demande de retraite cnss",
+   "pension de vieillesse",
+   "pension de retraite cnss",
+   "التقاعد cnss",
+   "تقاعد الضمان الاجتماعي",
+   "لاروتريت cnss"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/fcb49373-c94a-4662-87d4-1d2cd187aa75",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "pension_invalidite",
+  "complementaire": true,
+  "nom": {
+   "fr": "Pension d'invalidité (CNSS)",
+   "ar": "راتب الزمانة، العجز"
+  },
+  "court": {
+   "fr": "Pension d'invalidité (CNSS)",
+   "ar": "راتب الزمانة، العجز"
+  },
+  "brut": "pension_invalidite",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "4 mois et demi",
+   "ar": "4 شهور ونص"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Demande de pension d'invalidité (314-1-04)",
+   "Copie de la carte d'immatriculation CNSS",
+   "Copie de la CNIE ; étranger : titre de séjour",
+   "Invalidité due à un accident de la route : copie du procès-verbal de police ou de gendarmerie",
+   "Formulaire de subrogation pour l'invalidité, signé et cacheté par l'employeur",
+   "Attestation bancaire à votre nom ou spécimen de chèque, si la CNSS ne l'a pas déjà",
+   "Résident à l'étranger, pension payée hors du Maroc : certificat de résidence",
+   "Coordination entre régimes marocains : attestation du nombre de jours déclarés dans les autres régimes",
+   "Résident à l'étranger, pension payée hors du Maroc : relevé bancaire avec IBAN et code BIC"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "pension d'invalidité cnss",
+   "pension invalidité",
+   "invalidité cnss",
+   "معاش الزمانة",
+   "راتب العجز"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/b2cf67f5-7b02-4889-b0b9-3429b4ac5010",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "pension_reversion_conjoint",
+  "complementaire": true,
+  "nom": {
+   "fr": "Pension de réversion et allocation décès pour le veuf ou la veuve (CNSS)",
+   "ar": "راتب المتوفى عنهم للأرمل ولا الأرملة"
+  },
+  "court": {
+   "fr": "Pension de réversion et allocation décès pour le veuf ou la veuve (CNSS)",
+   "ar": "راتب المتوفى عنهم للأرمل ولا الأرملة"
+  },
+  "brut": "pension_reversion_conjoint",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "4 mois et demi",
+   "ar": "4 شهور ونص"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Demande de prestations après le décès de l'assuré (317-1-01)",
+   "Copie de la CNIE de l'assuré décédé (étranger : titre de séjour)",
+   "Acte de décès de l'assuré",
+   "Copie de l'acte de mariage",
+   "Assuré salarié : certificat médical avec la cause du décès, ou acte de décès des services compétents",
+   "Décès dû à un accident de la route : copie du procès-verbal et formulaire de subrogation (317-3-07)",
+   "Copie de la CNIE du demandeur (étranger : titre de séjour)",
+   "Engagement de rendre les sommes versées après le décès du pensionné (310-1-22)",
+   "Attestation bancaire au nom du demandeur ou spécimen de chèque, si la CNSS ne l'a pas déjà",
+   "Acte d'hérédité, ou déclaration sur l'honneur : épouse unique, polygamie, non-divorce (310-1-48)",
+   "Enfant de 16 à 21 ans : certificat de scolarité",
+   "Enfant de 16 à 18 ans : attestation de formation professionnelle",
+   "Certificat d'un médecin spécialiste : l'enfant ne peut pas suivre d'études ou de formation",
+   "Personne malade ou à besoins spécifiques de plus de 21 ans : certificat d'un spécialiste, validé par la commission médicale provinciale",
+   "Personne malade ou à besoins spécifiques de plus de 21 ans : copie de la CNIE (étranger : titre de séjour)",
+   "Attestation fiscale du revenu de la personne à besoins spécifiques",
+   "Déclaration sur l'honneur (310-1-42) : revenu insuffisant pour les besoins de l'enfant à besoins spécifiques, et l'enfant ne travaille pas",
+   "En cas d'activité : document prouvant cette activité",
+   "Attestation du revenu global imposable du demandeur"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "pension veuve",
+   "pension de veuve cnss",
+   "pension de réversion cnss",
+   "réversion cnss",
+   "تقاعد الأرملة",
+   "معاش الأرملة"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/dac43dae-1481-461d-953f-cb87cafec25b",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "cnss_assurance_volontaire",
+  "complementaire": true,
+  "nom": {
+   "fr": "Assurance volontaire (CNSS)",
+   "ar": "التأمين الاختياري"
+  },
+  "court": {
+   "fr": "Assurance volontaire (CNSS)",
+   "ar": "التأمين الاختياري"
+  },
+  "brut": "cnss_assurance_volontaire",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "60 jours",
+   "ar": "60 يوم"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Demande d'adhésion à l'assurance volontaire (319-1-01)",
+   "Copie de la carte d'immatriculation CNSS",
+   "Copie de la CNIE ; étranger : titre de séjour",
+   "Déclaration sur l'honneur de n'exercer aucune activité"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "assurance volontaire cnss",
+   "assurance facultative",
+   "assurance volontaire"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/52a4f4f1-1bf0-4ffc-b41f-7c668f4e7438",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "maladie_longue_duree",
+  "complementaire": true,
+  "nom": {
+   "fr": "Déclaration d'une maladie chronique, longue ou coûteuse (CNSS)",
+   "ar": "ملف المرض المزمن"
+  },
+  "court": {
+   "fr": "Déclaration d'une maladie chronique, longue ou coûteuse (CNSS)",
+   "ar": "ملف المرض المزمن"
+  },
+  "brut": "maladie_longue_duree",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "4 mois et demi",
+   "ar": "4 شهور ونص"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Demande pour maladie chronique (610-1-01), disponible à la CNSS ou chez les professionnels de santé, remplie, cachetée et signée par le médecin traitant",
+   "Pli confidentiel du médecin traitant",
+   "Bénéficiaire de plus de 18 ans : copie de la CNIE (étranger : titre de séjour)",
+   "Justificatifs selon la maladie (annexe AX-9-006)"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "maladie chronique",
+   "maladie longue durée",
+   "ald",
+   "déclarer une maladie chronique",
+   "مرض مزمن",
+   "مرض مكلف"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/7505ff49-bd6f-4cc1-a403-91e45bdc9f6e",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "cnss_situation_familiale",
+  "complementaire": true,
+  "nom": {
+   "fr": "Déclaration de situation familiale de l'assuré (CNSS)",
+   "ar": "التصريح بوضعية العائلة"
+  },
+  "court": {
+   "fr": "Déclaration de situation familiale de l'assuré (CNSS)",
+   "ar": "التصريح بوضعية العائلة"
+  },
+  "brut": "cnss_situation_familiale",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "60 jours",
+   "ar": "60 يوم"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Déclaration de situation familiale (310-1-40)",
+   "Pièces jointes selon la déclaration (modèle AX-4-009)"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/e51f3a41-20d9-4593-8e0e-4ffbbf7fe308",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "remboursement_soins_accord",
+  "complementaire": true,
+  "nom": {
+   "fr": "Remboursement des soins avec accord préalable (CNSS)",
+   "ar": "تعويض العلاج اللي خاصو موافقة قبلية"
+  },
+  "court": {
+   "fr": "Remboursement des soins avec accord préalable (CNSS)",
+   "ar": "تعويض العلاج اللي خاصو موافقة قبلية"
+  },
+  "brut": "remboursement_soins_accord",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "4 mois et demi",
+   "ar": "4 شهور ونص"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Feuille de soins (610.1.02 ou 610.1.03 selon le cas), remplie, signée et cachetée par tous les professionnels de santé",
+   "Justificatifs selon le type de soins (annexe AX-9-012)"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/22f0c26b-d686-4d6b-a408-1496d67fe46e",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "remboursement_soins",
+  "complementaire": true,
+  "nom": {
+   "fr": "Remboursement des soins sans accord préalable (CNSS)",
+   "ar": "تعويض مصاريف العلاج"
+  },
+  "court": {
+   "fr": "Remboursement des soins sans accord préalable (CNSS)",
+   "ar": "تعويض مصاريف العلاج"
+  },
+  "brut": "remboursement_soins",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "4 mois et demi",
+   "ar": "4 شهور ونص"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Feuille de soins (610.1.02 ou 610.1.03 selon le cas), remplie, signée et cachetée par tous les professionnels de santé",
+   "Justificatifs selon le type de soins (annexe AX-9-012)"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "remboursement cnss",
+   "remboursement des soins",
+   "remboursement médicaments",
+   "rembourser les médicaments",
+   "remboursement frais médicaux",
+   "feuille de soins",
+   "dossier maladie",
+   "تعويض الدوا",
+   "تعويض العلاج",
+   "تعويض المرض",
+   "ملف المرض"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/b1e109e0-651f-4bb7-af43-7c3da6bfba50",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "remboursement_dentaire",
+  "complementaire": true,
+  "nom": {
+   "fr": "Remboursement des soins dentaires sans accord préalable (CNSS)",
+   "ar": "تعويض علاج السنان"
+  },
+  "court": {
+   "fr": "Remboursement des soins dentaires sans accord préalable (CNSS)",
+   "ar": "تعويض علاج السنان"
+  },
+  "brut": "remboursement_dentaire",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "4 mois et demi",
+   "ar": "4 شهور ونص"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Feuille de soins (610.1.04), remplie, signée et cachetée par le praticien",
+   "Justificatifs selon le type de soins (annexe AX-9-004)"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "remboursement dentiste",
+   "remboursement dentaire",
+   "remboursement soins dentaires",
+   "rembourser les frais dentaires",
+   "تعويض السنان",
+   "تعويض طبيب السنان"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/2f8d8954-e7dc-4de8-a666-1aed16b88891",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "cnss_rib",
+  "complementaire": true,
+  "nom": {
+   "fr": "Domiciliation bancaire de l'assuré (CNSS)",
+   "ar": "تسجيل الحساب البنكي ف CNSS"
+  },
+  "court": {
+   "fr": "Domiciliation bancaire de l'assuré (CNSS)",
+   "ar": "تسجيل الحساب البنكي ف CNSS"
+  },
+  "brut": "cnss_rib",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "60 jours",
+   "ar": "60 يوم"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Demande de domiciliation bancaire (321-1-10)",
+   "Copie de la CNIE ; étranger : titre de séjour",
+   "Copie de la carte CNSS (pas demandée au salarié qui vient de déposer sa demande d'immatriculation)",
+   "RIB, spécimen de chèque ou attestation bancaire"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "changer rib cnss",
+   "rib cnss",
+   "donner mon rib",
+   "changer compte bancaire cnss",
+   "نبدل الحساب البنكي cnss"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/c060e11e-7c74-4396-a782-782f3f92354d",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "attestation_allocations",
+  "complementaire": true,
+  "nom": {
+   "fr": "Attestation d'allocations familiales (CNSS)",
+   "ar": "شهادة الاستفادة من التعويضات العائلية"
+  },
+  "court": {
+   "fr": "Attestation d'allocations familiales (CNSS)",
+   "ar": "شهادة الاستفادة من التعويضات العائلية"
+  },
+  "brut": "attestation_allocations",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "60 jours",
+   "ar": "60 يوم"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Copie de l'acte de mariage",
+   "Attestation de travail du conjoint ; à défaut, copie de la demande de l'organisme qui réclame l'attestation",
+   "Copie de la CNIE du demandeur (étranger : titre de séjour)",
+   "Copie de la CNIE du conjoint (étranger : titre de séjour)",
+   "Déclaration sur l'honneur de ne pas travailler"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "attestation allocations familiales"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/cb09ac24-f721-4c63-80d0-8840b3757d75",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "attestation_couverture",
+  "complementaire": true,
+  "nom": {
+   "fr": "Attestation de couverture santé (CNSS)",
+   "ar": "شهادة الاستفادة من التغطية الصحية"
+  },
+  "court": {
+   "fr": "Attestation de couverture santé (CNSS)",
+   "ar": "شهادة الاستفادة من التغطية الصحية"
+  },
+  "brut": "attestation_couverture",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "60 jours",
+   "ar": "60 يوم"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Demande d'attestation (310-1-34)"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "attestation amo",
+   "attestation de couverture médicale",
+   "attestation couverture santé",
+   "شهادة التغطية الصحية"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/594dbe8b-916f-483c-a62d-28c2ba08b5f2",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "attestation_pension",
+  "complementaire": true,
+  "nom": {
+   "fr": "Attestation de bénéfice d'une pension (CNSS)",
+   "ar": "شهادة الاستفادة من المعاش"
+  },
+  "court": {
+   "fr": "Attestation de bénéfice d'une pension (CNSS)",
+   "ar": "شهادة الاستفادة من المعاش"
+  },
+  "brut": "attestation_pension",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "60 jours",
+   "ar": "60 يوم"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Copie de la CNIE du demandeur (étranger : titre de séjour)"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "attestation de pension cnss"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/3b982ce4-ec29-48ba-a7a2-b0faa270cfc6",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "attestation_immatriculation",
+  "complementaire": true,
+  "nom": {
+   "fr": "Attestation d'immatriculation à la CNSS",
+   "ar": "شهادة التسجيل ف CNSS"
+  },
+  "court": {
+   "fr": "Attestation d'immatriculation à la CNSS",
+   "ar": "شهادة التسجيل ف CNSS"
+  },
+  "brut": "attestation_immatriculation",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "60 jours",
+   "ar": "60 يوم"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Copie de la CNIE (étranger : numéro du titre de séjour)",
+   "Demande d'attestation (310-1-34)",
+   "Déclaration sur l'honneur : vous travaillez ou vous ne travaillez pas"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "attestation d'immatriculation cnss",
+   "attestation cnss",
+   "شهادة التسجيل cnss"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/2a7e7917-1576-429e-9bcc-75045031948d",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "attestation_salaires",
+  "complementaire": true,
+  "nom": {
+   "fr": "Attestation de déclaration de salaires et de jours déclarés (CNSS)",
+   "ar": "شهادة التصريح بالأجور"
+  },
+  "court": {
+   "fr": "Attestation de déclaration de salaires et de jours déclarés (CNSS)",
+   "ar": "شهادة التصريح بالأجور"
+  },
+  "brut": "attestation_salaires",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "60 jours",
+   "ar": "60 يوم"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Copie de la CNIE du demandeur (étranger : titre de séjour)",
+   "Demande d'attestation remplie et signée (310-1-34)"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "attestation de salaire cnss",
+   "attestation déclaration de salaire",
+   "شهادة التصريح بالأجور",
+   "شهادة الأجور cnss"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/7e5670be-3ad3-46dc-acd9-17cbafb33c09",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "attestation_jours",
+  "complementaire": true,
+  "nom": {
+   "fr": "Attestation du nombre de jours déclarés (CNSS)",
+   "ar": "شهادة عدد الأيام المصرح بها"
+  },
+  "court": {
+   "fr": "Attestation du nombre de jours déclarés (CNSS)",
+   "ar": "شهادة عدد الأيام المصرح بها"
+  },
+  "brut": "attestation_jours",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "60 jours",
+   "ar": "60 يوم"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Demande d'attestation (310-1-34)",
+   "Copie de la CNIE ; étranger : titre de séjour"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "attestation nombre de jours cnss",
+   "jours déclarés cnss",
+   "شهادة الأيام المصرح بها"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/791e3b11-e8df-42bb-8479-f43caffb1afb",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "attestation_non_pension",
+  "complementaire": true,
+  "nom": {
+   "fr": "Attestation de non-bénéfice d'une pension (CNSS)",
+   "ar": "شهادة عدم الاستفادة من المعاش"
+  },
+  "court": {
+   "fr": "Attestation de non-bénéfice d'une pension (CNSS)",
+   "ar": "شهادة عدم الاستفادة من المعاش"
+  },
+  "brut": "attestation_non_pension",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "60 jours",
+   "ar": "60 يوم"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Copie de la CNIE du demandeur (étranger : titre de séjour)"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "attestation de non pension cnss",
+   "attestation non bénéfice pension"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/4ee6d183-047b-4bc5-be7b-4239b0420a67",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "carte_cnss_duplicata",
+  "complementaire": true,
+  "nom": {
+   "fr": "Duplicata de la carte CNSS",
+   "ar": "نظير بطاقة CNSS"
+  },
+  "court": {
+   "fr": "Duplicata de la carte CNSS",
+   "ar": "نظير بطاقة CNSS"
+  },
+  "brut": "carte_cnss_duplicata",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "60 jours",
+   "ar": "60 يوم"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Demande de duplicata de la carte d'immatriculation (325-1-13)",
+   "Copie de tout document portant le numéro d'immatriculation, si vous en avez un",
+   "Photo d'identité"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "carte cnss perdue",
+   "duplicata carte cnss",
+   "perdu carte cnss",
+   "perte carte cnss",
+   "ضاعت لاكارط cnss",
+   "ضاعت ليا لاكارط cnss",
+   "بطاقة الضمان الاجتماعي ضاعت"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/179e4c26-dfb8-4585-b140-30a6a2fb7f78",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "employeur_domestique",
+  "complementaire": true,
+  "nom": {
+   "fr": "Immatriculation de l'employeur domestique à la CNSS",
+   "ar": "تسجيل المشغل المنزلي ف CNSS"
+  },
+  "court": {
+   "fr": "Immatriculation de l'employeur domestique à la CNSS",
+   "ar": "تسجيل المشغل المنزلي ف CNSS"
+  },
+  "brut": "employeur_domestique",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "60 jours",
+   "ar": "60 يوم"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Demande d'affiliation de l'employeur domestique (325-1-12)",
+   "Copie du contrat de travail de l'employé(e) domestique (article 3 de la loi)",
+   "Reçu de dépôt du contrat à l'inspection du travail",
+   "Employé(e) sans numéro CNSS : demande d'immatriculation (321-1-12) avec ses pièces",
+   "Employé(e) déjà immatriculé(e) : copie de sa carte CNSS et de sa CNIE ou équivalent",
+   "RIB de l'employeur",
+   "Copie de la CNIE ; étranger : titre de séjour",
+   "Autorisation de prélèvement automatique des cotisations (212-1-12)"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "déclarer femme de ménage",
+   "déclarer employée de maison",
+   "employeur domestique",
+   "نصرح بالخدامة"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/abab76ec-61de-466e-a824-8fdf6673a138",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "travailleur_domestique",
+  "complementaire": true,
+  "nom": {
+   "fr": "Immatriculation des travailleurs domestiques à la CNSS",
+   "ar": "تسجيل عامل منزلي ف CNSS"
+  },
+  "court": {
+   "fr": "Immatriculation des travailleurs domestiques à la CNSS",
+   "ar": "تسجيل عامل منزلي ف CNSS"
+  },
+  "brut": "travailleur_domestique",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "60 jours",
+   "ar": "60 يوم"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Demande d'immatriculation du travailleur domestique (321-1-12)",
+   "Photo d'identité",
+   "Copie de la CNIE (étranger : titre de séjour), ou copie de l'acte de naissance",
+   "RIB à votre nom",
+   "Copie du contrat de travail déposé à l'inspection du travail",
+   "Moins de 18 ans : copie de la CNIE du tuteur (étranger : titre de séjour)"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "femme de ménage cnss",
+   "employée de maison cnss",
+   "travailleur domestique",
+   "عاملة منزلية",
+   "خدامة cnss"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/3496884d-2dc0-4971-a387-88d4001a1030",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "independant_cnss",
+  "complementaire": true,
+  "nom": {
+   "fr": "Immatriculation des indépendants et non-salariés à la CNSS",
+   "ar": "تسجيل المهنيين المستقلين ف CNSS"
+  },
+  "court": {
+   "fr": "Immatriculation des indépendants et non-salariés à la CNSS",
+   "ar": "تسجيل المهنيين المستقلين ف CNSS"
+  },
+  "brut": "independant_cnss",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "60 jours",
+   "ar": "60 يوم"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Demande d'immatriculation des indépendants (328-1-01)",
+   "Copie de la CNIE ; étranger : titre de séjour",
+   "Si nécessaire, attestation d'inscription à l'organisme de liaison de votre catégorie, valable au moins 3 mois",
+   "Autorisation de prélèvement automatique des cotisations (329-1-03)"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "indépendant cnss",
+   "travailleur indépendant cnss",
+   "travailleur non salarié cnss",
+   "المهنيين المستقلين"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/46ec1edf-22ef-46de-b449-b6a9ef9b7a89",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "cnss_maj_famille",
+  "complementaire": true,
+  "nom": {
+   "fr": "Mise à jour de la situation familiale de l'assuré (CNSS)",
+   "ar": "تحيين وضعية العائلة ف CNSS"
+  },
+  "court": {
+   "fr": "Mise à jour de la situation familiale de l'assuré (CNSS)",
+   "ar": "تحيين وضعية العائلة ف CNSS"
+  },
+  "brut": "cnss_maj_famille",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "60 jours",
+   "ar": "60 يوم"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Demande de mise à jour de la situation familiale (310-1-40)",
+   "Pièces jointes selon la déclaration (modèle AX-4-009)"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/305fefb6-56b6-4dc4-b6c2-9a9dc3c5ab41",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "cnss_adresse",
+  "complementaire": true,
+  "nom": {
+   "fr": "Correction des données de l'assuré en cas de changement d'adresse ou de nationalité",
+   "ar": "تغيير العنوان ولا الجنسية ف CNSS"
+  },
+  "court": {
+   "fr": "Correction des données de l'assuré en cas de changement d'adresse ou de nationalité",
+   "ar": "تغيير العنوان ولا الجنسية ف CNSS"
+  },
+  "brut": "cnss_adresse",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "60 jours",
+   "ar": "60 يوم"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Demande de correction des données de l'assuré (321-3-10)",
+   "Copie de la CNIE ; étranger : titre de séjour"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "changer adresse cnss",
+   "نبدل العنوان cnss"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/505bb982-2743-47ec-a1b7-b00022293409",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "cnss_cin",
+  "complementaire": true,
+  "nom": {
+   "fr": "Correction des données de l'assuré pour modification ou ajout du numéro de la carte nationale d'identité",
+   "ar": "إصلاح رقم البطاقة الوطنية ف CNSS"
+  },
+  "court": {
+   "fr": "Correction des données de l'assuré pour modification ou ajout du numéro de la carte nationale d'identité",
+   "ar": "إصلاح رقم البطاقة الوطنية ف CNSS"
+  },
+  "brut": "cnss_cin",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "60 jours",
+   "ar": "60 يوم"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Demande de correction des données de l'assuré (321-3-10)",
+   "Copie de la CNIE ; étranger : titre de séjour",
+   "Attestation de travail avec le numéro CNSS et le numéro de CNIE, ou bulletin de paie"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "corriger numéro carte nationale cnss",
+   "changer cin cnss"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/950257ff-33cf-4262-b954-e3b077940685",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "conge_naissance",
+  "complementaire": true,
+  "nom": {
+   "fr": "Indemnité de congé de naissance",
+   "ar": "التعويض على عطلة الازدياد"
+  },
+  "court": {
+   "fr": "Indemnité de congé de naissance",
+   "ar": "التعويض على عطلة الازدياد"
+  },
+  "brut": "conge_naissance",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "60 jours",
+   "ar": "60 يوم"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Demande d'indemnité de congé de naissance (318-1-01)",
+   "Acte de naissance de l'enfant",
+   "Copie de la CNIE de l'assuré (étranger : titre de séjour)"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "congé de naissance",
+   "congé paternité",
+   "congé de paternité",
+   "عطلة الازدياد",
+   "3 jours naissance"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/19c85bb0-2c45-4fd2-9458-715579b22bc7",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "arret_maladie",
+  "complementaire": true,
+  "nom": {
+   "fr": "Demande d'indemnités journalières pour maladie ou accident",
+   "ar": "التعويضات اليومية على المرض ولا الحادثة"
+  },
+  "court": {
+   "fr": "Demande d'indemnités journalières pour maladie ou accident",
+   "ar": "التعويضات اليومية على المرض ولا الحادثة"
+  },
+  "brut": "arret_maladie",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "60 jours",
+   "ar": "60 يوم"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Avis d'arrêt de travail et demande d'indemnités journalières (312-1-16)",
+   "Copie de la CNIE ; étranger : titre de séjour",
+   "Attestation bancaire à votre nom ou spécimen de chèque, si la CNSS ne l'a pas déjà",
+   "Pli confidentiel du médecin traitant (facultatif)",
+   "Accident de la route : procès-verbal de police"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "arrêt maladie",
+   "arrêt de travail",
+   "indemnités journalières maladie",
+   "indemnité maladie",
+   "شهادة طبية cnss",
+   "تعويض اليومي على المرض"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/ed0b15ac-ae04-4b4b-a427-44b75b92a0d9",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "arret_maladie_prolongation",
+  "complementaire": true,
+  "nom": {
+   "fr": "Demande d'indemnités journalières suite à la prolongation de l'arrêt de travail pour maladie ou accident",
+   "ar": "تمديد التعويضات على المرض"
+  },
+  "court": {
+   "fr": "Demande d'indemnités journalières suite à la prolongation de l'arrêt de travail pour maladie ou accident",
+   "ar": "تمديد التعويضات على المرض"
+  },
+  "brut": "arret_maladie_prolongation",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "60 jours",
+   "ar": "60 يوم"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Avis d'arrêt de travail et demande d'indemnités journalières (312-1-16)",
+   "Copie de la CNIE ; étranger : titre de séjour",
+   "Attestation bancaire à votre nom ou spécimen de chèque, si la CNSS ne l'a pas déjà",
+   "Pli confidentiel du médecin traitant (facultatif)"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "prolongation arrêt maladie",
+   "prolonger arrêt maladie",
+   "تمديد الشهادة الطبية"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/fde47fea-7ad7-45a4-9174-85a10b8d79c3",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "indemnite_accouchement",
+  "complementaire": true,
+  "nom": {
+   "fr": "Indemnités journalières d'accouchement (congé de maternité)",
+   "ar": "التعويضات اليومية على الولادة"
+  },
+  "court": {
+   "fr": "Indemnités journalières d'accouchement (congé de maternité)",
+   "ar": "التعويضات اليومية على الولادة"
+  },
+  "brut": "indemnite_accouchement",
+  "type_guichet": "cnss",
+  "guichet": {
+   "fr": "Agence ou direction régionale de la CNSS",
+   "ar": "وكالة ولا مديرية جهوية ديال CNSS"
+  },
+  "competence": {
+   "regle": "pays",
+   "etiquette": "officiel",
+   "source": "Idarati : directions régionales et agences CNSS, sans rattachement territorial indiqué"
+  },
+  "precision": null,
+  "frais": {
+   "valeur": 0,
+   "etiquette": "officiel",
+   "detail": "gratuit"
+  },
+  "delai": {
+   "fr": "60 jours",
+   "ar": "60 يوم"
+  },
+  "nb_deplacements": 1,
+  "pieces": [
+   "Avis d'arrêt de travail et demande d'indemnités journalières (312-1-16)",
+   "Copie de la CNIE ; étranger : titre de séjour",
+   "Attestation bancaire à votre nom ou spécimen de chèque, si la CNSS ne l'a pas déjà",
+   "Acte de naissance, ou certificat d'accouchement du médecin",
+   "Décès du nouveau-né : acte de décès"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/3631d7c6-ae32-4f85-ad1a-21dd20c5f8ad",
+   "consulte_le": "2026-12-25"
+  }
+ },
+ {
+  "id": "permis_construire",
+  "complementaire": true,
+  "nom": {
+   "fr": "Permis de construire",
+   "ar": "رخصة البناء"
+  },
+  "court": {
+   "fr": "Permis de construire",
+   "ar": "رخصة البناء"
+  },
+  "brut": "permis_construire",
+  "type_guichet": "commune",
+  "guichet": {
+   "fr": "Commune, guichet unique des autorisations d'urbanisme",
+   "ar": "الجماعة، الشباك الوحيد لرخص التعمير"
+  },
+  "competence": {
+   "regle": "meme_commune",
+   "etiquette": "officiel",
+   "source": "Idarati : guichet unique de la commune où se trouve le bien"
+  },
+  "precision": {
+   "fr": "Je suppose que le terrain ou la construction se trouve dans la commune indiquée.",
+   "ar": "كنفترض أن الأرض ولا البناية كاينة فهاد الجماعة."
+  },
+  "frais": {
+   "valeur": null,
+   "etiquette": "officiel",
+   "detail": "20 à 30 DH/m² couvert pour une maison, 10 à 20 DH/m² pour un immeuble, plus d'autres frais ; taux fixé par la commune"
+  },
+  "delai": {
+   "fr": "petit projet : étude immédiate ; grand projet : 15 jours ouvrables ; décision sans délai maximum fixé",
+   "ar": "مشروع صغير: الدراسة فالحين، كبير: 15 يوم مفتوحة، والقرار بلا أجل محدد"
+  },
+  "nb_deplacements": 2,
+  "pieces": [
+   "Demande signée par l'intéressé, l'ingénieur ou architecte du projet ou un représentant, selon le modèle n° 5 du décret n° 2-18-577",
+   "Immeuble de 4 niveaux au moins, ou de 3 niveaux avec 6 logements : dossier technique de raccordement aux télécommunications ; aussi pour certains autres immeubles…",
+   "Plan de tous les niveaux, sous-sols, terrasses et toitures, au 1/100 au moins ; le plan du rez-de-chaussée montre la limite de la rue, les limites du terrain, la hauteur du trottoir et la surface des cours…",
+   "Note technique : le projet respecte le règlement contre l'incendie et la panique dans les constructions…",
+   "Construction existante ou permis à renouveler : ancien plan autorisé et ancien permis de construire ou de lotir ; si le plan manque, l'intéressé doit présenter…",
+   "Fiche de renseignements signée par l'intéressé",
+   "Si la construction borde une voie publique : copie du constat d'alignement",
+   "Certificat de propriété du terrain ou de la construction, ou tout document qui donne le droit de construire ou de modifier",
+   "Note technique de l'architecte du projet sur l'efficacité énergétique du bâtiment…",
+   "Plan de l'ANCFCC avec les limites du terrain s'il est immatriculé, sinon plan topographique",
+   "Contrat avec l'architecte, quand la loi l'impose",
+   "Si nécessaire, plan de situation du terrain, avec les voies d'accès, leurs noms et des repères",
+   "Copies du reçu de paiement des services rendus",
+   "Cahier de chantier, selon le modèle de l'administration",
+   "Plans techniques des ingénieurs spécialisés sur la structure, la stabilité et la solidité"
+  ],
+  "mots_cles": [],
+  "variantes": [],
+  "aussi": [
+   "construire une maison",
+   "permis pour construire",
+   "نبني دار",
+   "بناء دار",
+   "rokhsat lbni",
+   "rokhsat lbina2"
+  ],
+  "source": {
+   "nom": "Portail national Idarati (ministère de la Transition numérique)",
+   "url": "https://www.idarati.ma/idarati-procedures/procedures/procedure/a7efb3a8-1ef0-4e36-a0b2-cc1bc1482127",
+   "consulte_le": "2026-12-22"
+  }
+ }
+]

@@ -1,0 +1,68 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/e09fc427-9fa9-491f-a6d9-a8c113d4c822",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/e09fc427-9fa9-491f-a6d9-a8c113d4c822",
+ "telecharge_le": "2026-12-24T23:59:55+00:00",
+ "procedure": {
+  "id": "e09fc427-9fa9-491f-a6d9-a8c113d4c822",
+  "locale": "ar",
+  "title": "تنقيح بيانات الرسم باللغة العربية المشوب بخطأ جوهري ،سبق البث في طلبه من قبل المحكمة الابتدائية المختصة",
+  "description": "تحيين بيانات الرسوم",
+  "price": "بالمجان",
+  "delay": "على الفور",
+  "averageDelay": 1,
+  "receivingAdministrations": [
+   {
+    "id": "66230e7f-2daa-45f4-bb80-0106c6ea2f15",
+    "locale": "ar",
+    "title": "مكتب الحالة المدنية الماسك لرسم ولادة أو وفاة المعني بالأمر"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "66230e7f-2daa-45f4-bb80-0106c6ea2f15",
+    "locale": "ar",
+    "title": "مكتب الحالة المدنية الماسك لرسم ولادة أو وفاة المعني بالأمر"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "27f734c1-797d-400c-98bf-853bf6205b5c",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "925069a9-37d9-428c-9024-29c9b29e13c2",
+   "locale": "ar",
+   "title": "الجماعة",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "3a15fdc5-87bd-4371-9383-7f93123415aa",
+   "title": "حكم قضائي",
+   "procedureId": "e09fc427-9fa9-491f-a6d9-a8c113d4c822",
+   "subThematicId": "566a3c9d-5c20-4e25-bcef-e4f3f9354eaa",
+   "correlationId": "34b09710-5ac0-4e4b-914f-4f3ebaa1b81e",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "على الفور",
+   "durationInDays": 1
+  }
+ ]
+}

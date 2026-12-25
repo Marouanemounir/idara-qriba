@@ -1,0 +1,94 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/a991f44d-82f8-4f36-827c-be714b2ddfd5",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/a991f44d-82f8-4f36-827c-be714b2ddfd5",
+ "telecharge_le": "2026-12-25T00:00:02+00:00",
+ "procedure": {
+  "id": "a991f44d-82f8-4f36-827c-be714b2ddfd5",
+  "locale": "ar",
+  "title": "شكاية بخصوص مخالفة لقانون السير",
+  "description": "إثبات هوية السائق وبالتالي توجيه الأمر بأداء الغرامة لمرتكب المخالفة الفعلي",
+  "price": "بالمجان",
+  "delay": "30 يوما",
+  "averageDelay": 30,
+  "receivingAdministrations": [
+   {
+    "id": "35855d5a-7aa4-4b9e-acc7-9811acf87665",
+    "locale": "ar",
+    "title": "المصالح الإقليمية للسلامة الطرقية"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "35855d5a-7aa4-4b9e-acc7-9811acf87665",
+    "locale": "ar",
+    "title": "المصالح الإقليمية للسلامة الطرقية"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "3c24d99e-bd57-4875-88dd-b8d136df064d",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "b577f06f-504c-4e5d-9274-ed2bc2cf1a7c",
+   "locale": "ar",
+   "title": "الوكالة الوطنية للسلامة الطرقية",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "9553a96b-cac2-49b4-921b-05bfeebc24b0",
+   "title": "تصريح معبأ وموقع من طرف الشخص الذي توصل بالإشعار بالمخالفة",
+   "procedureId": "a991f44d-82f8-4f36-827c-be714b2ddfd5",
+   "subThematicId": "18d36631-20bb-45df-ae34-450de97eed38",
+   "correlationId": "ba0f5190-bee9-40ea-adb3-4100d1755d40",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "b6cc3247-87b8-4e05-a412-6ef304bd4e73",
+   "title": "نسخة من البطاقة الوطنية",
+   "procedureId": "a991f44d-82f8-4f36-827c-be714b2ddfd5",
+   "subThematicId": "18d36631-20bb-45df-ae34-450de97eed38",
+   "correlationId": "00aa2a95-26f3-4e3a-8dbd-4ca76a915f6f",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "93b853a0-709f-4940-9623-3dc793a60984",
+   "title": "عند الاقتضاء، كل وثيقة يمكن أن يقدمها المرتفق لتعزيز تصريحه بعدم ارتكاب المخالفة",
+   "procedureId": "a991f44d-82f8-4f36-827c-be714b2ddfd5",
+   "subThematicId": "18d36631-20bb-45df-ae34-450de97eed38",
+   "correlationId": "ee6951fd-443e-4c01-9faf-29fe439b66de",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "30 يوما",
+   "durationInDays": 30
+  }
+ ]
+}

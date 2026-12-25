@@ -20,6 +20,7 @@ pieces:
 mots_cles: ["acte de naissance", "extrait de naissance", "extrait d'acte de naissance", "acte naissance", "extrait naissance", "certificat de naissance", "3a9d lizdiyad", "3a9d izdiyad", "3a9d lizdyad", "aqd izdiyad", "lizdiyad", "عقد الازدياد", "رسم الولادة", "عقد الزيادة", "شهادة الميلاد", "الازدياد"]
 variantes:
   - {mots: [declarer, declaration, enregistrer, "تصريح", "التصريح"], vers: [declaration_naissance]}
+  - {mots: [corriger, correction, rectifier, rectification, erreur, faute, "غلط", "الغلط", "نصلح", "تصحيح", "إصلاح"], vers: [rectifier_erreur_materielle, rectifier_erreur_substantielle]}
 source:
   nom: "Portail national Idarati (ministère de la Transition numérique)"
   url: "https://www.idarati.ma/idarati-procedures/procedures/procedure/dfea8b5a-719c-4dc2-b269-0996748b808b"

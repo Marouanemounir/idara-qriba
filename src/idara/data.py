@@ -82,9 +82,20 @@ class Store:
         out = {}
         for path in sorted((self.root / "data/fiches").glob("*.yaml")):
             s = load_yaml(path)
+            out[s["id"]] = s
+        # Then the sheets built by pipeline/build_sheets.py: found through the official list, not by keywords
+        for s in json.loads((self.root / "data/processed/fiches_officielles.json").read_text(encoding="utf-8")):
+            if s["id"] in out:
+                raise ValueError(f"two sheets named {s['id']}")
+            out[s["id"]] = s
+        for s in out.values():
             if s.get("brut"):  # Arabic list = official wording, untouched
                 raw = json.loads((self.root / f"data/raw/idarati_api/{s['brut']}.json").read_text(encoding="utf-8"))
                 docs = sorted(raw["documents"], key=lambda d: d.get("sort", 0))
-                s["pieces_ar"] = [re.sub(r"\s+", " ", d["title"]).strip(" .؛") for d in docs]
-            out[s["id"]] = s
+                s["pieces_ar"] = [re.sub(r"\s+", " ", d["title"]).strip(" .؛") + ("…" if len(d["title"]) >= 255 else "") for d in docs]  # the portal cuts at 255 characters
         return out
+
+    @cached_property
+    def main_sheets(self) -> dict[str, dict]:
+        """The most requested procedures: listed by the bot, known by the language model, compared on the dashboard."""
+        return {k: s for k, s in self.sheets.items() if not s.get("complementaire")}

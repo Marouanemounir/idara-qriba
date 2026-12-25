@@ -1,0 +1,195 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/d50fdd5a-a639-450b-9731-24e76b04b7c3",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/d50fdd5a-a639-450b-9731-24e76b04b7c3",
+ "telecharge_le": "2026-12-25T00:00:08+00:00",
+ "procedure": {
+  "id": "d50fdd5a-a639-450b-9731-24e76b04b7c3",
+  "locale": "ar",
+  "title": "الاستفادة من الــتـقــاعــد الـمــبـكــر ابتداء من سن 55 (Expertise)",
+  "description": "الاسـتـفـادة مـن الـتـقـاعـد الـمـبـكـر ابتداء من سن 55.\nيخضع هذا القرار لمقتضيات المرسوم رقم   2.22.386 بتحديد لائحة القرارات الإدارية التي تقتضي معالجة الطلبات المتعلقة بها تمديد الأجل القانوني المحدد لتسليمها، لإنجاز خبرة تقنية أو بحث عمومي.",
+  "price": "بالمجان ",
+  "delay": "3 أشهر ونصف",
+  "averageDelay": 105,
+  "receivingAdministrations": [
+   {
+    "id": "111b463e-f792-4052-bdf6-43c59aabfc41",
+    "locale": "ar",
+    "title": "المديريات الجهوية ووكالات الصندوق الوطني للضمان الاجتماعي"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "0530b265-bc7b-4199-84fa-72b73317bddf",
+    "locale": "ar",
+    "title": "الإدارة المركزية؛"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": "82e8d017-51fd-46b8-a0d9-6bd8b4d9993d",
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "780e2a00-ce2f-46e5-883a-65a00bcc71f7",
+  "hasComplementStep": true,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "1bbfa8e9-4de5-490e-8eeb-a81d911c20d7",
+   "locale": "ar",
+   "title": "الصندوق الوطني للضمان الاجتماعي",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "445d900b-ece4-4689-929b-0826381a44d1",
+   "title": "طــلــب الــتـقــاعــد الـمــبـكــر (315-1-07)",
+   "procedureId": "d50fdd5a-a639-450b-9731-24e76b04b7c3",
+   "subThematicId": "2eaf4c63-3fe9-403d-9445-bcba5b3efb4d",
+   "correlationId": "909d2a8b-e450-47e2-bba6-427eccc5cdab",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  },
+  {
+   "id": "5b8df61c-279f-4d39-8a1d-b33d64d172b9",
+   "title": "نسخة من البطاقة الوطنية للتعريف الإلكترونية أو سند الإقامة بالنسبة للأجانب (بطاقة الإقامة أو بطاقة التسجيل)",
+   "procedureId": "d50fdd5a-a639-450b-9731-24e76b04b7c3",
+   "subThematicId": "2eaf4c63-3fe9-403d-9445-bcba5b3efb4d",
+   "correlationId": "881646bd-f744-433b-9a34-7f78f674532c",
+   "linkedProcedures": [
+    {
+     "id": "cb2a5a6a-4e41-49f2-868b-cd79e56afe17",
+     "locale": "ar",
+     "title": "بطاقة الإقامة للأجانب أو تجديدها",
+     "description": "تكوين ملف الحصول على بطاقة الإقامة أو تجديدها",
+     "price": "واجب التسجيل والتنبر100 درهم",
+     "delay": "30 يوما",
+     "averageDelay": 30,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "e324b293-c66a-4e3c-b62e-85d41d257f98",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "35aeb784-b5e0-41c7-bd72-b042802dffcd",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "f6f84cf0-9577-4584-9d94-219caec325ba",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    },
+    {
+     "id": "d7b44d32-0379-45ea-97fa-17933905d400",
+     "locale": "ar",
+     "title": "الحصول على البطاقة الوطنية للتعريف ( بالنسبة للمغاربة المقيمين بالخارج)",
+     "description": "الحصول على البطاقة الوطنية للتعريف",
+     "price": "75 درهما بالنسبة للرسوم القنصلية\n30 درهما بالنسبة لتعرفة على الخدمات (SEGMA)",
+     "delay": "60يوما",
+     "averageDelay": 60,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "d07c9231-446e-421e-9032-66539fcb6458",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "35aeb784-b5e0-41c7-bd72-b042802dffcd",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "af21c1e1-efe2-47fe-9833-106bb0c364b8",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    },
+    {
+     "id": "eb22a3f6-95fb-423f-8964-39c6bcedc13c",
+     "locale": "ar",
+     "title": "البطاقة الوطنية للتعريف الإلكترونية",
+     "description": "إثبات الهوية؛ قضاء المصالح الإدارية؛ إنجاز جواز السفر؛ الإدلاء بها لدى المؤسسات العمومية أو الخاصة عند الاقتضاء؛  ولوج بعض الخدمات عن بعد...",
+     "price": "واجبات التنبر: 75 درهم 50 درهما (بالنسبة للأطفال أقل من 12 سنة)",
+     "delay": "10 أيام بالنسبة للمواطنين المقيمين بالمغرب 30 يوما بالنسبة للمغاربة المقيمين بالخارج ",
+     "averageDelay": 30,
+     "receivingAdministrations": null,
+     "deliveringAdministrations": null,
+     "linkedSubThematic": "d07c9231-446e-421e-9032-66539fcb6458",
+     "orientationRule": null,
+     "downloadableForms": null,
+     "downloadableCosts": null,
+     "isTransactionalActive": null,
+     "webSiteUrl": null,
+     "thematicId": "35aeb784-b5e0-41c7-bd72-b042802dffcd",
+     "hasComplementStep": null,
+     "delayFix": null,
+     "isVariableDelay": null,
+     "administrationInCharge": {
+      "id": "c96fa715-c213-40ca-a7b8-1e2459c58a74",
+      "locale": null,
+      "title": null,
+      "proceduresCount": null
+     },
+     "isSvaActive": false,
+     "validityDurationInDays": null
+    }
+   ],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 1
+  },
+  {
+   "id": "91f1f470-d71d-4c06-8768-58f916e1471d",
+   "title": "نسخة من ورقة أداء الاشتراكات مختومة من طرف البنك",
+   "procedureId": "d50fdd5a-a639-450b-9731-24e76b04b7c3",
+   "subThematicId": "2eaf4c63-3fe9-403d-9445-bcba5b3efb4d",
+   "correlationId": "9ba3b274-d1e7-4f3c-b6be-86f85219a5f4",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 2
+  },
+  {
+   "id": "81f613d7-e8fa-4494-8e86-2caf16b8cd8f",
+   "title": "شهادة بنكية شخصية أو نموذج شيك لصاحب(ة) الطلب",
+   "procedureId": "d50fdd5a-a639-450b-9731-24e76b04b7c3",
+   "subThematicId": "2eaf4c63-3fe9-403d-9445-bcba5b3efb4d",
+   "correlationId": "2345e136-913e-477b-b36e-9cfcfcbfa261",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 3
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "3 أشهر ونصف",
+   "durationInDays": 105
+  }
+ ]
+}

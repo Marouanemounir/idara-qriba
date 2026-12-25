@@ -1,0 +1,68 @@
+{
+ "url_api": "https://procedures.idarati.ma/esapi/informational/v2/procedures/3a3c27b1-165c-497b-8d66-7e306810492a",
+ "url_page": "https://www.idarati.ma/idarati-procedures/procedures/procedure/3a3c27b1-165c-497b-8d66-7e306810492a",
+ "telecharge_le": "2026-12-25T00:00:06+00:00",
+ "procedure": {
+  "id": "3a3c27b1-165c-497b-8d66-7e306810492a",
+  "locale": "ar",
+  "title": "طلب نسخ من الوثائق التقنية",
+  "description": "تبسيط اقتناء وثائق ملفات المسح العقاري",
+  "price": "نسخ التصاميم العقارية : 100 درهم\nنسخ حسابات المساحة : 15 درهم\nنسخ الخرائط التأريفية : 50 درهم",
+  "delay": "يوم واحد",
+  "averageDelay": 1,
+  "receivingAdministrations": [
+   {
+    "id": "39e54f0d-ba25-4669-9281-8668fc613984",
+    "locale": "ar",
+    "title": "الوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية"
+   }
+  ],
+  "deliveringAdministrations": [
+   {
+    "id": "39e54f0d-ba25-4669-9281-8668fc613984",
+    "locale": "ar",
+    "title": "الوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية"
+   }
+  ],
+  "linkedSubThematic": null,
+  "orientationRule": null,
+  "downloadableForms": [],
+  "downloadableCosts": [],
+  "isTransactionalActive": false,
+  "webSiteUrl": null,
+  "thematicId": "48636eaa-a9ac-4e35-9bd3-ea6b78702626",
+  "hasComplementStep": false,
+  "delayFix": null,
+  "isVariableDelay": null,
+  "administrationInCharge": {
+   "id": "8f838af5-66fb-401d-8556-ce70e24096fb",
+   "locale": "ar",
+   "title": "الوكالة الوطنية للمحافظة العقارية والمسح العقاري والخرائطية",
+   "proceduresCount": null
+  },
+  "isSvaActive": false,
+  "validityDurationInDays": null
+ },
+ "documents": [
+  {
+   "id": "69715cba-a69c-4cd3-a48d-d487dac1269c",
+   "title": "استمارة طلب نسخ الوثائق المتضمنة بقواعد بيانات  مصالح المسح العقاري (نسخ حسابات المساحة والتصاميم العقارية ( يتضمن لزوما المرجع العقاري",
+   "procedureId": "3a3c27b1-165c-497b-8d66-7e306810492a",
+   "subThematicId": "6d356067-a2b5-4cd2-9b5a-08d4a45de1b1",
+   "correlationId": "86c91533-70e7-4465-a800-bb6a5d9cf6f1",
+   "linkedProcedures": [],
+   "section": {
+    "sort": 0,
+    "title": "الوثائق المطلوبة"
+   },
+   "sort": 0
+  }
+ ],
+ "durations": [
+  {
+   "durationId": 0,
+   "description": "يوم واحد",
+   "durationInDays": 1
+  }
+ ]
+}
