@@ -16,7 +16,7 @@ T = {
         "demarche": "D'accord, {commune}. Pour quelle démarche ? Je connais : {liste}.",
         "choix_demarche": "Quelle démarche voulez-vous ?",
         "choix_commune": "De quelle commune parlez-vous ?",
-        "confirmer": "Vous voulez dire {commune} ({province}) ?",
+        "confirmer": "Vous voulez dire {commune} ?",
         "hors_zone": "Je ne sais pas pour {commune} : je n'ai pas de trajet calculé pour cette commune.",
         "catalogue": "Je n'ai pas de fiche complète pour cette demande. Voici ce que j'ai trouvé dans la liste officielle. Laquelle voulez-vous ?",
         "trouve": "J'ai trouvé ces démarches dans la liste officielle. Laquelle voulez-vous ?",
@@ -32,7 +32,7 @@ T = {
         "demarche": "مزيان، {commune}. شنو الوثيقة اللي بغيتي؟ كنعرف: {liste}.",
         "choix_demarche": "شنو الوثيقة اللي بغيتي؟",
         "choix_commune": "على أينا جماعة كتهضر؟",
-        "confirmer": "واش قصدك {commune} ({province})؟",
+        "confirmer": "واش قصدك {commune}؟",
         "hors_zone": "ما عرفتش بالنسبة ل {commune}: ما عنديش الطريق محسوبة لهاد الجماعة.",
         "catalogue": "ما عنديش فيشة كاملة لهاد الطلب. هادشي اللي لقيت فاللائحة الرسمية. أينا وحدة بغيتي؟",
         "trouve": "لقيت هاد المساطر فاللائحة الرسمية. أينا وحدة بغيتي؟",
@@ -74,7 +74,7 @@ def by(r: dict, lang: str) -> str:
     """Means of transport behind the amount; nothing when the office is within walking distance."""
     if not r["cout"]["transport_aller_retour"]["valeur"]:
         return ""
-    if r["guichet"]["localise"]["dans_la_commune"]:
+    if r["guichet"]["localise"]["meme_ville"]:
         return ", en taxi" if lang == "fr" else " بالطاكسي"
     return f", en {r['transport']['nom']['fr']}" if lang == "fr" else f" ب{r['transport']['nom']['ar']}"
 
@@ -82,7 +82,7 @@ def by(r: dict, lang: str) -> str:
 def dearer(r: dict, lang: str) -> str:
     """Money really paid (time excluded), then the other means of transport. Only for trips out of the commune."""
     loc, c, f = r["guichet"]["localise"], r["cout"], r["frais"]["valeur"]
-    if not loc or loc["dans_la_commune"] or f is None:
+    if not loc or loc["meme_ville"] or f is None:
         return ""
     cash = f + r["hypotheses"]["nb_deplacements"]["valeur"] * c["transport_aller_retour"]["valeur"]
     out = f"\n👛 Argent à sortir : {dh(cash)} DH (le reste est la valeur de votre temps)" if lang == "fr" else f"\n👛 الفلوس اللي غادي تخرج : {dh(cash)} DH (والباقي هو قيمة الوقت ديالك)"
@@ -116,10 +116,12 @@ def write(r: dict, lang: str) -> str:
             L.append(f"🚗 {'Trajet' if fr else 'الطريق'} : {duration(m, lang)}, {num(km)} km {'aller, par la route [calculé]' if fr else 'ذهاب [محسوب]'}")
     else:
         if r["guichet"]["type"] == "commune":
-            L.append("❓ C'est votre commune, mais l'adresse du bureau manque dans mes données." if fr else "❓ هي الجماعة ديالك، ولكن العنوان ديال المكتب ما كاينش فالمعطيات ديالي.")
+            L.append("❓ C'est votre " + ("arrondissement" if r["commune"]["niveau"] == "arrondissement" else "commune") + ", mais l'adresse du bureau manque dans mes données." if fr else "❓ هي " + ("المقاطعة" if r["commune"]["niveau"] == "arrondissement" else "الجماعة") + " ديالك، ولكن العنوان ديال المكتب ما كاينش فالمعطيات ديالي.")
         else:
             L.append("❓ Je ne sais pas où il se trouve exactement : il manque dans mes données. Demandez à votre commune." if fr
                      else "❓ ما عرفتش فين كاين بالضبط: ما كاينش فالمعطيات ديالي. سول الجماعة ديالك.")
+    if some := r["commune"]["arrondissements"]:
+        L.append(f"🏙️ Pour un trajet plus juste, donnez aussi votre arrondissement, par exemple « {some[0]} »." if fr else "🏙️ باش تكون الطريق مضبوطة، قول ليا حتى المقاطعة ديالك.")
     f = r["frais"]
     fee = "indisponible" if f["valeur"] is None else f"{dh(f['valeur'])} DH"
     if f["valeur"] is None:  # the amount depends on the case: say what is official, never a made-up total
@@ -198,15 +200,22 @@ class Bot:
         return {"type": kind, "texte": text, "langue": lang, "contexte": ctx, "options": [o["libelle"] for o in options or []], "resultat": result}
 
     def _name(self, code, lang):
-        c = self.store.communes[code]
+        c = self.store.places[code]
         return c["nom_ar"] if lang == "ar" and c["nom_ar"] else c["nom_affiche"]
 
+    def _label(self, code, lang):
+        c = self.store.places[code]
+        return self._name(code, lang) + ("" if c.get("parent") else f" ({c['province']})")
+
+    def _near(self, code):
+        """City of the conversation: "Zouagha" after "Fès" needs no question."""
+        return (self.store.places[code].get("parent") or code) if code else None
+
     def _choose_commune(self, codes, pid, lang, confirm):
-        com = self.store.communes
-        opts = [{"commune": c, "libelle": f"{self._name(c, lang)} ({com[c]['province']})"} for c in codes[:6]]
+        opts = [{"commune": c, "libelle": self._label(c, lang)} for c in codes[:6]]
         ctx = {"demarche": pid, "commune": None, "choix": [o["commune"] for o in opts], "langue": lang}
         if confirm and len(opts) == 1:
-            r = self._say(lang, "confirmer", "question", ctx, commune=self._name(codes[0], lang), province=com[codes[0]]["province"])
+            r = self._say(lang, "confirmer", "question", ctx, commune=self._label(codes[0], lang))
             r["options"] = ["Oui", "Non"] if lang == "fr" else ["نعم", "لا"]
             return r
         r = self._say(lang, "choix_commune", "question", ctx, opts)
@@ -242,7 +251,7 @@ class Bot:
 
     def _not_that_sheet(self, pid, text, code, lang) -> dict:
         """The words are close to one of our sheets, but the request is another one: official list, or 'je ne sais pas'."""
-        where, exact, left = self.m.communes(norm(text))
+        where, exact, left = self.m.communes(norm(text), self._near(code))
         found = self._search_official(left if exact else text, where[0] if exact and len(where) == 1 else code, lang)
         if found:
             return found
@@ -263,7 +272,7 @@ class Bot:
     def _clean(self, ctx) -> dict:
         """The context comes from the client: keep only known ids."""
         ctx = ctx if isinstance(ctx, dict) else {}
-        sheets, com = self.store.sheets, self.store.communes
+        sheets, com = self.store.sheets, self.store.places
         lst = lambda k, ref: [x for x in (ctx.get(k) or []) if isinstance(x, str) and x in ref][:20] if isinstance(ctx.get(k), list) else []
         one = lambda k, ref: ctx.get(k) if isinstance(ctx.get(k), str) and ctx.get(k) in ref else None
         return {"demarche": one("demarche", sheets), "commune": one("commune", com), "choix": lst("choix", com),
@@ -288,8 +297,8 @@ class Bot:
 
         # 1. Answer to our own question
         if ctx["choix"]:
-            com = self.store.communes
-            c = self._pick(text, ctx["choix"], lambda x: f"{self._name(x, lang)} ({com[x]['province']})")
+            com = self.store.places
+            c = self._pick(text, ctx["choix"], lambda x: self._label(x, lang))
             if c:
                 return self.answer(c, pid, lang)
             if words & {norm(w) for w in NO} and len(words) == 1:
@@ -308,6 +317,13 @@ class Bot:
         if not words or words <= {norm(g) for g in GREET}:
             return self._say(lang, "aide", "aide", {"demarche": None, "commune": code, "langue": lang})
 
+        # An arrondissement without its city: understand the rest of the sentence, then ask which city
+        if (d := self.m.district(norm(text), self._near(code))) and not d[1]:
+            r = self.reply(d[2].replace("|", " "), {"demarche": pid, "langue": lang})
+            if r["type"] == "je_ne_sais_pas" or (r["type"] == "question" and not r["contexte"]["demarche"]):
+                return r
+            return self._choose_commune(d[0], r["contexte"]["demarche"] or pid, lang, confirm=True)
+
         # 2. Local rules. A known wording first: « سيارة جديدة » also contains the name of a commune
         if known := self.cat.usual.get(frozenset(tokens(text))):
             return self.answer(code, known, lang)
@@ -315,7 +331,7 @@ class Bot:
         blocked = [p for p in pids if self.m.excluded(p, text)]
         if blocked:
             return self._not_that_sheet(blocked[0], text, code, lang)
-        codes, exact, left = self.m.communes(rest)
+        codes, exact, left = self.m.communes(rest, self._near(code))
         unexplained = self.m.leftover(left)
         # "cnss" alone is vague: "congé maternité cnss" is not our CNSS sheet
         if len(pids) == 1 and (known := self.store.sheets[pids[0]].get("mots_compatibles")) and (exact or not codes):
@@ -324,7 +340,7 @@ class Bot:
 
         # "permis de chasse" is not one of our "permis" sheets: an official title says it better
         if pids and unexplained:
-            asked = self.m.communes(norm(text))[2] if exact else text  # without the commune
+            asked = self.m.communes(norm(text), self._near(code))[2] if exact else text  # without the commune
             where = codes[0] if exact and len(codes) == 1 else code
             if (e := self.cat.exact(asked)) and pids != [e["fiche"]]:
                 return self.answer(where, e["fiche"], lang)
@@ -370,7 +386,7 @@ class Bot:
         ctx = {"demarche": pid, "commune": code, "langue": lang}
         if not code:
             return self._say(lang, "commune", "question", ctx, demarche=self.store.sheets[pid]["nom"][lang])
-        if not self.store.communes[code]["couverte"]:
+        if not self.store.places[code]["couverte"]:
             return self._say(lang, "hors_zone", "je_ne_sais_pas", {**ctx, "commune": None}, commune=self._name(code, lang))
         if not pid:
             return self._say(lang, "demarche", "question", ctx, commune=self._name(code, lang))

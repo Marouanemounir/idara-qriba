@@ -59,6 +59,27 @@ class Store:
         return out
 
     @cached_property
+    def arrondissements(self) -> dict[str, dict]:
+        """Districts of the six big cities. Kept apart: their people are already counted in the city."""
+        cols = ["code", "niveau", "nom_affiche", "nom_ar", "parent", "province", "code_province", "code_region", "region", "population", "menages", "taux_pauvrete_2024"]
+        df = pd.read_parquet(self.root / "data/processed/communes.parquet", columns=cols)
+        out, names = {}, load_yaml(self.root / "config/arrondissements.yaml")
+        for r in df[df.niveau.eq("arrondissement")].to_dict("records"):
+            r, city = {k: none(v) for k, v in r.items()}, self.communes[r["parent"]]
+            ar = re.sub(r"^مقاطعة\s+", "", r["nom_ar"] or "").strip()
+            r["noms"] = [r["nom_affiche"], ar, *map(str, names.get(r["code"], []))]
+            r["nom_court"], r["ville"] = r["nom_affiche"], city["nom_affiche"]
+            if city["nom_affiche"].lower() not in r["nom_affiche"].lower():
+                r["nom_affiche"], ar = f"{r['nom_affiche']} ({city['nom_affiche']})", f"{ar} ({city['nom_ar']})"
+            out[r["code"]] = {**r, "nom_ar": ar, "en_zone": False, "couverte": city["couverte"]}  # desks chosen from open data, not checked
+        return out
+
+    @cached_property
+    def places(self) -> dict[str, dict]:
+        """Everything the bot can answer about."""
+        return self.communes | self.arrondissements
+
+    @cached_property
     def offices(self) -> dict[int, dict]:
         df = pd.read_parquet(self.root / "data/processed/guichets.parquet", columns=["ligne", "nom_fr", "code", "nom_affiche", "province", "lon", "lat"])
         return {int(r["ligne"]): {k: none(v) for k, v in r.items()} for r in df.to_dict("records")}

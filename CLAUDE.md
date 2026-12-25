@@ -39,7 +39,7 @@ Un moteur de coût + une API FastAPI partagée.
 - Cinq tables de base : communes, guichets, démarches, distances, coûts.
 
 ## Périmètre géographique (validé le 21/12/2026)
-Régions détaillées : Drâa-Tafilalet et Fès-Meknès (319 communes, guichets vérifiés), plus une carte nationale limitée. Depuis le 22/12, le bot répond dans 1 502 communes, avec « à confirmer » hors des deux régions. Tout est paramétré par région (`config/app.yaml`, `config/regions/`). Les fiches sont nationales.
+Régions détaillées : Drâa-Tafilalet et Fès-Meknès (319 communes, guichets vérifiés), plus une carte nationale limitée. Depuis le 22/12, le bot répond dans les 1 503 communes (et 41 arrondissements depuis le 25/12), avec « à confirmer » hors des deux régions. Tout est paramétré par région (`config/app.yaml`, `config/regions/`). Les fiches sont nationales.
 
 ## Stack retenue
 - Python 3.12, FastAPI, pandas, parquet. Trajets OSRM précalculés (`data/processed/distances.parquet`), pas de Docker pour la démo.

@@ -114,7 +114,7 @@ class Analysis:
     def simulate(self, demarche, scenario, region, codes, per_1000, **s) -> dict:
         trips = self._sheet(demarche)["nb_deplacements"]
         codes = list(dict.fromkeys(codes)) if codes else self._codes(region)
-        if any(not self.store.communes[c]["en_zone"] for c in codes):
+        if any(not self.store.places[c]["en_zone"] for c in codes):
             raise NotFound("hors_zone")
         fee, rows = self.store.sheets[demarche]["frais"]["valeur"], []
         for c in codes:

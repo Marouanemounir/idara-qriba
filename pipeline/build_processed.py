@@ -54,6 +54,9 @@ OFFICE = [("police", r"police|surete|dgsn"), ("consulat", r"consulat|ambassade")
           ("gendarmerie", r"gendarmerie"), ("sante", r"hopital|dispensaire|cent\w* de sante|centre hospi")]
 KEY = ["commune", "autorite_locale", "police", "tribunal", "cnss", "conservation_fonciere", "immatriculation_permis"]
 
+# Right words, but nobody can do the procedure there: trade union, freight permits, CNSS clinics, rooms run by a commune
+NOT_A_DESK = r"conf[ée]d[ée]ration|autorisations bilat[ée]rales|polyclinique|salle sportive|mediatheque"
+
 
 def office_type(name):
     n = ascii_(name)

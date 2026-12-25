@@ -45,6 +45,10 @@ def language(text: str) -> str:
     return "ar" if len(w & DARIJA_LATIN) > len(w & FRENCH) else "fr"
 
 
+CITY_WORD = key("المدينة")  # also means "the city": understood only with the name of the city
+OLD_TOWN = {key("Médina"), key("المدينة القديمة")}  # every old city has one: ask which, unless a city is already known
+
+
 class Matcher:
     def __init__(self, store: Store):
         self.store = store
@@ -135,8 +139,36 @@ class Matcher:
                     return zone or codes, rest
         return [], text
 
-    def communes(self, text: str) -> tuple[list[str], bool, str]:
-        """Return (codes, exact, leftover text). Several codes = the user must choose."""
+    @cached_property
+    def districts(self) -> dict[str, list[str]]:
+        out: dict[str, list[str]] = {}
+        for code, a in self.store.arrondissements.items():
+            for k in dict.fromkeys(key(n) for n in a["noms"]):
+                out.setdefault(k, []).append(code)
+        return out
+
+    def district(self, text: str, near: str | None) -> tuple[list[str], bool, str] | None:
+        """Arrondissement of a big city. Sure only with the city: many towns have a "Hay Hassani" or a "Médina"."""
+        info = self.store.arrondissements
+        for _, span in sorted(self._spans(text), key=lambda s: -len(s[1])):
+            for v in [span] + ([span[1:]] if ARABIC.search(span) and span[0] in "فبلوم" else []):
+                codes = self.districts.get(key(v))
+                if not codes:
+                    continue
+                rest = " | ".join(re.sub(rf"(?<!\S){re.escape(span)}(?!\S)", " | ", norm(x)) for x in text.split("|"))
+                city, left = self._exact(rest)
+                named = [c for c in codes if key(info[c]["ville"]) in key(v)]
+                inside = named or [c for c in codes if info[c]["parent"] in (city or [near])]
+                if inside:
+                    return inside, True, left if city and info[inside[0]]["parent"] in city else rest
+                if not city and not self._exact(text)[0] and key(v) != CITY_WORD and not (near and key(v) in OLD_TOWN):
+                    return codes, False, rest
+        return None
+
+    def communes(self, text: str, near: str | None = None) -> tuple[list[str], bool, str]:
+        """Return (codes, exact, leftover text). Several codes = the user must choose. `near`: city already known."""
+        if found := self.district(text, near):
+            return found
         first, rest = self._exact(text)
         if first:
             second, rest2 = self._exact(rest)

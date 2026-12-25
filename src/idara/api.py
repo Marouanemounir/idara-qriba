@@ -58,13 +58,13 @@ def not_found(_, e: NotFound):
 
 def resolve(commune: str) -> str:
     """Accept an HCP code or an exact name. No fuzzy guess here."""
-    if commune in store.communes:
+    if commune in store.places:
         return commune
     codes, exact, _ = matcher.communes(commune)
     if not codes or not exact:
         raise NotFound("commune_inconnue")
     if len(codes) > 1:
-        raise NotFound("commune_ambigue", choix=[{k: store.communes[c][k] for k in ("code", "nom_affiche", "province")} for c in codes])
+        raise NotFound("commune_ambigue", choix=[{k: store.places[c][k] for k in ("code", "nom_affiche", "province")} for c in codes])
     return codes[0]
 
 
@@ -78,7 +78,7 @@ def cout(commune: str = Query(max_length=80), demarche: str = Query(max_length=4
 @app.get("/fiche/{commune}")
 def fiche(commune: str, toutes: bool = Query(False, description="Toutes les fiches complètes, pas seulement les plus demandées")):
     code = resolve(commune)
-    c = store.communes[code]
+    c = store.places[code]
     return {"commune": c, "sources": {"population": "RGPH 2024 (HCP)", "taux_pauvrete_2024": "HCP 2024"},
             "demarches": [cost_for(store, code, s) for s in (store.sheets if toutes else store.main_sheets)] if c["couverte"] else [], "couverte": c["couverte"], "guichets_verifies": c["en_zone"]}
 

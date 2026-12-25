@@ -157,6 +157,8 @@ def darija(n: int) -> str:
 def spoken_duration(minutes: float, lang: str) -> str:
     h, m = divmod(int(round(minutes)), 60)
     if lang == "fr":
+        if not h and not m:
+            return "moins d'une minute"
         return " ".join(x for x in (f"{h} heure{'s' if h > 1 else ''}" if h else "", f"{m} minute{'s' if m > 1 else ''}" if m or not h else "") if x)
     hours = {0: "", 1: "ساعة", 2: "ساعتين"}.get(h, f"{darija(h)} ديال السوايع")
     # "10 minutes" takes a plural from 2 to 10
@@ -187,23 +189,28 @@ def spoken(reply: dict) -> str:
     return clean(" ".join(spoken_fr(r) if lang == "fr" else spoken_ar(r)))
 
 
+def aloud(name: str) -> str:
+    """"Zouagha (Fès)" is read "Zouagha, Fès"."""
+    return name.replace(" (", "، " if re.search(r"[\u0600-\u06ff]", name) else ", ").replace(")", "")
+
+
 def far(r: dict, text: str) -> str:
     """Name the means of transport only when the person has to leave the commune."""
     loc = r["guichet"]["localise"]
-    return text if loc and not loc["dans_la_commune"] else ""
+    return text if loc and not loc["meme_ville"] else ""
 
 
 def spoken_fr(r: dict) -> list[str]:
     by = far(r, ", en grand taxi partagé ou en car")
     loc, cost = r["guichet"]["localise"], r["cout"]["total"]["valeur"]
     name = re.sub(r"\s*\([^)]*\)", "", r["demarche"]["fr"])
-    S = [f"{name}, {r['commune']['nom_affiche']}."]
+    S = [f"{name}, {aloud(r['commune']['nom_affiche'])}."]
     if r["en_ligne"]:
         S.append("Vous pouvez éviter le déplacement, les détails sont écrits.")
     if not loc:
         S.append("Je ne sais pas où se trouve le guichet exactement.")
     else:
-        S.append(f"{'Sinon, le guichet' if r['en_ligne'] else 'Le guichet'} : {loc['nom']}.")
+        S.append(f"{'Sinon, le guichet' if r['en_ligne'] else 'Le guichet'} : {aloud(loc['nom'])}.")
         S.append("C'est dans votre commune." if loc["dans_la_commune"] else f"Comptez {spoken_duration(r['trajet']['minutes_aller']['valeur'], 'fr')} de route à l'aller.")
         if loc["a_confirmer"] or r["guichet"]["etiquette"] != "officiel":
             S.append("Vérifiez l'adresse avant de partir.")
@@ -216,13 +223,13 @@ def spoken_ar(r: dict) -> list[str]:
     by = far(r, " بالطاكسي الكبير ولا الكار")
     loc, cost = r["guichet"]["localise"], r["cout"]["total"]["valeur"]
     name = SAY.get(r["demarche"]["id"]) or r["demarche"].get("court_ar") or re.sub(r"\s*\([^)]*\)", "", r["demarche"]["ar"])
-    S = [f"{name} ف{r['commune']['nom_ar'] or r['commune']['nom_affiche']}."]
+    S = [f"{name} ف{aloud(r['commune']['nom_ar'] or r['commune']['nom_affiche'])}."]
     if r["en_ligne"]:
         S.append("تقدر ديرها بلا ما تتنقل.")
     if not loc:
         S.append("سمح ليا، ما عرفتش فين كاينة الإدارة بالضبط.")
     else:
-        place = f"{to(OFFICES.get(loc['nom_type_ar'], loc['nom_type_ar']))} ديال {loc['commune_ar']}"
+        place = f"{to(OFFICES.get(loc['nom_type_ar'], loc['nom_type_ar']))} ديال {aloud(loc['commune_ar'])}"
         S.append(f"{'وإلا بغيتي تمشي، سير' if r['en_ligne'] else 'خاصك تمشي'} {place}.")
         S.append("راها فالجماعة ديالك." if loc["dans_la_commune"] else
                  f"الطريق فيها {spoken_duration(r['trajet']['minutes_aller']['valeur'], 'ar')} فالذهاب.")

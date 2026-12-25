@@ -24,8 +24,14 @@ def reference_points(c, o):
     pl["same"] = [norm(a or b or "") == k for a, b, k in zip(pl.name_fr.where(pl.name_fr.notna(), None), pl["name"], pl.k)]
     same = pl[pl.same].sort_values("r").drop_duplicates("code").set_index("code")
     big = pl[pl.r <= 1].sort_values("r").drop_duplicates("code").set_index("code")
+    # Communes without a boundary in OpenStreetMap: place checked by hand
+    hand = pd.read_csv(ROOT / "data/corrections/points_ajoutes.csv", dtype={"code": str}).set_index("code")
     rows = []
     for r in com.itertuples():
+        if r.code in hand.index:
+            h = hand.loc[r.code]
+            rows.append(dict(code=r.code, lon=h.lon, lat=h.lat, source_point=h.source_point))
+            continue
         for src, d in (("guichet commune (Géoportail)", t), ("lieu OSM homonyme", same), ("ville OSM", big)):
             if r.code in d.index:
                 g, s = d.loc[r.code].geometry, src

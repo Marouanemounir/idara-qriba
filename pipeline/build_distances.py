@@ -2,12 +2,13 @@
 import sys, pathlib
 import geopandas as gpd, numpy as np, pandas as pd
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from build_processed import KEY
+from build_processed import KEY, NOT_A_DESK
 from test_routing import P, hav, table
 
 if __name__ == "__main__":
     c = gpd.read_parquet(P / "communes.parquet").merge(pd.read_parquet(P / "points_communes.parquet"), on="code").dropna(subset=["lon"]).reset_index(drop=True)
     o = gpd.read_parquet(P / "guichets.parquet"); o = o[o.coord.eq("valide") & o.type_guichet.isin(KEY)].reset_index(drop=True)
+    o = o[~o.nom_fr.str.contains(NOT_A_DESK, case=False)].reset_index(drop=True)
     # Courts of appeal are not the first-instance entry point
     o = o[~(o.type_guichet.eq("tribunal") & ~o.nom_fr.str.contains("instance", case=False))].reset_index(drop=True)
     A, B = c[["lon", "lat"]].to_numpy(), o[["lon", "lat"]].to_numpy()

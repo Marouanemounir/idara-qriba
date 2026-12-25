@@ -59,14 +59,14 @@ Bouton « Parler » sur http://localhost:8000 : question orale en darija ou en f
 
 ## Tribunaux
 9 tribunaux absents des données ouvertes ont été ajoutés d'après le décret 2.23.665 (`data/corrections/`). Le tribunal affiché est celui du ressort de la commune.
-Ordre pour tout recalculer : `build_processed.py`, `add_offices.py`, `build_distances.py` (OSRM doit tourner sur le port 5000).
+Ordre pour tout recalculer : `build_processed.py`, `add_offices.py`, `region_stats.py`, `build_distances.py`, `add_national_courts.py`, `add_arrondissements.py` (OSRM doit tourner sur le port 5000).
 Pour confirmer un tribunal : mettre `sûr` dans la colonne `confiance` de `tribunaux_ajoutes.csv`.
 
 ## Guichets OpenStreetMap
 14 guichets absents des données ouvertes (8 caïdats ou annexes, 6 postes de police) viennent d'OpenStreetMap : `data/corrections/guichets_osm.csv`. Gendarmeries et points sans nom sont exclus. Même colonne `confiance` que pour les tribunaux.
 
 ## Couverture nationale (version 2, 22/12/2026)
-- 109 fiches complètes (28 au départ), 1 502 communes. Guichets vérifiés dans 319 communes (Drâa-Tafilalet, Fès-Meknès) ; ailleurs, chaque guichet porte « à confirmer ». `couverture_nationale: false` dans `config/app.yaml` revient aux deux régions. Le tableau de bord reste sur les deux régions vérifiées.
+- 109 fiches complètes (28 au départ), 1 503 communes et 41 arrondissements. Guichets vérifiés dans 319 communes (Drâa-Tafilalet, Fès-Meknès) ; ailleurs, chaque guichet porte « à confirmer ». `couverture_nationale: false` dans `config/app.yaml` revient aux deux régions. Le tableau de bord reste sur les deux régions vérifiées.
 - Tribunal compétent : `data/corrections/ressort_national.csv`, 1 063 communes au nom exactement identique dans le décret 2.23.665 (la même méthode redonne les 319 communes validées sans écart), puis `pipeline/add_national_courts.py` après `build_distances.py`. 32 sièges sont placés au centre de leur commune. Sans correspondance exacte : « je ne sais pas ».
 - Frais variables (NARSA, urbanisme) : pas de total inventé, seulement le coût des déplacements.
 - Compréhension : règles locales, Groq, puis Mistral (`mistral-small-latest`) et NVIDIA en secours. Quand un secours comprend, le bot demande confirmation.
@@ -88,6 +88,15 @@ Sans fiche complète, le bot cherche dans la liste officielle d'Idarati (2 533 d
 - Recalculer : `download_procedures.py`, `build_sheets.py`, puis `build_catalogue.py`. `build_sheets.py` s'arrête si une pièce n'est pas traduite ou si un montant n'est pas dans le texte officiel ; les tests vérifient aussi les délais et les numéros d'imprimés.
 - Le bot trouve ces fiches par le catalogue et par la ligne `aussi` (façons courantes de demander). Il liste encore les 28 principales, et seules celles-ci sont envoyées au modèle de langue.
 - API : `/demarches`, `/fiche/{commune}` et `/classement?par=demarche` gardent les 28 fiches ; `toutes=true` donne les 109. `/cout` et `/carte` acceptent toutes les fiches.
+
+## Toutes les communes et les arrondissements (25/12/2026)
+- Sidi Mohamed Benmansour (Kénitra), la seule commune sans position, part maintenant du village du même nom dans OpenStreetMap (`data/corrections/points_ajoutes.csv`).
+- 41 arrondissements : Tanger, Fès, Rabat, Salé, Casablanca, Marrakech. État civil et caïdat : seulement un guichet situé dans l'arrondissement, sinon « adresse absente » (5 sans bureau connu, 4 sans annexe connue). Tribunal : celui de la ville. Tout est « à confirmer », même à Fès.
+- Le point de départ est le quartier du même nom dans OpenStreetMap (35), sinon le centre des services publics de l'arrondissement (6, hypothèse).
+- Sans la ville, le bot demande confirmation (« Agdal » : Fès ou Rabat ?). Autres noms : `config/arrondissements.yaml`.
+- Les arrondissements restent hors du tableau de bord : leurs habitants sont déjà comptés dans la ville.
+- Faux guichets écartés (`NOT_A_DESK` dans `build_processed.py`) : confédération de transporteurs, bureau d'autorisations de marchandises, polycliniques CNSS, salle sportive, médiathèque.
+- Guichets connus par région : `docs/couverture_guichets.md` et `docs/trous_guichets.csv` (`pipeline/coverage_report.py`).
 
 ## Coût de transport (22/12/2026)
 - Par défaut : une place en grand taxi partagé ou en car, 0,5 DH/km, 6 DH au minimum, 0 DH à moins de 1 km (à pied). La réponse montre aussi l'argent à sortir, et le prix en voiture personnelle ou taxi entier (3 DH/km).

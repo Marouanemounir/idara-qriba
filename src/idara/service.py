@@ -21,6 +21,7 @@ OSM = "OpenStreetMap, extrait du 20/12/2026 (ODbL)"
 
 
 UNCHECKED = "à confirmer : guichets non vérifiés dans cette région"
+UNCHECKED_DISTRICT = "à confirmer : adresse tirée des données ouvertes, non vérifiée"
 
 
 def find_office(store: Store, code: str, sheet: dict, overview: bool = False) -> dict | None:
@@ -28,12 +29,15 @@ def find_office(store: Store, code: str, sheet: dict, overview: bool = False) ->
     rule, kind = sheet["competence"]["regle"], sheet["type_guichet"]
     scope = {"pays": "pays", "ressort": "ressort"}.get(rule, "province")
     d = store.distances.get((code, kind, scope))
+    district = code in store.arrondissements
+    if district and rule == "meme_commune":
+        d = store.distances.get((code, kind, "arrondissement"))  # only desks inside its boundary
     if not d and overview and rule == "ressort" and not store.communes[code]["en_zone"]:
         d = store.distances.get((code, kind, "pays"))  # national overview only: the decree is matched for active regions
     if not d:
         return None
     office = store.offices[int(d["ligne_guichet"])]
-    if rule == "meme_commune" and office["code"] != code:
+    if rule == "meme_commune" and not district and office["code"] != code:
         return None
     # OSRM returns about -1 m for some same-point trips: rounding artefact, not a distance
     km = 0.0 if d["route_km"] is not None and -0.01 < d["route_km"] < 0 else d["route_km"]
@@ -41,7 +45,7 @@ def find_office(store: Store, code: str, sheet: dict, overview: bool = False) ->
 
 
 def cost_for(store: Store, commune: str, demarche: str, trips=None, km_rate=None, hour_value=None, check_zone=True, transport=None) -> dict:
-    c = store.communes.get(commune)
+    c = store.places.get(commune)
     if not c:
         raise NotFound("commune_inconnue")
     if check_zone and not c["couverte"]:
@@ -69,16 +73,20 @@ def cost_for(store: Store, commune: str, demarche: str, trips=None, km_rate=None
             others[k] = {"nom": v["nom"], **labelled(compute(fee or 0, km, minutes, replace(a, km_rate=v["tarif_km_dh"], min_fare=v["minimum_dh"], walk_km=v["a_pied_km"]))["total_dh"], CALCULE, "DH", "hors frais" if fee is None else "")}
     kind = s["type_guichet"]
     here = bool(o and o["code"] == commune)
+    city = c.get("parent") or commune
+    local = s["competence"]["regle"] == "meme_commune"
+    own = c if c.get("parent") and local else None  # desk of the arrondissement itself
+    districts = [a["nom_court"] for a in store.arrondissements.values() if a["parent"] == commune] if local else []
     return {
-        "commune": {k: c[k] for k in ("code", "nom_affiche", "nom_ar", "province", "region")},
+        "commune": {**{k: c[k] for k in ("code", "nom_affiche", "nom_ar", "province", "region", "niveau")}, "arrondissements": districts},
         "demarche": {"id": s["id"], **s["nom"], "court_ar": s["court"]["ar"]},
         "guichet": {
             "competent": s["guichet"], "type": kind,
             "localise": None if not o else {
-                "nom": f"{TYPE_FR[kind]}, {o['nom_affiche']}", "nom_type_ar": TYPE_AR[kind],
-                "commune": o["nom_affiche"], "commune_ar": (store.communes.get(o["code"]) or {}).get("nom_ar") or o["nom_affiche"],
-                "province": o["province"], "nom_source": o["nom_fr"], "lon": o["lon"], "lat": o["lat"], "dans_la_commune": here,
-                "a_confirmer": store.to_confirm.get(int(o["ligne"])) or (None if c["en_zone"] else UNCHECKED),
+                "nom": f"{TYPE_FR[kind]}, {(own or o)['nom_affiche']}", "nom_type_ar": TYPE_AR[kind],
+                "commune": o["nom_affiche"], "commune_ar": own["nom_ar"] if own else (store.communes.get(o["code"]) or {}).get("nom_ar") or o["nom_affiche"],
+                "province": o["province"], "nom_source": o["nom_fr"], "lon": o["lon"], "lat": o["lat"], "dans_la_commune": here, "meme_ville": o["code"] == city,
+                "a_confirmer": store.to_confirm.get(int(o["ligne"])) or (None if c["en_zone"] else UNCHECKED_DISTRICT if c.get("parent") else UNCHECKED),
                 "source": DECREE if o["ligne"] >= 920000 else OSM if o["ligne"] >= 910000 else DECREE if o["ligne"] >= 900000 else GEOPORTAL,
             },
             "etiquette": s["competence"]["etiquette"] if o else INDISPONIBLE,
