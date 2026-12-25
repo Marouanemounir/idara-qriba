@@ -6,7 +6,7 @@ Tableau de bord pour les ministères, l'ADD et les communes : il mesure ce que c
 
 Double-cliquez sur **`Lancer_Idara_Qriba.bat`**, à la racine du dépôt commun. Il démarre le moteur de calcul avec le site, puis le tableau de bord, et ouvre les deux. `Arreter_Idara_Qriba.bat` arrête les deux.
 
-Ce dossier vient du dépôt `idara-qriba-dashboard` de Hiba, importé avec son historique le 25/12/2026.
+Ce dossier vient du dépôt `idara-qriba-dashboard` de Hiba Ouafi, importé avec son historique le 25/12/2026.
 
 **Hors connexion** :
 - Le moteur et le tableau de bord tournent en local : aucune connexion n'est nécessaire. La police Alexandria, la même que celle du site, est servie par l'application (`static/`).

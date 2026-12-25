@@ -235,7 +235,7 @@ Pour les tests du tableau de bord, la même commande se lance depuis `dashboard/
 
 - Le trajet part du centre de la commune, pas du douar. L'attente au guichet et celle du taxi ne sont pas comptées.
 - Des guichets manquent dans les données ouvertes. Le passeport n'est calculé que pour 155 communes, et l'acte de naissance pour 608. Détail : [docs/couverture_guichets.md](docs/couverture_guichets.md).
-- La traduction française des pièces et les textes en darija restent à relire par l'équipe.
+- La traduction française des pièces et les textes en darija restent à relire.
 - Le projet tourne en local : il n'est pas encore hébergé.
 - WhatsApp est développé, mais Meta demande d'abord de vérifier l'entreprise.
 
@@ -249,14 +249,16 @@ Pour les tests du tableau de bord, la même commande se lance depuis `dashboard/
 | [Dictionnaire de données](docs/data_dictionary.md) | Colonnes de chaque fichier |
 | [WhatsApp](docs/whatsapp.md) | Installation du canal |
 
-## Équipe
+## Auteurs
+
+Projet réalisé par Marouane Mounir et Hiba Ouafi.
 
 | | Rôle |
 |---|---|
 | [Marouane Mounir](https://github.com/Marouanemounir) | Moteur de calcul, données, assistant |
-| [Hiba](https://github.com/hibahypen) | Tableau de bord |
+| [Hiba Ouafi](https://github.com/hibahypen) | Tableau de bord |
 
-Projet né au 3<sup>e</sup> Hackathon Open Data (ADD, ENSIAS Rabat, 21 et 22 décembre 2026), thème « Gouvernance et services publics », dans une équipe de cinq.
+Projet né au 3<sup>e</sup> Hackathon Open Data (ADD, ENSIAS Rabat, 21 et 22 décembre 2026), thème « Gouvernance et services publics ».
 
 ## Licences
 
