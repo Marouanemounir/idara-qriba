@@ -59,7 +59,7 @@ Bouton « Parler » sur http://localhost:8000 : question orale en darija ou en f
 
 ## Tribunaux
 9 tribunaux absents des données ouvertes ont été ajoutés d'après le décret 2.23.665 (`data/corrections/`). Le tribunal affiché est celui du ressort de la commune.
-Ordre pour tout recalculer : `build_processed.py`, `add_offices.py`, `region_stats.py`, `build_distances.py`, `add_national_courts.py`, `add_arrondissements.py` (OSRM doit tourner sur le port 5000).
+Ordre pour tout recalculer : `build_processed.py`, `add_offices.py`, `region_stats.py`, `add_national_courts.py`, `build_distances.py`, `add_national_courts.py` encore (la première fois pour placer les tribunaux, la seconde pour leurs trajets), `add_arrondissements.py` (OSRM doit tourner sur le port 5000).
 Pour confirmer un tribunal : mettre `sûr` dans la colonne `confiance` de `tribunaux_ajoutes.csv`.
 
 ## Guichets OpenStreetMap
@@ -97,6 +97,12 @@ Sans fiche complète, le bot cherche dans la liste officielle d'Idarati (2 533 d
 - Les arrondissements restent hors du tableau de bord : leurs habitants sont déjà comptés dans la ville.
 - Faux guichets écartés (`NOT_A_DESK` dans `build_processed.py`) : confédération de transporteurs, bureau d'autorisations de marchandises, polycliniques CNSS, salle sportive, médiathèque.
 - Guichets connus par région : `docs/couverture_guichets.md` et `docs/trous_guichets.csv` (`pipeline/coverage_report.py`).
+
+## Centres NARSA (25/12/2026)
+- La NARSA ne publie pas de liste avec adresses que nous ayons trouvée : 44 provinces restent sans centre connu, le bot y répond « je ne sais pas ».
+- Ajoutés : Kénitra, Settat, Berkane, Guercif, Chtouka-Aït Baha (OpenStreetMap, « position à confirmer », dans `guichets_osm.csv`) ; Ouarzazate et Agadir étaient dans les données ouvertes mais mal classés.
+- `data/corrections/narsa_presence.csv` : 7 provinces où des marchés publics de 2026 prouvent des locaux NARSA, sans adresse. À compléter en premier.
+- `data/corrections/ressort_narsa.csv` : Fahs-Anjra et M'diq-Fnideq dépendent de Tanger ou de Tétouan (Cour des comptes, 2018), sans que le texte dise lequel. Écrire `sûr` dans `confiance` pour l'utiliser.
 
 ## Coût de transport (22/12/2026)
 - Par défaut : une place en grand taxi partagé ou en car, 0,5 DH/km, 6 DH au minimum, 0 DH à moins de 1 km (à pied). La réponse montre aussi l'argent à sortir, et le prix en voiture personnelle ou taxi entier (3 DH/km).

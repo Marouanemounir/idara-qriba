@@ -58,15 +58,17 @@ KEY = ["commune", "autorite_locale", "police", "tribunal", "cnss", "conservation
 NOT_A_DESK = r"conf[ée]d[ée]ration|autorisations bilat[ée]rales|polyclinique|salle sportive|mediatheque"
 
 
-def office_type(name):
+def office_type(name, name_ar=""):
     n = ascii_(name)
-    return next((t for t, r in OFFICE if re.search(r, n)), "autre")
+    t = next((t for t, r in OFFICE if re.search(r, n)), "autre")
+    # "Service Des Mines" is the everyday name of the vehicle registration centre: only the Arabic name says so
+    return "immatriculation_permis" if t == "autre" and "تسجيل السيارات" in str(name_ar) else t
 
 
 def offices(c):
     g = pd.read_parquet(I / "geoportail_2022.parquet").reset_index(names="ligne")
     xy = g.WKT.str.extract(r"POINT\s*\(\s*(-?[\d.]+)\s+(-?[\d.]+)\s*\)").astype(float)
-    g["lon"], g["lat"], g["type_guichet"] = xy[0], xy[1], g["Nom français"].map(office_type)
+    g["lon"], g["lat"], g["type_guichet"] = xy[0], xy[1], [office_type(f, a) for f, a in zip(g["Nom français"], g["Nom arabe"])]
     pt = gpd.GeoDataFrame(g[["ligne", "Nom français", "Nom arabe", "type_guichet", "Commune (fr)", "Province (fr)", "lon", "lat"]],
                           geometry=gpd.points_from_xy(g.lon, g.lat), crs=4326)
     pt.columns = ["ligne", "nom_fr", "nom_ar", "type_guichet", "commune_src", "province_src", "lon", "lat", "geometry"]

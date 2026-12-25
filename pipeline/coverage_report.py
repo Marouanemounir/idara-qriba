@@ -18,6 +18,7 @@ if __name__ == "__main__":
     d = pd.read_parquet(P / "distances.parquet", columns=["code", "type_guichet", "portee"])
     court = set(d[d.type_guichet.eq("tribunal") & d.portee.eq("ressort")].code)
     have = {t: set(o[o.type_guichet.eq(t)].code) for t in LOCAL} | {t: set(o[o.type_guichet.eq(t)].province) for t in PROV}
+    seen = set(pd.read_csv(ROOT / "data/corrections/narsa_presence.csv", encoding="utf-8-sig").province)  # premises proven, address unknown
     rows, holes = [], []
     for region, g in c.groupby("region"):
         pop, row = g.population.sum(), {"Région": region, "Habitants": f"{int(g.population.sum()):,}".replace(",", " "), "Communes": len(g), "_pop": g.population.sum()}
@@ -27,7 +28,7 @@ if __name__ == "__main__":
         row["Tribunal compétent"] = f"{100 * g.population[g.code.isin(court)].sum() / pop:.0f} %"
         rows.append(row)
         for prov, x in g.groupby("province"):
-            holes += [dict(region=region, province=prov, type_guichet=t, habitants=int(x.population.sum()), statut="absent des données") for t in PROV if prov not in have[t]]
+            holes += [dict(region=region, province=prov, type_guichet=t, habitants=int(x.population.sum()), statut="locaux NARSA prouvés, adresse à trouver" if t == "immatriculation_permis" and prov in seen else "absent des données") for t in PROV if prov not in have[t]]
     rows.sort(key=lambda r: -r.pop("_pop"))
     holes = pd.DataFrame(holes).sort_values(["habitants", "type_guichet"], ascending=[False, True])
     holes.to_csv(ROOT / "docs/trous_guichets.csv", index=False, encoding="utf-8-sig")

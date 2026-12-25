@@ -11,12 +11,15 @@ if __name__ == "__main__":
     o = o[~o.nom_fr.str.contains(NOT_A_DESK, case=False)].reset_index(drop=True)
     # Courts of appeal are not the first-instance entry point
     o = o[~(o.type_guichet.eq("tribunal") & ~o.nom_fr.str.contains("instance", case=False))].reset_index(drop=True)
+    # Provinces served by the registration centre of a neighbour: used only once somebody has written "sûr"
+    n = pd.read_csv(P.parents[1] / "data/corrections/ressort_narsa.csv", encoding="utf-8-sig")
+    n = n[n.confiance.eq("sûr")].set_index("province").province_siege.to_dict()
     A, B = c[["lon", "lat"]].to_numpy(), o[["lon", "lat"]].to_numpy()
     T, D, sa, _ = table(A, B); H, rows = hav(A, B), []
     for ty in KEY:
         k = np.where(o.type_guichet.eq(ty))[0]
         for i in range(len(c)):
-            for scope, kk in (("pays", k), ("province", k[(o.province[k] == c.province[i]).to_numpy()])):
+            for scope, kk in (("pays", k), ("province", k[(o.province[k] == (n.get(c.province[i], c.province[i]) if ty == "immatriculation_permis" else c.province[i])).to_numpy()])):
                 if len(kk):
                     j = kk[np.argmin(T[i, kk])]
                     rows.append((c.code[i], ty, scope, int(o.ligne[j]), o.nom_fr[j], o.province[j], T[i, j], D[i, j], H[i, j], sa[i], c.source_point[i]))

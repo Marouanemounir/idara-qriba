@@ -1,12 +1,10 @@
 ﻿region,province,type_guichet,habitants,statut
-Région de Rabat-Salé-Kénitra,Province de Kénitra,immatriculation_permis,1284247,absent des données
-Région de Fès-Meknès,Préfecture de Fès,immatriculation_permis,1256172,absent des données
+Région de Fès-Meknès,Préfecture de Fès,immatriculation_permis,1256172,"locaux NARSA prouvés, adresse à trouver"
 Région de Souss-Massa,Province de Taroudannt,immatriculation_permis,858162,absent des données
 Région de Marrakech-Safi,Province de Safi,immatriculation_permis,719671,absent des données
 Région de Casablanca-Settat,Province de Nouaceur,cnss,672324,absent des données
 Région de Casablanca-Settat,Province de Nouaceur,immatriculation_permis,672324,absent des données
 Région de Casablanca-Settat,Province de Nouaceur,police,672324,absent des données
-Région de Casablanca-Settat,Province de Settat,immatriculation_permis,652292,absent des données
 Région de Marrakech-Safi,Province d'Al Haouz,cnss,642815,absent des données
 Région de Marrakech-Safi,Province d'Al Haouz,conservation_fonciere,642815,absent des données
 Région de Marrakech-Safi,Province d'Al Haouz,immatriculation_permis,642815,absent des données
@@ -18,10 +16,9 @@ Région de l'Oriental,Préfecture d'Oujda-Angad,immatriculation_permis,572454,ab
 Région de Marrakech-Safi,Province d'El Kelâa Des-Sraghna,immatriculation_permis,560273,absent des données
 Région de Rabat-Salé-Kénitra,Province de Sidi Kacem,immatriculation_permis,545509,absent des données
 Région de Rabat-Salé-Kénitra,Province de Sidi Kacem,police,545509,absent des données
-Région de Casablanca-Settat,Préfecture de Mohammadia,immatriculation_permis,514057,absent des données
+Région de Casablanca-Settat,Préfecture de Mohammadia,immatriculation_permis,514057,"locaux NARSA prouvés, adresse à trouver"
 Région de Tanger-Tétouan-Al Hoceima,Province de Larache,immatriculation_permis,510211,absent des données
 Région de Souss-Massa,Province de Chtouka-Aït Baha,conservation_fonciere,493623,absent des données
-Région de Souss-Massa,Province de Chtouka-Aït Baha,immatriculation_permis,493623,absent des données
 Région de Souss-Massa,Province de Chtouka-Aït Baha,police,493623,absent des données
 Région de Casablanca-Settat,Province de Sidi Bennour,immatriculation_permis,451930,absent des données
 Région de Casablanca-Settat,Province de Sidi Bennour,police,451930,absent des données
@@ -44,20 +41,18 @@ Région de Drâa-Tafilalet,Province de Tinghir,conservation_fonciere,323805,abse
 Région de Drâa-Tafilalet,Province de Tinghir,immatriculation_permis,323805,absent des données
 Région de Drâa-Tafilalet,Province de Tinghir,police,323805,absent des données
 Région de Drâa-Tafilalet,Province de Midelt,immatriculation_permis,313769,absent des données
-Région de Drâa-Tafilalet,Province d'Ouarzazate,immatriculation_permis,304932,absent des données
 Région de Fès-Meknès,Province de Sefrou,cnss,304748,absent des données
-Région de Fès-Meknès,Province de Sefrou,immatriculation_permis,304748,absent des données
+Région de Fès-Meknès,Province de Sefrou,immatriculation_permis,304748,"locaux NARSA prouvés, adresse à trouver"
 Région de Laâyoune-Sakia El Hamra,Province de Laâyoune,immatriculation_permis,295555,absent des données
 Région de Drâa-Tafilalet,Province de Zagora,conservation_fonciere,285545,absent des données
 Région de Drâa-Tafilalet,Province de Zagora,immatriculation_permis,285545,absent des données
 Région de l'Oriental,Province de Berkane,cnss,284061,absent des données
-Région de l'Oriental,Province de Berkane,immatriculation_permis,284061,absent des données
-Région de Casablanca-Settat,Province de Benslimane,immatriculation_permis,279517,absent des données
+Région de Casablanca-Settat,Province de Benslimane,immatriculation_permis,279517,"locaux NARSA prouvés, adresse à trouver"
 Région de Tanger-Tétouan-Al Hoceima,Province d'Ouezzane,conservation_fonciere,274577,absent des données
 Région de Tanger-Tétouan-Al Hoceima,Province d'Ouezzane,immatriculation_permis,274577,absent des données
 Région de Tanger-Tétouan-Al Hoceima,Province d'Ouezzane,police,274577,absent des données
 Région de Fès-Meknès,Province d'El Hajeb,cnss,267156,absent des données
-Région de Fès-Meknès,Province d'El Hajeb,immatriculation_permis,267156,absent des données
+Région de Fès-Meknès,Province d'El Hajeb,immatriculation_permis,267156,"locaux NARSA prouvés, adresse à trouver"
 Région de Tanger-Tétouan-Al Hoceima,Préfecture de M'diq-Fnideq,cnss,254064,absent des données
 Région de Tanger-Tétouan-Al Hoceima,Préfecture de M'diq-Fnideq,immatriculation_permis,254064,absent des données
 Région de Marrakech-Safi,Province de Youssoufia,conservation_fonciere,246148,absent des données
@@ -67,14 +62,13 @@ Région de l'Oriental,Province de Taourirt,immatriculation_permis,220157,absent 
 Région de l'Oriental,Province de Taourirt,police,220157,absent des données
 Région de Fès-Meknès,Province de Moulay Yacoub,cnss,216954,absent des données
 Région de Fès-Meknès,Province de Moulay Yacoub,conservation_fonciere,216954,absent des données
-Région de Fès-Meknès,Province de Moulay Yacoub,immatriculation_permis,216954,absent des données
+Région de Fès-Meknès,Province de Moulay Yacoub,immatriculation_permis,216954,"locaux NARSA prouvés, adresse à trouver"
 Région de Fès-Meknès,Province de Moulay Yacoub,police,216954,absent des données
 Région de l'Oriental,Province de Guercif,cnss,215837,absent des données
 Région de l'Oriental,Province de Guercif,conservation_fonciere,215837,absent des données
-Région de l'Oriental,Province de Guercif,immatriculation_permis,215837,absent des données
 Région de l'Oriental,Province de Guercif,police,215837,absent des données
 Région de Fès-Meknès,Province de Boulemane,cnss,205411,absent des données
-Région de Fès-Meknès,Province de Boulemane,immatriculation_permis,205411,absent des données
+Région de Fès-Meknès,Province de Boulemane,immatriculation_permis,205411,"locaux NARSA prouvés, adresse à trouver"
 Région de Souss-Massa,Province de Tiznit,immatriculation_permis,198542,absent des données
 Région de Souss-Massa,Province de Tiznit,police,198542,absent des données
 Région de Guelmim-Oued Noun,Province de Guelmim,police,196267,absent des données
